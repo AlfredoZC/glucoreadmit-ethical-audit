@@ -208,14 +208,15 @@ def check_docx_numbers(path: str | Path, metrics_path=None, tables_dir=None, man
 
 # ----------------------------------------------------------------- markdown (supplementary material)
 def _md_texts(text: str):
-    """(where, line) for every line outside the reference list (a '## Referencias' section)."""
-    in_refs = False
-    for n, line in enumerate(text.splitlines(), 1):
-        h = re.match(r"^(#{1,2}) (.+?)\s*$", line)
-        if h:
-            in_refs = h.group(2).strip().lower().startswith("referencias")
-        if not in_refs:
-            yield f"línea {n}", line
+    """(where, line) for every line except the FINAL reference list (the last level-1/2 heading is exactly
+    'Referencias'); a section such as '## Referencias cruzadas' is checked like any other."""
+    lines = text.splitlines()
+    heads = [(n, m.group(2).strip().lower()) for n, line in enumerate(lines)
+             if (m := re.match(r"^(#{1,2}) (.+?)\s*$", line))]
+    skip_from = heads[-1][0] if heads and heads[-1][1] == "referencias" else len(lines)
+    for n, line in enumerate(lines):
+        if n < skip_from:
+            yield f"línea {n + 1}", line
 
 
 def check_md_numbers(path: str | Path, metrics_path=None, tables_dir=None, manifest=None) -> list[Issue]:

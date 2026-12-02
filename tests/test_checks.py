@@ -478,3 +478,45 @@ def test_supplement_unknown_marker_citation_or_block_fails_loudly(tmp_path, bad)
     src.write_text("# Titulo\n\n" + bad + "\n", encoding="utf-8")
     with pytest.raises(BuildError):
         build_supplement(src, tmp_path / "o.md")
+
+
+# ------------------------------------------------------------------ round 3 fixes
+def test_only_the_final_references_section_is_skipped_by_the_md_check(toy_sup, tmp_path):
+    from checks.check_coherence import check_md_numbers
+
+    body, refs = toy_sup.read_text(encoding="utf-8").split("## Referencias", 1)
+    out = tmp_path / "MATERIAL_SUPLEMENTARIO.md"
+    _copy_with_manifest(toy_sup, out, body + "## Referencias cruzadas\n\nHay 1234 casos.\n\n## Referencias" + refs)
+    assert [i.text for i in check_md_numbers(out)] == ["1234"]
+
+
+def test_theme_accent_colour_counts_as_colour(toy_docx, tmp_path):
+    from docx.enum.dml import MSO_THEME_COLOR
+
+    d = docx.Document(toy_docx)
+    d.paragraphs[0].runs[0].font.color.theme_color = MSO_THEME_COLOR.ACCENT_1
+    out = tmp_path / "t.docx"
+    d.save(out)
+    assert status(run_checks(out, pdf=None, skip_pdf=True), "F-style") == "FAIL"
+    d = docx.Document(toy_docx)
+    d.paragraphs[0].runs[0].font.color.theme_color = MSO_THEME_COLOR.TEXT_1
+    out2 = tmp_path / "t2.docx"
+    d.save(out2)
+    assert status(run_checks(out2, pdf=None, skip_pdf=True), "F-style") == "PASS"
+
+
+def test_supplement_escapes_markdown_specials_in_tables(tmp_path):
+    from build_supplement import build_supplement
+
+    (tmp_path / "supplement_tables.yaml").write_text(
+        'tables:\n  t1:\n    title: "Modelo [x] y_z"\n    note: "Ver [1] <b> y a_b*"\n    header: ["col_a", "b*c"]\n'
+        '    rows:\n      - ["a\\\\", "x [y] <z>"]\n', encoding="utf-8")
+    src = tmp_path / "s.md"
+    src.write_text('---\ntitle: "T"\n---\n\n{{table:t1}}\n', encoding="utf-8")
+    out = tmp_path / "o.md"
+    build_supplement(src, out)
+    t = out.read_text(encoding="utf-8")
+    assert r"| col\_a | b\*c |" in t
+    assert "| a" + chr(92) * 2 + r" | x \[y\] \<z\> |" in t
+    assert r"*Modelo \[x\] y\_z*" in t
+    assert r"*Nota.* Ver \[1\] \<b\> y a\_b\*" in t

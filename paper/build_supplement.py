@@ -21,14 +21,14 @@ from pathlib import Path
 import yaml
 
 from checks.manifest import write_manifest
-from render import BuildError, inline_plain_text, load_yaml_section, table_rows, tokenize
+from render import BuildError, cited_keys, inline_plain_text, load_yaml_section, table_rows, tokenize
 from zotero import CiteRenderer, entry_segments
 
 PAPER_DIR = Path(__file__).resolve().parent
 REPO_DIR = PAPER_DIR.parent
 BLOCK_RE = re.compile(r"^\{\{(table):([A-Za-z0-9_]+)\}\}$")
 HEADING_RE = re.compile(r"^(#{1,6}) (.+)$")
-MD_SPECIAL = re.compile(r"([\\*_<>\[\]])")
+MD_SPECIAL = re.compile(r"([\\*_<>\[\]`&~])")
 
 
 def _md_escape(text: str) -> str:
@@ -52,7 +52,7 @@ def parse_source(raw: str) -> tuple[dict, str]:
 
 
 def _cell(v: str) -> str:
-    return str(v).replace("|", "\\|").replace("\n", " ").strip()
+    return _md_escape(str(v).replace("\n", " ").strip()).replace("|", "\\|")
 
 
 class SupplementBuilder:
@@ -86,12 +86,13 @@ class SupplementBuilder:
             raise BuildError(f"{{{{table:{ident}}}}}: '{ident}' no está definido en supplement_tables.yaml")
         spec = specs[ident]
         header, rows = table_rows(spec, self.results_dir / "tables", self.metrics, self.numbering, self.manifest)
-        title = inline_plain_text(spec["title"], self.metrics, self.numbering, self.manifest)
+        title = _md_escape(inline_plain_text(spec["title"], self.metrics, self.numbering, self.manifest))
         lines = [f"**Tabla {self.numbering[ident][1]}.** *{title}*", "",
                  "| " + " | ".join(_cell(h) for h in header) + " |",
                  "| " + " | ".join("---" if i == 0 else ":---:" for i in range(len(header))) + " |"]
         lines += ["| " + " | ".join(_cell(c) for c in r) + " |" for r in rows]
-        note = inline_plain_text(spec.get("note", "") or "", self.metrics, self.numbering, self.manifest).strip()
+        note = _md_escape(inline_plain_text(spec.get("note", "") or "", self.metrics, self.numbering,
+                                            self.manifest).strip())
         if note:
             lines += ["", f"*Nota.* {note}"]
         return "\n".join(lines)
@@ -113,6 +114,7 @@ class SupplementBuilder:
 
     def run(self) -> str:
         meta, body = parse_source(self.src.read_text(encoding="utf-8"))
+        self.cr.set_cited(cited_keys(body, self.cr.by_id))
         chunks = [c.strip("\n") for c in re.split(r"\n\s*\n", body.strip()) if c.strip()]
         tables = load_yaml_section(self.src.parent / "supplement_tables.yaml", "tables")
         n = 0

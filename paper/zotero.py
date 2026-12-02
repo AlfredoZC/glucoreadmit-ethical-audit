@@ -68,12 +68,30 @@ class CiteRenderer:
         self.locale = locale
         self._style = _load_spanish_style(locale)
         self.numeric_id = {r["id"]: i + 1 for i, r in enumerate(refs)}
+        self.suffix: dict[str, str] = {}
+        self._suffix_set = False
+
+    def set_cited(self, keys) -> None:
+        """APA year suffixes (2019a, 2019b): same authors + same year among the cited works, assigned in
+        reference-list order (authors, year, title). Call before rendering any in-text citation."""
+        groups: dict[tuple, list[str]] = {}
+        for k in dict.fromkeys(k for k in keys if k in self.by_id):
+            authors, year, _title = _sort_key(self.by_id[k])
+            groups.setdefault((tuple(authors), year), []).append(k)
+        self.suffix = {}
+        for members in groups.values():
+            if len(members) > 1:
+                for i, k in enumerate(sorted(members, key=lambda k: _sort_key(self.by_id[k]))):
+                    self.suffix[k] = chr(ord("a") + i)
+        self._suffix_set = True
 
     # ---- csl items
     def _csl(self, key: str) -> dict:
         if key not in self.by_id:
             raise BuildError(f"cita desconocida: '{key}' no está en paper/references.json")
         item = {k: v for k, v in self.by_id[key].items() if k not in NON_CSL_FIELDS}
+        if key in self.suffix:
+            item["year-suffix"] = self.suffix[key]
         if self.link_policy == "open" and self.by_id[key].get("open_url"):
             # bibliography prints the open landing page instead of the DOI link
             item.pop("DOI", None)
@@ -98,7 +116,21 @@ class CiteRenderer:
         bib = self._bib(keys, formatter.plain)
         c = Citation([CitationItem(k) for k in keys])
         bib.register(c)
-        return str(bib.cite(c, lambda w: None))
+        return self._collapse_years(str(bib.cite(c, lambda w: None)))
+
+    @staticmethod
+    def _collapse_years(cite: str) -> str:
+        """'(A, 2019a; A, 2019b; B, 2020)' -> '(A, 2019a, 2019b; B, 2020)' (APA: same author, several works)."""
+        if not (cite.startswith("(") and cite.endswith(")")):
+            return cite
+        out: list[list[str]] = []
+        for seg in cite[1:-1].split("; "):
+            author, sep, year = seg.rpartition(", ")
+            if sep and out and out[-1][0] == author:
+                out[-1].append(year)
+            else:
+                out.append([author, year] if sep else [seg])
+        return "(" + "; ".join(", ".join(g) for g in out) + ")"
 
     def narrative_parts(self, key: str) -> tuple[str, str]:
         """('Autor et al.', '(2019)'): plain author text + the year-only citation (suppress-author)."""
@@ -114,6 +146,8 @@ class CiteRenderer:
     # ---- bibliography
     def bibliography(self, keys: list[str]) -> dict[str, str]:
         out = {}
+        if not self._suffix_set:  # no in-text citation was rendered before: derive the suffixes from this list
+            self.set_cited(keys)
         for k in dict.fromkeys(keys):
             item = self._csl(k)
             if item["type"] == "report" and not item.get("author"):
@@ -121,8 +155,24 @@ class CiteRenderer:
                 continue
             bib = self._bib([k], formatter.html)
             bib.register(Citation([CitationItem(k)]))
-            out[k] = self._fix_ranges(str(bib.bibliography()[0]), item.get("page"))
+            entry = self._fix_ranges(str(bib.bibliography()[0]), item.get("page"))
+            out[k] = self._with_accessed(entry, item)
         return out
+
+    MONTHS = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+              "noviembre", "diciembre")
+
+    def _with_accessed(self, entry: str, item: dict) -> str:
+        """APA 7 for web pages that change: 'Recuperado el D de mes de AAAA, de URL' (needs an accessed date)."""
+        parts = (item.get("accessed") or {}).get("date-parts", [[]])[0]
+        if item.get("type") != "webpage" or len(parts) < 3:
+            return entry
+        urls = list(URL_RE.finditer(entry))
+        if not urls:
+            return entry
+        m = urls[-1]
+        y, mo, d = parts[:3]
+        return f"{entry[:m.start()]}Recuperado el {d} de {self.MONTHS[mo - 1]} de {y}, de {entry[m.start():]}"
 
     @staticmethod
     def _legal_entry(item: dict) -> str:

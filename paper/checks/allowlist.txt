@@ -55,3 +55,21 @@ https?://\S+
 \bC\d{1,2}\b
 # Creative Commons licence version
 \bCreative Commons\b[^()\n]{0,60}?\b4\.0\b
+# --- writer (task 4, revision 2) ---
+# External cited statistic (NCD-RisC 2024, Bolivia age-standardised diabetes prevalence 2022 and its uncertainty interval)
+\b17\.3 de cada 100\b
+\b7\.9 a 29\.7\b
+# Confidence level of the bootstrap intervals (method constant, not a result)
+\b(?:IC|intervalos?)(?:\s+bootstrap)?(?:\s+del)?\s+95\s*%
+# Number of mandatory contents of the course's ethics audit (assignment constant)
+\b15 (?:contenidos|contents|conteúdos)\b
+# Bolivian law numbers (Ley 045, 164, 1152)
+\b[Ll]ey(?:es)?(?:\s+bolivianas)?\s+(?:N\.?\s*º\s*)?\d{3,4}(?:\s*,\s*\d{3,4})*(?:\s+y\s+\d{3,4})?\b
+# UCI age-band codes such as [50-60)
+\[\d{1,2}-\d{2,3}\)
+# Age bands used for grouped mitigation (constants in src/readmit_audit/mitigation.py)
+\bmenores de 40, de 40 a 69 y de 70 o más\b
+# Obermeyer et al. (2019) protocol: top 3 % of the score distribution
+\b3 % de mayor puntaje\b
+# 30-day readmission target (English compound adjective)
+\b30-day\b

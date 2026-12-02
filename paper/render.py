@@ -188,6 +188,20 @@ def tokenize(text: str, metrics: dict, numbering: dict[str, tuple[str, int]],
     return toks
 
 
+def cited_keys(text: str, known=None) -> list[str]:
+    """Citation keys ([@a; @b] and narrative @a) in order of appearance (optionally only the known ones)."""
+    keys: list[str] = []
+    for m in TOKEN_RE.finditer(text):
+        if m.group("cite"):
+            found = [k.strip().lstrip("@") for k in m.group("cite")[1:-1].split(";")]
+        elif m.group("narr"):
+            found = [m.group("nk")]
+        else:
+            continue
+        keys += [k for k in found if k not in keys and (known is None or k in known)]
+    return keys
+
+
 def inline_plain_text(text: str, metrics: dict, numbering: dict, record: list[dict] | None = None) -> str:
     """Resolve markers only (no citations): used for table cells and notes."""
     return "".join(t.text for t in tokenize(text, metrics, numbering, record) if t.kind == "text")

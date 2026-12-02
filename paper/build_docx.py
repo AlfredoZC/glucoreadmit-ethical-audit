@@ -25,7 +25,7 @@ from docx.shared import Cm, Pt, RGBColor
 from checks.common import URL_RE, clean_url
 from checks.manifest import write_manifest
 from omml import latex_to_omml
-from render import (BuildError, Tok, format_metric, inline_plain_text, load_yaml_section, number_blocks,
+from render import (BuildError, Tok, cited_keys, format_metric, inline_plain_text, load_yaml_section, number_blocks,
                     parse_article, parse_body, table_rows, tokenize)
 from zotero import (BIBL_INSTR, CiteRenderer, W_NS, citation_runs, custom_props_xml, entry_segments, fld, instr_runs,
                     new_session_id, stable_id, text_run)
@@ -314,6 +314,7 @@ class Builder:
         self.seed = stable_id(raw, n=16)
         meta, body = parse_article(raw)
         blocks = parse_body(body)
+        self.cr.set_cited(cited_keys(body, self.cr.by_id))
         self.numbering = number_blocks(blocks)
         tables = load_yaml_section(self.dir / "tables.yaml", "tables")
         figures = load_yaml_section(self.dir / "figures.yaml", "figures")

@@ -569,3 +569,46 @@ def test_titles_keep_stored_casing_spanish_container_not_title_cased():
              "issued": {"date-parts": [[2024]]}, "volume": "7", "page": "1–9"}]
     entry = CiteRenderer(refs).bibliography(["x2024"])["x2024"]
     assert "Revista de la Salud y de la Sociedad" in entry and " Y " not in entry and " De " not in entry
+
+
+# ---------------------------------------------------------------- round 3 fixes: suffixes, accessed dates
+def test_same_author_same_year_get_year_suffixes_in_text_and_list():
+    import json as _json
+
+    refs = _json.loads((ROOT / "paper" / "references.json").read_text(encoding="utf-8"))
+    cr2 = CiteRenderer(refs)
+    cr2.set_cited(["obermeyer2019", "obermeyer_data2019", "chouldechova2017"])
+    assert cr2.cite(["obermeyer2019"]) == "(Obermeyer et" + NBSP + "al., 2019a)" or "2019a)" in cr2.cite(["obermeyer2019"])
+    assert "2019b)" in cr2.cite(["obermeyer_data2019"])
+    assert cr2.cite(["obermeyer2019", "obermeyer_data2019"]).count("Obermeyer") == 1  # collapsed: A, 2019a, 2019b
+    assert "2019a, 2019b)" in cr2.cite(["obermeyer2019", "obermeyer_data2019"])
+    assert "(2019a)" in cr2.bibliography(["obermeyer2019"])["obermeyer2019"]
+    assert "(2019b)" in cr2.bibliography(["obermeyer_data2019"])["obermeyer_data2019"]
+    assert "2017)" in cr2.cite(["chouldechova2017"]) and "2017a" not in cr2.cite(["chouldechova2017"])
+    assert cr2.narrative_parts("obermeyer_data2019")[1] == "(2019b)"
+
+
+def test_no_suffix_when_only_one_of_the_pair_is_cited():
+    import json as _json
+
+    refs = _json.loads((ROOT / "paper" / "references.json").read_text(encoding="utf-8"))
+    cr2 = CiteRenderer(refs)
+    cr2.set_cited(["obermeyer2019"])
+    assert "2019)" in cr2.cite(["obermeyer2019"])
+
+
+def test_docx_with_ambiguous_pair_uses_suffixes(tmp_path):
+    out = _build_variant(tmp_path, "[@kleinberg2017; @chouldechova2017]",
+                         "[@kleinberg2017; @chouldechova2017] y [@obermeyer_data2019]")
+    text = "\n".join(p.text for p in docx.Document(out).paragraphs)
+    assert "2019a" in text and "2019b" in text
+
+
+def test_webpage_with_accessed_date_prints_recuperado_el():
+    import json as _json
+
+    refs = _json.loads((ROOT / "paper" / "references.json").read_text(encoding="utf-8"))
+    entry = CiteRenderer(refs).bibliography(["bolivia_datos_dlapiper2026"])["bolivia_datos_dlapiper2026"]
+    assert "Recuperado el 2 de diciembre de 2026, de https://www.dlapiperdataprotection.com" in entry
+    other = CiteRenderer(refs).bibliography(["char2018"])["char2018"]
+    assert "Recuperado" not in other

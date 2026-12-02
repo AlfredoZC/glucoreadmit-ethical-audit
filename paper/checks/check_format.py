@@ -110,9 +110,9 @@ def _effective_rgb(run, par) -> str | None:
         c = font.color
         if c is None or c.type is None:
             return None, False
-        if c.rgb is not None:
-            return str(c.rgb), True
-        return ("000000" if c.theme_color in (MSO_THEME_COLOR.TEXT_1, MSO_THEME_COLOR.DARK_1) else "THEME"), True
+        if c.theme_color is not None:  # a theme colour wins over the stored rgb (Word shows the theme colour)
+            return ("000000" if c.theme_color in (MSO_THEME_COLOR.TEXT_1, MSO_THEME_COLOR.DARK_1) else "THEME"), True
+        return (str(c.rgb) if c.rgb is not None else None), True
 
     v, found = of(run.font)
     st = par.style
