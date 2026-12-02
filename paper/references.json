@@ -1,0 +1,1632 @@
+[
+  {
+    "id": "agarwal2018",
+    "type": "paper-conference",
+    "title": "A reductions approach to fair classification",
+    "author": [
+      {
+        "family": "Agarwal",
+        "given": "Alekh"
+      },
+      {
+        "family": "Beygelzimer",
+        "given": "Alina"
+      },
+      {
+        "family": "Dudík",
+        "given": "Miroslav"
+      },
+      {
+        "family": "Langford",
+        "given": "John"
+      },
+      {
+        "family": "Wallach",
+        "given": "Hanna"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the 35th International Conference on Machine Learning",
+    "volume": "80",
+    "page": "60–69",
+    "DOI": "10.48550/arxiv.1803.02453",
+    "URL": "https://doi.org/10.48550/arXiv.1803.02453"
+  },
+  {
+    "id": "alzanbouri2024",
+    "type": "paper-conference",
+    "title": "Equity in healthcare: Analyzing disparities in machine learning predictions of diabetic patient readmissions",
+    "author": [
+      {
+        "family": "Al-Zanbouri",
+        "given": "Zainab"
+      },
+      {
+        "family": "Sharma",
+        "given": "Gaurav"
+      },
+      {
+        "family": "Raza",
+        "given": "Shaina"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "2024 IEEE 12th International Conference on Healthcare Informatics (ICHI)",
+    "page": "660–669",
+    "publisher": "IEEE",
+    "DOI": "10.1109/ichi61247.2024.00105",
+    "URL": "https://doi.org/10.1109/ICHI61247.2024.00105"
+  },
+  {
+    "id": "barcenas2025",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Bárcenas Vidal",
+        "given": "Jéssica"
+      },
+      {
+        "family": "Martínez Montenegro",
+        "given": "Isnel"
+      },
+      {
+        "family": "Fuertes Iglesias",
+        "given": "Carlos"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Revista Iberoamericana de la Propiedad Intelectual",
+    "volume": "22",
+    "DOI": "10.26422/ripi.2025.2200.bar",
+    "URL": "https://doi.org/10.26422/ripi.2025.2200.bar",
+    "publisher": "Asociacion Civil de Estudios Superiores (ACES) Universidad Austra",
+    "title": "Sesgos en la inteligencia artificial en el sector salud: Una revisión sistemática en el contexto iberoamericano"
+  },
+  {
+    "id": "barocas2016",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Barocas",
+        "given": "Solon"
+      },
+      {
+        "family": "Selbst",
+        "given": "Andrew D."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "container-title": "California Law Review",
+    "DOI": "10.15779/z38bg31",
+    "URL": "https://doi.org/10.15779/Z38BG31",
+    "publisher": "clr",
+    "title": "Big data's disparate impact",
+    "volume": "104",
+    "issue": "3",
+    "page": "671–732"
+  },
+  {
+    "id": "char2018",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Char",
+        "given": "Danton S."
+      },
+      {
+        "family": "Shah",
+        "given": "Nigam H."
+      },
+      {
+        "family": "Magnus",
+        "given": "David"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "New England Journal of Medicine",
+    "volume": "378",
+    "issue": "11",
+    "page": "981–983",
+    "DOI": "10.1056/nejmp1714229",
+    "URL": "https://doi.org/10.1056/nejmp1714229",
+    "publisher": "Massachusetts Medical Society",
+    "title": "Implementing machine learning in health care: Addressing ethical challenges",
+    "open_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5962261/"
+  },
+  {
+    "id": "chen2021",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Irene Y."
+      },
+      {
+        "family": "Pierson",
+        "given": "Emma"
+      },
+      {
+        "family": "Rose",
+        "given": "Sherri"
+      },
+      {
+        "family": "Joshi",
+        "given": "Shalmali"
+      },
+      {
+        "family": "Ferryman",
+        "given": "Kadija"
+      },
+      {
+        "family": "Ghassemi",
+        "given": "Marzyeh"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Annual Review of Biomedical Data Science",
+    "volume": "4",
+    "issue": "1",
+    "page": "123–144",
+    "DOI": "10.1146/annurev-biodatasci-092820-114757",
+    "URL": "https://doi.org/10.1146/annurev-biodatasci-092820-114757",
+    "publisher": "Annual Reviews",
+    "title": "Ethical machine learning in healthcare",
+    "open_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8362902/"
+  },
+  {
+    "id": "chen2023",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Chen",
+        "given": "Richard J."
+      },
+      {
+        "family": "Wang",
+        "given": "Judy J."
+      },
+      {
+        "family": "Williamson",
+        "given": "Drew F. K."
+      },
+      {
+        "family": "Chen",
+        "given": "Tiffany Y."
+      },
+      {
+        "family": "Lipkova",
+        "given": "Jana"
+      },
+      {
+        "family": "Lu",
+        "given": "Ming Y."
+      },
+      {
+        "family": "Sahai",
+        "given": "Sharifa"
+      },
+      {
+        "family": "Mahmood",
+        "given": "Faisal"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "Nature Biomedical Engineering",
+    "volume": "7",
+    "issue": "6",
+    "page": "719–742",
+    "DOI": "10.1038/s41551-023-01056-8",
+    "URL": "https://doi.org/10.1038/s41551-023-01056-8",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "Algorithmic fairness in artificial intelligence for medicine and healthcare"
+  },
+  {
+    "id": "chouldechova2017",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Chouldechova",
+        "given": "Alexandra"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "Big Data",
+    "volume": "5",
+    "issue": "2",
+    "page": "153–163",
+    "DOI": "10.1089/big.2016.0047",
+    "URL": "https://doi.org/10.1089/big.2016.0047",
+    "publisher": "SAGE Publications",
+    "title": "Fair prediction with disparate impact: A study of bias in recidivism prediction instruments",
+    "open_url": "https://arxiv.org/abs/1703.00056"
+  },
+  {
+    "id": "clore2014",
+    "type": "dataset",
+    "title": "Diabetes 130-US hospitals for years 1999-2008",
+    "author": [
+      {
+        "family": "Clore",
+        "given": "John"
+      },
+      {
+        "family": "Cios",
+        "given": "Krzysztof"
+      },
+      {
+        "family": "DeShazo",
+        "given": "Jon"
+      },
+      {
+        "family": "Strack",
+        "given": "Beata"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "publisher": "UCI Machine Learning Repository",
+    "genre": "Data set",
+    "DOI": "10.24432/c5230j",
+    "URL": "https://doi.org/10.24432/C5230J"
+  },
+  {
+    "id": "collins2024",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Collins",
+        "given": "Gary S"
+      },
+      {
+        "family": "Moons",
+        "given": "Karel G M"
+      },
+      {
+        "family": "Dhiman",
+        "given": "Paula"
+      },
+      {
+        "family": "Riley",
+        "given": "Richard D"
+      },
+      {
+        "family": "Beam",
+        "given": "Andrew L"
+      },
+      {
+        "family": "Van Calster",
+        "given": "Ben"
+      },
+      {
+        "family": "Ghassemi",
+        "given": "Marzyeh"
+      },
+      {
+        "family": "Liu",
+        "given": "Xiaoxuan"
+      },
+      {
+        "family": "Reitsma",
+        "given": "Johannes B"
+      },
+      {
+        "family": "van Smeden",
+        "given": "Maarten"
+      },
+      {
+        "family": "Boulesteix",
+        "given": "Anne-Laure"
+      },
+      {
+        "family": "Camaradou",
+        "given": "Jennifer Catherine"
+      },
+      {
+        "family": "Celi",
+        "given": "Leo Anthony"
+      },
+      {
+        "family": "Denaxas",
+        "given": "Spiros"
+      },
+      {
+        "family": "Denniston",
+        "given": "Alastair K"
+      },
+      {
+        "family": "Glocker",
+        "given": "Ben"
+      },
+      {
+        "family": "Golub",
+        "given": "Robert M"
+      },
+      {
+        "family": "Harvey",
+        "given": "Hugh"
+      },
+      {
+        "family": "Heinze",
+        "given": "Georg"
+      },
+      {
+        "family": "Hoffman",
+        "given": "Michael M"
+      },
+      {
+        "family": "Kengne",
+        "given": "André Pascal"
+      },
+      {
+        "family": "Lam",
+        "given": "Emily"
+      },
+      {
+        "family": "Lee",
+        "given": "Naomi"
+      },
+      {
+        "family": "Loder",
+        "given": "Elizabeth W"
+      },
+      {
+        "family": "Maier-Hein",
+        "given": "Lena"
+      },
+      {
+        "family": "Mateen",
+        "given": "Bilal A"
+      },
+      {
+        "family": "McCradden",
+        "given": "Melissa D"
+      },
+      {
+        "family": "Oakden-Rayner",
+        "given": "Lauren"
+      },
+      {
+        "family": "Ordish",
+        "given": "Johan"
+      },
+      {
+        "family": "Parnell",
+        "given": "Richard"
+      },
+      {
+        "family": "Rose",
+        "given": "Sherri"
+      },
+      {
+        "family": "Singh",
+        "given": "Karandeep"
+      },
+      {
+        "family": "Wynants",
+        "given": "Laure"
+      },
+      {
+        "family": "Logullo",
+        "given": "Patricia"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "BMJ",
+    "volume": "385",
+    "page": "e078378",
+    "DOI": "10.1136/bmj-2023-078378",
+    "URL": "https://doi.org/10.1136/bmj-2023-078378",
+    "publisher": "BMJ",
+    "title": "TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods"
+  },
+  {
+    "id": "floridi2018",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Floridi",
+        "given": "Luciano"
+      },
+      {
+        "family": "Cowls",
+        "given": "Josh"
+      },
+      {
+        "family": "Beltrametti",
+        "given": "Monica"
+      },
+      {
+        "family": "Chatila",
+        "given": "Raja"
+      },
+      {
+        "family": "Chazerand",
+        "given": "Patrice"
+      },
+      {
+        "family": "Dignum",
+        "given": "Virginia"
+      },
+      {
+        "family": "Luetge",
+        "given": "Christoph"
+      },
+      {
+        "family": "Madelin",
+        "given": "Robert"
+      },
+      {
+        "family": "Pagallo",
+        "given": "Ugo"
+      },
+      {
+        "family": "Rossi",
+        "given": "Francesca"
+      },
+      {
+        "family": "Schafer",
+        "given": "Burkhard"
+      },
+      {
+        "family": "Valcke",
+        "given": "Peggy"
+      },
+      {
+        "family": "Vayena",
+        "given": "Effy"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Minds and Machines",
+    "volume": "28",
+    "issue": "4",
+    "page": "689–707",
+    "DOI": "10.1007/s11023-018-9482-5",
+    "URL": "https://doi.org/10.1007/s11023-018-9482-5",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "AI4People: An ethical framework for a good AI society: Opportunities, risks, principles, and recommendations"
+  },
+  {
+    "id": "ghassemi2021",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Ghassemi",
+        "given": "Marzyeh"
+      },
+      {
+        "family": "Oakden-Rayner",
+        "given": "Luke"
+      },
+      {
+        "family": "Beam",
+        "given": "Andrew L"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "The Lancet Digital Health",
+    "volume": "3",
+    "issue": "11",
+    "page": "e745–e750",
+    "DOI": "10.1016/s2589-7500(21)00208-9",
+    "URL": "https://doi.org/10.1016/s2589-7500(21)00208-9",
+    "publisher": "Elsevier BV",
+    "title": "The false hope of current approaches to explainable artificial intelligence in health care"
+  },
+  {
+    "id": "gianfrancesco2018",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Gianfrancesco",
+        "given": "Milena A."
+      },
+      {
+        "family": "Tamang",
+        "given": "Suzanne"
+      },
+      {
+        "family": "Yazdany",
+        "given": "Jinoos"
+      },
+      {
+        "family": "Schmajuk",
+        "given": "Gabriela"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "JAMA Internal Medicine",
+    "volume": "178",
+    "issue": "11",
+    "page": "1544–1547",
+    "DOI": "10.1001/jamainternmed.2018.3763",
+    "URL": "https://doi.org/10.1001/jamainternmed.2018.3763",
+    "publisher": "American Medical Association (AMA)",
+    "title": "Potential biases in machine learning algorithms using electronic health record data",
+    "open_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6347576/"
+  },
+  {
+    "id": "goddard2012",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Goddard",
+        "given": "Kate"
+      },
+      {
+        "family": "Roudsari",
+        "given": "Abdul"
+      },
+      {
+        "family": "Wyatt",
+        "given": "Jeremy C"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "container-title": "Journal of the American Medical Informatics Association",
+    "volume": "19",
+    "issue": "1",
+    "page": "121–127",
+    "DOI": "10.1136/amiajnl-2011-000089",
+    "URL": "https://doi.org/10.1136/amiajnl-2011-000089",
+    "publisher": "Oxford University Press (OUP)",
+    "title": "Automation bias: A systematic review of frequency, effect mediators, and mitigators",
+    "open_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3240751/"
+  },
+  {
+    "id": "hardt2016",
+    "type": "paper-conference",
+    "title": "Equality of opportunity in supervised learning",
+    "author": [
+      {
+        "family": "Hardt",
+        "given": "Moritz"
+      },
+      {
+        "family": "Price",
+        "given": "Eric"
+      },
+      {
+        "family": "Srebro",
+        "given": "Nathan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "container-title": "Advances in Neural Information Processing Systems",
+    "volume": "29",
+    "page": "3315–3323",
+    "DOI": "10.48550/arxiv.1610.02413",
+    "URL": "https://doi.org/10.48550/arXiv.1610.02413"
+  },
+  {
+    "id": "huang2021",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Huang",
+        "given": "Yinan"
+      },
+      {
+        "family": "Talwar",
+        "given": "Ashna"
+      },
+      {
+        "family": "Chatterjee",
+        "given": "Satabdi"
+      },
+      {
+        "family": "Aparasu",
+        "given": "Rajender R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "BMC Medical Research Methodology",
+    "volume": "21",
+    "issue": "1",
+    "DOI": "10.1186/s12874-021-01284-z",
+    "URL": "https://doi.org/10.1186/s12874-021-01284-z",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "Application of machine learning in predicting hospital readmissions: A scoping review of the literature",
+    "page": "96"
+  },
+  {
+    "id": "jobin2019",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Jobin",
+        "given": "Anna"
+      },
+      {
+        "family": "Ienca",
+        "given": "Marcello"
+      },
+      {
+        "family": "Vayena",
+        "given": "Effy"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "Nature Machine Intelligence",
+    "volume": "1",
+    "issue": "9",
+    "page": "389–399",
+    "DOI": "10.1038/s42256-019-0088-2",
+    "URL": "https://doi.org/10.1038/s42256-019-0088-2",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "The global landscape of AI ethics guidelines"
+  },
+  {
+    "id": "kamiran2012",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Kamiran",
+        "given": "Faisal"
+      },
+      {
+        "family": "Calders",
+        "given": "Toon"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "container-title": "Knowledge and Information Systems",
+    "volume": "33",
+    "issue": "1",
+    "page": "1–33",
+    "DOI": "10.1007/s10115-011-0463-8",
+    "URL": "https://doi.org/10.1007/s10115-011-0463-8",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "Data preprocessing techniques for classification without discrimination"
+  },
+  {
+    "id": "kansagara2011",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Kansagara",
+        "given": "Devan"
+      },
+      {
+        "family": "Englander",
+        "given": "Honora"
+      },
+      {
+        "family": "Salanitro",
+        "given": "Amanda"
+      },
+      {
+        "family": "Kagen",
+        "given": "David"
+      },
+      {
+        "family": "Theobald",
+        "given": "Cecelia"
+      },
+      {
+        "family": "Freeman",
+        "given": "Michele"
+      },
+      {
+        "family": "Kripalani",
+        "given": "Sunil"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "JAMA",
+    "volume": "306",
+    "issue": "15",
+    "page": "1688–1698",
+    "DOI": "10.1001/jama.2011.1515",
+    "URL": "https://doi.org/10.1001/jama.2011.1515",
+    "publisher": "American Medical Association (AMA)",
+    "title": "Risk prediction models for hospital readmission: A systematic review",
+    "open_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3603349/"
+  },
+  {
+    "id": "kleinberg2017",
+    "type": "paper-conference",
+    "title": "Inherent trade-offs in the fair determination of risk scores",
+    "author": [
+      {
+        "family": "Kleinberg",
+        "given": "Jon"
+      },
+      {
+        "family": "Mullainathan",
+        "given": "Sendhil"
+      },
+      {
+        "family": "Raghavan",
+        "given": "Manish"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "8th Innovations in Theoretical Computer Science Conference (ITCS 2017)",
+    "volume": "67",
+    "page": "43:1–43:23",
+    "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+    "editor": [
+      {
+        "family": "Papadimitriou",
+        "given": "Christos H."
+      }
+    ],
+    "DOI": "10.4230/lipics.itcs.2017.43",
+    "URL": "https://doi.org/10.4230/LIPIcs.ITCS.2017.43"
+  },
+  {
+    "id": "lundberg2017",
+    "type": "paper-conference",
+    "title": "A unified approach to interpreting model predictions",
+    "author": [
+      {
+        "family": "Lundberg",
+        "given": "Scott M."
+      },
+      {
+        "family": "Lee",
+        "given": "Su-In"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "Advances in Neural Information Processing Systems",
+    "volume": "30",
+    "page": "4765–4774",
+    "DOI": "10.48550/arxiv.1705.07874",
+    "URL": "https://doi.org/10.48550/arXiv.1705.07874"
+  },
+  {
+    "id": "lundberg2020",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Lundberg",
+        "given": "Scott M."
+      },
+      {
+        "family": "Erion",
+        "given": "Gabriel"
+      },
+      {
+        "family": "Chen",
+        "given": "Hugh"
+      },
+      {
+        "family": "DeGrave",
+        "given": "Alex"
+      },
+      {
+        "family": "Prutkin",
+        "given": "Jordan M."
+      },
+      {
+        "family": "Nair",
+        "given": "Bala"
+      },
+      {
+        "family": "Katz",
+        "given": "Ronit"
+      },
+      {
+        "family": "Himmelfarb",
+        "given": "Jonathan"
+      },
+      {
+        "family": "Bansal",
+        "given": "Nisha"
+      },
+      {
+        "family": "Lee",
+        "given": "Su-In"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Nature Machine Intelligence",
+    "volume": "2",
+    "issue": "1",
+    "page": "56–67",
+    "DOI": "10.1038/s42256-019-0138-9",
+    "URL": "https://doi.org/10.1038/s42256-019-0138-9",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "From local explanations to global understanding with explainable AI for trees"
+  },
+  {
+    "id": "mateedulsatit2026",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Mateedulsatit",
+        "given": "Ruj"
+      },
+      {
+        "family": "Srisa-An",
+        "given": "Chetneti"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "JMIR AI",
+    "volume": "5",
+    "page": "e102146",
+    "DOI": "10.2196/102146",
+    "URL": "https://doi.org/10.2196/102146",
+    "publisher": "JMIR Publications Inc.",
+    "title": "Detecting and mitigating AI bias in health care: Development and validation of a unified multistage framework"
+  },
+  {
+    "id": "mehrabi2021",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Mehrabi",
+        "given": "Ninareh"
+      },
+      {
+        "family": "Morstatter",
+        "given": "Fred"
+      },
+      {
+        "family": "Saxena",
+        "given": "Nripsuta"
+      },
+      {
+        "family": "Lerman",
+        "given": "Kristina"
+      },
+      {
+        "family": "Galstyan",
+        "given": "Aram"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "ACM Computing Surveys",
+    "volume": "54",
+    "issue": "6",
+    "page": "1–35",
+    "DOI": "10.1145/3457607",
+    "URL": "https://doi.org/10.1145/3457607",
+    "publisher": "Association for Computing Machinery (ACM)",
+    "title": "A survey on bias and fairness in machine learning",
+    "open_url": "https://arxiv.org/abs/1908.09635"
+  },
+  {
+    "id": "mitchell2019",
+    "type": "paper-conference",
+    "title": "Model cards for model reporting",
+    "author": [
+      {
+        "family": "Mitchell",
+        "given": "Margaret"
+      },
+      {
+        "family": "Wu",
+        "given": "Simone"
+      },
+      {
+        "family": "Zaldivar",
+        "given": "Andrew"
+      },
+      {
+        "family": "Barnes",
+        "given": "Parker"
+      },
+      {
+        "family": "Vasserman",
+        "given": "Lucy"
+      },
+      {
+        "family": "Hutchinson",
+        "given": "Ben"
+      },
+      {
+        "family": "Spitzer",
+        "given": "Elena"
+      },
+      {
+        "family": "Raji",
+        "given": "Inioluwa Deborah"
+      },
+      {
+        "family": "Gebru",
+        "given": "Timnit"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the Conference on Fairness, Accountability, and Transparency",
+    "page": "220–229",
+    "publisher": "ACM",
+    "DOI": "10.1145/3287560.3287596",
+    "URL": "https://doi.org/10.1145/3287560.3287596",
+    "open_url": "https://arxiv.org/abs/1810.03993"
+  },
+  {
+    "id": "mittelstadt2019",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Mittelstadt",
+        "given": "Brent"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "Nature Machine Intelligence",
+    "volume": "1",
+    "issue": "11",
+    "page": "501–507",
+    "DOI": "10.1038/s42256-019-0114-4",
+    "URL": "https://doi.org/10.1038/s42256-019-0114-4",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "Principles alone cannot guarantee ethical AI"
+  },
+  {
+    "id": "mokander2021",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Mökander",
+        "given": "Jakob"
+      },
+      {
+        "family": "Morley",
+        "given": "Jessica"
+      },
+      {
+        "family": "Taddeo",
+        "given": "Mariarosaria"
+      },
+      {
+        "family": "Floridi",
+        "given": "Luciano"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Science and Engineering Ethics",
+    "volume": "27",
+    "issue": "4",
+    "DOI": "10.1007/s11948-021-00319-4",
+    "URL": "https://doi.org/10.1007/s11948-021-00319-4",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "Ethics-based auditing of automated decision-making systems: Nature, scope, and limitations",
+    "page": "44"
+  },
+  {
+    "id": "ncdrisc2024",
+    "type": "article-journal",
+    "author": [
+      {
+        "literal": "NCD Risk Factor Collaboration (NCD-RisC)"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "The Lancet",
+    "volume": "404",
+    "issue": "10467",
+    "page": "2077–2093",
+    "DOI": "10.1016/s0140-6736(24)02317-1",
+    "URL": "https://doi.org/10.1016/s0140-6736(24)02317-1",
+    "publisher": "Elsevier BV",
+    "title": "Worldwide trends in diabetes prevalence and treatment from 1990 to 2022: A pooled analysis of 1108 population-representative studies with 141 million participants"
+  },
+  {
+    "id": "obermeyer2019",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Obermeyer",
+        "given": "Ziad"
+      },
+      {
+        "family": "Powers",
+        "given": "Brian"
+      },
+      {
+        "family": "Vogeli",
+        "given": "Christine"
+      },
+      {
+        "family": "Mullainathan",
+        "given": "Sendhil"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "Science",
+    "volume": "366",
+    "issue": "6464",
+    "page": "447–453",
+    "DOI": "10.1126/science.aax2342",
+    "URL": "https://doi.org/10.1126/science.aax2342",
+    "publisher": "American Association for the Advancement of Science (AAAS)",
+    "title": "Dissecting racial bias in an algorithm used to manage the health of populations",
+    "open_url": "https://api.crossref.org/works/10.1126/science.aax2342"
+  },
+  {
+    "id": "pfohl2021",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Pfohl",
+        "given": "Stephen R."
+      },
+      {
+        "family": "Foryciarz",
+        "given": "Agata"
+      },
+      {
+        "family": "Shah",
+        "given": "Nigam H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Journal of Biomedical Informatics",
+    "volume": "113",
+    "page": "103621",
+    "DOI": "10.1016/j.jbi.2020.103621",
+    "URL": "https://doi.org/10.1016/j.jbi.2020.103621",
+    "publisher": "Elsevier BV",
+    "title": "An empirical characterization of fair machine learning for clinical risk prediction"
+  },
+  {
+    "id": "raji2020",
+    "type": "paper-conference",
+    "title": "Closing the AI accountability gap: Defining an end-to-end framework for internal algorithmic auditing",
+    "author": [
+      {
+        "family": "Raji",
+        "given": "Inioluwa Deborah"
+      },
+      {
+        "family": "Smart",
+        "given": "Andrew"
+      },
+      {
+        "family": "White",
+        "given": "Rebecca N."
+      },
+      {
+        "family": "Mitchell",
+        "given": "Margaret"
+      },
+      {
+        "family": "Gebru",
+        "given": "Timnit"
+      },
+      {
+        "family": "Hutchinson",
+        "given": "Ben"
+      },
+      {
+        "family": "Smith-Loud",
+        "given": "Jamila"
+      },
+      {
+        "family": "Theron",
+        "given": "Daniel"
+      },
+      {
+        "family": "Barnes",
+        "given": "Parker"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency",
+    "page": "33–44",
+    "publisher": "ACM",
+    "DOI": "10.1145/3351095.3372873",
+    "URL": "https://doi.org/10.1145/3351095.3372873",
+    "open_url": "https://arxiv.org/abs/2001.00973"
+  },
+  {
+    "id": "rajkomar2018",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Rajkomar",
+        "given": "Alvin"
+      },
+      {
+        "family": "Hardt",
+        "given": "Michaela"
+      },
+      {
+        "family": "Howell",
+        "given": "Michael D."
+      },
+      {
+        "family": "Corrado",
+        "given": "Greg"
+      },
+      {
+        "family": "Chin",
+        "given": "Marshall H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Annals of Internal Medicine",
+    "volume": "169",
+    "issue": "12",
+    "page": "866–872",
+    "DOI": "10.7326/m18-1990",
+    "URL": "https://doi.org/10.7326/m18-1990",
+    "publisher": "American College of Physicians",
+    "title": "Ensuring fairness in machine learning to advance health equity",
+    "open_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6594166/"
+  },
+  {
+    "id": "raza2022",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Raza",
+        "given": "Shaina"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "Healthcare Analytics",
+    "volume": "2",
+    "page": "100100",
+    "DOI": "10.1016/j.health.2022.100100",
+    "URL": "https://doi.org/10.1016/j.health.2022.100100",
+    "publisher": "Elsevier BV",
+    "title": "A machine learning model for predicting, diagnosing, and mitigating health disparities in hospital readmission"
+  },
+  {
+    "id": "rocher2019",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Rocher",
+        "given": "Luc"
+      },
+      {
+        "family": "Hendrickx",
+        "given": "Julien M."
+      },
+      {
+        "family": "de Montjoye",
+        "given": "Yves-Alexandre"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "Nature Communications",
+    "volume": "10",
+    "issue": "1",
+    "DOI": "10.1038/s41467-019-10933-3",
+    "URL": "https://doi.org/10.1038/s41467-019-10933-3",
+    "publisher": "Springer Science and Business Media LLC",
+    "title": "Estimating the success of re-identifications in incomplete datasets using generative models",
+    "page": "3069"
+  },
+  {
+    "id": "strack2014",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Strack",
+        "given": "Beata"
+      },
+      {
+        "family": "DeShazo",
+        "given": "Jonathan P."
+      },
+      {
+        "family": "Gennings",
+        "given": "Chris"
+      },
+      {
+        "family": "Olmo",
+        "given": "Juan L."
+      },
+      {
+        "family": "Ventura",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Cios",
+        "given": "Krzysztof J."
+      },
+      {
+        "family": "Clore",
+        "given": "John N."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "container-title": "BioMed Research International",
+    "volume": "2014",
+    "page": "781670",
+    "DOI": "10.1155/2014/781670",
+    "URL": "https://doi.org/10.1155/2014/781670",
+    "publisher": "Wiley",
+    "title": "Impact of HbA1c measurement on hospital readmission rates: Analysis of 70,000 clinical database patient records",
+    "open_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3996476/"
+  },
+  {
+    "id": "sweeney2002",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Sweeney",
+        "given": "Latanya"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "International Journal of Uncertainty, Fuzziness and Knowledge-Based Systems",
+    "volume": "10",
+    "issue": "5",
+    "page": "557–570",
+    "DOI": "10.1142/s0218488502001648",
+    "URL": "https://doi.org/10.1142/s0218488502001648",
+    "publisher": "World Scientific Pub Co Pte Ltd",
+    "title": "k-Anonymity: A model for protecting privacy",
+    "open_url": "https://dataprivacylab.org/dataprivacy/projects/kanonymity/kanonymity.pdf"
+  },
+  {
+    "id": "ue2024_1689",
+    "type": "legislation",
+    "title": "Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial)",
+    "author": [
+      {
+        "literal": "Parlamento Europeo y Consejo de la Unión Europea"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Diario Oficial de la Unión Europea",
+    "number": "L 2024/1689",
+    "URL": "http://data.europa.eu/eli/reg/2024/1689/oj"
+  },
+  {
+    "id": "ue2026_1744",
+    "type": "legislation",
+    "title": "Reglamento (UE) 2026/1744 del Parlamento Europeo y del Consejo, de 8 de julio de 2026, por el que se modifican los Reglamentos (UE) 2024/1689, (UE) 2018/1139 y (UE) 2023/1230 en lo que respecta a la simplificación de la aplicación de normas armonizadas en materia de inteligencia artificial",
+    "author": [
+      {
+        "literal": "Parlamento Europeo y Consejo de la Unión Europea"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Diario Oficial de la Unión Europea",
+    "number": "L 2026/1744",
+    "URL": "http://data.europa.eu/eli/reg/2026/1744/oj"
+  },
+  {
+    "id": "unesco2021",
+    "type": "report",
+    "title": "Recomendación sobre la ética de la inteligencia artificial",
+    "author": [
+      {
+        "literal": "UNESCO"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "publisher": "UNESCO",
+    "URL": "https://digitallibrary.un.org/record/4062376"
+  },
+  {
+    "id": "vyas2020",
+    "type": "article-journal",
+    "author": [
+      {
+        "family": "Vyas",
+        "given": "Darshali A."
+      },
+      {
+        "family": "Eisenstein",
+        "given": "Leo G."
+      },
+      {
+        "family": "Jones",
+        "given": "David S."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "New England Journal of Medicine",
+    "volume": "383",
+    "issue": "9",
+    "page": "874–882",
+    "DOI": "10.1056/nejmms2004740",
+    "URL": "https://doi.org/10.1056/nejmms2004740",
+    "publisher": "Massachusetts Medical Society",
+    "title": "Hidden in plain sight: Reconsidering the use of race correction in clinical algorithms",
+    "open_url": "https://api.crossref.org/works/10.1056/NEJMms2004740"
+  },
+  {
+    "id": "weerts2023",
+    "type": "article-journal",
+    "title": "Fairlearn: Assessing and improving fairness of AI systems",
+    "author": [
+      {
+        "family": "Weerts",
+        "given": "Hilde"
+      },
+      {
+        "family": "Dudík",
+        "given": "Miroslav"
+      },
+      {
+        "family": "Edgar",
+        "given": "Richard"
+      },
+      {
+        "family": "Jalali",
+        "given": "Adrin"
+      },
+      {
+        "family": "Lutz",
+        "given": "Roman"
+      },
+      {
+        "family": "Madaio",
+        "given": "Michael"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "Journal of Machine Learning Research",
+    "volume": "24",
+    "issue": "257",
+    "page": "1–8",
+    "URL": "https://jmlr.org/papers/v24/23-0389.html"
+  },
+  {
+    "id": "who2021",
+    "type": "report",
+    "title": "Ethics and governance of artificial intelligence for health: WHO guidance",
+    "author": [
+      {
+        "literal": "World Health Organization"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "publisher": "World Health Organization",
+    "URL": "https://iris.who.int/handle/10665/341996"
+  }
+]
