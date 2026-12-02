@@ -1,5 +1,5 @@
 """End-to-end GlucoReadmit audit: preprocess -> models -> fairness -> proxies -> explain ->
-privacy -> robustness -> mitigation -> obermeyer.
+privacy -> robustness -> mitigation -> obermeyer -> extra_audit.
 
     python -X utf8 scripts/run_all.py                       # full run, writes results/
     python -X utf8 scripts/run_all.py --sample-frac 0.05 --results-dir <tmp>   # smoke run
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 STAGES = ["preprocess", "models", "fairness", "proxies", "explain", "privacy", "robustness",
-          "mitigation", "obermeyer"]
+          "mitigation", "obermeyer", "extra_audit"]
 OPTIONAL = {"obermeyer"}  # external, unlicensed data: failure to fetch must not abort the audit
 
 

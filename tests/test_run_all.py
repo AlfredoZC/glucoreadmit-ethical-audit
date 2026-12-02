@@ -41,6 +41,11 @@ def test_sample_by_patient_keeps_patients_whole():
     assert mod.sample_by_patient(df, 1.0).equals(df)
 
 
+def test_extra_audit_is_last_required_stage():
+    mod = _load_script()
+    assert mod.STAGES[-1] == "extra_audit" and "extra_audit" not in mod.OPTIONAL
+
+
 def test_version_info_has_libs():
     v = _load_script().version_info()
     assert {"python", "scikit_learn", "fairlearn", "shap", "pandas", "numpy"} <= set(v)
