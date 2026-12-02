@@ -1,0 +1,4 @@
+qi_set,quasi_ids,n_patients,pct_unique,pct_k_lt_5,median_k
+qi1,age_group+gender+race,69987,0.005715347135896666,0.042865103519225,4596.0
+qi2,age_group+gender+race+payer_code+admission_source_id,69987,1.2416591652735507,4.197922471316102,236.0
+qi3,age_group+gender+race+payer_code+admission_source_id+medical_specialty+discharge_disposition_id+time_in_hospital+diag_1_group,69987,56.81483704116479,82.98541157643562,1.0
