@@ -112,9 +112,9 @@ def test_uncited_or_missing_reference_fails(toy_docx, tmp_path):
 
 def test_percent_without_space_fails(toy_docx, tmp_path):
     d = docx.Document(toy_docx)
-    p = next(p for p in d.paragraphs if "11.39 %" in p.text)
+    p = next(p for p in d.paragraphs if "11.39" + chr(160) + "%" in p.text)
     for r in p.runs:
-        r.text = r.text.replace("11.39 %", "11.39%")
+        r.text = r.text.replace("11.39" + chr(160) + "%", "11.39%")
     out = tmp_path / "pct.docx"
     d.save(out)
     assert status(run_checks(out, pdf=None, skip_pdf=True), "F17-number-format") == "FAIL"
@@ -176,7 +176,7 @@ def test_build_writes_number_manifest(toy_docx):
 
     man = json.loads(toy_docx.with_suffix(".numbers.json").read_text(encoding="utf-8"))
     texts = {m["text"] for m in man}
-    assert {"101 766", "11.39 %", "0.679", "0.47", "628"} <= texts
+    assert {"101 766", "11.39 %", "0.679", "0.47", "628"} <= texts
     assert any(m["source"] == "csv" for m in man) and any(m["source"] == "metrics" for m in man)
 
 
@@ -240,3 +240,95 @@ def test_pptx_manifest_helper_gives_exact_check(tmp_path):
     s.shapes.title.text = "AUROC 0.679"
     prs.save(f)
     assert check_pptx_numbers(f) == []
+
+
+def test_hand_typed_citations_outside_zotero_fields_fail_in_docx(tmp_path):
+    out = variant(tmp_path, "y el AUROC en prueba fue",
+                  "y Fantasma y Pérez (2021) lo vieron (Inventado et al., 2020). El AUROC en prueba fue")
+    r = run_checks(out, pdf=None, skip_pdf=True)
+    assert status(r, "F23-citations") == "FAIL"
+    assert "Inventado" in next(x for x in r if x.id == "F23-citations").detail
+
+
+def test_narrative_citations_from_markers_are_not_flagged_as_hand_typed(toy_docx):
+    assert status(run_checks(toy_docx, pdf=None, skip_pdf=True), "F23-citations") == "PASS"
+
+
+def test_hand_typed_citations_are_flagged_in_article_md(tmp_path):
+    art = tmp_path / "a.md"
+    art.write_text(TOY.read_text(encoding="utf-8").replace(
+        "El modelo discrimina", "Fantasma y Pérez (2021) y (Inventado et al., 2020) dicen que el modelo discrimina"),
+        encoding="utf-8")
+    found = [(i.kind, i.text) for i in check_article_md(art)]
+    assert any(k == "hand-typed-citation" and "Fantasma" in t for k, t in found)
+    assert any(k == "hand-typed-citation" and "Inventado" in t for k, t in found)
+    assert check_article_md(TOY) == []  # markers and ranges such as (1999–2008) are fine
+
+
+def _md_issues(tmp_path, body):
+    art = tmp_path / "y.md"
+    head = TOY.read_text(encoding="utf-8").split("---\n", 2)
+    art.write_text("---\n" + head[1] + "---\n" + body, encoding="utf-8")
+    return [i.text for i in check_article_md(art)]
+
+
+def test_years_are_masked_only_in_year_contexts(tmp_path):
+    assert _md_issues(tmp_path, "# Introducción\n\nSe incluyeron 2010 pacientes.\n") == ["2010"]
+    assert _md_issues(tmp_path, "# Introducción\n\nEntre 1999 y 2008, desde 2010, (1999–2008) y en 2019.\n") == []
+    assert _md_issues(tmp_path, "# Introducción\n\nEl grupo de 5 100 casos.\n") == ["5 100"]
+    assert _md_issues(tmp_path, "# Introducción\n\nEjemplo 3D y 20x más.\n") == ["3", "20"]
+
+
+def test_docx_year_like_count_is_flagged_by_coherence_and_f17(toy_docx, tmp_path):
+    import shutil
+
+    d = docx.Document(toy_docx)
+    p = next(p for p in d.paragraphs if "con 628 casos asiáticos" in p.text)
+    for r in p.runs:
+        if r.text == "628":  # the injected figure is its own run
+            r.text = "2010 pacientes y 628"
+    out = tmp_path / "y.docx"
+    d.save(out)
+    shutil.copy(toy_docx.with_suffix(".numbers.json"), out.with_suffix(".numbers.json"))
+    assert "2010" in [i.text for i in check_docx_numbers(out)]
+    assert status(run_checks(out, pdf=None, skip_pdf=True), "F17-number-format") == "FAIL"
+
+
+def test_f22_requires_doi_links_to_be_printed(tmp_path):
+    for fn in ("tables.yaml", "figures.yaml", "equations.yaml"):
+        (tmp_path / fn).write_bytes((TOY.parent / fn).read_bytes())
+    art = tmp_path / "a.md"
+    art.write_text(TOY.read_text(encoding="utf-8").replace("[@obermeyer2019]", "[@obermeyer2019; @char2018]", 1),
+                   encoding="utf-8")
+    out = tmp_path / "open.docx"
+    build(art, out, link_policy="open")
+    assert status(run_checks(out, pdf=None, skip_pdf=True), "F22-doi-printed") == "FAIL"
+    out2 = tmp_path / "doi.docx"
+    build(art, out2)
+    assert status(run_checks(out2, pdf=None, skip_pdf=True), "F22-doi-printed") == "PASS"
+
+
+def test_long_paragraph_warns_above_10_lines(tmp_path):
+    long = " ".join(["palabra"] * 130)  # ~1000 characters = 11+ lines
+    out = variant(tmp_path, "El modelo discrimina de forma modesta", long + ". El modelo discrimina de forma modesta")
+    assert status(run_checks(out, pdf=None, skip_pdf=True), "F15-paragraph-length") == "WARN"
+
+
+def test_libreoffice_failure_is_a_fail_row_not_a_traceback(toy_docx, monkeypatch):
+    import checks.check_format as cf
+
+    monkeypatch.setattr(cf, "SOFFICE", "C:/no/such/soffice.exe")
+    r = cf.run_checks(toy_docx, pdf=None)
+    row = next(x for x in r if x.id == "F30-pages")
+    assert row.status == "FAIL" and "LibreOffice" in row.detail
+
+
+def test_libreoffice_command_uses_isolated_profile(tmp_path):
+    from checks.check_format import lo_command
+
+    cmd = lo_command(tmp_path / "a.docx", tmp_path / "out", tmp_path / "profile")
+    assert any(c.startswith("-env:UserInstallation=file:///") for c in cmd)
+
+
+def test_parenthetical_with_words_before_a_year_is_not_a_citation(tmp_path):
+    assert _md_issues(tmp_path, "# Introducción\n\nLa cifra (prevalencia estandarizada de 2022) y © 2026 Autor.\n") == []

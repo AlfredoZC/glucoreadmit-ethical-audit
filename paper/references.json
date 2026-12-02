@@ -35,8 +35,7 @@
     "container-title": "Proceedings of the 35th International Conference on Machine Learning",
     "volume": "80",
     "page": "60–69",
-    "DOI": "10.48550/arXiv.1803.02453",
-    "URL": "https://doi.org/10.48550/arXiv.1803.02453"
+    "URL": "https://proceedings.mlr.press/v80/agarwal18a.html"
   },
   {
     "id": "alzanbouri2024",
@@ -702,8 +701,7 @@
     "container-title": "Advances in Neural Information Processing Systems",
     "volume": "29",
     "page": "3315–3323",
-    "DOI": "10.48550/arXiv.1610.02413",
-    "URL": "https://doi.org/10.48550/arXiv.1610.02413"
+    "URL": "https://proceedings.neurips.cc/paper_files/paper/2016/hash/6a9659feb1216f14f7384ba499518b38-Abstract.html"
   },
   {
     "id": "huang2021",
@@ -935,8 +933,7 @@
     "container-title": "Advances in Neural Information Processing Systems",
     "volume": "30",
     "page": "4765–4774",
-    "DOI": "10.48550/arXiv.1705.07874",
-    "URL": "https://doi.org/10.48550/arXiv.1705.07874"
+    "URL": "https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html"
   },
   {
     "id": "lundberg2020",
@@ -1429,12 +1426,8 @@
   {
     "id": "rgpd2016",
     "type": "report",
+    "title-short": "Reglamento (UE) 2016/679",
     "title": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos (Reglamento general de protección de datos)",
-    "author": [
-      {
-        "literal": "Parlamento Europeo y Consejo de la Unión Europea"
-      }
-    ],
     "issued": {
       "date-parts": [
         [
@@ -1444,7 +1437,7 @@
     },
     "publisher": "Diario Oficial de la Unión Europea",
     "number": "L 119",
-    "URL": "http://data.europa.eu/eli/reg/2016/679/oj"
+    "URL": "https://data.europa.eu/eli/reg/2016/679/oj"
   },
   {
     "id": "rocher2019",
@@ -1556,12 +1549,8 @@
   {
     "id": "ue2024_1689",
     "type": "report",
+    "title-short": "Reglamento (UE) 2024/1689",
     "title": "Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial)",
-    "author": [
-      {
-        "literal": "Parlamento Europeo y Consejo de la Unión Europea"
-      }
-    ],
     "issued": {
       "date-parts": [
         [
@@ -1571,17 +1560,13 @@
     },
     "publisher": "Diario Oficial de la Unión Europea",
     "number": "L 2024/1689",
-    "URL": "http://data.europa.eu/eli/reg/2024/1689/oj"
+    "URL": "https://data.europa.eu/eli/reg/2024/1689/oj"
   },
   {
     "id": "ue2026_1744",
     "type": "report",
+    "title-short": "Reglamento (UE) 2026/1744",
     "title": "Reglamento (UE) 2026/1744 del Parlamento Europeo y del Consejo, de 8 de julio de 2026, por el que se modifican los Reglamentos (UE) 2024/1689, (UE) 2018/1139 y (UE) 2023/1230 en lo que respecta a la simplificación de la aplicación de normas armonizadas en materia de inteligencia artificial",
-    "author": [
-      {
-        "literal": "Parlamento Europeo y Consejo de la Unión Europea"
-      }
-    ],
     "issued": {
       "date-parts": [
         [
@@ -1591,7 +1576,7 @@
     },
     "publisher": "Diario Oficial de la Unión Europea",
     "number": "L 2026/1744",
-    "URL": "http://data.europa.eu/eli/reg/2026/1744/oj"
+    "URL": "https://data.europa.eu/eli/reg/2026/1744/oj"
   },
   {
     "id": "unesco2021",

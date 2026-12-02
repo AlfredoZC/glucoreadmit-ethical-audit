@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -19,8 +20,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Cm
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from checks.common import (ITEM_PREFIX, NBSP, NS, W, author_year, citation_items, fold, load_allowlist,  # noqa: E402
-                           paragraph_fields, sections, words)
+from checks.common import (ITEM_PREFIX, NBSP, NS, W, author_year, citation_items, find_hand_typed_citations,  # noqa: E402
+                           fold, load_allowlist, paragraph_fields, sections, text_outside_fields, words)
 from checks.check_coherence import _mask  # noqa: E402
 
 SOFFICE = r"C:\Program Files\LibreOffice\program\soffice.exe"
@@ -41,14 +42,29 @@ class Result:
 
 
 # ----------------------------------------------------------------- PDF
+def lo_command(docx_path: str | Path, outdir: str | Path, profile_dir: str | Path) -> list[str]:
+    """LibreOffice headless command with an isolated profile (a locked default profile makes it hang/fail)."""
+    return [SOFFICE, f"-env:UserInstallation=file:///{Path(profile_dir).resolve().as_posix()}", "--headless",
+            "--convert-to", "pdf", "--outdir", str(outdir), str(docx_path)]
+
+
 def docx_to_pdf(docx_path: str | Path, outdir: str | Path | None = None) -> Path:
+    """Convert with LibreOffice; one retry with a fresh profile. Raises RuntimeError('LibreOffice ...')."""
     outdir = Path(outdir or tempfile.mkdtemp(prefix="pdfcheck_"))
-    subprocess.run([SOFFICE, "--headless", "--convert-to", "pdf", "--outdir", str(outdir), str(docx_path)],
-                   check=True, capture_output=True, timeout=180)
     pdf = outdir / (Path(docx_path).stem + ".pdf")
-    if not pdf.exists():
-        raise RuntimeError(f"LibreOffice no produjo {pdf}")
-    return pdf
+    last = ""
+    for attempt in range(2):
+        profile = Path(tempfile.mkdtemp(prefix="lo_profile_"))
+        try:
+            subprocess.run(lo_command(docx_path, outdir, profile), check=True, capture_output=True, timeout=180)
+            if pdf.exists():
+                return pdf
+            last = f"no se produjo {pdf.name}"
+        except (OSError, subprocess.SubprocessError) as e:
+            last = f"{type(e).__name__}: {e}"
+        finally:
+            shutil.rmtree(profile, ignore_errors=True)
+    raise RuntimeError(f"LibreOffice falló tras 2 intentos ({last})")
 
 
 def count_pages(pdf: str | Path) -> int:
@@ -206,8 +222,21 @@ def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: b
             unmatched_cites.append(f"{fam} {yr}")
         used.update(hit)
     uncited = [entries[i][:40] for i in range(len(entries)) if i not in used]
-    add("F23-citations", "Toda cita en el texto está en la lista y viceversa", not unmatched_cites and not uncited,
-        f"citadas sin referencia: {unmatched_cites}; referencias sin cita: {uncited}")
+    ref_set = set(ref_idx)
+    typed = [(i, c) for i, p in enumerate(P) if i not in ref_set for c in find_hand_typed_citations(text_outside_fields(p))]
+    add("F23-citations", "Toda cita en el texto está en la lista y viceversa; ninguna cita escrita a mano",
+        not unmatched_cites and not uncited and not typed,
+        f"citadas sin referencia: {unmatched_cites}; referencias sin cita: {uncited}; "
+        f"citas escritas a mano fuera de campos Zotero: {[c for _, c in typed][:5]}")
+    missing_doi = []
+    for k, it in cited.items():
+        doi = it.get("DOI")
+        if doi:
+            fam, yr = author_year(it)
+            ent = next((e for e in entries if e.startswith(fam) and f"({yr})" in e), "")
+            if ent and f"https://doi.org/{doi}".lower() not in ent.lower():
+                missing_doi.append(f"{fam} {yr}")
+    add("F22-doi-printed", "Referencias con DOI imprimen https://doi.org/<doi>", not missing_doi, f"sin DOI impreso: {missing_doi}")
     linked = [e for e in entries if "http" in e]
     ratio = len(linked) / len(entries) if entries else 0
     add("F22-links", "≥ 90 % de las referencias con enlace", ratio >= LIMITS["link_ratio"], f"{ratio:.0%}")
@@ -290,7 +319,7 @@ def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: b
     if re.search(r"\d [\d]{3}(?!\d)", joined.replace(NBSP, "")) and re.search(r"\d \d{3}\b", joined):
         nf.append("miles con espacio normal (usar espacio duro)")
     add("F17-number-format", "Decimal con punto, miles con espacio duro, % con espacio", not nf, "; ".join(nf))
-    pct_abs = re.findall(r"\d+\.\d+ %(?! \(n = )", joined)
+    pct_abs = re.findall(r"\d+\.\d+[ \u00a0]%(?![ \u00a0]\(n = )", joined)
     add("F17-pct-with-n", "Porcentajes acompañados de (n = ...) en el texto", not pct_abs,
         f"{len(pct_abs)} porcentajes sin (n = ...)", warn=True)
 
@@ -322,16 +351,21 @@ def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: b
         if i in skip or len(texts[i]) < 150:
             continue
         lines = len(texts[i]) / 88
-        if lines > 14:
+        if lines > 10:
             long_lines.append(i)
     add("F15-paragraph-length", "Párrafos de 6-10 líneas (sin muros de texto)", not long_lines,
-        f"{len(long_lines)} párrafos > 14 líneas", warn=True)
+        f"{len(long_lines)} párrafos > 10 líneas", warn=True)
 
     # ---- pages
     if skip_pdf:
         return res
-    pdf_path = Path(pdf) if pdf else docx_to_pdf(path)
-    n = count_pages(pdf_path)
+    try:
+        pdf_path = Path(pdf) if pdf else docx_to_pdf(path)
+        n = count_pages(pdf_path)
+    except Exception as e:  # noqa: BLE001 - the report must say what failed, not crash
+        add("F30-pages", "6-12 páginas (PDF de LibreOffice)", False, f"LibreOffice/PDF: {e}")
+        add("F12-results-length", "Resultados y discusión ≥ 3 páginas", False, "sin PDF")
+        return res
     lo, hi_ = LIMITS["pages"]
     add("F30-pages", "6-12 páginas (PDF de LibreOffice)", lo <= n <= hi_, f"{n} páginas")
     rl = results_length_pages(pdf_path)

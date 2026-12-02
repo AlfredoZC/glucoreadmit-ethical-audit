@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import html
 import json
-import random
+import hashlib
 import re
-import string
+import shutil
 import tempfile
 import unicodedata
 import warnings
@@ -25,14 +25,22 @@ NON_CSL_FIELDS = ("open_url", "official_url")
 URL_RE = re.compile(r"(https?://[^\s<>]+)")
 
 
-def _spanish_style_file() -> Path:
-    """apa.csl adapted to Spanish APA conventions: 'y' instead of '&' and no comma before it."""
+def _load_spanish_style(locale: str) -> CitationStylesStyle:
+    """apa.csl adapted to Spanish APA conventions ('y' instead of '&', no comma before it).
+
+    The derived file lives in a private temp dir that is removed once the style is parsed."""
     css = (CSL_DIR / "apa.csl").read_text(encoding="utf-8")
     css = css.replace('and="symbol"', 'and="text"').replace('delimiter-precedes-last="always"',
                                                               'delimiter-precedes-last="never"')
-    tmp = Path(tempfile.gettempdir()) / "apa_es_derived.csl"
-    tmp.write_text(css, encoding="utf-8")
-    return tmp
+    tmp = Path(tempfile.mkdtemp(prefix="apa_es_"))
+    try:
+        path = tmp / "apa_es.csl"
+        path.write_text(css, encoding="utf-8")
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return CitationStylesStyle(str(path), locale=locale)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def _sort_key(item: dict) -> tuple:
@@ -40,6 +48,8 @@ def _sort_key(item: dict) -> tuple:
         return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
 
     authors = [(fold(a.get("family") or a.get("literal", "")), fold(a.get("given", ""))) for a in item.get("author", [])]
+    if not authors:  # legislation: entry starts with the title
+        authors = [(fold(item.get("title", "")), "")]
     year = item.get("issued", {}).get("date-parts", [[0]])[0][0]
     return (authors, year, fold(item.get("title", "")))
 
@@ -52,10 +62,7 @@ class CiteRenderer:
         self.by_id = {r["id"]: r for r in refs}
         self.link_policy = link_policy
         self.locale = locale
-        self._style_path = _spanish_style_file()
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            self._style = CitationStylesStyle(str(self._style_path), locale=locale)
+        self._style = _load_spanish_style(locale)
         self.numeric_id = {r["id"]: i + 1 for i, r in enumerate(refs)}
 
     # ---- csl items
@@ -89,28 +96,50 @@ class CiteRenderer:
         bib.register(c)
         return str(bib.cite(c, lambda w: None))
 
-    def narrative(self, key: str) -> str:
-        """'Autor et al. (2019)' derived from the parenthetical form '(Autor et al., 2019)'."""
+    def narrative_parts(self, key: str) -> tuple[str, str]:
+        """('Autor et al.', '(2019)'): plain author text + the year-only citation (suppress-author)."""
         inner = self.cite([key])[1:-1]
         author, _, year = inner.rpartition(", ")
-        return f"{author} ({year})"
+        return author, f"({year})"
+
+    def narrative(self, key: str) -> str:
+        """'Autor et al. (2019)' derived from the parenthetical form '(Autor et al., 2019)'."""
+        author, year = self.narrative_parts(key)
+        return f"{author} {year}"
 
     # ---- bibliography
     def bibliography(self, keys: list[str]) -> dict[str, str]:
         out = {}
         for k in dict.fromkeys(keys):
+            item = self._csl(k)
+            if item["type"] == "report" and not item.get("author"):
+                out[k] = self._legal_entry(item)
+                continue
             bib = self._bib([k], formatter.html)
             bib.register(Citation([CitationItem(k)]))
-            entry = str(bib.bibliography()[0])
-            out[k] = self._fix_ranges(entry)
+            out[k] = self._fix_ranges(str(bib.bibliography()[0]), item.get("page"))
         return out
 
     @staticmethod
-    def _fix_ranges(entry: str) -> str:
-        # citeproc-py prints hyphens in page ranges; APA wants an en dash. Leave URLs/DOIs alone.
+    def _legal_entry(item: dict) -> str:
+        """APA 7 legal form: Title of the act, Source, Number (Year). URL (citeproc-py cannot do it)."""
+        year = item["issued"]["date-parts"][0][0]
+        parts = [html.escape(item["title"], quote=False)]
+        if item.get("publisher"):
+            parts.append(html.escape(item["publisher"], quote=False))
+        if item.get("number"):
+            parts.append(html.escape(item["number"], quote=False))
+        entry = ", ".join(parts) + f" ({year})."
+        return entry + (f" {item['URL']}" if item.get("URL") else "")
+
+    @staticmethod
+    def _fix_ranges(entry: str, page: str | None) -> str:
+        """citeproc-py prints the page range with a hyphen; APA wants an en dash. Only that range changes."""
+        if not page or "–" not in page:
+            return entry
+        hyphenated = page.replace("–", "-")
         parts = URL_RE.split(entry)
-        pat = re.compile(r"(?<![\w/.\-])([eE]?\d+(?::\d+)?)-([eE]?\d+(?::\d+)?)(?![\w/\-])")
-        return "".join(p if i % 2 else pat.sub(r"\1–\2", p) for i, p in enumerate(parts))
+        return "".join(p if i % 2 else p.replace(hyphenated, page) for i, p in enumerate(parts))
 
     def bibliography_list(self, keys: list[str]) -> list[tuple[str, str]]:
         entries = self.bibliography(keys)
@@ -151,13 +180,28 @@ def text_run(text: str, **kw) -> str:
     return run_xml(f'<w:t xml:space="preserve">{_esc(text)}</w:t>', **kw)
 
 
-def citation_runs(renderer: CiteRenderer, keys: list[str], narrative: bool = False, size: int = 12) -> list:
-    """A Zotero ZOTERO_ITEM complex field for one citation; visible text == formattedCitation."""
-    visible = renderer.narrative(keys[0]) if narrative else renderer.cite(keys)
+def stable_id(*parts: str, n: int = 8) -> str:
+    """Deterministic short id (lowercase hex) so identical builds give identical files."""
+    return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()[:n]
+
+
+def citation_runs(renderer: CiteRenderer, keys: list[str], narrative: bool = False, size: int = 12,
+                  citation_id: str | None = None) -> list:
+    """A Zotero ZOTERO_ITEM complex field for one citation; visible text == formattedCitation.
+
+    A narrative citation is the author as plain text (added by the caller) followed by this field holding
+    only the year, with suppress-author so a Zotero refresh keeps 'Autor et al. (2019)'."""
+    visible = renderer.narrative_parts(keys[0])[1] if narrative else renderer.cite(keys)
+    items = []
+    for k in keys:
+        it = {"id": renderer.numeric_id[k], "uris": [], "itemData": renderer.item_data(k)}
+        if narrative:
+            it["suppress-author"] = True
+        items.append(it)
     payload = {
-        "citationID": "".join(random.choices(string.ascii_lowercase + string.digits, k=8)),
+        "citationID": citation_id or stable_id(*keys),
         "properties": {"formattedCitation": visible, "plainCitation": visible, "noteIndex": 0},
-        "citationItems": [{"id": renderer.numeric_id[k], "uris": [], "itemData": renderer.item_data(k)} for k in keys],
+        "citationItems": items,
         "schema": CSL_SCHEMA,
     }
     instr = "ADDIN ZOTERO_ITEM CSL_CITATION " + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
@@ -186,8 +230,8 @@ def entry_segments(entry_html: str) -> list[tuple[str, str, bool]]:
     return segs
 
 
-def new_session_id() -> str:
-    return "".join(random.choices(string.ascii_letters + string.digits, k=8))
+def new_session_id(seed: str = "") -> str:
+    return stable_id("session", seed)
 
 
 def zotero_pref(session_id: str) -> str:
@@ -196,13 +240,30 @@ def zotero_pref(session_id: str) -> str:
             "</prefs></data>" % session_id)
 
 
-def custom_props_xml(session_id: str) -> str:
-    """docProps/custom.xml with ZOTERO_PREF_n (Word caps a property value at 255 chars)."""
+PROP_FMTID = "{D5CDD505-2E9C-101B-9397-08002B2CF9AE}"
+CP_NS = "http://schemas.openxmlformats.org/officeDocument/2006/custom-properties"
+VT_NS = "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"
+
+
+def custom_props_xml(session_id: str, existing: str | None = None) -> str:
+    """docProps/custom.xml with ZOTERO_PREF_n (Word caps a property value at 255 chars).
+
+    If the template already has custom properties they are kept; only ZOTERO_PREF_* are (re)written."""
+    from lxml import etree
+
     data = zotero_pref(session_id)
     chunks = [data[i:i + 250] for i in range(0, len(data), 250)]
-    props = "".join(
-        f'<property fmtid="{{D5CDD505-2E9C-101B-9397-08002B2CF9AE}}" pid="{i + 2}" name="ZOTERO_PREF_{i + 1}">'
-        f"<vt:lpwstr>{_esc(c)}</vt:lpwstr></property>" for i, c in enumerate(chunks))
-    return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-            '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" '
-            'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">' + props + "</Properties>")
+    if existing:
+        root = etree.fromstring(existing.encode("utf-8"))
+        for prop in list(root):
+            if (prop.get("name") or "").startswith("ZOTERO_PREF_"):
+                root.remove(prop)
+        pid = max([int(p.get("pid", "1")) for p in root] + [1])
+    else:
+        root = etree.Element(f"{{{CP_NS}}}Properties", nsmap={None: CP_NS, "vt": VT_NS})
+        pid = 1
+    for i, c in enumerate(chunks):
+        prop = etree.SubElement(root, f"{{{CP_NS}}}property", fmtid=PROP_FMTID, pid=str(pid + i + 1),
+                                name=f"ZOTERO_PREF_{i + 1}")
+        etree.SubElement(prop, f"{{{VT_NS}}}lpwstr").text = c
+    return etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True).decode("utf-8")

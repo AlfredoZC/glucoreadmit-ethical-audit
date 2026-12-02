@@ -32,7 +32,7 @@ def test_format_metric_int_pct2_f2_f3():
     assert format_metric(101766, "int") == f"101{NBSP}766"
     assert format_metric(11315, "int") == f"11{NBSP}315"
     assert format_metric(999, "int") == "999"
-    assert format_metric(0.1138916851218039, "pct2") == "11.39 %"
+    assert format_metric(0.1138916851218039, "pct2") == "11.39" + NBSP + "%"
     assert format_metric(0.6792376, "f3") == "0.679"
     assert format_metric(0.47288, "f2") == "0.47"
     assert format_metric(0.1138916851218039, None) == "0.1138916851218039"
@@ -115,7 +115,7 @@ def test_entries_without_doi_keep_their_url(cr):
 
 def test_new_normative_references_exist_with_links():
     refs = {r["id"]: r for r in json.loads((ROOT / "paper" / "references.json").read_text(encoding="utf-8"))}
-    assert refs["rgpd2016"]["URL"] == "http://data.europa.eu/eli/reg/2016/679/oj"
+    assert refs["rgpd2016"]["URL"] == "https://data.europa.eu/eli/reg/2016/679/oj"
     assert refs["nist2023airmf"]["DOI"] == "10.6028/NIST.AI.100-1"
     assert "42001" in refs["iso42001"]["title"] and refs["iso42001"]["URL"].startswith("https://")
     assert refs["edpb2018automated"]["URL"].startswith("https://ec.europa.eu/")
@@ -200,9 +200,16 @@ def test_zotero_item_fields_have_parseable_json_and_matching_visible_text(body):
         assert payload["properties"]["plainCitation"] == f["result"]
 
 
-def test_narrative_citation_visible_text(body):
+def test_narrative_citation_is_plain_author_plus_year_only_field(doc, body):
+    p = next(p for p in doc.paragraphs if "El caso de" in p.text)
+    assert norm(p.text).count("Obermeyer et al. (2019)") == 1
+    narrative = [f for f in instr_texts(body) if norm(f["result"]) == "(2019)"]
+    assert narrative, "year-only field missing"
+    payload = json.loads(narrative[0]["instr"].strip()[len("ADDIN ZOTERO_ITEM CSL_CITATION"):])
+    assert payload["citationItems"][0]["suppress-author"] is True
+    assert payload["properties"]["formattedCitation"] == "(2019)"
+    assert not any(norm(f["result"]) == "Obermeyer et al. (2019)" for f in instr_texts(body))  # author is ordinary text
     texts = [f["result"] for f in instr_texts(body)]
-    assert any(norm(t) == "Obermeyer et al. (2019)" for t in texts)
     assert any(norm(t) == "(Chouldechova, 2017; Kleinberg et al., 2017)" for t in texts)
 
 
@@ -244,7 +251,7 @@ def test_equation_is_omml_numbered_and_centered(doc, body):
 def test_metrics_injected_with_formats(doc):
     text = "\n".join(p.text for p in doc.paragraphs)
     assert f"101{NBSP}766 encuentros" in text
-    assert "11.39 %" in text
+    assert "11.39" + NBSP + "%" in text
     assert "0.679" in text
     assert "El umbral fue 0.47" in text
     assert "con 628 casos" in text
@@ -269,7 +276,7 @@ def test_tables_are_editable_apa_style_with_caption_and_note(doc):
     t = doc.tables[0]
     assert [c.text for c in t.rows[0].cells] == ["Modelo", "AUROC", "AUPRC", "Brier", "Sensibilidad"]
     assert t.rows[2].cells[1].text == "0.679"  # hgb (row 2) test AUROC from the CSV, f3
-    assert re.fullmatch(r"\d\d\.\d\d %", t.rows[1].cells[4].text)
+    assert re.fullmatch(r"\d\d\.\d\d %", t.rows[1].cells[4].text)
     # horizontal rules only: top of header, bottom of header, bottom of last row; never vertical
     tbl = t._tbl
     assert not tbl.findall(".//w:tcBorders/w:left", NS) or all(
@@ -411,3 +418,100 @@ def test_figure_honours_width_cm_from_yaml(tmp_path):
     out = tmp_path / "o.docx"
     build(art, out)
     assert docx.Document(out).inline_shapes[0].width == Cm(10)
+
+def test_build_is_reproducible(tmp_path):
+    a, b = tmp_path / "a.docx", tmp_path / "b.docx"
+    build(TOY, a)
+    build(TOY, b)
+    with zipfile.ZipFile(a) as za, zipfile.ZipFile(b) as zb:
+        assert za.read("word/document.xml") == zb.read("word/document.xml")
+        assert za.read("docProps/custom.xml") == zb.read("docProps/custom.xml")
+
+
+def test_tblpr_children_follow_schema_order(doc):
+    order = ["tblStyle", "tblpPr", "tblOverlap", "bidiVisual", "tblStyleRowBandSize", "tblStyleColBandSize", "tblW",
+             "jc", "tblCellSpacing", "tblInd", "tblBorders", "shd", "tblLayout", "tblCellMar", "tblLook"]
+    for t in doc.tables:
+        names = [etree.QName(c).localname for c in t._tbl.tblPr]
+        idx = [order.index(n) for n in names]
+        assert idx == sorted(idx), names
+        assert "tblCellMar" in names
+
+
+def test_legislation_uses_apa_legal_form(cr):
+    assert norm(cr.cite(["rgpd2016"])) == "(Reglamento (UE) 2016/679, 2016)"
+    assert norm(cr.cite(["ue2024_1689"])) == "(Reglamento (UE) 2024/1689, 2024)"
+    assert norm(cr.cite(["ue2026_1744"])) == "(Reglamento (UE) 2026/1744, 2026)"
+    ent = norm(re.sub(r"<[^>]+>", "", cr.bibliography(["rgpd2016"])["rgpd2016"]))
+    assert ent.startswith("Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016")
+    assert "(2016)" in ent and ent.endswith("https://data.europa.eu/eli/reg/2016/679/oj")
+    refs = {r["id"]: r for r in cr.refs}
+    assert all(refs[k]["URL"].startswith("https://data.europa.eu/eli/") for k in ("rgpd2016", "ue2024_1689", "ue2026_1744"))
+
+
+def test_page_range_fix_does_not_touch_other_hyphens(cr):
+    ent = norm(re.sub(r"<[^>]+>", "", cr.bibliography(["nist2023airmf", "obermeyer2019"])["nist2023airmf"]))
+    assert "NIST AI 100-1" in ent and "100–1" not in ent
+    assert "447–453" in cr.bibliography(["obermeyer2019"])["obermeyer2019"]
+
+
+def test_neurips_and_pmlr_papers_are_consistent_conference_records(cr):
+    for k, url in (("lundberg2017", "https://proceedings.neurips.cc/"), ("hardt2016", "https://proceedings.neurips.cc/"),
+                   ("agarwal2018", "https://proceedings.mlr.press/")):
+        r = cr.by_id[k]
+        assert r["type"] == "paper-conference" and "DOI" not in r and r["URL"].startswith(url), k
+        ent = cr.bibliography([k])[k]
+        assert "arxiv" not in ent.lower() and r["URL"] in ent
+
+
+def test_no_bare_nota_when_note_is_missing(tmp_path):
+    (tmp_path / "equations.yaml").write_bytes((TOY.parent / "equations.yaml").read_bytes())
+    (tmp_path / "figures.yaml").write_bytes((TOY.parent / "figures.yaml").read_bytes())
+    t = (TOY.parent / "tables.yaml").read_text(encoding="utf-8")
+    marker = '    note: "Elaboración propia con los resultados de la auditoría."\n'
+    assert marker in t
+    (tmp_path / "tables.yaml").write_text(t.replace(marker, ""), encoding="utf-8")
+    art = tmp_path / "a.md"
+    art.write_text(TOY.read_text(encoding="utf-8"), encoding="utf-8")
+    build(art, tmp_path / "o.docx")
+    texts = [p.text for p in docx.Document(tmp_path / "o.docx").paragraphs]
+    assert "Nota." not in [x.strip() for x in texts]
+    assert sum(x.startswith("Nota.") for x in texts) == 2  # table 2 note and the figure note remain
+
+
+def test_csl_is_not_left_in_a_shared_temp_path():
+    import tempfile
+
+    shared = Path(tempfile.gettempdir()) / "apa_es_derived.csl"
+    shared.unlink(missing_ok=True)
+    CiteRenderer(json.loads((ROOT / "paper" / "references.json").read_text(encoding="utf-8")))
+    assert not shared.exists()
+
+
+def test_existing_custom_properties_are_merged_not_duplicated(tmp_path):
+    tpl = tmp_path / "tpl.docx"
+    src = ROOT / "paper" / "template" / "guia.docx"
+    custom = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.'
+              'org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/'
+              '2006/docPropsVTypes"><property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="2" name="Mine">'
+              "<vt:lpwstr>x</vt:lpwstr></property></Properties>")
+    with zipfile.ZipFile(src) as zi, zipfile.ZipFile(tpl, "w") as zo:
+        for it in zi.infolist():
+            data = zi.read(it.filename)
+            if it.filename == "[Content_Types].xml":
+                data = data.decode().replace("</Types>", '<Override PartName="/docProps/custom.xml" ContentType="application/'
+                                             'vnd.openxmlformats-officedocument.custom-properties+xml"/></Types>').encode()
+            if it.filename == "_rels/.rels":
+                data = data.decode().replace("</Relationships>", '<Relationship Id="rIdC" Type="http://schemas.openxmlformats.'
+                                             'org/officeDocument/2006/relationships/custom-properties" Target="docProps/custom.xml"/>'
+                                             "</Relationships>").encode()
+            zo.writestr(it, data)
+        zo.writestr("docProps/custom.xml", custom)
+    out = tmp_path / "o.docx"
+    build(TOY, out, template=tpl)
+    with zipfile.ZipFile(out) as z:
+        c = z.read("docProps/custom.xml").decode()
+        assert 'name="Mine"' in c and c.count("ZOTERO_PREF_1") == 1
+        assert z.read("[Content_Types].xml").decode().count("/docProps/custom.xml") == 1
+        assert z.read("_rels/.rels").decode().count("custom-properties") == 1
+        assert len(z.namelist()) == len(set(z.namelist()))

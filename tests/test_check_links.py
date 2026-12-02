@@ -32,6 +32,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self._send(404, b"nope")
         elif self.path == "/blocked":
             self._send(403, b"bot")
+        elif self.path == "/err500":
+            self._send(500, b"boom")
         elif self.path == "/flaky":
             self._send(200 if HITS[self.path] > 1 else 503, b"x")
         elif self.path == "/slow":
@@ -85,10 +87,30 @@ def test_retries_once_on_server_error(base):
     assert HITS["/flaky"] == 2
 
 
-def test_timeout_is_broken_without_doi(base):
+def test_timeout_is_unreachable_without_doi(base):
     df = check_links([f"{base}/slow"], timeout=0.3, retry_delay=0)
     r = df.iloc[0]
-    assert r.verdict == "broken" and r.status == 0
+    assert r.verdict == "unreachable" and r.status == 0 and not r.passed
+
+
+def test_unreachable_and_5xx_are_not_excused_by_a_valid_doi(base):
+    urls = [f"{base}/slow", f"{base}/err500"]
+    dm = {u: "10.1/good" for u in urls}
+    df = check_links(urls, doi_map=dm, doi_api=f"{base}/api/handles/", timeout=0.3, retry_delay=0)
+    assert list(df.verdict) == ["unreachable", "unreachable"]
+    assert not df.passed.any()
+
+
+def test_connection_refused_is_unreachable_after_retry():
+    df = check_links(["http://127.0.0.1:9/x"], timeout=1, retry_delay=0)
+    assert df.iloc[0].verdict == "unreachable"
+
+
+def test_doi_org_urls_use_the_non_spoofed_user_agent():
+    from checks.check_links import API_UA, BROWSER_UA, ua_for
+
+    assert ua_for("https://doi.org/10.1/x") == API_UA
+    assert ua_for("https://example.org/x") == BROWSER_UA
 
 
 def test_blocked_but_doi_valid(base):

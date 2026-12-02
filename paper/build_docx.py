@@ -27,7 +27,7 @@ from omml import latex_to_omml
 from render import (BuildError, Tok, format_metric, inline_plain_text, load_yaml_section, number_blocks,
                     parse_article, parse_body, table_rows, tokenize)
 from zotero import (BIBL_INSTR, CiteRenderer, W_NS, citation_runs, custom_props_xml, entry_segments, fld, instr_runs,
-                    new_session_id, run_xml, text_run)
+                    new_session_id, stable_id, text_run)
 
 PAPER_DIR = Path(__file__).resolve().parent
 REPO_DIR = PAPER_DIR.parent
@@ -80,6 +80,8 @@ class Builder:
         self.doc = docx.Document(str(template or TEMPLATE))
         self.cited: list[str] = []
         self.numbering: dict = {}
+        self.cite_count = 0
+        self.seed = ""
         self.manifest: list[dict] = []  # every figure injected from results/, for check_coherence
         self._clean_template()
 
@@ -115,7 +117,13 @@ class Builder:
                 for k in tok.keys:
                     if k not in self.cited:
                         self.cited.append(k)
-                for el in citation_runs(self.cr, list(tok.keys), narrative=(tok.kind == "narr"), size=size):
+                narrative = tok.kind == "narr"
+                if narrative:  # author as plain text, then the year-only field
+                    r = p.add_run(self.cr.narrative_parts(tok.keys[0])[0] + " ")
+                    style_run(r, size, italic=italic_all or None, bold=bold_all or None)
+                self.cite_count += 1
+                cid = stable_id(self.seed, str(self.cite_count), *tok.keys)
+                for el in citation_runs(self.cr, list(tok.keys), narrative=narrative, size=size, citation_id=cid):
                     p._p.append(el)
 
     def para(self, text: str = "", *, align=WD_ALIGN_PARAGRAPH.JUSTIFY, spacing=1.5, after=6, before=0, size=12,
@@ -187,6 +195,8 @@ class Builder:
         return p
 
     def note(self, text: str) -> None:
+        if not (text or "").strip():
+            return
         p = self.para(align=WD_ALIGN_PARAGRAPH.JUSTIFY, spacing=1.0, after=8, before=3)
         style_run(p.add_run("Nota. "), 9, italic=True)
         self.add_inline(p, text, size=9)
@@ -221,7 +231,11 @@ class Builder:
             e.set(qn("w:w"), str(w))
             e.set(qn("w:type"), "dxa")
             mar.append(e)
-        t._tbl.tblPr.append(mar)
+        look = t._tbl.tblPr.find(qn("w:tblLook"))  # CT_TblPr order: ... tblLayout, tblCellMar, tblLook
+        if look is not None:
+            look.addprevious(mar)
+        else:
+            t._tbl.tblPr.append(mar)
         for ri, vals in enumerate([header, *rows]):
             for ci, v in enumerate(vals):
                 cell = t.cell(ri, ci)
@@ -280,7 +294,9 @@ class Builder:
 
     # -------- main
     def run(self) -> docx.document.Document:
-        meta, body = parse_article(self.article_md.read_text(encoding="utf-8"))
+        raw = self.article_md.read_text(encoding="utf-8")
+        self.seed = stable_id(raw, n=16)
+        meta, body = parse_article(raw)
         blocks = parse_body(body)
         self.numbering = number_blocks(blocks)
         tables = load_yaml_section(self.dir / "tables.yaml", "tables")
@@ -314,23 +330,28 @@ class Builder:
         return self.doc
 
 
-def _inject_custom_props(path: Path) -> None:
-    """Add docProps/custom.xml (ZOTERO_PREF_n) with its content type and package relationship."""
+def _inject_custom_props(path: Path, seed: str) -> None:
+    """Add/merge docProps/custom.xml (ZOTERO_PREF_n) with its content type and package relationship."""
     tmp = path.with_suffix(".tmp")
-    with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
-        for item in zin.infolist():
-            data = zin.read(item.filename)
-            if item.filename == "[Content_Types].xml":
-                data = data.decode("utf-8").replace(
-                    "</Types>", '<Override PartName="/docProps/custom.xml" ContentType="application/vnd.'
-                    'openxmlformats-officedocument.custom-properties+xml"/></Types>').encode("utf-8")
-            elif item.filename == "_rels/.rels":
-                data = data.decode("utf-8").replace(
-                    "</Relationships>", '<Relationship Id="rIdZotero1" Type="http://schemas.openxmlformats.org/'
-                    'officeDocument/2006/relationships/custom-properties" Target="docProps/custom.xml"/>'
-                    "</Relationships>").encode("utf-8")
-            zout.writestr(item, data)
-        zout.writestr("docProps/custom.xml", custom_props_xml(new_session_id()))
+    with zipfile.ZipFile(path) as zin:
+        names = zin.namelist()
+        existing = zin.read("docProps/custom.xml").decode("utf-8") if "docProps/custom.xml" in names else None
+        with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+            for item in zin.infolist():
+                if item.filename == "docProps/custom.xml":
+                    continue
+                data = zin.read(item.filename)
+                if item.filename == "[Content_Types].xml" and "/docProps/custom.xml" not in data.decode("utf-8"):
+                    data = data.decode("utf-8").replace(
+                        "</Types>", '<Override PartName="/docProps/custom.xml" ContentType="application/vnd.'
+                        'openxmlformats-officedocument.custom-properties+xml"/></Types>').encode("utf-8")
+                elif item.filename == "_rels/.rels" and "custom-properties" not in data.decode("utf-8"):
+                    data = data.decode("utf-8").replace(
+                        "</Relationships>", '<Relationship Id="rIdZotero1" Type="http://schemas.openxmlformats.org/'
+                        'officeDocument/2006/relationships/custom-properties" Target="docProps/custom.xml"/>'
+                        "</Relationships>").encode("utf-8")
+                zout.writestr(item, data)
+            zout.writestr("docProps/custom.xml", custom_props_xml(new_session_id(seed), existing))
     shutil.move(tmp, path)
 
 
@@ -342,7 +363,7 @@ def build(article_md, out_docx, *, metrics_path=None, results_dir=None, refs_pat
                 template=template, link_policy=link_policy)
     doc = b.run()
     doc.save(str(out))
-    _inject_custom_props(out)
+    _inject_custom_props(out, b.seed)
     write_manifest(out, b.manifest)
     return out
 

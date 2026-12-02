@@ -21,11 +21,11 @@ import docx
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from checks.common import load_allowlist, sections  # noqa: E402
+from checks.common import find_hand_typed_citations, load_allowlist, sections  # noqa: E402
 from checks.manifest import read_manifest  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-NUM_RE = re.compile(r"(?<![\w.])(\d{1,3}(?:[  ]\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?!\w)")
+NUM_RE = re.compile(r"(?<![\w.])(\d{1,3}(?:[  ]\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?!\d)")
 MASK_MD = [re.compile(r"\[@[^\]]+\]"), re.compile(r"(?<![\w.])@[A-Za-z][A-Za-z0-9_]*"), re.compile(r"\{\{[^}]*\}\}")]
 
 
@@ -64,6 +64,9 @@ def check_article_md(path: str | Path, allowlist: Path | None = None) -> list[Is
     offset_lines = raw[: m.end()].count("\n") if m else 0
     masked = _mask(body, MASK_MD + load_allowlist(allowlist))
     issues = []
+    for cite in find_hand_typed_citations(_mask(body, MASK_MD)):
+        line = body[: body.find(cite)].count("\n") + 1 + offset_lines
+        issues.append(Issue("hand-typed-citation", cite, f"line {line}", "usar [@clave] o @clave"))
     for t in _tokens(masked):
         line = body[: t.start()].count("\n") + 1 + offset_lines
         ctx = body[max(0, t.start() - 30): t.end() + 30].replace("\n", " ")

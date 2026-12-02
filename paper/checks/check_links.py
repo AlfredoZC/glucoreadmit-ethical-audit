@@ -31,10 +31,16 @@ URL_RE = re.compile(r"https?://[^\s<>\"']+")
 DOI_URL_RE = re.compile(r"^https?://(?:dx\.)?doi\.org/(10\..+)$", re.I)
 
 
+def ua_for(url: str) -> str:
+    """doi.org rejects a spoofed browser UA from a non-browser TLS stack; everything else gets the browser UA."""
+    return API_UA if DOI_URL_RE.match(url) else BROWSER_UA
+
+
 def _get(session: requests.Session, url: str, timeout: float) -> tuple[int, str, str]:
-    """Return (status, final_url, error). status 0 = no response."""
+    """Return (status, final_url, error). status 0 = no response (timeout, DNS, TLS, refused)."""
     try:
-        r = session.get(url, timeout=timeout, allow_redirects=True, stream=True, verify=certifi.where())
+        r = session.get(url, timeout=timeout, allow_redirects=True, stream=True, verify=certifi.where(),
+                        headers={"User-Agent": ua_for(url)})
         r.close()
         return r.status_code, r.url, ""
     except requests.RequestException as e:
@@ -77,20 +83,21 @@ def check_links(
     rows = []
     for url in dict.fromkeys(urls):  # de-duplicate, keep order
         doi = doi_map.get(url) or (m.group(1) if (m := DOI_URL_RE.match(url)) else None)
-        doi_valid, target = doi_handle(session, doi, doi_api, timeout) if doi else (None, None)
-        # For doi.org links, fetch the landing page the handle points to with the browser UA.
-        fetch_url = target if (DOI_URL_RE.match(url) and target) else url
-        status, final, err = _fetch_with_retry(session, fetch_url, timeout, retry_delay)
+        doi_valid, _target = doi_handle(session, doi, doi_api, timeout) if doi else (None, None)
+        # the printed URL itself is fetched (redirects followed); its final status is what a reader gets
+        status, final, err = _fetch_with_retry(session, url, timeout, retry_delay)
         ok = 200 <= status < 400
         if ok:
             verdict = "ok"
-        elif (status == 0 or status in BLOCK_STATUSES or status >= 500) and doi_valid:
-            verdict = "blocked_but_doi_valid"
+        elif status in BLOCK_STATUSES and doi_valid:
+            verdict = "blocked_but_doi_valid"  # the publisher blocks bots but the DOI is registered
+        elif status == 0 or status >= 500:
+            verdict = "unreachable"  # no excuse even with a valid DOI: the page did not answer
         else:
             verdict = "broken"
         rows.append({"url": url, "status": status, "final_url": final, "ok": ok, "doi": doi,
                      "doi_valid": doi_valid, "error": err, "verdict": verdict,
-                     "passed": verdict != "broken"})  # blocked_but_doi_valid counts as pass
+                     "passed": verdict in ("ok", "blocked_but_doi_valid")})
     return pd.DataFrame(rows, columns=["url", "status", "final_url", "ok", "doi", "doi_valid", "error", "verdict",
                                        "passed"])
 
@@ -161,7 +168,7 @@ def main(argv: list[str] | None = None) -> int:
     bad = df[df.verdict != "ok"]
     if len(bad):
         print(bad[["url", "status", "doi_valid", "verdict", "error"]].to_string(index=False))
-    return 1 if (df.verdict == "broken").any() else 0
+    return 0 if df.passed.all() else 1
 
 
 if __name__ == "__main__":

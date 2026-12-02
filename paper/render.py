@@ -33,7 +33,7 @@ def format_metric(value: Any, fmt: str | None) -> str:
     if fmt == "int":
         return f"{int(round(float(value))):,}".replace(",", NBSP)
     if fmt == "pct2":
-        return f"{float(value) * 100:.2f} %"
+        return f"{float(value) * 100:.2f}{NBSP}%"
     return f"{float(value):.{int(fmt[1])}f}"
 
 

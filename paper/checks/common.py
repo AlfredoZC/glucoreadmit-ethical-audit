@@ -86,9 +86,50 @@ def sections(document: docx.document.Document) -> dict[str, list[int]]:
     return out
 
 
+def text_outside_fields(p) -> str:
+    """Paragraph text without the visible result of Zotero/Word fields (citations are fields)."""
+    out, depth, in_result = [], 0, []
+    for el in p._p.iter():
+        if not isinstance(el.tag, str):
+            continue
+        name = etree.QName(el).localname
+        if name == "fldChar":
+            t = el.get(f"{{{W}}}fldCharType")
+            if t == "begin":
+                depth += 1
+                in_result.append(False)
+            elif t == "separate" and in_result:
+                in_result[-1] = True
+            elif t == "end" and in_result:
+                in_result.pop()
+                depth -= 1
+        elif name == "t" and not any(in_result):
+            out.append(el.text or "")
+        elif name == "tab" and not any(in_result) and el.getparent().tag.endswith("}r"):
+            out.append("\t")
+    return "".join(out)
+
+
+_YEAR = r"\d{4}[a-z]?"
+HAND_CITE_RE = re.compile(
+    r"(?:[A-ZÁÉÍÓÚ]\w+(?: y [A-ZÁÉÍÓÚ]\w+)?(?: et al\.)? \(" + _YEAR + r"\))"  # Autor (2020)
+    r"|(?:\((?:[^()]*[,;]\s)?" + _YEAR + r"\))")  # (Autor et al., 2020)
+
+
+def find_hand_typed_citations(text: str) -> list[str]:
+    """Author-year citations typed by hand. Ranges such as (1999–2008) and law numbers (2016/679) are not citations."""
+    found = []
+    for m in HAND_CITE_RE.finditer(text):
+        s = m.group(0)
+        if re.search(r"\d{4}\s*[–-]\s*\d{4}", s) or "/" in s:
+            continue
+        found.append(s)
+    return found
+
+
 def author_year(item: dict) -> tuple[str, str]:
     a = (item.get("author") or [{}])[0]
-    fam = a.get("family") or a.get("literal") or ""
+    fam = a.get("family") or a.get("literal") or item.get("title-short") or item.get("title") or ""
     year = str(item.get("issued", {}).get("date-parts", [[""]])[0][0])
     return fam, year
 

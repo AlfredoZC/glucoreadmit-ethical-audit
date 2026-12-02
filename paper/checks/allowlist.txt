@@ -2,8 +2,17 @@
 # before looking for numbers, in article.md (hand-written digits) and in the built docx/pptx.
 # Extend deliberately: every entry is a number the writer is allowed to type by hand.
 
-# Years 1900-2030 (also inside ranges such as 1999-2008)
-\b(19\d\d|20[0-2]\d|2030)\b
+# Years 1900-2030, ONLY in year contexts (a bare "2010 pacientes" is a count and must come from results/):
+# inside parenthetical citations/dates "(2019)", "(Autor et al., 2019)"
+\((?:[^()]*?[,;]\s*)?(?:19\d\d|20[0-2]\d|2030)[a-z]?\)
+# second and later citations inside "(A, 2017; B, 2018)"
+,\s(?:19\d\d|20[0-2]\d|2030)[a-z]?(?=[;)])
+# ranges such as 1999-2008 / 1999–2008
+\b(?:19\d\d|20[0-2]\d|2030)\s*[–-]\s*(?:19\d\d|20[0-2]\d|2030)\b
+# after a temporal word, unless a counted noun follows
+\b(?:en|de|del|desde|hasta|año|años|entre|durante|y|e|a|in|since|until|from|copyright)\s+(?:el\s+)?(?:año\s+)?(?:19\d\d|20[0-2]\d|2030)\b(?!\s*(?:pacientes|casos|encuentros|registros|personas|muestras|filas|columnas|hombres|mujeres|veces|días|%))
+# copyright sign followed by a year
+©\s*(?:19\d\d|20[0-2]\d)
 # Law / regulation numbers and article references
 \b(?:reglamento|directiva|regulation|ley|decreto|resolución)\b[^.;\n]{0,40}?\b\d{1,4}/\d{1,4}\b
 \b\d{4}/\d{1,4}\b
@@ -13,6 +22,8 @@
 \bISO(?:/IEC)?\s*\d+(?::\d{4})?
 \bCC BY 4\.0\b
 \bNIST AI RMF\s*\d+(\.\d+)?
+\bAI RMF\s*\d+(\.\d+)?
+\bNIST AI \d+-\d+\b
 # Dataset / package names and fixed product names
 \b130-US\b
 \bUCI\s*\d+\b
@@ -21,7 +32,7 @@
 \bAI4People\b
 \bk-anonimato\b
 # The prediction target is defined as a 30-day readmission
-\b30\s*(?:días|dias|days|dias)\b
+\b30\s*(?:días|dias|days)\b
 \b(?:a|en|de)\s*30\s*d[ií]as\b
 # Dates dd-mm-yyyy (Recibido)
 \b\d{2}-\d{2}-\d{4}\b
@@ -33,11 +44,14 @@ https?://\S+
 # Figure/table/equation labels
 \b(?:tablas?|figuras?|ecuación(?:es)?|table|figure)\s+\d+\b
 \[\d+\]
-# CIE-10 / ICD codes and alphanumeric tokens (HbA1c, E11, CO2, SHAP...)
-\b[A-Za-z]+\d+[A-Za-z0-9]*\b
-\b\d+[A-Za-z]+\d*\b
-# Ordered hierarchy words with digits: "Sección 3", "Capítulo 5", "RQ1"
+# Specific codes (no blanket alphanumeric mask): HbA1c, CO2, ICD-10 style codes (E11, I10.9), WP29 documents
+\bHbA1c\b
+\bCO2\b
+\b[A-TV-Z]\d{2}(?:\.\d+)?\b
+\bWP\d+(?:rev\.\d+)?\b
+# Ordered hierarchy words with digits: "Sección 3", "Capítulo 5"
 \b(?:sección|capítulo|apartado|objetivo|hipótesis|pregunta)\s+\d+\b
-# Content codes of the grading matrix (C1..C15) and checklist ids
+# Content codes of the grading matrix (C1..C15)
 \bC\d{1,2}\b
+# Creative Commons licence version
 \bCreative Commons\b[^()\n]{0,60}?\b4\.0\b
