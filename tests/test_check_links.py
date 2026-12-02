@@ -134,6 +134,15 @@ def test_open_url_overrides_doi_link_when_present(tmp_path):
     assert urls == ["https://doi.org/10.1/x"]
 
 
+def test_extract_urls_keeps_balanced_parentheses_in_dois(tmp_path):
+    import docx
+
+    d = docx.Document()
+    d.add_paragraph("Fuente (https://doi.org/10.1016/S0140-6736(24)02317-1), y más.")
+    d.save(tmp_path / "p.docx")
+    assert extract_urls(tmp_path / "p.docx") == ["https://doi.org/10.1016/S0140-6736(24)02317-1"]
+
+
 def test_extract_urls_from_docx_and_pptx(tmp_path):
     import docx
     from docx.opc.constants import RELATIONSHIP_TYPE as RT

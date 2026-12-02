@@ -341,3 +341,13 @@ def test_unknown_metric_or_citation_breaks_the_build(tmp_path):
             (tmp_path / name).write_bytes((TOY.parent / name).read_bytes())
         with pytest.raises(BuildError, match=msg):
             build(art, tmp_path / "x.docx")
+
+
+def test_no_orphan_hyperlinks_left_from_the_template(built):
+    with zipfile.ZipFile(built) as z:
+        rels = z.read("word/_rels/document.xml.rels").decode()
+        xml = z.read("word/document.xml").decode()
+    for rid, target in re.findall(r'Id="(rId\d+)"[^>]*Target="(https?://[^"]+)"', rels) + [
+            (a, b) for b, a in re.findall(r'Target="(https?://[^"]+)"[^>]*Id="(rId\d+)"', rels)]:
+        assert f'"{rid}"' in xml, f"relación externa huérfana {rid} -> {target}"
+    assert "scielo" not in rels

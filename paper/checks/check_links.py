@@ -27,7 +27,7 @@ DOI_API = "https://doi.org/api/handles/"
 # doi.org sits behind Cloudflare, which rejects a spoofed Chrome UA coming from a non-browser TLS stack.
 API_UA = "Mozilla/5.0 (compatible; link-checker/1.0)"
 BLOCK_STATUSES = {401, 403, 429, 451, 999}
-URL_RE = re.compile(r"https?://[^\s<>\"')\]]+")
+URL_RE = re.compile(r"https?://[^\s<>\"']+")
 DOI_URL_RE = re.compile(r"^https?://(?:dx\.)?doi\.org/(10\..+)$", re.I)
 
 
@@ -108,7 +108,15 @@ def urls_from_references(path: str | Path, policy: str = "open") -> tuple[list[s
 
 
 def _clean(u: str) -> str:
-    return u.rstrip(".,;:")
+    """Strip trailing sentence punctuation and unbalanced closing brackets (keeps DOIs like ...(24)02317-1)."""
+    while u:
+        if u[-1] in ".,;:":
+            u = u[:-1]
+        elif (u[-1] == ")" and u.count(")") > u.count("(")) or (u[-1] == "]" and u.count("]") > u.count("[")):
+            u = u[:-1]
+        else:
+            break
+    return u
 
 
 def extract_urls(path: str | Path) -> list[str]:

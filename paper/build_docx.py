@@ -101,7 +101,7 @@ class Builder:
     def _drop_orphan_rels(self) -> None:
         xml = self.doc.element.xml
         for rid, rel in list(self.doc.part.rels.items()):
-            if rel.reltype.endswith(("/image", "/chart", "/oleObject")) and f'"{rid}"' not in xml:
+            if rel.reltype.endswith(("/image", "/chart", "/oleObject", "/hyperlink")) and f'"{rid}"' not in xml:
                 self.doc.part.drop_rel(rid)
 
     # -------- inline content
