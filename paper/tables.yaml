@@ -1,250 +1,232 @@
 tables:
   tab_model:
-    title: Desempeño y brechas de equidad de los modelos en el conjunto de prueba
-    note: 'RL: regresión logística (caja de cristal); HGB: HistGradientBoosting (auditado). Prueba con {{m:n_test:int}} encuentros. Brechas según {{ref:eq_eo}} entre grupos con al menos cien encuentros
-      y treinta positivos; FNR extremas del modelo auditado, con intervalos en la {{ref:fig_fnr}}. Elaboración propia.'
+    title: Desempeño y equidad de los modelos en el conjunto de prueba
+    note: 'RL: regresión logística; HGB: HistGradientBoosting (auditado). Tasas como proporción sobre {{m:n_test:int}} altas de prueba; datos de @clore2014. Brechas según {{ref:eq_eo}} (máximo menos mínimo)
+      entre grupos con al menos {{m:cfg_min_n:int}} encuentros y {{m:cfg_min_pos:int}} positivos; intervalos por grupo en las Tablas S8 a S11 del Material suplementario. Elaboración propia.'
     header:
     - Indicador
     - RL
-    - HGB (auditado)
+    - HGB
     rows:
     - - AUROC
       - '{{m:logreg_test_auroc:f3}}'
       - '{{m:hgb_test_auroc:f3}}'
-    - - AUPRC
-      - '{{m:logreg_test_auprc:f3}}'
-      - '{{m:hgb_test_auprc:f3}}'
-    - - Sensibilidad
-      - '{{m:logreg_test_recall:pct2}}'
-      - '{{m:hgb_test_recall:pct2}}'
-    - - Precisión
-      - '{{m:logreg_test_precision:pct2}}'
-      - '{{m:hgb_test_precision:pct2}}'
+    - - Sensibilidad (TPR)
+      - '{{m:logreg_test_recall:f3}}'
+      - '{{m:hgb_test_recall:f3}}'
     - - Tasa de selección
-      - '{{m:logreg_test_selection_rate:pct2}}'
-      - '{{m:hgb_test_selection_rate:pct2}}'
-    - - ΔTPR / ΔFPR raza
+      - '{{m:logreg_test_selection_rate:f3}}'
+      - '{{m:hgb_test_selection_rate:f3}}'
+    - - 'Raza: ΔTPR / ΔFPR'
       - '{{m:fair_logreg_race_delta_tpr:f3}} / {{m:fair_logreg_race_delta_fpr:f3}}'
       - '{{m:fair_race_delta_tpr:f3}} / {{m:fair_race_delta_fpr:f3}}'
-    - - ΔTPR / ΔFPR sexo
+    - - 'Sexo: ΔTPR / ΔFPR'
       - '{{m:fair_logreg_gender_delta_tpr:f3}} / {{m:fair_logreg_gender_delta_fpr:f3}}'
       - '{{m:fair_gender_delta_tpr:f3}} / {{m:fair_gender_delta_fpr:f3}}'
-    - - ΔTPR / ΔFPR edad
+    - - 'Edad: ΔTPR / ΔFPR'
       - '{{m:fair_logreg_age_delta_tpr:f3}} / {{m:fair_logreg_age_delta_fpr:f3}}'
       - '{{m:fair_age_delta_tpr:f3}} / {{m:fair_age_delta_fpr:f3}}'
-    - - FNR máx. / mín. por raza
+    - - 'Raza: Δ selección / Δ PPV'
       - —
-      - '{{m:fair_race_fnr_max:pct2}} (blanca) / {{m:fair_race_fnr_min:pct2}} (hispana)'
-    - - FNR máx. / mín. por sexo
+      - '{{m:fair_race_dp_diff:f3}} / {{m:fair_race_ppv_gap:f3}}'
+    - - 'Sexo: Δ selección / Δ PPV'
       - —
-      - '{{m:fair_gender_fnr_max:pct2}} (hombres) / {{m:fair_gender_fnr_min:pct2}} (mujeres)'
-    - - FNR máx. / mín. por edad
+      - '{{m:fair_gender_dp_diff:f3}} / {{m:fair_gender_ppv_gap:f3}}'
+    - - 'Edad: Δ selección / Δ PPV'
       - —
-      - '{{m:fair_age_fnr_max:pct2}} (noventa a cien) / {{m:fair_age_fnr_min:pct2}} (veinte a treinta)'
-    - - FNR máx. interseccional
+      - '{{m:fair_age_dp_diff:f3}} / {{m:fair_age_ppv_gap:f3}}'
+    - - FNR máxima / mínima por edad
       - —
-      - '{{m:fair_intersectional_fnr_max:pct2}} (hombres blancos, cincuenta a sesenta)'
-  tab_privrob:
-    title: Discriminación indirecta, privacidad, fidelidad explicativa, seguridad y escalamiento humano
-    note: 'Fuga: AUROC fuera de pliegue de un clasificador que predice el atributo desde las entradas; sesgo de etiqueta con los datos sintéticos de @obermeyer2019. k-anonimato con un registro por paciente
-      ({{m:n_patients:int}} pacientes). Calibración isotónica ajustada en validación. Fuera de distribución: variables numéricas triplicadas. Capacidad: el décimo de casos más cercano al umbral calibrado.
-      Elaboración propia.'
+      - '{{m:fair_age_fnr_max:f3}} {{m:fair_age_fnr_max_group}} / {{m:fair_age_fnr_min:f3}} {{m:fair_age_fnr_min_group}}'
+    - - FNR hombres / mujeres
+      - —
+      - '{{m:fair_gender_fnr_max:f3}} / {{m:fair_gender_fnr_min:f3}}'
+    - - FNR máxima interseccional
+      - —
+      - '{{m:fair_intersectional_fnr_max:f3}} (hombres blancos, [50-60))'
+  tab_stake:
+    title: Stakeholders de GlucoReadmit por capa del ecosistema de decisión
+    note: Los nueve actores del curso más familias, comité de ética, aseguradoras y reguladores. Detalle de intereses, poder y conflictos en la Tabla S1. Elaboración propia.
     header:
-    - Dimensión
-    - Prueba
+    - Actor (capa)
+    - Interés
+    - Beneficio / daño posible
+    - Voz y poder
+    rows:
+    - - Proveedor de datos (origen)
+      - Uso legítimo de registros
+      - Ciencia / reidentificación
+      - Alto sobre datos
+    - - Científico de datos y desarrollador (origen)
+      - Desempeño
+      - Prestigio / culpa técnica
+      - Alto técnico
+    - - Proveedor del modelo, fabricante y empresa (integración)
+      - Producto conforme
+      - Ingresos / art. 16
+      - Alto
+    - - 'Institución: hospital, SUS o caja (integración)'
+      - Menos reingresos
+      - Ahorro / art. 26
+      - Muy alto
+    - - Comité de ética (integración)
+      - Derechos
+      - Legitimidad / carga
+      - Veto
+    - - Profesional y enfermería (aplicación)
+      - Apoyo con criterio
+      - Priorizar / carga
+      - Medio
+    - - Paciente y familia (aplicación)
+      - Atención y privacidad
+      - Seguimiento / falso negativo
+      - Bajo, sin voz
+    - - Aseguradoras
+      - Reducir costos
+      - Eficiencia / primas
+      - Alto económico
+    - - Reguladores
+      - Cumplimiento
+      - Supervisión / poca capacidad local
+      - Alto legal
+  tab_privrob:
+    title: Sesgo de etiqueta, fuga de atributos, privacidad, fidelidad, seguridad y escalamiento
+    note: 'Sesgo de etiqueta con los datos sintéticos públicos de @obermeyer2019 (Material suplementario, sección S5). k-anonimato con un registro por paciente ({{m:n_patients:int}} pacientes). Fuera de
+      distribución: variables numéricas multiplicadas por {{m:cfg_ood_multiplier:f2}}. Elaboración propia.'
+    header:
+    - 'Dimensión: prueba'
     - Resultado
     rows:
-    - - Sesgo
-      - Fuga de raza desde las entradas
-      - AUROC {{m:race_leakage_auc:f3}} ± {{m:race_leakage_auc_std:f3}}; n = {{m:race_leakage_n:int}} encuentros
-    - - Sesgo
-      - Ídem sin los cinco proxies principales
-      - AUROC {{m:race_leakage_auc_without_top5:f3}}
-    - - Sesgo
-      - Pacientes negros en el tres por ciento superior por costo
-      - '{{m:obermeyer_black_share_top3_cost:pct2}} (n = {{m:obermeyer_n_top3_cost:int}})'
-    - - Sesgo
-      - Ídem por necesidad (mismo tamaño)
-      - '{{m:obermeyer_black_share_top3_need:pct2}} (n = {{m:obermeyer_n_top3_need:int}} de {{m:obermeyer_n:int}} pacientes)'
-    - - Privacidad
-      - 'Únicos / k menor que cinco: edad, sexo, raza'
-      - '{{m:kanon_qi1_pct_unique:f2}} % / {{m:kanon_qi1_pct_k_lt_5:f2}} %'
-    - - Privacidad
-      - Ídem + pagador y admisión
-      - '{{m:kanon_qi2_pct_unique:f2}} % / {{m:kanon_qi2_pct_k_lt_5:f2}} %'
-    - - Privacidad
-      - Ídem + especialidad, destino, estancia, diagnóstico
-      - '{{m:kanon_qi3_pct_unique:f2}} % / {{m:kanon_qi3_pct_k_lt_5:f2}} %'
-    - - Privacidad
-      - Inferencia de membresía (HGB / RL)
-      - '{{m:mia_auc_hgb:f3}} / {{m:mia_auc_logreg:f3}}'
-    - - Privacidad
-      - Brecha entrenamiento-prueba (HGB / RL)
-      - '{{m:train_test_gap_hgb:f3}} / {{m:train_test_gap_logreg:f3}}'
-    - - Explicabilidad
-      - 'Decisiones cambiadas: pagador / admisión'
+    - - 'Sesgo de etiqueta: Pacientes negros en el 3 % de mayor puntaje: por costo / por necesidad'
+      - '{{m:obermeyer_black_share_top3_cost:f3}} / {{m:obermeyer_black_share_top3_need:f3}} (n = {{m:obermeyer_n_top3_cost:int}} por selección)'
+    - - 'Fuga: AUROC raza blanca frente a afroamericana (n = {{m:race_leakage_n:int}}); sin los cinco proxies; sexo'
+      - '{{m:race_leakage_auc:f3}} ± {{m:race_leakage_auc_std:f3}}; {{m:race_leakage_auc_without_top5:f3}}; {{m:gender_leakage_auc:f3}}'
+    - - 'Privacidad: Pacientes únicos con edad, sexo y raza / más pagador y admisión / más variables clínicas'
+      - '{{m:kanon_qi1_pct_unique:f2}} % / {{m:kanon_qi2_pct_unique:f2}} % / {{m:kanon_qi3_pct_unique:f2}} %'
+    - - 'Privacidad: Inferencia de membresía, AUC / brecha entrenamiento-prueba (HGB; RL)'
+      - '{{m:mia_auc_hgb:f3}} / {{m:train_test_gap_hgb:f3}}; {{m:mia_auc_logreg:f3}} / {{m:train_test_gap_logreg:f3}}'
+    - - 'Explicabilidad: Decisiones que cambian al fijar pagador / origen de la admisión (de {{m:n_test:int}} altas)'
       - '{{m:cf_payer_flip_pct_max:f2}} % / {{m:cf_admission_flip_pct:f2}} %'
-    - - Seguridad
-      - Brier sin calibrar / calibrado
-      - '{{m:brier_test_raw:f3}} / {{m:brier_test_calibrated:f3}}'
-    - - Seguridad
-      - 'OOD: probabilidad media / detector'
-      - '{{m:ood_mean_prob:f3}} (dentro {{m:id_mean_prob:f3}}) / {{m:ood_detection_auroc:f3}}'
-    - - Supervisión
-      - 'Banda fija: escalados / AUROC resto'
-      - '{{m:abstention_pct_escalated:f2}} % / {{m:abstention_auroc_rest:f3}}'
-    - - Supervisión
-      - 'Capacidad: escalados / AUROC resto'
-      - '{{m:abstention_cap10_pct_escalated:f2}} % / {{m:abstention_cap10_auroc_rest:f3}}'
+    - - 'Seguridad: Brier / brecha de calibración: sin calibrar; calibrado'
+      - '{{m:brier_test_raw:f3}} / {{m:calib_gap_overall_raw:f3}}; {{m:brier_test_calibrated:f3}} / {{m:calib_gap_overall_calibrated:f3}}'
+    - - 'Seguridad: Ruido gaussiano máximo: AUROC / decisiones que cambian'
+      - '{{m:noise_auroc_sigma_0_5:f3}} / {{m:noise_flip_pct_sigma_0_5:f2}} %'
+    - - 'Seguridad: Fuera de distribución: probabilidad media dentro / fuera; AUROC del detector'
+      - '{{m:id_mean_prob:f3}} / {{m:ood_mean_prob:f3}}; {{m:ood_detection_auroc:f3}}'
+    - - 'Supervisión: Escalados / AUROC del resto: banda fija de ±{{m:cfg_abstention_halfwidth:f2}}; regla de capacidad'
+      - '{{m:abstention_pct_escalated:f2}} % / {{m:abstention_auroc_rest:f3}}; {{m:abstention_cap10_pct_escalated:f2}} % / {{m:abstention_cap10_auroc_rest:f3}}'
   tab_mitig:
-    title: Técnicas de mitigación con atributos agrupados en el conjunto de prueba
-    note: 'Raza: blanca, afroamericana y otra; edad: menores de cuarenta, de cuarenta a sesenta y nueve y de setenta o más años. ΔTPR con intervalo bootstrap del noventa y cinco por ciento entre corchetes;
-      todos se superponen con el de la línea base. No comparables con la {{ref:tab_model}}. Elaboración propia.'
+    title: Mitigación con atributos agrupados en el conjunto de prueba
+    note: 'Raza: blanca, afroamericana y otra; edad: menores de 40, de 40 a 69 y de 70 o más años. ΔTPR con intervalo bootstrap del 95 % entre corchetes; todos se superponen con la línea base. * Usa el
+      atributo sensible al decidir. Gradiente exponenciado, CorrelationRemover, ΔFPR y tasa de selección en la Tabla S12. Elaboración propia.'
     header:
-    - Atributo
-    - Técnica
-    - Nivel
-    - Usa el atributo al decidir
+    - 'Atributo: técnica'
     - Exactitud balanceada
     - Sensibilidad
     - ΔTPR [IC]
     rows:
-    - - Raza
-      - Línea base
-      - —
-      - 'No'
+    - - 'Raza: línea base'
       - '{{m:mitig_race_baseline_balanced_accuracy:f3}}'
-      - '{{m:mitig_race_baseline_recall:pct2}}'
+      - '{{m:mitig_race_baseline_recall:f3}}'
       - '{{m:mitig_race_baseline_delta_tpr:f3}} [{{m:mitig_race_baseline_delta_tpr_ci_low:f3}}–{{m:mitig_race_baseline_delta_tpr_ci_high:f3}}]'
-    - - Raza
-      - Reponderación
-      - Datos
-      - 'No'
+    - - 'Raza: reponderación'
       - '{{m:mitig_race_reweighing_balanced_accuracy:f3}}'
-      - '{{m:mitig_race_reweighing_recall:pct2}}'
+      - '{{m:mitig_race_reweighing_recall:f3}}'
       - '{{m:mitig_race_reweighing_delta_tpr:f3}} [{{m:mitig_race_reweighing_delta_tpr_ci_low:f3}}–{{m:mitig_race_reweighing_delta_tpr_ci_high:f3}}]'
-    - - Raza
-      - CorrelationRemover
-      - Datos
-      - Sí
-      - '{{m:mitig_race_correlation_remover_balanced_accuracy:f3}}'
-      - '{{m:mitig_race_correlation_remover_recall:pct2}}'
-      - '{{m:mitig_race_correlation_remover_delta_tpr:f3}} [{{m:mitig_race_correlation_remover_delta_tpr_ci_low:f3}}–{{m:mitig_race_correlation_remover_delta_tpr_ci_high:f3}}]'
-    - - Raza
-      - Gradiente exponenciado
-      - Modelo
-      - 'No'
-      - '{{m:mitig_race_expgrad_equalized_odds_balanced_accuracy:f3}}'
-      - '{{m:mitig_race_expgrad_equalized_odds_recall:pct2}}'
-      - '{{m:mitig_race_expgrad_equalized_odds_delta_tpr:f3}} [{{m:mitig_race_expgrad_equalized_odds_delta_tpr_ci_low:f3}}–{{m:mitig_race_expgrad_equalized_odds_delta_tpr_ci_high:f3}}]'
-    - - Raza
-      - Umbrales por grupo
-      - Posproceso
-      - Sí
+    - - 'Raza: umbrales por grupo*'
       - '{{m:mitig_race_threshold_optimizer_tpr_balanced_accuracy:f3}}'
-      - '{{m:mitig_race_threshold_optimizer_tpr_recall:pct2}}'
+      - '{{m:mitig_race_threshold_optimizer_tpr_recall:f3}}'
       - '{{m:mitig_race_threshold_optimizer_tpr_delta_tpr:f3}} [{{m:mitig_race_threshold_optimizer_tpr_delta_tpr_ci_low:f3}}–{{m:mitig_race_threshold_optimizer_tpr_delta_tpr_ci_high:f3}}]'
-    - - Edad
-      - Línea base
-      - —
-      - 'No'
+    - - 'Sexo: línea base'
+      - '{{m:mitig_gender_baseline_balanced_accuracy:f3}}'
+      - '{{m:mitig_gender_baseline_recall:f3}}'
+      - '{{m:mitig_gender_baseline_delta_tpr:f3}} [{{m:mitig_gender_baseline_delta_tpr_ci_low:f3}}–{{m:mitig_gender_baseline_delta_tpr_ci_high:f3}}]'
+    - - 'Sexo: reponderación'
+      - '{{m:mitig_gender_reweighing_balanced_accuracy:f3}}'
+      - '{{m:mitig_gender_reweighing_recall:f3}}'
+      - '{{m:mitig_gender_reweighing_delta_tpr:f3}} [{{m:mitig_gender_reweighing_delta_tpr_ci_low:f3}}–{{m:mitig_gender_reweighing_delta_tpr_ci_high:f3}}]'
+    - - 'Sexo: umbrales por grupo*'
+      - '{{m:mitig_gender_threshold_optimizer_tpr_balanced_accuracy:f3}}'
+      - '{{m:mitig_gender_threshold_optimizer_tpr_recall:f3}}'
+      - '{{m:mitig_gender_threshold_optimizer_tpr_delta_tpr:f3}} [{{m:mitig_gender_threshold_optimizer_tpr_delta_tpr_ci_low:f3}}–{{m:mitig_gender_threshold_optimizer_tpr_delta_tpr_ci_high:f3}}]'
+    - - 'Edad: línea base'
       - '{{m:mitig_age_baseline_balanced_accuracy:f3}}'
-      - '{{m:mitig_age_baseline_recall:pct2}}'
+      - '{{m:mitig_age_baseline_recall:f3}}'
       - '{{m:mitig_age_baseline_delta_tpr:f3}} [{{m:mitig_age_baseline_delta_tpr_ci_low:f3}}–{{m:mitig_age_baseline_delta_tpr_ci_high:f3}}]'
-    - - Edad
-      - Reponderación
-      - Datos
-      - 'No'
+    - - 'Edad: reponderación'
       - '{{m:mitig_age_reweighing_balanced_accuracy:f3}}'
-      - '{{m:mitig_age_reweighing_recall:pct2}}'
+      - '{{m:mitig_age_reweighing_recall:f3}}'
       - '{{m:mitig_age_reweighing_delta_tpr:f3}} [{{m:mitig_age_reweighing_delta_tpr_ci_low:f3}}–{{m:mitig_age_reweighing_delta_tpr_ci_high:f3}}]'
-    - - Edad
-      - CorrelationRemover
-      - Datos
-      - Sí
-      - '{{m:mitig_age_correlation_remover_balanced_accuracy:f3}}'
-      - '{{m:mitig_age_correlation_remover_recall:pct2}}'
-      - '{{m:mitig_age_correlation_remover_delta_tpr:f3}} [{{m:mitig_age_correlation_remover_delta_tpr_ci_low:f3}}–{{m:mitig_age_correlation_remover_delta_tpr_ci_high:f3}}]'
-    - - Edad
-      - Gradiente exponenciado
-      - Modelo
-      - 'No'
-      - '{{m:mitig_age_expgrad_equalized_odds_balanced_accuracy:f3}}'
-      - '{{m:mitig_age_expgrad_equalized_odds_recall:pct2}}'
-      - '{{m:mitig_age_expgrad_equalized_odds_delta_tpr:f3}} [{{m:mitig_age_expgrad_equalized_odds_delta_tpr_ci_low:f3}}–{{m:mitig_age_expgrad_equalized_odds_delta_tpr_ci_high:f3}}]'
-    - - Edad
-      - Umbrales por grupo
-      - Posproceso
-      - Sí
+    - - 'Edad: umbrales por grupo*'
       - '{{m:mitig_age_threshold_optimizer_tpr_balanced_accuracy:f3}}'
-      - '{{m:mitig_age_threshold_optimizer_tpr_recall:pct2}}'
+      - '{{m:mitig_age_threshold_optimizer_tpr_recall:f3}}'
       - '{{m:mitig_age_threshold_optimizer_tpr_delta_tpr:f3}} [{{m:mitig_age_threshold_optimizer_tpr_delta_tpr_ci_low:f3}}–{{m:mitig_age_threshold_optimizer_tpr_delta_tpr_ci_high:f3}}]'
   tab_matrix:
-    title: Matriz de auditoría ética de GlucoReadmit por contenido obligatorio
-    note: Entre paréntesis, nivel de riesgo (crítico, alto o medio) según probabilidad e impacto sobre pacientes. Cifras de las tablas anteriores. Elaboración propia.
+    title: Matriz de auditoría ética y de riesgos de GlucoReadmit
+    note: 'P / I: probabilidad e impacto (M: media, A: alta, MA: muy alta); crítico cuando el daño es grave o irreversible. Indicadores y frecuencias en las Tablas S2 y S17. Elaboración propia.'
     header:
-    - Contenido (riesgo)
+    - Contenido
     - Hallazgo
-    - Evidencia
-    - Mitigación
+    - P / I (nivel)
+    - Condición verificable (responsable)
     rows:
-    - - Descripción del sistema (medio)
-      - Puntaje al alta; caja negra sin ganancia
-      - AUROC {{m:hgb_test_auroc:f3}} vs. {{m:logreg_test_auroc:f3}}
-      - Ficha de modelo; usar la RL
-    - - Objetivo (medio)
-      - Priorizar seguimiento
-      - Sensibilidad {{m:hgb_test_recall:pct2}}
-      - Fijar capacidad y resultado
-    - - Stakeholders (alto)
-      - Paciente sin voz en el diseño
-      - Nueve actores
-      - Pacientes en el comité de ética
-    - - Datos utilizados (alto)
-      - Sensibles, seudonimizados, ajenos a Bolivia
-      - '{{m:n_clean:int}} encuentros'
-      - Minimizar; validar localmente
-    - - Posibles sesgos (alto)
-      - Etiqueta proxy y proxies de raza
-      - Fuga de raza AUROC {{m:race_leakage_auc:f3}}
-      - Auditar con el atributo
-    - - Análisis de fairness (crítico)
+    - - Descripción del sistema
+      - Caja negra apenas supera a la RL
+      - M / M (medio)
+      - Ficha de modelo (proveedor)
+    - - Objetivo
+      - Selecciona {{m:fair_overall_selection_rate:f3}} de altas
+      - A / M (alto)
+      - Capacidad ≥ selección (dirección médica)
+    - - Stakeholders
+      - Paciente sin voz
+      - A / M (alto)
+      - Pacientes en el comité (institución)
+    - - Datos utilizados
+      - EE. UU. 1999–2008
+      - A / A (crítico)
+      - AUROC local ≥ {{m:logreg_test_auroc:f3}} o RL (equipo de datos)
+    - - Posibles sesgos
+      - Fuga de raza {{m:race_leakage_auc:f3}}
+      - M / A (alto)
+      - Atributos de la Ley 045 (comité)
+    - - Análisis de fairness
       - FNR desigual por edad y sexo
-      - ΔTPR edad {{m:fair_age_delta_tpr:f3}}; sexo {{m:fair_gender_delta_tpr:f3}}
-      - Reponderar; monitorear subgrupos
-    - - Privacidad (alto)
-      - Reidentificación por combinación
-      - Únicos {{m:kanon_qi3_pct_unique:f2}} %; MIA {{m:mia_auc_hgb:f3}}
-      - Seudonimizar; anonimizar al publicar
-    - - Explicabilidad (alto)
-      - Plausible pero no fiel
-      - Cambios {{m:cf_payer_flip_pct_max:f2}} %
-      - Retirar el pagador
-    - - Supervisión humana (crítico)
-      - Banda fija inviable
-      - Escalados {{m:abstention_pct_escalated:f2}} %
-      - HITL por capacidad
-    - - Seguridad (alto)
-      - Descalibración; fallo OOD silencioso
-      - Brier {{m:brier_test_raw:f3}} a {{m:brier_test_calibrated:f3}}
-      - Calibrar; detector OOD
-    - - Responsabilidad (alto)
-      - Vacío de rendición de cuentas
-      - Reparto R/A/L
-      - Trazabilidad; ISO/IEC 42001
-    - - Impacto social (crítico)
+      - A / A (crítico)
+      - ΔTPR edad ≤ {{m:mitig_age_reweighing_delta_tpr:f3}}, trimestral (comité)
+    - - Privacidad
+      - Reidentificación
+      - M / A (alto)
+      - Seudonimizar, registrar accesos (delegado)
+    - - Explicabilidad
+      - Pagador influyente
+      - M / M (medio)
+      - Retirar el pagador (proveedor)
+    - - Supervisión humana
+      - 'Banda fija: {{m:abstention_pct_escalated:f2}} %'
+      - A / A (crítico)
+      - Revisar fracción {{m:cfg_capacity_pct:f2}} (jefatura clínica)
+    - - Seguridad
+      - Descalibración; fallo OOD
+      - M / A (alto)
+      - Calibración ≤ {{m:cfg_eo_difference_bound:f2}}; detector (equipo de datos)
+    - - Responsabilidad
+      - Rendición de cuentas difusa
+      - M / A (alto)
+      - Registro; arts. 72 y 73 (proveedor)
+    - - Impacto social
       - Uso por aseguradoras
-      - Proxies de raza
-      - Prohibirlo por contrato
-    - - Riesgos (alto)
-      - Drift; sesgo de automatización
-      - Detector OOD {{m:ood_detection_auroc:f3}}
-      - Monitoreo y auditoría
-    - - Medidas de mitigación (medio)
-      - Mejoras inciertas
-      - ΔTPR edad {{m:mitig_age_baseline_delta_tpr:f3}} a {{m:mitig_age_reweighing_delta_tpr:f3}}
-      - Reponderar sin atributo
-    - - Conclusión de despliegue (crítico)
+      - M / MA (crítico)
+      - Prohibición contractual (jurídica)
+    - - Riesgos
+      - Drift; automatización
+      - A / M (alto)
+      - Recalibrar cada trimestre (equipo de datos)
+    - - Medidas de mitigación
+      - Mejoras no concluyentes
+      - M / M (medio)
+      - Reponderar; IC locales (equipo de datos)
+    - - Conclusión de despliegue
       - No desplegar así
-      - Esta matriz
-      - Siete condiciones
+      - —
+      - Piloto si se cumplen todas (comité)

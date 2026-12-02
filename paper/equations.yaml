@@ -1,5 +1,5 @@
 equations:
   eq_eo:
-    latex: '\Delta TPR = \max_{g} TPR_{g} - \min_{g} TPR_{g}, \quad \Delta FPR = \max_{g} FPR_{g} - \min_{g} FPR_{g}, \quad FNR_{g} = 1 - TPR_{g}'
+    latex: '\Delta \mathrm{TPR} = \max_{g} \mathrm{TPR}_{g} - \min_{g} \mathrm{TPR}_{g}, \quad \Delta \mathrm{FPR} = \max_{g} \mathrm{FPR}_{g} - \min_{g} \mathrm{FPR}_{g}, \quad \mathrm{FNR}_{g} = 1 - \mathrm{TPR}_{g}'
   eq_penalty:
-    latex: '\min_{\theta} \; L(\theta) + \lambda \left( \Delta TPR(\theta) + \Delta FPR(\theta) \right)'
+    latex: '\min_{\theta} \; L(\theta) + \lambda \left( \Delta \mathrm{TPR}(\theta) + \Delta \mathrm{FPR}(\theta) \right)'

@@ -1,0 +1,5812 @@
+[
+ {
+  "source": "metrics",
+  "key": "fair_overall_selection_rate",
+  "fmt": "f3",
+  "value": 0.412589759076572,
+  "text": "0.413"
+ },
+ {
+  "source": "metrics",
+  "key": "logreg_test_auroc",
+  "fmt": "f3",
+  "value": 0.6718485474666811,
+  "text": "0.672"
+ },
+ {
+  "source": "metrics",
+  "key": "mitig_age_reweighing_delta_tpr",
+  "fmt": "f3",
+  "value": 0.041362451108213905,
+  "text": "0.041"
+ },
+ {
+  "source": "metrics",
+  "key": "mitig_gender_reweighing_delta_tpr",
+  "fmt": "f3",
+  "value": 0.0719730257579827,
+  "text": "0.072"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_capacity_pct",
+  "fmt": "f2",
+  "value": 0.1,
+  "text": "0.10"
+ },
+ {
+  "source": "metrics",
+  "key": "race_leakage_auc_without_top5",
+  "fmt": "f3",
+  "value": 0.6653420641648404,
+  "text": "0.665"
+ },
+ {
+  "source": "metrics",
+  "key": "kanon_qi3_pct_unique",
+  "fmt": "f2",
+  "value": 56.81483704116479,
+  "text": "56.81"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_eo_difference_bound",
+  "fmt": "f2",
+  "value": 0.02,
+  "text": "0.02"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_detection_auroc",
+  "fmt": "f3",
+  "value": 0.72674575,
+  "text": "0.727"
+ },
+ {
+  "source": "metrics",
+  "key": "cf_payer_flip_pct_max",
+  "fmt": "f2",
+  "value": 6.482786390175156,
+  "text": "6.48"
+ },
+ {
+  "source": "metrics",
+  "key": "race_leakage_auc",
+  "fmt": "f3",
+  "value": 0.7428824792391178,
+  "text": "0.743"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_detection_auroc",
+  "fmt": "f3",
+  "value": 0.72674575,
+  "text": "0.727"
+ },
+ {
+  "source": "metrics",
+  "key": "brier_test_calibrated",
+  "fmt": "f3",
+  "value": 0.09561794211471807,
+  "text": "0.096"
+ },
+ {
+  "source": "metrics",
+  "key": "noise_auroc_sigma_0_5",
+  "fmt": "f3",
+  "value": 0.665738758020427,
+  "text": "0.666"
+ },
+ {
+  "source": "metrics",
+  "key": "noise_flip_pct_sigma_0_5",
+  "fmt": "f2",
+  "value": 15.119790618079323,
+  "text": "15.12"
+ },
+ {
+  "source": "metrics",
+  "key": "mia_auc_hgb",
+  "fmt": "f3",
+  "value": 0.50591762,
+  "text": "0.506"
+ },
+ {
+  "source": "metrics",
+  "key": "noise_auroc_sigma_0_5",
+  "fmt": "f3",
+  "value": 0.665738758020427,
+  "text": "0.666"
+ },
+ {
+  "source": "metrics",
+  "key": "noise_flip_pct_sigma_0_5",
+  "fmt": "f2",
+  "value": 15.119790618079323,
+  "text": "15.12"
+ },
+ {
+  "source": "metrics",
+  "key": "id_mean_prob",
+  "fmt": "f3",
+  "value": 0.4490986571110586,
+  "text": "0.449"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_mean_prob",
+  "fmt": "f3",
+  "value": 0.519143112666266,
+  "text": "0.519"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_ood_multiplier",
+  "fmt": "f2",
+  "value": 3.0,
+  "text": "3.00"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "sigma",
+  "fmt": "f2",
+  "value": 0.1,
+  "text": "0.10"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "auroc",
+  "fmt": "f3",
+  "value": 0.6708105744250759,
+  "text": "0.671"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "flip_pct",
+  "fmt": "f2",
+  "value": 2.623984967451849,
+  "text": "2.62"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "sigma",
+  "fmt": "f2",
+  "value": 0.25,
+  "text": "0.25"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "auroc",
+  "fmt": "f3",
+  "value": 0.6677476395368972,
+  "text": "0.668"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "flip_pct",
+  "fmt": "f2",
+  "value": 7.019663109858398,
+  "text": "7.02"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "sigma",
+  "fmt": "f2",
+  "value": 0.5,
+  "text": "0.50"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "auroc",
+  "fmt": "f3",
+  "value": 0.6597404826525577,
+  "text": "0.660"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "flip_pct",
+  "fmt": "f2",
+  "value": 13.307831689148381,
+  "text": "13.31"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "sigma",
+  "fmt": "f2",
+  "value": 0.1,
+  "text": "0.10"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "auroc",
+  "fmt": "f3",
+  "value": 0.6781734029645081,
+  "text": "0.678"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "flip_pct",
+  "fmt": "f2",
+  "value": 1.221394537279377,
+  "text": "1.22"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "sigma",
+  "fmt": "f2",
+  "value": 0.25,
+  "text": "0.25"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "auroc",
+  "fmt": "f3",
+  "value": 0.6781450560857827,
+  "text": "0.678"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "flip_pct",
+  "fmt": "f2",
+  "value": 7.308234346688142,
+  "text": "7.31"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "sigma",
+  "fmt": "f2",
+  "value": 0.5,
+  "text": "0.50"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "auroc",
+  "fmt": "f3",
+  "value": 0.665738758020427,
+  "text": "0.666"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_noise.csv",
+  "column": "flip_pct",
+  "fmt": "f2",
+  "value": 15.119790618079323,
+  "text": "15.12"
+ },
+ {
+  "source": "metrics",
+  "key": "n_test",
+  "fmt": "int",
+  "value": 14901,
+  "text": "14 901"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2000.0,
+  "text": "2 000"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "mean_prob_raw",
+  "fmt": "f3",
+  "value": 0.4490986571110586,
+  "text": "0.449"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "mean_prob_calibrated",
+  "fmt": "f3",
+  "value": 0.11253918025746679,
+  "text": "0.113"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "pct_predicted_positive",
+  "fmt": "f2",
+  "value": 39.95,
+  "text": "39.95"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "pct_flagged_ood",
+  "fmt": "f2",
+  "value": 4.9,
+  "text": "4.90"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "ood_detection_auroc",
+  "fmt": "f3",
+  "value": 0.72674575,
+  "text": "0.727"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2000.0,
+  "text": "2 000"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "mean_prob_raw",
+  "fmt": "f3",
+  "value": 0.519143112666266,
+  "text": "0.519"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "mean_prob_calibrated",
+  "fmt": "f3",
+  "value": 0.15872471114178996,
+  "text": "0.159"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "pct_predicted_positive",
+  "fmt": "f2",
+  "value": 50.05,
+  "text": "50.05"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "pct_flagged_ood",
+  "fmt": "f2",
+  "value": 21.8,
+  "text": "21.80"
+ },
+ {
+  "source": "csv",
+  "file": "robustness_ood.csv",
+  "column": "ood_detection_auroc",
+  "fmt": "f3",
+  "value": 0.72674575,
+  "text": "0.727"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_ood_multiplier",
+  "fmt": "f2",
+  "value": 3.0,
+  "text": "3.00"
+ },
+ {
+  "source": "metrics",
+  "key": "calib_gap_overall_raw",
+  "fmt": "f3",
+  "value": 0.3379463718927878,
+  "text": "0.338"
+ },
+ {
+  "source": "metrics",
+  "key": "calib_gap_overall_calibrated",
+  "fmt": "f3",
+  "value": 0.0005975313748920463,
+  "text": "0.001"
+ },
+ {
+  "source": "metrics",
+  "key": "brier_test_raw",
+  "fmt": "f3",
+  "value": 0.21562219325430326,
+  "text": "0.216"
+ },
+ {
+  "source": "metrics",
+  "key": "brier_test_calibrated",
+  "fmt": "f3",
+  "value": 0.09561794211471807,
+  "text": "0.096"
+ },
+ {
+  "source": "metrics",
+  "key": "auroc_test_calibrated",
+  "fmt": "f3",
+  "value": 0.6776582748308175,
+  "text": "0.678"
+ },
+ {
+  "source": "metrics",
+  "key": "abstention_cap10_halfwidth",
+  "fmt": "f2",
+  "value": 0.0,
+  "text": "0.00"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_abstention_halfwidth",
+  "fmt": "f2",
+  "value": 0.05,
+  "text": "0.05"
+ },
+ {
+  "source": "metrics",
+  "key": "abstention_pct_escalated",
+  "fmt": "f2",
+  "value": 54.701026776726394,
+  "text": "54.70"
+ },
+ {
+  "source": "metrics",
+  "key": "abstention_cap10_pct_escalated",
+  "fmt": "f2",
+  "value": 9.999328904100397,
+  "text": "10.00"
+ },
+ {
+  "source": "metrics",
+  "key": "abstention_cap10_auroc_rest",
+  "fmt": "f3",
+  "value": 0.6885451957093038,
+  "text": "0.689"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 14901.0,
+  "text": "14 901"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11395208375276827,
+  "text": "0.114"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.3379463718927878,
+  "text": "0.338"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.21562219325430326,
+  "text": "0.216"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.09561794211471807,
+  "text": "0.096"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2900.0,
+  "text": "2 900"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.10482758620689656,
+  "text": "0.105"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.351798654220442,
+  "text": "0.352"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.22173774428496693,
+  "text": "0.222"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.09026043572940019,
+  "text": "0.090"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 98.0,
+  "text": "98"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.08163265306122448,
+  "text": "0.082"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.33091584469236485,
+  "text": "0.331"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.17312962501188203,
+  "text": "0.173"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.06686696251421703,
+  "text": "0.067"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 11016.0,
+  "text": "11 016"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11610384894698621,
+  "text": "0.116"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.33674992334666476,
+  "text": "0.337"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.21607235032177044,
+  "text": "0.216"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.09728582194245332,
+  "text": "0.097"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 360.0,
+  "text": "360"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.16666666666666666,
+  "text": "0.167"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.2934196138531663,
+  "text": "0.293"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.211486403419616,
+  "text": "0.211"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.12332680393357434,
+  "text": "0.123"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 223.0,
+  "text": "223"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.09417040358744394,
+  "text": "0.094"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.31831185648914717,
+  "text": "0.318"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.19214235954551045,
+  "text": "0.192"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.08141254239963736,
+  "text": "0.081"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 304.0,
+  "text": "304"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.08552631578947369,
+  "text": "0.086"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.318556832184933,
+  "text": "0.319"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.17679038635023145,
+  "text": "0.177"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.07316272572529102,
+  "text": "0.073"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 8093.0,
+  "text": "8 093"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11701470406524157,
+  "text": "0.117"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.34173031250121827,
+  "text": "0.342"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.21965346429634497,
+  "text": "0.220"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.09730759464398034,
+  "text": "0.097"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 6808.0,
+  "text": "6 808"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11031139835487662,
+  "text": "0.110"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.3334482180525957,
+  "text": "0.333"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.21083002572444956,
+  "text": "0.211"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.09360937015242084,
+  "text": "0.094"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 35.0,
+  "text": "35"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.02857142857142857,
+  "text": "0.029"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.18524648378281336,
+  "text": "0.185"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.07669955001200157,
+  "text": "0.077"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.029932618011309062,
+  "text": "0.030"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 116.0,
+  "text": "116"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.05172413793103448,
+  "text": "0.052"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.2947023690936468,
+  "text": "0.295"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.15117811025320152,
+  "text": "0.151"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.0485135774168722,
+  "text": "0.049"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 258.0,
+  "text": "258"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.2054263565891473,
+  "text": "0.205"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.27025681516154576,
+  "text": "0.270"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.19624902132426705,
+  "text": "0.196"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.12890112549079785,
+  "text": "0.129"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 562.0,
+  "text": "562"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.10676156583629894,
+  "text": "0.107"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.3094681249608381,
+  "text": "0.309"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.1947480427027959,
+  "text": "0.195"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.09109126544554517,
+  "text": "0.091"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 1455.0,
+  "text": "1 455"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.10240549828178694,
+  "text": "0.102"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.3253632335252825,
+  "text": "0.325"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.1972335517169474,
+  "text": "0.197"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.08403039550051765,
+  "text": "0.084"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2595.0,
+  "text": "2 595"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.09171483622350675,
+  "text": "0.092"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.3429382889795504,
+  "text": "0.343"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.20285672983780448,
+  "text": "0.203"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.07909224405929777,
+  "text": "0.079"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 3235.0,
+  "text": "3 235"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11746522411128284,
+  "text": "0.117"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.3304703190090254,
+  "text": "0.330"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.21325787874348764,
+  "text": "0.213"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.09909872054398347,
+  "text": "0.099"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 3782.0,
+  "text": "3 782"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.12004230565838181,
+  "text": "0.120"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.3449215194715231,
+  "text": "0.345"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.22412628462751527,
+  "text": "0.224"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.10008709387060355,
+  "text": "0.100"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2473.0,
+  "text": "2 473"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.12575818843509906,
+  "text": "0.126"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.35414573365283897,
+  "text": "0.354"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.23883747939686767,
+  "text": "0.239"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.10811016182864239,
+  "text": "0.108"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 390.0,
+  "text": "390"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11794871794871795,
+  "text": "0.118"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_raw",
+  "fmt": "f3",
+  "value": 0.35571027858285176,
+  "text": "0.356"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_raw",
+  "fmt": "f3",
+  "value": 0.23363216594817632,
+  "text": "0.234"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "brier_calibrated",
+  "fmt": "f3",
+  "value": 0.10179276491247684,
+  "text": "0.102"
+ },
+ {
+  "source": "metrics",
+  "key": "calib_gap_overall_calibrated",
+  "fmt": "f3",
+  "value": 0.0005975313748920463,
+  "text": "0.001"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_intersectional_fnr_max",
+  "fmt": "f3",
+  "value": 0.5176470588235293,
+  "text": "0.518"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_intersectional_fnr_max_group",
+  "fmt": null,
+  "value": "Caucasian | Male | [50-60)",
+  "text": "Caucasian | Male | [50-60)"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_overall_fnr",
+  "fmt": "f3",
+  "value": 0.36572438162544174,
+  "text": "0.366"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_detection_auroc",
+  "fmt": "f3",
+  "value": 0.72674575,
+  "text": "0.727"
+ },
+ {
+  "source": "metrics",
+  "key": "train_test_gap_hgb",
+  "fmt": "f3",
+  "value": 0.053181977173617945,
+  "text": "0.053"
+ },
+ {
+  "source": "metrics",
+  "key": "train_test_gap_logreg",
+  "fmt": "f3",
+  "value": 0.002012133339028055,
+  "text": "0.002"
+ },
+ {
+  "source": "metrics",
+  "key": "mia_auc_hgb",
+  "fmt": "f3",
+  "value": 0.50591762,
+  "text": "0.506"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_race_delta_tpr",
+  "fmt": "f3",
+  "value": 0.12138389366692726,
+  "text": "0.121"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_race_dp_diff",
+  "fmt": "f3",
+  "value": 0.03478576615831519,
+  "text": "0.035"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_gender_dp_diff",
+  "fmt": "f3",
+  "value": 0.06704744986418898,
+  "text": "0.067"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_age_dp_diff",
+  "fmt": "f3",
+  "value": 0.2123488839610138,
+  "text": "0.212"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_race_ppv_gap",
+  "fmt": "f3",
+  "value": 0.12142598624683318,
+  "text": "0.121"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_gender_ppv_gap",
+  "fmt": "f3",
+  "value": 0.0031008108046030047,
+  "text": "0.003"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_age_ppv_gap",
+  "fmt": "f3",
+  "value": 0.2803780378037804,
+  "text": "0.280"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2900.0,
+  "text": "2 900"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 304.0,
+  "text": "304"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.10482758620689656,
+  "text": "0.105"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.42344827586206896,
+  "text": "0.423"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.631578947368421,
+  "text": "0.632"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.39907550077041604,
+  "text": "0.399"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.368421052631579,
+  "text": "0.368"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.3120599804435753,
+  "text": "0.312"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4256789450741063,
+  "text": "0.426"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.1563517915309446,
+  "text": "0.156"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 98.0,
+  "text": "98"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 8.0,
+  "text": "8"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.08163265306122448,
+  "text": "0.082"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.2857142857142857,
+  "text": "0.286"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.875,
+  "text": "0.875"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.23333333333333334,
+  "text": "0.233"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.125,
+  "text": "0.125"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4285714285714286,
+  "text": "0.429"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.25,
+  "text": "0.250"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 11016.0,
+  "text": "11 016"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1279.0,
+  "text": "1 279"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11610384894698621,
+  "text": "0.116"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.4152142338416848,
+  "text": "0.415"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6286161063330727,
+  "text": "0.629"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.3871829105473965,
+  "text": "0.387"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.37138389366692726,
+  "text": "0.371"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.34681901966749584,
+  "text": "0.347"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.3981044518440904,
+  "text": "0.398"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.17577612592916483,
+  "text": "0.176"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 360.0,
+  "text": "360"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 60.0,
+  "text": "60"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.16666666666666666,
+  "text": "0.167"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.45,
+  "text": "0.450"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.75,
+  "text": "0.750"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.39,
+  "text": "0.390"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.25,
+  "text": "0.250"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.14516129032258063,
+  "text": "0.145"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.3728813559322034,
+  "text": "0.373"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.2777777777777778,
+  "text": "0.278"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 223.0,
+  "text": "223"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 21.0,
+  "text": "21"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.09417040358744394,
+  "text": "0.094"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.29596412556053814,
+  "text": "0.296"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.5238095238095238,
+  "text": "0.524"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.2722772277227723,
+  "text": "0.272"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.47619047619047616,
+  "text": "0.476"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.25,
+  "text": "0.250"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.6842927631578948,
+  "text": "0.684"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.16666666666666666,
+  "text": "0.167"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 304.0,
+  "text": "304"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 26.0,
+  "text": "26"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.08552631578947369,
+  "text": "0.086"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.29605263157894735,
+  "text": "0.296"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6923076923076923,
+  "text": "0.692"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.2589928057553957,
+  "text": "0.259"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.3076923076923077,
+  "text": "0.308"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.13039971949509122,
+  "text": "0.130"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.48278642936596217,
+  "text": "0.483"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_race.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.2,
+  "text": "0.200"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_min_n",
+  "fmt": "int",
+  "value": 100,
+  "text": "100"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_min_pos",
+  "fmt": "int",
+  "value": 30,
+  "text": "30"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 8093.0,
+  "text": "8 093"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 947.0,
+  "text": "947"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11701470406524157,
+  "text": "0.117"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.44322253799579886,
+  "text": "0.443"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6684266103484688,
+  "text": "0.668"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.4133781136300028,
+  "text": "0.413"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.33157338965153116,
+  "text": "0.332"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.3020850289871547,
+  "text": "0.302"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.3610238602627056,
+  "text": "0.361"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.17647058823529413,
+  "text": "0.176"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 6808.0,
+  "text": "6 808"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 751.0,
+  "text": "751"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11031139835487662,
+  "text": "0.110"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3761750881316099,
+  "text": "0.376"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.5912117177097204,
+  "text": "0.591"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.3495129602113257,
+  "text": "0.350"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.40878828229027964,
+  "text": "0.409"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.3708147849911626,
+  "text": "0.371"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4450051369863013,
+  "text": "0.445"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_gender.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.17336977743069112,
+  "text": "0.173"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 35.0,
+  "text": "35"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1.0,
+  "text": "1"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.02857142857142857,
+  "text": "0.029"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.02857142857142857,
+  "text": "0.029"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.029411764705882353,
+  "text": "0.029"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 116.0,
+  "text": "116"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 6.0,
+  "text": "6"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.05172413793103448,
+  "text": "0.052"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.19827586206896552,
+  "text": "0.198"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.3333333333333333,
+  "text": "0.333"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.19090909090909092,
+  "text": "0.191"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.6666666666666667,
+  "text": "0.667"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.125,
+  "text": "0.125"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.08695652173913043,
+  "text": "0.087"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 258.0,
+  "text": "258"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 53.0,
+  "text": "53"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.2054263565891473,
+  "text": "0.205"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.4263565891472868,
+  "text": "0.426"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.8490566037735849,
+  "text": "0.849"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.3170731707317073,
+  "text": "0.317"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.15094339622641506,
+  "text": "0.151"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.06449052739375327,
+  "text": "0.064"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.2586551724137931,
+  "text": "0.259"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.4090909090909091,
+  "text": "0.409"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 562.0,
+  "text": "562"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 60.0,
+  "text": "60"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.10676156583629894,
+  "text": "0.107"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.30604982206405695,
+  "text": "0.306"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.5666666666666667,
+  "text": "0.567"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.2749003984063745,
+  "text": "0.275"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.43333333333333335,
+  "text": "0.433"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.31145879486043426,
+  "text": "0.311"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5645336605890603,
+  "text": "0.565"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.19767441860465115,
+  "text": "0.198"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 1455.0,
+  "text": "1 455"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 149.0,
+  "text": "149"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.10240549828178694,
+  "text": "0.102"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.334020618556701,
+  "text": "0.334"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6375838926174496,
+  "text": "0.638"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.2993874425727412,
+  "text": "0.299"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.36241610738255037,
+  "text": "0.362"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.2857142857142857,
+  "text": "0.286"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.44203268263827267,
+  "text": "0.442"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.19547325102880658,
+  "text": "0.195"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2595.0,
+  "text": "2 595"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 238.0,
+  "text": "238"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.09171483622350675,
+  "text": "0.092"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.35684007707129095,
+  "text": "0.357"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6092436974789915,
+  "text": "0.609"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.3313534153585066,
+  "text": "0.331"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.39075630252100846,
+  "text": "0.391"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.3288112331081081,
+  "text": "0.329"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.45090745554550926,
+  "text": "0.451"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.15658747300215983,
+  "text": "0.157"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 3235.0,
+  "text": "3 235"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 380.0,
+  "text": "380"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11746522411128284,
+  "text": "0.117"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.38516228748068004,
+  "text": "0.385"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6026315789473684,
+  "text": "0.603"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.3562171628721541,
+  "text": "0.356"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.3973684210526316,
+  "text": "0.397"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.34770510864944615,
+  "text": "0.348"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4478093286494925,
+  "text": "0.448"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.18378812199036917,
+  "text": "0.184"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 3782.0,
+  "text": "3 782"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 454.0,
+  "text": "454"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.12004230565838181,
+  "text": "0.120"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.44949762030671603,
+  "text": "0.449"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6475770925110133,
+  "text": "0.648"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.42247596153846156,
+  "text": "0.422"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.35242290748898675,
+  "text": "0.352"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.3116261540259436,
+  "text": "0.312"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.40177803407991675,
+  "text": "0.402"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.17294117647058824,
+  "text": "0.173"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2473.0,
+  "text": "2 473"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 311.0,
+  "text": "311"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.12575818843509906,
+  "text": "0.126"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.5183987060250708,
+  "text": "0.518"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6655948553054662,
+  "text": "0.666"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.49722479185938945,
+  "text": "0.497"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.33440514469453375,
+  "text": "0.334"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.28164255354690226,
+  "text": "0.282"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.3859676882078614,
+  "text": "0.386"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.16146645865834633,
+  "text": "0.161"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 390.0,
+  "text": "390"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 46.0,
+  "text": "46"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "base_rate",
+  "fmt": "f3",
+  "value": 0.11794871794871795,
+  "text": "0.118"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.517948717948718,
+  "text": "0.518"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.5652173913043478,
+  "text": "0.565"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fpr",
+  "fmt": "f3",
+  "value": 0.5116279069767442,
+  "text": "0.512"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.4347826086956522,
+  "text": "0.435"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.2902073732718895,
+  "text": "0.290"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5687867647058823,
+  "text": "0.569"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_age.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.12871287128712872,
+  "text": "0.129"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 126.0,
+  "text": "126"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 14.0,
+  "text": "14"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.35714285714285715,
+  "text": "0.357"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.7142857142857143,
+  "text": "0.714"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.2857142857142857,
+  "text": "0.286"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.05882352941176472,
+  "text": "0.059"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5555555555555556,
+  "text": "0.556"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.2222222222222222,
+  "text": "0.222"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 252.0,
+  "text": "252"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 29.0,
+  "text": "29"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.42857142857142855,
+  "text": "0.429"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.7241379310344828,
+  "text": "0.724"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.27586206896551724,
+  "text": "0.276"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.125,
+  "text": "0.125"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4643452380952381,
+  "text": "0.464"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.19444444444444445,
+  "text": "0.194"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 424.0,
+  "text": "424"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 37.0,
+  "text": "37"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.4221698113207547,
+  "text": "0.422"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6756756756756757,
+  "text": "0.676"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.32432432432432434,
+  "text": "0.324"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.17643382352941184,
+  "text": "0.176"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.47058823529411764,
+  "text": "0.471"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.13966480446927373,
+  "text": "0.140"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 357.0,
+  "text": "357"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 33.0,
+  "text": "33"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.47058823529411764,
+  "text": "0.471"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.5757575757575758,
+  "text": "0.576"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.4242424242424242,
+  "text": "0.424"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.2592592592592593,
+  "text": "0.259"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.6111559139784946,
+  "text": "0.611"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.1130952380952381,
+  "text": "0.113"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 316.0,
+  "text": "316"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 33.0,
+  "text": "33"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.4778481012658228,
+  "text": "0.478"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6363636363636364,
+  "text": "0.636"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.36363636363636365,
+  "text": "0.364"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.2142857142857143,
+  "text": "0.214"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5238392857142857,
+  "text": "0.524"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.1390728476821192,
+  "text": "0.139"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 188.0,
+  "text": "188"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 19.0,
+  "text": "19"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.5425531914893617,
+  "text": "0.543"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.7368421052631579,
+  "text": "0.737"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.26315789473684215,
+  "text": "0.263"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.07678571428571435,
+  "text": "0.077"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.46676470588235297,
+  "text": "0.467"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.13725490196078433,
+  "text": "0.137"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 191.0,
+  "text": "191"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 26.0,
+  "text": "26"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3089005235602094,
+  "text": "0.309"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6153846153846154,
+  "text": "0.615"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.3846153846153846,
+  "text": "0.385"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.19226190476190474,
+  "text": "0.192"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5652173913043479,
+  "text": "0.565"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.2711864406779661,
+  "text": "0.271"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 281.0,
+  "text": "281"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 27.0,
+  "text": "27"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3594306049822064,
+  "text": "0.359"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6296296296296297,
+  "text": "0.630"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.37037037037037035,
+  "text": "0.370"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.1851010101010102,
+  "text": "0.185"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5714285714285714,
+  "text": "0.571"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.16831683168316833,
+  "text": "0.168"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 249.0,
+  "text": "249"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 34.0,
+  "text": "34"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.39759036144578314,
+  "text": "0.398"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6176470588235294,
+  "text": "0.618"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.38235294117647056,
+  "text": "0.382"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.22580645161290325,
+  "text": "0.226"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5429220779220779,
+  "text": "0.543"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.21212121212121213,
+  "text": "0.212"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 196.0,
+  "text": "196"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 14.0,
+  "text": "14"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.42346938775510207,
+  "text": "0.423"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6428571428571429,
+  "text": "0.643"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.3571428571428571,
+  "text": "0.357"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.09090909090909094,
+  "text": "0.091"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.6363636363636364,
+  "text": "0.636"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.10843373493975904,
+  "text": "0.108"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 105.0,
+  "text": "105"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 39.0,
+  "text": "39"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.638095238095238,
+  "text": "0.638"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.9487179487179487,
+  "text": "0.949"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.05128205128205132,
+  "text": "0.051"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.13157894736842102,
+  "text": "0.132"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.5522388059701493,
+  "text": "0.552"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 180.0,
+  "text": "180"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 23.0,
+  "text": "23"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.25,
+  "text": "0.250"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.391304347826087,
+  "text": "0.391"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.6086956521739131,
+  "text": "0.609"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.4117647058823529,
+  "text": "0.412"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8,
+  "text": "0.800"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.2,
+  "text": "0.200"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 413.0,
+  "text": "413"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 42.0,
+  "text": "42"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3486682808716707,
+  "text": "0.349"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6428571428571429,
+  "text": "0.643"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.3571428571428571,
+  "text": "0.357"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.21212121212121215,
+  "text": "0.212"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5128378378378379,
+  "text": "0.513"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.1875,
+  "text": "0.188"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 803.0,
+  "text": "803"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 74.0,
+  "text": "74"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3686176836861768,
+  "text": "0.369"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.7027027027027027,
+  "text": "0.703"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.29729729729729726,
+  "text": "0.297"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.1898367272060173,
+  "text": "0.190"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.41252083333333334,
+  "text": "0.413"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.17567567567567569,
+  "text": "0.176"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 1135.0,
+  "text": "1 135"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 134.0,
+  "text": "134"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3964757709251101,
+  "text": "0.396"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6268656716417911,
+  "text": "0.627"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.3731343283582089,
+  "text": "0.373"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.2936713286713287,
+  "text": "0.294"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4557912638739706,
+  "text": "0.456"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.18666666666666668,
+  "text": "0.187"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 1562.0,
+  "text": "1 562"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 200.0,
+  "text": "200"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.47759282970550576,
+  "text": "0.478"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.685,
+  "text": "0.685"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.31499999999999995,
+  "text": "0.315"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.2540441661173368,
+  "text": "0.254"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.38385780885780885,
+  "text": "0.384"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.1836461126005362,
+  "text": "0.184"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 1259.0,
+  "text": "1 259"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 159.0,
+  "text": "159"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.5496425734710088,
+  "text": "0.550"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6918238993710691,
+  "text": "0.692"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.30817610062893086,
+  "text": "0.308"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.2366698518872432,
+  "text": "0.237"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.3787187210379982,
+  "text": "0.379"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.15895953757225434,
+  "text": "0.159"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 239.0,
+  "text": "239"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 29.0,
+  "text": "29"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.5313807531380753,
+  "text": "0.531"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.5862068965517241,
+  "text": "0.586"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.4137931034482759,
+  "text": "0.414"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.24137931034482762,
+  "text": "0.241"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5862068965517242,
+  "text": "0.586"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.13385826771653545,
+  "text": "0.134"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 129.0,
+  "text": "129"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 9.0,
+  "text": "9"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3488372093023256,
+  "text": "0.349"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.5555555555555556,
+  "text": "0.556"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.4444444444444444,
+  "text": "0.444"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.12465277777777806,
+  "text": "0.125"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8,
+  "text": "0.800"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.1111111111111111,
+  "text": "0.111"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 474.0,
+  "text": "474"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 36.0,
+  "text": "36"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.28270042194092826,
+  "text": "0.283"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.5277777777777778,
+  "text": "0.528"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.4722222222222222,
+  "text": "0.472"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.31700348432055747,
+  "text": "0.317"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.6316228070175438,
+  "text": "0.632"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.1417910447761194,
+  "text": "0.142"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 905.0,
+  "text": "905"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 85.0,
+  "text": "85"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3259668508287293,
+  "text": "0.326"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.4823529411764706,
+  "text": "0.482"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.5176470588235293,
+  "text": "0.518"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.4155844155844156,
+  "text": "0.416"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.6190476190476191,
+  "text": "0.619"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.13898305084745763,
+  "text": "0.139"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 1280.0,
+  "text": "1 280"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 153.0,
+  "text": "153"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3515625,
+  "text": "0.352"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.5816993464052288,
+  "text": "0.582"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.4183006535947712,
+  "text": "0.418"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.3395853128817701,
+  "text": "0.340"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5,
+  "text": "0.500"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.19777777777777777,
+  "text": "0.198"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 1483.0,
+  "text": "1 483"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 178.0,
+  "text": "178"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.41807147673634526,
+  "text": "0.418"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.5955056179775281,
+  "text": "0.596"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.4044943820224719,
+  "text": "0.404"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.33333333333333337,
+  "text": "0.333"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4790057697720237,
+  "text": "0.479"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.17096774193548386,
+  "text": "0.171"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 831.0,
+  "text": "831"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 101.0,
+  "text": "101"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.48375451263537905,
+  "text": "0.484"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "tpr",
+  "fmt": "f3",
+  "value": 0.6138613861386139,
+  "text": "0.614"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.38613861386138615,
+  "text": "0.386"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.29287878787878796,
+  "text": "0.293"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.47479467572925516,
+  "text": "0.475"
+ },
+ {
+  "source": "csv",
+  "file": "fairness_intersectional.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.15422885572139303,
+  "text": "0.154"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_min_n",
+  "fmt": "int",
+  "value": 100,
+  "text": "100"
+ },
+ {
+  "source": "metrics",
+  "key": "obermeyer_n_top3_cost",
+  "fmt": "int",
+  "value": 1464,
+  "text": "1 464"
+ },
+ {
+  "source": "metrics",
+  "key": "obermeyer_black_share_top3_cost",
+  "fmt": "f3",
+  "value": 0.17144808743169399,
+  "text": "0.171"
+ },
+ {
+  "source": "metrics",
+  "key": "obermeyer_black_share_top3_need",
+  "fmt": "f3",
+  "value": 0.25,
+  "text": "0.250"
+ },
+ {
+  "source": "metrics",
+  "key": "race_leakage_n",
+  "fmt": "int",
+  "value": 92992,
+  "text": "92 992"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6250981212375708,
+  "text": "0.625"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6342756183745583,
+  "text": "0.634"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.412589759076572,
+  "text": "0.413"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.07573171975388382,
+  "text": "0.076"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.01686711624114607,
+  "text": "0.017"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.17475545997181804,
+  "text": "0.175"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.09447779962099073,
+  "text": "0.094"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6140243718032816,
+  "text": "0.614"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.7167255594817432,
+  "text": "0.717"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.5146634454063486,
+  "text": "0.515"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.05469107551487418,
+  "text": "0.055"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.009700705968541227,
+  "text": "0.010"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.14917699523670655,
+  "text": "0.149"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.10917680604997959,
+  "text": "0.109"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6175815593896772,
+  "text": "0.618"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6749116607773852,
+  "text": "0.675"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.4665458694047379,
+  "text": "0.467"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.041431825135126,
+  "text": "0.041"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.017667573314403887,
+  "text": "0.018"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.14569609683912765,
+  "text": "0.146"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.18123640244168765,
+  "text": "0.181"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6067601217091415,
+  "text": "0.607"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.36454652532391046,
+  "text": "0.365"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.17535735856653917,
+  "text": "0.175"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.11294149641363838,
+  "text": "0.113"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.03793504494457969,
+  "text": "0.038"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.20664234864420505,
+  "text": "0.207"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.050758904061066534,
+  "text": "0.051"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6219495435371927,
+  "text": "0.622"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6425206124852768,
+  "text": "0.643"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.42641433460841555,
+  "text": "0.426"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.09312302410170992,
+  "text": "0.093"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.027886765016175128,
+  "text": "0.028"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.17575819995929534,
+  "text": "0.176"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.12738164815897135,
+  "text": "0.127"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6250981212375708,
+  "text": "0.625"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6342756183745583,
+  "text": "0.634"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.412589759076572,
+  "text": "0.413"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.06352672750977839,
+  "text": "0.064"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.020915945552788133,
+  "text": "0.021"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.15618615800283533,
+  "text": "0.156"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.19103883511181058,
+  "text": "0.191"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.629721428018956,
+  "text": "0.630"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6419316843345112,
+  "text": "0.642"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.4120528823568888,
+  "text": "0.412"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.041362451108213905,
+  "text": "0.041"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.008727164309655398,
+  "text": "0.009"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.13753134639874517,
+  "text": "0.138"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.15392345289798004,
+  "text": "0.154"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6251564654033817,
+  "text": "0.625"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.5777385159010601,
+  "text": "0.578"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3559492651499899,
+  "text": "0.356"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.06551861062927122,
+  "text": "0.066"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.03012304222889403,
+  "text": "0.030"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.15984783963859223,
+  "text": "0.160"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.14573530021950826,
+  "text": "0.146"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6004955507220893,
+  "text": "0.600"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.5100117785630153,
+  "text": "0.510"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3319240319441648,
+  "text": "0.332"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.0725133579942458,
+  "text": "0.073"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.01610365133928041,
+  "text": "0.016"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.15727539036784693,
+  "text": "0.157"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.016944915880689693,
+  "text": "0.017"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6221265163795893,
+  "text": "0.622"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.64075382803298,
+  "text": "0.641"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.424333937319643,
+  "text": "0.424"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.02057112358268076,
+  "text": "0.021"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.008473943070943608,
+  "text": "0.008"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.11515218921950442,
+  "text": "0.115"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.1807770567365744,
+  "text": "0.181"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6250981212375708,
+  "text": "0.625"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6342756183745583,
+  "text": "0.634"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.412589759076572,
+  "text": "0.413"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.07721489263874848,
+  "text": "0.077"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.03178905199025459,
+  "text": "0.032"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.1258972178800521,
+  "text": "0.126"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.0638651534186771,
+  "text": "0.064"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6244595470191083,
+  "text": "0.624"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.7179034157832744,
+  "text": "0.718"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.49734917119656397,
+  "text": "0.497"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.0719730257579827,
+  "text": "0.072"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.02983576886064559,
+  "text": "0.030"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.10906334154274999,
+  "text": "0.109"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.06120195672596479,
+  "text": "0.061"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6204242316702302,
+  "text": "0.620"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6878680800942285,
+  "text": "0.688"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.4744648010200658,
+  "text": "0.474"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.061094183468152985,
+  "text": "0.061"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.017283323184266057,
+  "text": "0.017"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.0998337632410959,
+  "text": "0.100"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.05142851558390088,
+  "text": "0.051"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6246809470703334,
+  "text": "0.625"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.5477031802120141,
+  "text": "0.548"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.3267565935172136,
+  "text": "0.327"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.03420149410079065,
+  "text": "0.034"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.001388314713083666,
+  "text": "0.001"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.08344414611008899,
+  "text": "0.083"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.04180624121226184,
+  "text": "0.042"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6232278963261643,
+  "text": "0.623"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6484098939929329,
+  "text": "0.648"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.4300382524662774,
+  "text": "0.430"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.021382261173767625,
+  "text": "0.021"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_low",
+  "fmt": "f3",
+  "value": 0.0015775822583208338,
+  "text": "0.002"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr_ci_high",
+  "fmt": "f3",
+  "value": 0.06617285225217953,
+  "text": "0.066"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.0013311824817882623,
+  "text": "0.001"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_kanonymity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 69987.0,
+  "text": "69 987"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_kanonymity.csv",
+  "column": "pct_unique",
+  "fmt": "f2",
+  "value": 0.005715347135896666,
+  "text": "0.01"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_kanonymity.csv",
+  "column": "pct_k_lt_5",
+  "fmt": "f2",
+  "value": 0.042865103519225,
+  "text": "0.04"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_kanonymity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 69987.0,
+  "text": "69 987"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_kanonymity.csv",
+  "column": "pct_unique",
+  "fmt": "f2",
+  "value": 1.2416591652735507,
+  "text": "1.24"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_kanonymity.csv",
+  "column": "pct_k_lt_5",
+  "fmt": "f2",
+  "value": 4.197922471316102,
+  "text": "4.20"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_kanonymity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 69987.0,
+  "text": "69 987"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_kanonymity.csv",
+  "column": "pct_unique",
+  "fmt": "f2",
+  "value": 56.81483704116479,
+  "text": "56.81"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_kanonymity.csv",
+  "column": "pct_k_lt_5",
+  "fmt": "f2",
+  "value": 82.98541157643562,
+  "text": "82.99"
+ },
+ {
+  "source": "metrics",
+  "key": "n_patients",
+  "fmt": "int",
+  "value": 69987,
+  "text": "69 987"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_mia.csv",
+  "column": "mia_auc",
+  "fmt": "f3",
+  "value": 0.49849212,
+  "text": "0.498"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_mia.csv",
+  "column": "train_test_gap",
+  "fmt": "f3",
+  "value": 0.002012133339028055,
+  "text": "0.002"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_mia.csv",
+  "column": "mia_auc",
+  "fmt": "f3",
+  "value": 0.50591762,
+  "text": "0.506"
+ },
+ {
+  "source": "csv",
+  "file": "privacy_mia.csv",
+  "column": "train_test_gap",
+  "fmt": "f3",
+  "value": 0.053181977173617945,
+  "text": "0.053"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_mia_n",
+  "fmt": "int",
+  "value": 5000,
+  "text": "5 000"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_mia_n",
+  "fmt": "int",
+  "value": 5000,
+  "text": "5 000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.26417285183072897,
+  "text": "0.264"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.1981742571429108,
+  "text": "0.198"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.07583061455364042,
+  "text": "0.076"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.07063987785514203,
+  "text": "0.071"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.05205762450562659,
+  "text": "0.052"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.049787063196993796,
+  "text": "0.050"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.04501177736282156,
+  "text": "0.045"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.040729081689440796,
+  "text": "0.041"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.03763400669444995,
+  "text": "0.038"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.03531307378899039,
+  "text": "0.035"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.03392843500726357,
+  "text": "0.034"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.03352308162368971,
+  "text": "0.034"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.03212572328918171,
+  "text": "0.032"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.029463421350947434,
+  "text": "0.029"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.023366438767268592,
+  "text": "0.023"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.02123016082023554,
+  "text": "0.021"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.020800733158261406,
+  "text": "0.021"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.017410628415757294,
+  "text": "0.017"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.015388676195298092,
+  "text": "0.015"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.01429567708566366,
+  "text": "0.014"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.014190674694347545,
+  "text": "0.014"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.008759977812389168,
+  "text": "0.009"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0060357331310849065,
+  "text": "0.006"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.005512707516803451,
+  "text": "0.006"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.005161215655386863,
+  "text": "0.005"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0032476659388743553,
+  "text": "0.003"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0017141712514230252,
+  "text": "0.002"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0015198353614124089,
+  "text": "0.002"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0011831321412780324,
+  "text": "0.001"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0009774226506553128,
+  "text": "0.001"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0007823170666946633,
+  "text": "0.001"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0005666256996720865,
+  "text": "0.001"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.000284817520126765,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.00010372450347650017,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "shap_global_importance.csv",
+  "column": "mean_abs_shap",
+  "fmt": "f3",
+  "value": 0.0,
+  "text": "0.000"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_shap_sample",
+  "fmt": "int",
+  "value": 2000,
+  "text": "2 000"
+ },
+ {
+  "source": "metrics",
+  "key": "shap_example_index",
+  "fmt": "int",
+  "value": 12432,
+  "text": "12 432"
+ },
+ {
+  "source": "metrics",
+  "key": "shap_example_prob",
+  "fmt": "f3",
+  "value": 0.610850582848843,
+  "text": "0.611"
+ },
+ {
+  "source": "metrics",
+  "key": "cf_payer_max_mean_abs_delta",
+  "fmt": "f3",
+  "value": 0.017569868222389935,
+  "text": "0.018"
+ },
+ {
+  "source": "metrics",
+  "key": "cf_payer_flip_pct_max",
+  "fmt": "f2",
+  "value": 6.482786390175156,
+  "text": "6.48"
+ },
+ {
+  "source": "metrics",
+  "key": "cf_admission_flip_pct",
+  "fmt": "f2",
+  "value": 1.7112945439903362,
+  "text": "1.71"
+ },
+ {
+  "source": "metrics",
+  "key": "n_test",
+  "fmt": "int",
+  "value": 14901,
+  "text": "14 901"
+ },
+ {
+  "source": "metrics",
+  "key": "cf_payer_flip_pct_max",
+  "fmt": "f2",
+  "value": 6.482786390175156,
+  "text": "6.48"
+ },
+ {
+  "source": "metrics",
+  "key": "cf_admission_flip_pct",
+  "fmt": "f2",
+  "value": 1.7112945439903362,
+  "text": "1.71"
+ },
+ {
+  "source": "metrics",
+  "key": "shap_stability_spearman",
+  "fmt": "f3",
+  "value": 0.998217007010058,
+  "text": "0.998"
+ },
+ {
+  "source": "metrics",
+  "key": "logreg_test_auroc",
+  "fmt": "f3",
+  "value": 0.6718485474666811,
+  "text": "0.672"
+ },
+ {
+  "source": "metrics",
+  "key": "mitig_age_reweighing_delta_tpr",
+  "fmt": "f3",
+  "value": 0.041362451108213905,
+  "text": "0.041"
+ },
+ {
+  "source": "metrics",
+  "key": "mitig_gender_reweighing_delta_tpr",
+  "fmt": "f3",
+  "value": 0.0719730257579827,
+  "text": "0.072"
+ },
+ {
+  "source": "metrics",
+  "key": "mitig_race_reweighing_delta_tpr",
+  "fmt": "f3",
+  "value": 0.05469107551487418,
+  "text": "0.055"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_eo_difference_bound",
+  "fmt": "f2",
+  "value": 0.02,
+  "text": "0.02"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_capacity_pct",
+  "fmt": "f2",
+  "value": 0.1,
+  "text": "0.10"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_overall_selection_rate",
+  "fmt": "f3",
+  "value": 0.412589759076572,
+  "text": "0.413"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_seed",
+  "fmt": "int",
+  "value": 42,
+  "text": "42"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_n_boot_fairness",
+  "fmt": "int",
+  "value": 1000,
+  "text": "1 000"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_n_boot_mitigation",
+  "fmt": "int",
+  "value": 500,
+  "text": "500"
+ }
+]

@@ -1,11 +1,1 @@
-figures:
-  fig_fnr:
-    title: "Tasa de falsos negativos por raza, sexo y edad en el conjunto de prueba"
-    path: results/figures/fnr_by_group.png
-    width_cm: 13
-    note: "Barras: intervalo bootstrap del noventa y cinco por ciento. Puntos huecos: grupos con menos de treinta positivos, excluidos de las brechas. Línea discontinua: FNR global. Elaboración propia con datos de @clore2014."
-  fig_pareto:
-    title: "Compromiso entre equidad (ΔTPR) y exactitud balanceada de las técnicas de mitigación"
-    path: results/figures/pareto_tradeoff.png
-    width_cm: 11.5
-    note: "Atributos agrupados. Las flechas parten de la línea base; la línea punteada marca la pérdida máxima de exactitud balanceada admitida. Elaboración propia."
+figures: {}

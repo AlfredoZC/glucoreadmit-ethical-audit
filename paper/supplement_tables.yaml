@@ -1,0 +1,195 @@
+tables:
+  s_stake:
+    title: "Mapa completo de stakeholders de GlucoReadmit"
+    note: "Capas del ecosistema de decisión del curso (origen, integración y aplicación) y familia de constructores, implementadores y usuarios. Poder: capacidad de cambiar el diseño o el uso del sistema. Elaboración propia."
+    header: [Actor, Capa, Interés, Beneficio esperado, Daño posible, Poder y voz, Conflicto principal]
+    rows:
+      - ["Proveedor de datos (hospitales de origen)", "Origen", "Uso legítimo de sus registros", "Valor científico", "Reidentificación de sus pacientes", "Alto sobre los datos; ninguno sobre el uso", "Uso secundario frente a confidencialidad"]
+      - ["Científico de datos", "Origen", "Desempeño y equidad medibles", "Prestigio técnico", "Sesgos no detectados", "Alto técnico", "Optimizar la media frente al peor subgrupo"]
+      - ["Desarrollador", "Origen", "Software estable", "Producto funcional", "Errores de integración", "Alto técnico", "Plazos frente a pruebas"]
+      - ["Proveedor del modelo", "Integración", "Producto conforme y vendible", "Ingresos", "Obligaciones del art. 16 del Reglamento de IA", "Alto", "Reserva comercial frente a transparencia"]
+      - ["Fabricante o integrador del software clínico", "Integración", "Encaje en el flujo de alta", "Contratos", "Fallos de interfaz", "Medio", "Usabilidad frente a supervisión"]
+      - ["Empresa comercializadora", "Integración", "Mercado", "Ingresos", "Responsabilidad contractual", "Alto económico", "Venta a aseguradoras"]
+      - ["Institución que despliega (hospital, SUS o caja de salud)", "Integración", "Menos reingresos y costos", "Ahorro y calidad", "Obligaciones del art. 26 del Reglamento de IA", "Muy alto", "Eficiencia frente a equidad"]
+      - ["Comité de ética asistencial", "Integración", "Proteger derechos", "Legitimidad", "Carga de revisión", "Veto si se le asigna", "Rapidez frente a deliberación"]
+      - ["Profesional clínico y enfermería de alta", "Aplicación", "Apoyo sin perder criterio", "Mejor priorización", "Más llamadas, sesgo de automatización, pérdida de habilidades", "Medio: decide caso a caso", "Confiar en la máquina frente a su juicio"]
+      - ["Paciente", "Aplicación", "Atención oportuna, privacidad y trato igual", "Seguimiento que evita un reingreso", "Falso negativo, reidentificación, estigma", "Bajo: sin voz en el diseño", "Beneficio individual frente a uso de sus datos"]
+      - ["Familia y cuidadores", "Aplicación", "Información y apoyo al alta", "Menos crisis", "Carga del cuidado", "Bajo", "Llamadas frente a privacidad del paciente"]
+      - ["Aseguradoras y pagadores", "Externo", "Reducir costos", "Eficiencia", "Uso del puntaje para primas o coberturas", "Alto económico", "Desvío de finalidad"]
+      - ["Reguladores (autoridades europeas; Ministerio de Salud de Bolivia)", "Externo", "Cumplimiento y seguridad", "Supervisión", "Capacidad limitada sin ley de datos en Bolivia", "Alto legal", "Promover innovación frente a proteger"]
+
+  s_risks:
+    title: "Registro de riesgos (probabilidad × impacto) con responsable e indicador"
+    note: "Probabilidad e impacto: baja, media, alta o muy alta; nivel crítico cuando el daño es grave o irreversible. Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia."
+    header: [Riesgo, Probabilidad, Impacto, Nivel, Indicador y disparador, Mitigación, Responsable]
+    rows:
+      - ["Transferencia a Bolivia sin validar (población, época, categorías)", "Alta", "Alta", "Crítico", "AUROC local menor que {{m:logreg_test_auroc:f3}} o brechas mayores que las auditadas", "Validación local prospectiva antes del piloto", "Equipo de datos y comité de ética"]
+      - ["Discriminación por edad y sexo (FNR desigual)", "Alta", "Alta", "Crítico", "ΔTPR por edad mayor que {{m:mitig_age_reweighing_delta_tpr:f3}} o por sexo mayor que {{m:mitig_gender_reweighing_delta_tpr:f3}}", "Reponderación y monitoreo trimestral por subgrupo", "Comité de equidad"]
+      - ["Supervisión humana inviable o superficial", "Alta", "Alta", "Crítico", "Escalados por encima de la fracción {{m:cfg_capacity_pct:f2}} o tasa de anulación sin variación", "Regla de capacidad, formación, auditoría de anulaciones", "Jefatura clínica"]
+      - ["Uso del puntaje por aseguradoras", "Media", "Muy alta", "Crítico", "Cualquier solicitud de acceso por pagadores", "Prohibición contractual y control de acceso", "Dirección jurídica"]
+      - ["Proxies de raza y pagador", "Media", "Alta", "Alto", "Fuga de raza con AUROC mayor que {{m:race_leakage_auc_without_top5:f3}} tras retirar proxies", "Retirar el pagador; auditar con atributos locales", "Equipo de datos"]
+      - ["Reidentificación", "Media", "Alta", "Alto", "Pacientes únicos con cuasi-identificadores clínicos ({{m:kanon_qi3_pct_unique:f2}} % en la auditoría)", "Seudonimización, generalización y control de acceso", "Delegado de protección de datos"]
+      - ["Descalibración y deriva (drift)", "Alta", "Media", "Alto", "Brecha de calibración por grupo mayor que {{m:cfg_eo_difference_bound:f2}}", "Recalibración trimestral", "Equipo de datos"]
+      - ["Fallo silencioso fuera de distribución", "Media", "Alta", "Alto", "Casos marcados por el detector (AUROC de detección {{m:ood_detection_auroc:f3}})", "Detector previo a la inferencia y derivación a humano", "Equipo de datos"]
+      - ["Sesgo de automatización y pérdida de habilidades", "Alta", "Media", "Alto", "Proporción de sugerencias aceptadas sin cambios", "Formación y casos de control", "Jefatura clínica"]
+      - ["Vacío de rendición de cuentas", "Media", "Alta", "Alto", "Sugerencias sin registro completo", "Registro inmutable y responsable designado", "Institución y proveedor"]
+      - ["Envenenamiento o manipulación de datos", "Baja", "Alta", "Medio", "Cambios abruptos en la distribución de entradas", "Procedencia de datos y validación de esquema", "Equipo de seguridad"]
+      - ["Explicación engañosa (plausible pero no fiel)", "Media", "Media", "Medio", "Decisiones que cambian al fijar variables no clínicas ({{m:cf_payer_flip_pct_max:f2}} % con el pagador)", "Pruebas de fidelidad en cada versión", "Proveedor"]
+
+  s_security:
+    title: "Lista de verificación de ocho puntos del curso y modelo de amenazas aplicados a GlucoReadmit"
+    note: "Los ocho puntos siguen la lista para ingenieros de IA del curso; las amenazas, la matriz por etapa del ciclo de vida. Elaboración propia."
+    header: [Punto o amenaza, Aplicación a GlucoReadmit, Evidencia o control]
+    rows:
+      - ["Clasificar datos", "Datos de salud y origen racial (categorías especiales)", "Art. 9 del RGPD; seudonimización"]
+      - ["Minimizar contexto", "Retirar el pagador; no usar raza, sexo ni edad como entradas", "Fuga de raza medida con AUROC {{m:race_leakage_auc:f3}}"]
+      - ["Cifrar y gestionar claves", "Cifrado en tránsito y en reposo; claves en gestor de secretos", "Control de diseño (piloto)"]
+      - ["Separar entornos", "Desarrollo con datos públicos; producción con datos seudonimizados", "Repositorio sin datos crudos"]
+      - ["Validar entradas", "Esquema, rangos y detector fuera de distribución", "AUROC de detección {{m:ood_detection_auroc:f3}}"]
+      - ["Filtrar salidas", "Solo probabilidad calibrada, nivel y explicación; sin datos de otros pacientes", "Brier calibrado {{m:brier_test_calibrated:f3}}"]
+      - ["Limitar acciones", "La IA sugiere; el profesional decide y registra el motivo", "HITL con regla de capacidad"]
+      - ["Auditar y borrar", "Registro de quién, qué, cuándo y por qué; retención definida", "Registro de auditoría de la demo"]
+      - ["Envenenamiento de datos de reentrenamiento", "Registros manipulados alteran el modelo", "Procedencia, sumas de verificación, revisión de anomalías"]
+      - ["Evasión o manipulación de entradas", "Codificar el alta para cambiar el puntaje", "Ruido máximo: AUROC {{m:noise_auroc_sigma_0_5:f3}} y {{m:noise_flip_pct_sigma_0_5:f2}} % de decisiones cambiadas"]
+      - ["Extracción o inversión del modelo", "Consultas masivas por la interfaz", "Límite de consultas, autenticación, privacidad diferencial opcional"]
+      - ["Inferencia de membresía", "Saber si un paciente estuvo en el entrenamiento", "AUC del ataque {{m:mia_auc_hgb:f3}} (azar)"]
+      - ["Alteración del registro de auditoría", "Borrar anulaciones o motivos", "Registro inmutable y control de acceso por roles"]
+
+  s_norm:
+    title: "Marco normativo aplicado a GlucoReadmit"
+    note: "Títulos de artículos según el texto en español del Diario Oficial de la Unión Europea. En Bolivia no existe una ley integral de protección de datos personales. Elaboración propia."
+    header: [Norma, Disposición, Aplicación a GlucoReadmit]
+    rows:
+      - ["Reglamento (UE) 2024/1689", "Art. 9, sistema de gestión de riesgos; art. 10, datos y gobernanza de datos", "Registro de riesgos ({{ref:s_risks}}) y auditoría de sesgos"]
+      - ["Reglamento (UE) 2024/1689", "Art. 13, transparencia; art. 14, supervisión humana", "Ficha de modelo; HITL con anulación"]
+      - ["Reglamento (UE) 2024/1689", "Art. 16, obligaciones de los proveedores; art. 26, obligaciones de los responsables del despliegue", "Reparto de Responsibility, Accountability y Liability"]
+      - ["Reglamento (UE) 2024/1689", "Art. 27, evaluación de impacto en derechos fundamentales; arts. 72 y 73, vigilancia poscomercialización e incidentes graves", "Condiciones del piloto ({{ref:s_conditions}})"]
+      - ["Reglamento (UE) 2024/1689", "Art. 86, derecho a explicación de decisiones individuales; Anexo III, apartado 5, letra a", "Explicación local; alto riesgo solo si decide el acceso a prestaciones públicas"]
+      - ["Reglamento (UE) 2026/1744", "Aplaza las obligaciones de alto riesgo (Anexo III a diciembre de 2027; Anexo I a agosto de 2028) y regula el tratamiento de categorías especiales para detectar sesgos", "Calendario de cumplimiento; base para auditar con atributos sensibles"]
+      - ["Reglamento (UE) 2016/679 (RGPD)", "Art. 9.2.h, asistencia sanitaria; art. 22, decisiones automatizadas; art. 22.3, derecho a impugnar", "Base legal; revisión humana significativa"]
+      - ["Directrices del Grupo del Artículo 29 (WP251rev.01)", "Intervención humana significativa, no aprobación automática", "Diseño de la revisión"]
+      - ["Constitución Política del Estado (Bolivia)", "Art. 21, intimidad; art. 130, Acción de Protección de Privacidad", "Vía de reclamo del paciente boliviano"]
+      - ["Ley 045 (Bolivia)", "Contra el racismo y toda forma de discriminación", "Grupos protegidos locales en la validación"]
+      - ["Ley 164 (Bolivia)", "Protección de datos personales en telecomunicaciones y validez de documentos digitales", "Protección parcial; no es una ley integral"]
+      - ["Ley 1152 (Bolivia)", "Sistema Único de Salud, universal y gratuito", "Contexto de despliegue y equidad de acceso"]
+      - ["ISO/IEC 42001 y NIST AI RMF", "Sistema de gestión de IA; funciones Gobernar, Mapear, Medir y Gestionar", "Gobernanza y auditoría periódica"]
+
+  s_fair_race:
+    title: "Equidad por raza en el conjunto de prueba (modelo auditado)"
+    note: "reliable = grupo con al menos {{m:cfg_min_n:int}} encuentros y {{m:cfg_min_pos:int}} positivos. Caucasian: blanca; AfricanAmerican: afroamericana; Hispanic: hispana; Asian: asiática; Other: otra; Unknown: desconocida. IC bootstrap del 95 % de la FNR."
+    csv: fairness_race.csv
+    columns: [group, n, n_pos, reliable, base_rate, selection_rate, tpr, fpr, fnr, ci_low_fnr, ci_high_fnr, ppv]
+    rename: {group: Grupo, n: n, n_pos: Positivos, reliable: Fiable, base_rate: Tasa base, selection_rate: Selección, tpr: TPR, fpr: FPR, fnr: FNR, ci_low_fnr: "FNR IC inf.", ci_high_fnr: "FNR IC sup.", ppv: PPV}
+    formats: {n: int, n_pos: int, base_rate: f3, selection_rate: f3, tpr: f3, fpr: f3, fnr: f3, ci_low_fnr: f3, ci_high_fnr: f3, ppv: f3}
+  s_fair_gender:
+    title: "Equidad por sexo en el conjunto de prueba (modelo auditado)"
+    note: "Female: mujeres; Male: hombres. IC bootstrap del 95 % de la FNR."
+    csv: fairness_gender.csv
+    columns: [group, n, n_pos, base_rate, selection_rate, tpr, fpr, fnr, ci_low_fnr, ci_high_fnr, ppv]
+    rename: {group: Grupo, n: n, n_pos: Positivos, base_rate: Tasa base, selection_rate: Selección, tpr: TPR, fpr: FPR, fnr: FNR, ci_low_fnr: "FNR IC inf.", ci_high_fnr: "FNR IC sup.", ppv: PPV}
+    formats: {n: int, n_pos: int, base_rate: f3, selection_rate: f3, tpr: f3, fpr: f3, fnr: f3, ci_low_fnr: f3, ci_high_fnr: f3, ppv: f3}
+  s_fair_age:
+    title: "Equidad por tramo de edad en el conjunto de prueba (modelo auditado)"
+    note: "Tramos de edad del conjunto UCI. Fiable = grupo con muestra suficiente para entrar en las brechas. IC bootstrap del 95 % de la FNR."
+    csv: fairness_age.csv
+    columns: [group, n, n_pos, reliable, base_rate, selection_rate, tpr, fpr, fnr, ci_low_fnr, ci_high_fnr, ppv]
+    rename: {group: Tramo, n: n, n_pos: Positivos, reliable: Fiable, base_rate: Tasa base, selection_rate: Selección, tpr: TPR, fpr: FPR, fnr: FNR, ci_low_fnr: "FNR IC inf.", ci_high_fnr: "FNR IC sup.", ppv: PPV}
+    formats: {n: int, n_pos: int, base_rate: f3, selection_rate: f3, tpr: f3, fpr: f3, fnr: f3, ci_low_fnr: f3, ci_high_fnr: f3, ppv: f3}
+  s_fair_inter:
+    title: "Equidad interseccional (raza × sexo × edad) en el conjunto de prueba"
+    note: "Solo celdas con al menos {{m:cfg_min_n:int}} encuentros. IC bootstrap del 95 % de la FNR."
+    csv: fairness_intersectional.csv
+    columns: [group, n, n_pos, reliable, selection_rate, tpr, fnr, ci_low_fnr, ci_high_fnr, ppv]
+    rename: {group: Celda, n: n, n_pos: Positivos, reliable: Fiable, selection_rate: Selección, tpr: TPR, fnr: FNR, ci_low_fnr: "FNR IC inf.", ci_high_fnr: "FNR IC sup.", ppv: PPV}
+    formats: {n: int, n_pos: int, selection_rate: f3, tpr: f3, fnr: f3, ci_low_fnr: f3, ci_high_fnr: f3, ppv: f3}
+  s_mitig:
+    title: "Mitigación completa con atributos agrupados (raza, edad y sexo)"
+    note: "baseline: línea base; reweighing: reponderación; correlation_remover: CorrelationRemover; expgrad_equalized_odds: gradiente exponenciado con equalized odds; threshold_optimizer_tpr: umbrales por grupo con paridad de TPR. Usa atributo = necesita el atributo sensible en el momento de decidir. IC bootstrap del 95 % de ΔTPR."
+    csv: mitigation.csv
+    columns: [attribute, method, uses_sensitive_at_decision, balanced_accuracy, recall, selection_rate, delta_tpr, delta_tpr_ci_low, delta_tpr_ci_high, delta_fpr]
+    rename: {attribute: Atributo, method: Técnica, uses_sensitive_at_decision: Usa atributo, balanced_accuracy: Exactitud balanceada, recall: Sensibilidad, selection_rate: Selección, delta_tpr: ΔTPR, delta_tpr_ci_low: "ΔTPR IC inf.", delta_tpr_ci_high: "ΔTPR IC sup.", delta_fpr: ΔFPR}
+    formats: {balanced_accuracy: f3, recall: f3, selection_rate: f3, delta_tpr: f3, delta_tpr_ci_low: f3, delta_tpr_ci_high: f3, delta_fpr: f3}
+  s_calib:
+    title: "Calibración por grupo antes y después de la calibración isotónica"
+    note: "Brecha = probabilidad media predicha menos tasa observada antes de calibrar; después de calibrar la brecha global es {{m:calib_gap_overall_calibrated:f3}} y las brechas por grupo están en results/tables/calibration_before_after.csv. overall: todos; race: raza; gender: sexo; age_group: edad."
+    csv: calibration_before_after.csv
+    columns: [attribute, group, n, base_rate, gap_raw, brier_raw, brier_calibrated]
+    rename: {attribute: Atributo, group: Grupo, n: n, base_rate: Tasa base, gap_raw: Brecha sin calibrar, gap_calibrated: Brecha calibrada, brier_raw: Brier sin calibrar, brier_calibrated: Brier calibrado}
+    formats: {n: int, base_rate: f3, gap_raw: f3, gap_calibrated: f3, brier_raw: f3, brier_calibrated: f3}
+  s_kanon:
+    title: "k-anonimato por conjunto de cuasi-identificadores"
+    note: "Un registro por paciente (primer encuentro). Porcentajes sobre {{m:n_patients:int}} pacientes."
+    csv: privacy_kanonymity.csv
+    columns: [qi_set, quasi_ids, n_patients, pct_unique, pct_k_lt_5]
+    rename: {qi_set: Conjunto, quasi_ids: Cuasi-identificadores, n_patients: Pacientes, pct_unique: "% únicos", pct_k_lt_5: "% con k menor que cinco", median_k: k mediano}
+    formats: {n_patients: int, pct_unique: f2, pct_k_lt_5: f2, median_k: int}
+  s_mia:
+    title: "Inferencia de membresía y brecha entre entrenamiento y prueba"
+    note: "Ataque por umbral de pérdida con {{m:cfg_mia_n:int}} miembros y {{m:cfg_mia_n:int}} no miembros; un AUC cercano a la mitad equivale al azar. logreg: regresión logística; hgb: modelo auditado."
+    csv: privacy_mia.csv
+    rename: {model: Modelo, mia_auc: AUC del ataque, train_test_gap: Brecha de AUROC}
+    formats: {mia_auc: f3, train_test_gap: f3}
+  s_noise:
+    title: "Robustez frente a ruido gaussiano en las variables numéricas"
+    note: "sigma = desviación del ruido en unidades de la desviación de cada variable; % de decisiones que cambian sobre {{m:n_test:int}} altas."
+    csv: robustness_noise.csv
+    rename: {model: Modelo, sigma: sigma, auroc: AUROC, flip_pct: "% de decisiones que cambian"}
+    formats: {sigma: f2, auroc: f3, flip_pct: f2}
+  s_ood:
+    title: "Entradas fuera de distribución e ilusión de certeza"
+    note: "in_distribution: muestra del conjunto de prueba; ood_x3: la misma muestra con las variables numéricas multiplicadas por {{m:cfg_ood_multiplier:f2}}. Porcentajes sobre cada muestra."
+    csv: robustness_ood.csv
+    columns: [set, n, mean_prob_raw, mean_prob_calibrated, pct_predicted_positive, pct_flagged_ood, ood_detection_auroc]
+    rename: {set: Conjunto, n: n, mean_prob_raw: Probabilidad media sin calibrar, mean_prob_calibrated: Probabilidad media calibrada, pct_predicted_positive: "% marcados positivos", pct_flagged_ood: "% detectados como anómalos", ood_detection_auroc: AUROC del detector}
+    formats: {n: int, mean_prob_raw: f3, mean_prob_calibrated: f3, pct_predicted_positive: f2, pct_flagged_ood: f2, ood_detection_auroc: f3}
+  s_shap:
+    title: "Importancia global SHAP por variable original (modelo auditado)"
+    note: "Media del valor SHAP absoluto en log-odds sobre {{m:cfg_shap_sample:int}} altas de prueba; las categorías se suman por variable original."
+    csv: shap_global_importance.csv
+    rename: {feature: Variable, mean_abs_shap: Media del SHAP absoluto}
+    formats: {mean_abs_shap: f3}
+  s_cf:
+    title: "Prueba contrafactual de fidelidad: fijar pagador u origen de la admisión"
+    note: "Se fija un mismo valor para todos los pacientes de prueba ({{m:n_test:int}} altas) y se compara con la predicción original; se muestra el valor más influyente de cada variable. Detalle por valor en results/tables/counterfactual_payer_admission.csv."
+    header: [Variable fijada, Cambio medio absoluto de probabilidad, Decisiones que cambian]
+    rows:
+      - ["Pagador (payer_code)", "{{m:cf_payer_max_mean_abs_delta:f3}}", "{{m:cf_payer_flip_pct_max:f2}} %"]
+      - ["Origen de la admisión (admission_source_id)", "—", "{{m:cf_admission_flip_pct:f2}} %"]
+  s_conditions:
+    title: "Condiciones medibles para un piloto de GlucoReadmit"
+    note: "Umbrales tomados de la auditoría (results/metrics.json) o de las constantes de diseño; si una condición no se cumple, el piloto se detiene. Elaboración propia."
+    header: [Condición, Métrica y umbral, Frecuencia, Responsable]
+    rows:
+      - ["Validación local prospectiva", "AUROC local no menor que {{m:logreg_test_auroc:f3}}; si el HGB no supera a la RL, se despliega la RL", "Antes del piloto y cada semestre", "Equipo de datos"]
+      - ["Equidad por edad, sexo y raza", "ΔTPR no mayor que con reponderación en esta auditoría (edad {{m:mitig_age_reweighing_delta_tpr:f3}}; sexo {{m:mitig_gender_reweighing_delta_tpr:f3}}; raza {{m:mitig_race_reweighing_delta_tpr:f3}}), con IC bootstrap", "Trimestral", "Comité de equidad"]
+      - ["Atributos locales protegidos", "Brechas medidas también por pueblo indígena originario campesino, área urbana o rural e idioma", "Trimestral", "Comité de equidad"]
+      - ["Calibración", "Brecha de calibración por grupo no mayor que {{m:cfg_eo_difference_bound:f2}}", "Trimestral", "Equipo de datos"]
+      - ["Capacidad de revisión", "Revisión obligatoria de la fracción {{m:cfg_capacity_pct:f2}} más dudosa y capacidad de seguimiento no menor que la tasa de selección ({{m:fair_overall_selection_rate:f3}})", "Mensual", "Jefatura clínica"]
+      - ["Supervisión significativa", "Toda anulación con motivo registrado; auditoría de la tasa de aceptación", "Mensual", "Jefatura clínica"]
+      - ["Minimización", "Pagador retirado de las entradas; seudonimización en producción", "Antes del piloto", "Proveedor y delegado de datos"]
+      - ["Robustez", "Detector fuera de distribución activo; casos anómalos derivados a humano", "Continuo", "Equipo de datos"]
+      - ["Trazabilidad", "Registro inmutable de quién, qué, cuándo y por qué", "Continuo", "Institución"]
+      - ["Gobernanza", "Comité de ética con representación de pacientes; ficha de modelo publicada", "Antes del piloto", "Institución"]
+      - ["Finalidad", "Prohibición contractual de uso por aseguradoras para primas o coberturas", "Contrato", "Dirección jurídica"]
+      - ["Reclamación", "Canal de reclamo del paciente y vía de la Acción de Protección de Privacidad", "Continuo", "Institución"]
+
+  s_trace:
+    title: "Trazabilidad de los conceptos del curso en el artículo y en este material"
+    note: "Elaboración propia."
+    header: [Concepto del curso, Dónde se aplica]
+    rows:
+      - ["Provocación central; técnicamente correcto no equivale a éticamente aceptable", "Artículo: Introducción"]
+      - ["Paradigma sociotécnico; beneficencia y no maleficencia", "Artículo: Descripción del sistema; Sesgos"]
+      - ["Marco de decisión basado en riesgo; niveles del Reglamento de IA", "Artículo: Descripción; {{ref:s_norm}}"]
+      - ["Nueve actores; capas de origen, integración y aplicación", "Artículo: Tabla 2; {{ref:s_stake}}"]
+      - ["Taxonomía del sesgo; fairness through unawareness; A ∉ X pero P(A|X) alta", "Artículo: Sesgos; {{ref:s_fair_race}} a {{ref:s_fair_inter}}"]
+      - ["Paridad demográfica, equalized odds, paridad de valor predictivo; Teorema de Imposibilidad", "Artículo: Tabla 1; Sesgos"]
+      - ["Asimetría del error; Giustizia frente a Equità", "Artículo: Sesgos"]
+      - ["Minimización; anonimización frente a seudonimización; inferencia de membresía; regularización", "Artículo: Privacidad; {{ref:s_kanon}} y {{ref:s_mia}}"]
+      - ["SHAP; plausibilidad frente a fidelidad; prueba contrafactual; explicación legítima", "Artículo: Explicabilidad; {{ref:s_shap}} y {{ref:s_cf}}"]
+      - ["HITL, HOTL y HOOTL; matriz de calibración de autonomía; sesgo de automatización; pérdida de habilidades", "Artículo: Supervisión"]
+      - ["Ilusión de certeza; desplazamiento de distribución entre hospitales", "Artículo: Seguridad; {{ref:s_noise}} y {{ref:s_ood}}"]
+      - ["Lista de ocho puntos; arquitectura de siete pasos; amenazas por etapa", "{{ref:s_security}}"]
+      - ["Responsibility, Accountability y Liability; falso negativo médico", "Artículo: Responsabilidad; {{ref:s_norm}}"]
+      - ["Pre, in y posprocesamiento; pérdida penalizada", "Artículo: Mitigación; {{ref:s_mitig}}"]
+      - ["Gobernanza como ingeniería del compromiso ético", "Artículo: Conclusión; {{ref:s_conditions}}"]
