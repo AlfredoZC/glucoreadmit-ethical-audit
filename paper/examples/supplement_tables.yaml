@@ -1,0 +1,9 @@
+tables:
+  tab_s_perf:
+    title: "AUROC de los modelos en prueba"
+    note: "Elaboración propia con los resultados de la auditoría."
+    csv: model_performance.csv
+    filter: {split: test}
+    columns: [model, auroc]
+    rename: {model: Modelo, auroc: AUROC}
+    formats: {auroc: f3}

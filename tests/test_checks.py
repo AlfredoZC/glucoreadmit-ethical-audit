@@ -332,3 +332,149 @@ def test_libreoffice_command_uses_isolated_profile(tmp_path):
 
 def test_parenthetical_with_words_before_a_year_is_not_a_citation(tmp_path):
     assert _md_issues(tmp_path, "# Introducción\n\nLa cifra (prevalencia estandarizada de 2022) y © 2026 Autor.\n") == []
+
+
+# ------------------------------------------------------------------ round 3: references 1.5, style, urls
+WNS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+
+
+def test_f22_hanging_requires_15_spacing(toy_docx, tmp_path):
+    d = docx.Document(toy_docx)
+    start = next(i for i, p in enumerate(d.paragraphs) if p.text.strip() == "Referencias")
+    d.paragraphs[start + 1].paragraph_format.line_spacing = 1.0
+    out = tmp_path / "sp.docx"
+    d.save(out)
+    assert status(run_checks(out, pdf=None, skip_pdf=True), "F22-hanging") == "FAIL"
+    assert status(run_checks(toy_docx, pdf=None, skip_pdf=True), "F22-hanging") == "PASS"
+
+
+def test_style_check_passes_on_builder_output(toy_docx):
+    assert status(run_checks(toy_docx, pdf=None, skip_pdf=True), "F-style") == "PASS"
+
+
+def test_style_check_flags_coloured_text_and_shaded_cells(toy_docx, tmp_path):
+    from docx.oxml import parse_xml
+    from docx.shared import RGBColor
+
+    d = docx.Document(toy_docx)
+    d.paragraphs[0].runs[0].font.color.rgb = RGBColor(0x00, 0x20, 0x60)
+    out = tmp_path / "c.docx"
+    d.save(out)
+    assert status(run_checks(out, pdf=None, skip_pdf=True), "F-style") == "FAIL"
+
+    def shaded(cell_row, fill, name):
+        d2 = docx.Document(toy_docx)
+        d2.tables[0].cell(cell_row, 0)._tc.get_or_add_tcPr().append(
+            parse_xml(f'<w:shd xmlns:w="{WNS}" w:val="clear" w:fill="{fill}"/>'))
+        o = tmp_path / name
+        d2.save(o)
+        return status(run_checks(o, pdf=None, skip_pdf=True), "F-style")
+
+    assert shaded(1, "DDEEFF", "s1.docx") == "FAIL"  # coloured body cell
+    assert shaded(1, "F2F2F2", "s2.docx") == "FAIL"  # grey is only allowed in the header row
+    assert shaded(0, "FFC000", "s3.docx") == "FAIL"  # coloured header
+    assert shaded(0, "F2F2F2", "s4.docx") == "PASS"  # very light grey header: allowed
+
+
+def test_style_check_flags_paragraph_borders_and_shading(toy_docx, tmp_path):
+    from docx.oxml import parse_xml
+
+    d = docx.Document(toy_docx)
+    d.paragraphs[3]._p.get_or_add_pPr().append(parse_xml(
+        f'<w:pBdr xmlns:w="{WNS}"><w:bottom w:val="single" w:sz="6" w:space="1" w:color="000000"/></w:pBdr>'))
+    out = tmp_path / "b.docx"
+    d.save(out)
+    assert status(run_checks(out, pdf=None, skip_pdf=True), "F-style") == "FAIL"
+
+
+def test_urls_in_docx_text_do_not_trip_the_number_check(tmp_path):
+    for fn in ("tables.yaml", "figures.yaml", "equations.yaml"):
+        (tmp_path / fn).write_bytes((TOY.parent / fn).read_bytes())
+    art = tmp_path / "a.md"
+    art.write_text(TOY.read_text(encoding="utf-8").replace(
+        "Este trabajo de curso", "Código: https://github.com/user/repo-2024x7. Este trabajo de curso", 1),
+        encoding="utf-8")
+    out = tmp_path / "u.docx"
+    build(art, out)
+    assert check_docx_numbers(out) == []
+
+
+# ------------------------------------------------------------------ supplementary material
+SUP = ROOT / "paper" / "examples" / "toy_supplement.md"
+
+
+@pytest.fixture(scope="module")
+def toy_sup(tmp_path_factory):
+    from build_supplement import build_supplement
+
+    out = tmp_path_factory.mktemp("s") / "MATERIAL_SUPLEMENTARIO.md"
+    build_supplement(SUP, out)
+    return out
+
+
+def _copy_with_manifest(src, dst, text):
+    import shutil
+
+    dst.write_text(text, encoding="utf-8")
+    shutil.copy(str(src) + ".numbers.json", str(dst) + ".numbers.json")
+
+
+def test_supplement_renders_gfm_with_tables_citations_and_references(toy_sup):
+    t = toy_sup.read_text(encoding="utf-8").replace(" ", " ")
+    assert t.startswith("# ") and "{{" not in t and "[@" not in t
+    assert "| Modelo | AUROC |" in t and "| --- |" in t
+    assert "**Tabla S1.**" in t and "Tabla S1" in t.split("**Tabla S1.**", 1)[0]  # {{ref}} gives the same label
+    assert "Obermeyer et al., 2019)" in t and "Obermeyer et al. (2019)" in t  # plain APA text, not a Zotero field
+    assert "101 766" in t and "11.39" in t
+    refs = t.split("## Referencias", 1)[1]
+    assert "[https://doi.org/10.1126/science.aax2342](https://doi.org/10.1126/science.aax2342)" in refs
+    authors = [e.split(",")[0].lower() for e in refs.strip().split("\n\n") if e.strip()]
+    assert len(authors) == 2 and authors == sorted(authors)
+
+
+def test_supplement_writes_manifest_and_check_is_exact(toy_sup):
+    import json
+
+    from checks.check_coherence import check_md_numbers
+
+    man = json.loads(Path(str(toy_sup) + ".numbers.json").read_text(encoding="utf-8"))
+    assert {"101 766", "11.39 %"} <= {m["text"] for m in man}
+    assert check_md_numbers(toy_sup) == []
+
+
+def test_supplement_tampered_number_is_flagged(toy_sup, tmp_path):
+    from checks.check_coherence import check_md_numbers
+
+    out = tmp_path / "MATERIAL_SUPLEMENTARIO.md"
+    _copy_with_manifest(toy_sup, out, toy_sup.read_text(encoding="utf-8").replace("0.679", "0.689", 1))
+    issues = check_md_numbers(out)
+    assert [i.text for i in issues] == ["0.689"] and issues[0].kind == "number-not-from-marker"
+
+
+def test_supplement_numbers_in_references_and_urls_are_ignored(toy_sup, tmp_path):
+    from checks.check_coherence import check_md_numbers
+
+    out = tmp_path / "MATERIAL_SUPLEMENTARIO.md"
+    body, refs = toy_sup.read_text(encoding="utf-8").split("## Referencias", 1)
+    _copy_with_manifest(toy_sup, out, body + "Ver https://example.org/a/99887766.\n\n## Referencias" + refs + "\nExtra 1234 5678\n")
+    assert check_md_numbers(out) == []  # the reference list is skipped, URLs are masked
+
+
+def test_links_are_extracted_from_the_supplement(toy_sup):
+    from checks.check_links import extract_urls
+
+    urls = extract_urls(toy_sup)
+    assert "https://doi.org/10.1126/science.aax2342" in urls
+    assert all(not u.endswith((")", ".", "*")) for u in urls)
+
+
+@pytest.mark.parametrize("bad", ["Texto {{m:no_such_key}}", "Texto [@nadie2099]", "{{table:no_existe}}", "{{figure:x}}"])
+def test_supplement_unknown_marker_citation_or_block_fails_loudly(tmp_path, bad):
+    from build_supplement import build_supplement
+    from render import BuildError
+
+    (tmp_path / "supplement_tables.yaml").write_bytes((SUP.parent / "supplement_tables.yaml").read_bytes())
+    src = tmp_path / "s.md"
+    src.write_text("# Titulo\n\n" + bad + "\n", encoding="utf-8")
+    with pytest.raises(BuildError):
+        build_supplement(src, tmp_path / "o.md")

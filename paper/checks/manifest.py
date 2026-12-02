@@ -12,7 +12,9 @@ from pathlib import Path
 
 
 def manifest_path(file: str | Path) -> Path:
-    return Path(file).with_suffix(".numbers.json")
+    """`x.docx` -> `x.numbers.json`; a Markdown file keeps its name: `X.md` -> `X.md.numbers.json`."""
+    f = Path(file)
+    return Path(str(f) + ".numbers.json") if f.suffix.lower() == ".md" else f.with_suffix(".numbers.json")
 
 
 def entry_for_metric(key: str, fmt: str | None, value: float, text: str) -> dict:

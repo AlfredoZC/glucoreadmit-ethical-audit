@@ -32,6 +32,10 @@ def _load_spanish_style(locale: str) -> CitationStylesStyle:
     css = (CSL_DIR / "apa.csl").read_text(encoding="utf-8")
     css = css.replace('and="symbol"', 'and="text"').replace('delimiter-precedes-last="always"',
                                                               'delimiter-precedes-last="never"')
+    # titles are printed exactly as stored in references.json (the title-case transform wrecks Spanish names
+    # such as "Derecho y sociedad" -> "Derecho Y Sociedad")
+    css = re.sub(r'\s*text-case="title"(?=[^<>]*variable="(?:container-title|title)")', "", css)
+    css = re.sub(r'(variable="(?:container-title|title)"[^<>]*?)\s*text-case="title"', r"\1", css)
     tmp = Path(tempfile.mkdtemp(prefix="apa_es_"))
     try:
         path = tmp / "apa_es.csl"

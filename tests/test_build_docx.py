@@ -382,12 +382,14 @@ def test_no_orphan_hyperlinks_left_from_the_template(built):
     assert "scielo" not in rels
 
 
-def test_density_references_single_spaced_4pt_hanging(doc):
+def test_references_follow_template_15_spacing_with_hanging_indent(doc):
+    # template reference paragraphs: w:spacing line=360 auto (1.5); the guide demands the hanging (francesa) indent
     start = next(i for i, p in enumerate(doc.paragraphs) if p.text.strip() == "Referencias")
     refs = [p for p in doc.paragraphs[start + 1:start + 8]]
+    assert len(refs) == 7 and all(p.text.strip() for p in refs)
     for p in refs:
-        assert p.paragraph_format.line_spacing == 1.0
-        assert p.paragraph_format.space_after.pt == 4
+        assert p.paragraph_format.line_spacing == 1.5
+        assert p.paragraph_format.space_after.pt == 0
         assert p.paragraph_format.left_indent == Cm(1.27) and p.paragraph_format.first_line_indent == Cm(-1.27)
 
 
@@ -515,3 +517,55 @@ def test_existing_custom_properties_are_merged_not_duplicated(tmp_path):
         assert z.read("[Content_Types].xml").decode().count("/docProps/custom.xml") == 1
         assert z.read("_rels/.rels").decode().count("custom-properties") == 1
         assert len(z.namelist()) == len(set(z.namelist()))
+
+
+# ---------------------------------------------------------------- round 3: sober style, bare URLs
+def _build_variant(tmp_path, old, new):
+    for fn in ("tables.yaml", "figures.yaml", "equations.yaml"):
+        (tmp_path / fn).write_bytes((TOY.parent / fn).read_bytes())
+    src = TOY.read_text(encoding="utf-8")
+    assert old in src
+    art = tmp_path / "a.md"
+    art.write_text(src.replace(old, new, 1), encoding="utf-8")
+    out = tmp_path / "o.docx"
+    build(art, out)
+    return out
+
+
+def _document_xml(path):
+    with zipfile.ZipFile(path) as z:
+        return etree.fromstring(z.read("word/document.xml"))
+
+
+def test_no_coloured_text_outside_hyperlinks(built):
+    bad = []
+    for c in _document_xml(built).iter(f"{{{W}}}color"):
+        in_link = any(a.tag == f"{{{W}}}hyperlink" for a in c.iterancestors())
+        if not in_link and c.get(f"{{{W}}}val") not in ("000000", "auto"):
+            bad.append(c.get(f"{{{W}}}val"))
+    assert bad == []
+
+
+def test_no_shading_borders_or_highlight_decoration(built):
+    root = _document_xml(built)
+    assert not list(root.iter(f"{{{W}}}pBdr")) and not list(root.iter(f"{{{W}}}highlight"))
+    assert not list(root.iter(f"{{{W}}}shd"))
+
+
+def test_bare_url_in_body_becomes_a_hyperlink(tmp_path):
+    out = _build_variant(tmp_path, "Este trabajo de curso",
+                         "Código: https://github.com/AlfredoZC/glucoreadmit-ethical-audit. Este trabajo de curso")
+    d = docx.Document(out)
+    rels = [r.target_ref for r in d.part.rels.values() if r.reltype.endswith("/hyperlink")]
+    assert "https://github.com/AlfredoZC/glucoreadmit-ethical-audit" in rels  # no trailing period
+    p = next(p for p in d.paragraphs if "Código:" in p.text)
+    assert len(p._p.findall(f"{{{W}}}hyperlink")) == 1
+    assert "audit. Este trabajo" in p.text  # the period stays outside the link
+
+
+def test_titles_keep_stored_casing_spanish_container_not_title_cased():
+    refs = [{"id": "x2024", "type": "article-journal", "title": "Una auditoría de la equidad en salud",
+             "container-title": "Revista de la Salud y de la Sociedad", "author": [{"family": "Pérez", "given": "A."}],
+             "issued": {"date-parts": [[2024]]}, "volume": "7", "page": "1–9"}]
+    entry = CiteRenderer(refs).bibliography(["x2024"])["x2024"]
+    assert "Revista de la Salud y de la Sociedad" in entry and " Y " not in entry and " De " not in entry

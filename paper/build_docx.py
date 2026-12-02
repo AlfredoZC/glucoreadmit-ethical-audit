@@ -22,6 +22,7 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
+from checks.common import URL_RE, clean_url
 from checks.manifest import write_manifest
 from omml import latex_to_omml
 from render import (BuildError, Tok, format_metric, inline_plain_text, load_yaml_section, number_blocks,
@@ -111,8 +112,8 @@ class Builder:
     def add_inline(self, p, text: str, size: int = 12, italic_all: bool = False, bold_all: bool = False) -> None:
         for tok in tokenize(text, self.metrics, self.numbering, self.manifest):
             if tok.kind == "text":
-                r = p.add_run(tok.text)
-                style_run(r, size, bold=bold_all or tok.bold or None, italic=italic_all or tok.italic or None)
+                self._add_text_with_links(p, tok.text, size, bold=bold_all or tok.bold or None,
+                                          italic=italic_all or tok.italic or None)
             else:
                 for k in tok.keys:
                     if k not in self.cited:
@@ -125,6 +126,20 @@ class Builder:
                 cid = stable_id(self.seed, str(self.cite_count), *tok.keys)
                 for el in citation_runs(self.cr, list(tok.keys), narrative=narrative, size=size, citation_id=cid):
                     p._p.append(el)
+
+    def _add_text_with_links(self, p, text: str, size: int, bold, italic) -> None:
+        """Plain text runs; every bare https://... URL becomes a real hyperlink (trailing punctuation stays out)."""
+        pos = 0
+        for m in URL_RE.finditer(text):
+            url = clean_url(m.group(0))
+            if not url.startswith("http"):
+                continue
+            if m.start() > pos:
+                style_run(p.add_run(text[pos:m.start()]), size, bold=bold, italic=italic)
+            self.hyperlink(p, url, url, size=size, italic=bool(italic))
+            pos = m.start() + len(url)
+        if pos < len(text):
+            style_run(p.add_run(text[pos:]), size, bold=bold, italic=italic)
 
     def para(self, text: str = "", *, align=WD_ALIGN_PARAGRAPH.JUSTIFY, spacing=1.5, after=6, before=0, size=12,
              bold=False, italic=False, keep_next=False, style: str | None = None):
@@ -164,7 +179,7 @@ class Builder:
         p = self.doc.add_paragraph(style="Title")
         fmt_para(p, align=WD_ALIGN_PARAGRAPH.CENTER, spacing=1.15, after=6)
         r = p.add_run("Artículo científico")
-        style_run(r, 16, bold=True, color=RGBColor(0x00, 0x20, 0x60))
+        style_run(r, 16, bold=True)
         self.plain(meta["title_es"], align=WD_ALIGN_PARAGRAPH.CENTER, spacing=1.15, after=6, size=14, bold=True)
         self.plain(meta["title_en"], align=WD_ALIGN_PARAGRAPH.CENTER, spacing=1.5, after=0, italic=True)
         self.plain(meta["title_pt"], align=WD_ALIGN_PARAGRAPH.CENTER, spacing=1.5, after=12, italic=True)
@@ -278,7 +293,8 @@ class Builder:
         entries = self.cr.bibliography_list(self.cited)
         for i, (key, entry_html) in enumerate(entries):
             p = self.doc.add_paragraph()
-            fmt_para(p, align=WD_ALIGN_PARAGRAPH.LEFT, spacing=1.0, after=4, left=Cm(1.27), first=Cm(-1.27))
+            # template reference paragraphs: line=360 auto (1.5); the guide demands the hanging (francesa) indent
+            fmt_para(p, align=WD_ALIGN_PARAGRAPH.LEFT, spacing=1.5, after=0, left=Cm(1.27), first=Cm(-1.27))
             if i == 0:
                 for x in [fld("begin"), *instr_runs(BIBL_INSTR), fld("separate")]:
                     p._p.append(parse_xml(x))

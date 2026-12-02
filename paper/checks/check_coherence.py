@@ -2,10 +2,10 @@
 
 1. article.md: no figure written by hand (everything goes through {{m:...}} markers), except the allowlist
    (years, law/article numbers, codes, dataset names; see allowlist.txt).
-2. built .docx / .pptx: every number visible in the file traces back to results/metrics.json or
+2. built .docx / .pptx / rendered supplement .md: every number visible in the file traces back to results/metrics.json or
    results/tables/*.csv (after formatting: thousands separator, % scaling, 0-4 decimals).
 
-Usage: python paper/checks/check_coherence.py [--article paper/article.md] [--docx f.docx] [--pptx f.pptx]
+Usage: python paper/checks/check_coherence.py [--article paper/article.md] [--docx f.docx] [--pptx f.pptx] [--supplement f.md]
 Exit code 1 if anything is flagged.
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ import docx
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from checks.common import find_hand_typed_citations, load_allowlist, sections  # noqa: E402
+from checks.common import URL_RE, find_hand_typed_citations, load_allowlist, sections  # noqa: E402
 from checks.manifest import read_manifest  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
@@ -177,7 +177,7 @@ def _stale_issues(manifest: list[dict], metrics_path, tables_dir) -> list[Issue]
 
 def _check_texts(texts, man: list[dict] | None, metrics_path, tables_dir) -> list[Issue]:
     """Exact check with a manifest (multiset of injected figures + staleness); weak pool check without one."""
-    allow = load_allowlist()
+    allow = load_allowlist() + [URL_RE]  # digits inside URLs (repo names, DOIs) are not results figures
     issues: list[Issue] = []
     if man is not None:
         from collections import Counter
@@ -204,6 +204,24 @@ def check_docx_numbers(path: str | Path, metrics_path=None, tables_dir=None, man
     """Every number in the docx must come from results/ (exact with `<docx>.numbers.json`, weak without)."""
     d = docx.Document(str(path))
     return _check_texts(_docx_texts(d), read_manifest(path, manifest), metrics_path, tables_dir)
+
+
+# ----------------------------------------------------------------- markdown (supplementary material)
+def _md_texts(text: str):
+    """(where, line) for every line outside the reference list (a '## Referencias' section)."""
+    in_refs = False
+    for n, line in enumerate(text.splitlines(), 1):
+        h = re.match(r"^(#{1,2}) (.+?)\s*$", line)
+        if h:
+            in_refs = h.group(2).strip().lower().startswith("referencias")
+        if not in_refs:
+            yield f"línea {n}", line
+
+
+def check_md_numbers(path: str | Path, metrics_path=None, tables_dir=None, manifest=None) -> list[Issue]:
+    """Same exact check for a rendered Markdown file (`<file>.md.numbers.json`, written by build_supplement)."""
+    text = Path(path).read_text(encoding="utf-8")
+    return _check_texts(_md_texts(text), read_manifest(path, manifest), metrics_path, tables_dir)
 
 
 # ----------------------------------------------------------------- pptx
@@ -239,6 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--article", default=str(REPO / "paper" / "article.md"))
     ap.add_argument("--docx")
     ap.add_argument("--pptx")
+    ap.add_argument("--supplement", help="rendered MATERIAL_SUPLEMENTARIO.md (with its .md.numbers.json)")
     a = ap.parse_args(argv)
     issues: list[Issue] = []
     if a.article and Path(a.article).exists():
@@ -247,6 +266,8 @@ def main(argv: list[str] | None = None) -> int:
         issues += check_docx_numbers(a.docx)
     if a.pptx:
         issues += check_pptx_numbers(a.pptx)
+    if a.supplement:
+        issues += check_md_numbers(a.supplement)
     for i in issues:
         print(i)
     print(f"{'FAIL' if issues else 'PASS'}: {len(issues)} issue(s)")

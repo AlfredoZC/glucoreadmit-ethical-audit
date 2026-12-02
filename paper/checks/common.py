@@ -15,6 +15,20 @@ M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 NS = {"w": W, "m": M}
 NBSP = " "
 ITEM_PREFIX = "ADDIN ZOTERO_ITEM CSL_CITATION"
+URL_RE = re.compile(r"https?://[^\s<>\"']+")
+
+
+def clean_url(u: str) -> str:
+    """Strip trailing sentence punctuation / markdown emphasis and unbalanced closing brackets
+    (keeps DOIs like ...(24)02317-1)."""
+    while u:
+        if u[-1] in ".,;:*_":
+            u = u[:-1]
+        elif (u[-1] == ")" and u.count(")") > u.count("(")) or (u[-1] == "]" and u.count("]") > u.count("[")):
+            u = u[:-1]
+        else:
+            break
+    return u
 
 
 @dataclass

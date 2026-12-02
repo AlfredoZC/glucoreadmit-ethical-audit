@@ -40,6 +40,9 @@ Dependencies (already in `.venv`; otherwise `uv pip install --python .venv/Scrip
 .venv/Scripts/python paper/checks/check_format.py paper/out/articulo.docx            # F1-F30 PASS/FAIL (needs LibreOffice)
 .venv/Scripts/python paper/checks/check_coherence.py --docx paper/out/articulo.docx  # numbers vs results/
 .venv/Scripts/python paper/checks/check_links.py paper/out/articulo.docx             # every URL opens
+.venv/Scripts/python paper/build_supplement.py                                       # paper/supplement.md -> MATERIAL_SUPLEMENTARIO.md (+ .numbers.json)
+.venv/Scripts/python paper/checks/check_coherence.py --supplement MATERIAL_SUPLEMENTARIO.md
+.venv/Scripts/python paper/checks/check_links.py MATERIAL_SUPLEMENTARIO.md
 .venv/Scripts/python -m pytest tests/test_check_links.py tests/test_build_docx.py tests/test_checks.py
 ```
 References print the DOI link (`--link-policy doi`, default); `open_url` stored in `paper/references.json` is an alternative landing page that is not printed.

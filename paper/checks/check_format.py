@@ -93,6 +93,71 @@ def results_length_pages(pdf: str | Path) -> float | None:
 
 
 # ----------------------------------------------------------------- checks
+# ----------------------------------------------------------------- sober style
+def _is_grey(hex_: str, lo: int = 0x80) -> bool:
+    """Grey (R = G = B) between `lo` and white; 'auto' counts as neutral."""
+    h = hex_.lstrip("#")
+    if h.lower() in ("auto", ""):
+        return True
+    return bool(re.fullmatch(r"[0-9A-Fa-f]{6}", h)) and h[0:2].lower() == h[2:4].lower() == h[4:6].lower()         and int(h[0:2], 16) >= lo
+
+
+def _effective_rgb(run, par) -> str | None:
+    """Hex colour of a run (own, else paragraph style chain); None = automatic / theme text colour."""
+    from docx.enum.dml import MSO_THEME_COLOR
+
+    def of(font):
+        c = font.color
+        if c is None or c.type is None:
+            return None, False
+        if c.rgb is not None:
+            return str(c.rgb), True
+        return ("000000" if c.theme_color in (MSO_THEME_COLOR.TEXT_1, MSO_THEME_COLOR.DARK_1) else "THEME"), True
+
+    v, found = of(run.font)
+    st = par.style
+    while not found and st is not None:
+        v, found = of(st.font)
+        st = st.base_style
+    return v
+
+
+def style_violations(d) -> list[str]:
+    """Sober-document rules: black text (hyperlinks excepted), no coloured/zebra fills (only a very light grey
+    header row), no coloured borders, no paragraph borders/shading or highlight (decorative lines and boxes)."""
+    bad: list[str] = []
+    body = d.element.body
+    ns = {"w": W}
+    from docx.text.paragraph import Paragraph
+    from docx.text.run import Run
+
+    for pel in body.iter(f"{{{W}}}p"):
+        par = Paragraph(pel, d)
+        for rel in pel.findall("w:r", ns):  # direct runs only: hyperlink runs are not direct children
+            if not "".join(rel.itertext()).strip():
+                continue
+            col = _effective_rgb(Run(rel, par), par)
+            if col not in (None, "000000"):
+                bad.append(f"texto de color {col}: {par.text[:30]!r}")
+                break
+    if body.xpath(".//w:pBdr"):
+        bad.append("bordes de párrafo (líneas decorativas)")
+    if body.xpath(".//w:highlight"):
+        bad.append("texto resaltado")
+    for shd in body.xpath(".//w:shd"):
+        fill = shd.get(f"{{{W}}}fill") or "auto"
+        if fill.lower() in ("auto", "ffffff"):
+            continue
+        tc = shd.getparent().getparent() if shd.getparent().tag == f"{{{W}}}tcPr" else None
+        first_row = tc is not None and tc.getparent().getparent().findall(f"{{{W}}}tr")[0] is tc.getparent()
+        if not (first_row and _is_grey(fill, 0xD9)):
+            bad.append(f"relleno {fill} fuera de la fila de encabezado en gris muy claro")
+    for col in body.xpath(".//w:tcBorders/*/@w:color | .//w:tblBorders/*/@w:color"):
+        if not _is_grey(col, 0x00):
+            bad.append(f"borde de color {col}")
+    return bad
+
+
 def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: bool = False) -> list[Result]:
     path = Path(docx_path)
     d = docx.Document(str(path))
@@ -243,9 +308,9 @@ def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: b
     keys = [fold(e.split(",")[0]) for e in entries]
     add("F22-alphabetical", "Referencias en orden alfabético", keys == sorted(keys))
     ref_ps = [P[i] for i in ref_idx if texts[i].strip()]
-    add("F22-hanging", "Sangría francesa 1.27 cm en referencias",
+    add("F22-hanging", "Referencias con sangría francesa 1.27 cm e interlineado 1.5 (como la plantilla)",
         bool(ref_ps) and all(p.paragraph_format.left_indent == Cm(1.27) and p.paragraph_format.first_line_indent == Cm(-1.27)
-                             for p in ref_ps))
+                             and p.paragraph_format.line_spacing == 1.5 for p in ref_ps))
     add("F22-doi-links", "DOI escritos como https://doi.org/...",
         not re.search(r"(?<!https://)doi\.org/|\bdoi:", "\n".join(entries), re.I))
     meth_par = set(sec_idx("Metodología"))
@@ -346,6 +411,9 @@ def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: b
     hanging_outside = [i for i, p in enumerate(P) if i not in set(ref_idx) and p.paragraph_format.first_line_indent not in (None, 0)]
     add("F30-body-format", "Cuerpo: Arial 12, justificado, interlineado 1.5, sin sangrías",
         not layout_bad and not hanging_outside, f"{len(layout_bad)} desvíos {layout_bad[:3]}, sangría fuera de referencias: {hanging_outside[:3]}")
+    style_bad = style_violations(d)
+    add("F-style", "Estilo sobrio: texto negro (salvo enlaces), sin relleno de color, sin líneas decorativas",
+        not style_bad, "; ".join(style_bad[:4]))
     long_lines = []
     for i, p in enumerate(P):
         if i in skip or len(texts[i]) < 150:

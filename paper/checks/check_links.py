@@ -19,6 +19,9 @@ import pandas as pd
 import requests
 from lxml import etree
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from checks.common import URL_RE, clean_url  # noqa: E402
+
 BROWSER_UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/124.0.0.0 Safari/537.36"
@@ -27,7 +30,6 @@ DOI_API = "https://doi.org/api/handles/"
 # doi.org sits behind Cloudflare, which rejects a spoofed Chrome UA coming from a non-browser TLS stack.
 API_UA = "Mozilla/5.0 (compatible; link-checker/1.0)"
 BLOCK_STATUSES = {401, 403, 429, 451, 999}
-URL_RE = re.compile(r"https?://[^\s<>\"']+")
 DOI_URL_RE = re.compile(r"^https?://(?:dx\.)?doi\.org/(10\..+)$", re.I)
 
 
@@ -116,24 +118,20 @@ def urls_from_references(path: str | Path, policy: str = "doi") -> tuple[list[st
     return urls, doi_map
 
 
-def _clean(u: str) -> str:
-    """Strip trailing sentence punctuation and unbalanced closing brackets (keeps DOIs like ...(24)02317-1)."""
-    while u:
-        if u[-1] in ".,;:":
-            u = u[:-1]
-        elif (u[-1] == ")" and u.count(")") > u.count("(")) or (u[-1] == "]" and u.count("]") > u.count("[")):
-            u = u[:-1]
-        else:
-            break
-    return u
+_clean = clean_url
+MD_LINK_RE = re.compile(r"\[[^\]]*\]\((https?://\S+?)\)(?=[\s.,;:*_]|$)")
 
 
 def extract_urls(path: str | Path) -> list[str]:
-    """URLs from a .docx/.pptx: external hyperlink relationships + URLs typed in visible text.
+    """URLs from a .docx/.pptx/.md: external hyperlink relationships + URLs typed in visible text.
 
     Visible text only (w:t / a:t); the Zotero field JSON in w:instrText is ignored on purpose.
     """
     found: list[str] = []
+    if Path(path).suffix.lower() == ".md":  # GFM: bare URLs, <url> autolinks and [text](url) links
+        text = Path(path).read_text(encoding="utf-8")
+        text = MD_LINK_RE.sub(lambda m: " " + m.group(1) + " ", text)  # [label](url) -> url
+        return list(dict.fromkeys(u for u in (_clean(x) for x in URL_RE.findall(text)) if u.startswith("http")))
     with zipfile.ZipFile(path) as z:
         for name in z.namelist():
             if name.endswith(".rels"):
