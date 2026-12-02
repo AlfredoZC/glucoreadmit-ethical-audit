@@ -134,6 +134,7 @@ def extract_urls(path: str | Path) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows consoles default to cp1252
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="*")
     ap.add_argument("--refs", default=str(Path(__file__).resolve().parents[1] / "references.json"))
