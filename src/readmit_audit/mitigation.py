@@ -1,0 +1,235 @@
+"""Bias mitigation at three levels (data / in-processing / post-processing) and the fairness-accuracy trade-off.
+
+Mitigated attributes (separately): race grouped as {Caucasian, AfricanAmerican, Otra} and age as
+{<40, 40-69, >=70}, so every group is reliable (n >= 100, n_pos >= 30). Fairness is measured with the
+equalized-odds gap of fairness.group_metrics / equalized_odds_deltas (reused, not re-implemented).
+All models are fitted on the train split, thresholds (Youden) fixed on validation, metrics on test.
+"""
+from __future__ import annotations
+
+import time
+
+import joblib
+import numpy as np
+import pandas as pd
+from sklearn.base import clone
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.metrics import balanced_accuracy_score, roc_auc_score
+
+from readmit_audit.config import CSV_NAME, DATA_RAW, RESULTS, SEED
+from readmit_audit.fairness import equalized_odds_deltas, group_metrics
+from readmit_audit.models import youden_threshold
+
+METHODS = ("baseline", "reweighing", "correlation_remover", "expgrad_equalized_odds",
+           "threshold_optimizer_tpr")
+LABELS_ES = {"baseline": "Línea base", "reweighing": "Reponderación",
+             "correlation_remover": "CorrelationRemover",
+             "expgrad_equalized_odds": "Gradiente exponenciado (EO)",
+             "threshold_optimizer_tpr": "Umbrales por grupo (TPR)"}
+BA_BUDGET = 0.02
+# label offsets (points) and alignment, chosen so labels do not collide in either panel
+OFFS = {"baseline": (-8, -14, "right"), "reweighing": (7, 7, "left"), "correlation_remover": (8, -15, "left"),
+        "expgrad_equalized_odds": (-8, 9, "right"), "threshold_optimizer_tpr": (7, 7, "left")}
+
+
+def race_band(race: pd.Series) -> pd.Series:
+    """Caucasian / AfricanAmerican kept; Hispanic, Asian, Other, Unknown merged into 'Otra'."""
+    return race.where(race.isin(["Caucasian", "AfricanAmerican"]), "Otra")
+
+
+def age_band(age_group: pd.Series) -> pd.Series:
+    """Age interval [a-b) -> '<40' (a<40), '40-69' (40<=a<70) or '>=70'."""
+    lo = age_group.str.extract(r"\[(\d+)-")[0].astype(int)
+    return pd.Series(np.where(lo < 40, "<40", np.where(lo < 70, "40-69", ">=70")), index=age_group.index)
+
+
+def reweigh(y, a) -> np.ndarray:
+    """Kamiran & Calders weights w(a, y) = P(a) P(y) / P(a, y)."""
+    d = pd.DataFrame({"y": np.asarray(y), "a": np.asarray(a)})
+    n = len(d)
+    p_a = d["a"].map(d["a"].value_counts() / n)
+    p_y = d["y"].map(d["y"].value_counts() / n)
+    p_ay = d.groupby(["a", "y"])["y"].transform("size") / n
+    return (p_a * p_y / p_ay).to_numpy()
+
+
+def _hgb(**kw):
+    return HistGradientBoostingClassifier(class_weight="balanced", random_state=SEED, **kw)
+
+
+def _metrics(y, yhat, a, p=None) -> dict:
+    y, yhat = np.asarray(y), np.asarray(yhat)
+    fr = group_metrics(y, yhat, pd.Series(np.asarray(a)), n_boot=2, seed=SEED)
+    d = equalized_odds_deltas(fr)
+    rel = fr[fr["reliable"]]
+    tp = ((yhat == 1) & (y == 1)).sum()
+    return {
+        "auroc": roc_auc_score(y, p) if p is not None else np.nan,
+        "balanced_accuracy": balanced_accuracy_score(y, yhat),
+        "recall": tp / max((y == 1).sum(), 1),
+        "precision": tp / yhat.sum() if yhat.sum() else np.nan,
+        "selection_rate": yhat.mean(),
+        "delta_tpr": d["delta_tpr"], "delta_fpr": d["delta_fpr"],
+        "fnr_max_gap": float(rel["fnr"].max() - rel["fnr"].min()),
+    }
+
+
+def _thr_pred(model, Zv, yv, Zt):
+    thr = youden_threshold(yv, model.predict_proba(Zv)[:, 1])
+    p = model.predict_proba(Zt)[:, 1]
+    return (p >= thr).astype(int), p
+
+
+def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, attribute: str = "attr",
+                    fast: bool = False) -> pd.DataFrame:
+    """Fit the five methods for one (already grouped) sensitive attribute; one row per method.
+
+    A_* are Series of group labels. fast=True shrinks the exponentiated-gradient budget (tests).
+    """
+    from fairlearn.postprocessing import ThresholdOptimizer
+    from fairlearn.preprocessing import CorrelationRemover
+    from fairlearn.reductions import EqualizedOdds, ExponentiatedGradient
+
+    pre = clone(pre).set_params(sparse_threshold=0.0)
+    Ztr = np.asarray(pre.fit_transform(X_tr))
+    Zva, Zte = np.asarray(pre.transform(X_va)), np.asarray(pre.transform(X_te))
+    y_tr, y_va, y_te = (np.asarray(v) for v in (y_tr, y_va, y_te))
+    a_tr, a_va, a_te = (np.asarray(v) for v in (A_tr, A_va, A_te))
+    rows = []
+
+    def add(method, yhat, p, note="", uses_sensitive=False):
+        rows.append({"attribute": attribute, "method": method, "uses_sensitive_at_decision": uses_sensitive,
+                     **_metrics(y_te, yhat, a_te, p), "note": note})
+
+    # baseline and data level: reweighing
+    base = _hgb().fit(Ztr, y_tr)
+    add("baseline", *_thr_pred(base, Zva, y_va, Zte))
+    rw = _hgb().fit(Ztr, y_tr, sample_weight=reweigh(y_tr, a_tr))
+    add("reweighing", *_thr_pred(rw, Zva, y_va, Zte), note="Kamiran-Calders weights x balanced class weights")
+
+    # data level: CorrelationRemover(alpha=1) on features w.r.t. one-hot sensitive attribute
+    cols = sorted(set(a_tr))
+    sens = [f"s_{c}" for c in cols]
+
+    def frame(Z, a):
+        f = pd.DataFrame(Z, columns=[f"f{i}" for i in range(Z.shape[1])])
+        for c, s in zip(cols, sens):
+            f[s] = (a == c).astype(float)
+        return f
+
+    cr = CorrelationRemover(sensitive_feature_ids=sens, alpha=1.0).fit(frame(Ztr, a_tr))
+    Ctr, Cva, Cte = (cr.transform(frame(Z, a)) for Z, a in ((Ztr, a_tr), (Zva, a_va), (Zte, a_te)))
+    crm = _hgb().fit(Ctr, y_tr)
+    add("correlation_remover", *_thr_pred(crm, Cva, y_va, Cte),
+        note="transform needs the sensitive attribute at inference (input decorrelation)")
+
+    # in-processing: ExponentiatedGradient with EqualizedOdds
+    if fast:
+        est, kw = _hgb(max_iter=20), {"max_iter": 4}
+    else:
+        est, kw = _hgb(max_iter=100), {"max_iter": 30}
+    eg = ExponentiatedGradient(est, constraints=EqualizedOdds(difference_bound=0.02), eps=0.02, **kw)
+    eg.fit(Ztr, y_tr, sensitive_features=a_tr)
+    pv = eg._pmf_predict(Zva)[:, 1]
+    pt = eg._pmf_predict(Zte)[:, 1]
+    thr = youden_threshold(y_va, pv)
+    add("expgrad_equalized_odds", (pt >= thr).astype(int), pt, note="Youden threshold on mixture P(yhat=1)")
+
+    # post-processing: ThresholdOptimizer on the baseline, fitted on validation
+    to = ThresholdOptimizer(estimator=base, constraints="true_positive_rate_parity",
+                            objective="balanced_accuracy_score", predict_method="predict_proba", prefit=True)
+    to.fit(Zva, y_va, sensitive_features=a_va)
+    yhat = np.asarray(to.predict(Zte, sensitive_features=a_te, random_state=SEED)).astype(int)
+    add("threshold_optimizer_tpr", yhat, None, uses_sensitive=True,
+        note="group-specific randomized thresholds; needs the sensitive attribute at decision time")
+    return pd.DataFrame(rows)
+
+
+def recommend(t: pd.DataFrame) -> str:
+    """Method with the largest delta_tpr reduction vs baseline s.t. balanced_accuracy loss <= BA_BUDGET."""
+    t = t.set_index("method")
+    b = t.loc["baseline"]
+    ok = t.drop(index="baseline")
+    ok = ok[(b["balanced_accuracy"] - ok["balanced_accuracy"] <= BA_BUDGET + 1e-12)
+            & (b["delta_tpr"] - ok["delta_tpr"] > 0)]
+    if ok.empty:
+        return "baseline"
+    return str((b["delta_tpr"] - ok["delta_tpr"]).idxmax())
+
+
+def _plot(table: pd.DataFrame, path) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    colors = dict(zip(METHODS, ["#000000", "#0072B2", "#009E73", "#D55E00", "#CC79A7"]))
+    marks = dict(zip(METHODS, ["o", "s", "^", "D", "P"]))
+    titles = {"race": "Raza (Blanca / Afroamericana / Otra)", "age": "Edad (<40 / 40-69 / ≥70)"}
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.2))
+    for ax, (attr, t) in zip(axes, table.groupby("attribute", sort=False)):
+        t = t.set_index("method")
+        b = t.loc["baseline"]
+        for m in METHODS:
+            r = t.loc[m]
+            ax.scatter(r["delta_tpr"], r["balanced_accuracy"], s=70, color=colors[m], marker=marks[m],
+                       zorder=3, label=LABELS_ES[m])
+            ax.annotate(LABELS_ES[m], (r["delta_tpr"], r["balanced_accuracy"]), xytext=OFFS[m][:2],
+                        textcoords="offset points", ha=OFFS[m][2], fontsize=8.5, color=colors[m] if m != "baseline" else "0.1")
+            if m != "baseline":
+                ax.annotate("", xy=(r["delta_tpr"], r["balanced_accuracy"]),
+                            xytext=(b["delta_tpr"], b["balanced_accuracy"]),
+                            arrowprops=dict(arrowstyle="->", color="0.65", lw=1), zorder=2)
+        ax.axhline(b["balanced_accuracy"] - BA_BUDGET, color="0.6", ls=":", lw=1)
+        ax.margins(x=0.22, y=0.14)
+        ax.text(ax.get_xlim()[1], b["balanced_accuracy"] - BA_BUDGET, "pérdida máx. 0,02 ", va="bottom",
+                ha="right", fontsize=8, color="0.4")
+        ax.set_xlabel("Brecha de TPR (ΔTPR, igualdad de oportunidades): menor = más justo")
+        ax.set_ylabel("Exactitud balanceada")
+        ax.set_title(titles[attr], loc="left", fontsize=11, fontweight="bold")
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(alpha=0.25)
+    fig.suptitle("Compromiso equidad-desempeño de las mitigaciones (conjunto de prueba)", y=0.99,
+                 fontsize=12, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=300)
+    plt.close(fig)
+
+
+def main() -> pd.DataFrame:
+    from readmit_audit.data import load_raw
+    from readmit_audit.preprocess import build_preprocessor, clean, split_xya
+    from readmit_audit.results import update_metrics
+
+    t0 = time.time()
+    df = clean(load_raw(DATA_RAW / CSV_NAME))
+    X, y, A = split_xya(df)
+    idx = joblib.load(RESULTS / "cache" / "split_idx.joblib")
+    pre = build_preprocessor(X)
+    groups = {"race": race_band(A["race"]), "age": age_band(A["age_group"])}
+    parts = []
+    for attr, g in groups.items():
+        sp = [(X.loc[idx[k]], y.loc[idx[k]], g.loc[idx[k]]) for k in ("train", "val", "test")]
+        t1 = time.time()
+        parts.append(run_mitigations(*sp[0], *sp[1], *sp[2], pre, attribute=attr))
+        print(f"{attr}: {time.time() - t1:.0f}s", flush=True)
+    table = pd.concat(parts, ignore_index=True)
+    (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
+    table.to_csv(RESULTS / "tables" / "mitigation.csv", index=False)
+    out = {}
+    for attr, t in table.groupby("attribute"):
+        out[f"mitig_recommended_{attr}"] = recommend(t)
+        for _, r in t.iterrows():
+            k = f"mitig_{attr}_{r['method']}"
+            out.update({f"{k}_delta_tpr": float(r["delta_tpr"]),
+                        f"{k}_balanced_accuracy": float(r["balanced_accuracy"]),
+                        f"{k}_recall": float(r["recall"])})
+    update_metrics(out)
+    _plot(table, RESULTS / "figures" / "pareto_tradeoff.png")
+    print(f"total: {time.time() - t0:.0f}s")
+    return table
+
+
+if __name__ == "__main__":
+    pd.set_option("display.width", 250)
+    print(main().drop(columns="note").round(3).to_string())
