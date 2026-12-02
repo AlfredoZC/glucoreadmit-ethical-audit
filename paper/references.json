@@ -48,7 +48,7 @@
       },
       {
         "family": "Sharma",
-        "given": "Gaurav"
+        "given": "Gauri"
       },
       {
         "family": "Raza",
@@ -178,6 +178,34 @@
       ]
     },
     "URL": "https://www.dlapiperdataprotection.com/?c=BO&t=law"
+  },
+  {
+    "id": "bolivia_datos_primary",
+    "type": "report",
+    "title": "Documento de análisis: privacidad y protección de datos, propuestas pre-electorales 2024-2025 (Proyecto Caminos posibles para los derechos digitales en Bolivia)",
+    "author": [
+      {
+        "literal": "Fundación InternetBolivia.org"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "publisher": "Fundación InternetBolivia.org",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          2
+        ]
+      ]
+    },
+    "URL": "https://internetbolivia.org/file/2024/11/fdd_03.pdf"
   },
   {
     "id": "char2018",
@@ -371,6 +399,22 @@
     "genre": "Conjunto de datos",
     "DOI": "10.24432/C5230J",
     "URL": "https://doi.org/10.24432/C5230J"
+  },
+  {
+    "id": "codigo_civil_bo",
+    "type": "report",
+    "title-short": "Código Civil",
+    "title": "Código Civil, Decreto Ley N.º 12760, de 6 de agosto de 1975",
+    "issued": {
+      "date-parts": [
+        [
+          1975
+        ]
+      ]
+    },
+    "publisher": "Gaceta Oficial de Bolivia",
+    "number": "Decreto Ley 12760",
+    "URL": "https://servdmzw.asfi.gob.bo/circular/leyes/CCIV.pdf"
   },
   {
     "id": "collins2024",
@@ -1025,6 +1069,21 @@
     "URL": "https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/139394",
     "number": "Edición 287NEC",
     "official_url": "https://www.bcb.gob.bo/webdocs/normativa/2011%20-%20LEY%200164%20-%20Telecomunicaciones%20y%20Tecnolog%C3%ADas%20de%20la%20Informaci%C3%B3n.pdf"
+  },
+  {
+    "id": "ley3131_2005",
+    "type": "report",
+    "title-short": "Ley N.º 3131",
+    "title": "Ley N.º 3131, de 8 de agosto de 2005, del Ejercicio Profesional Médico",
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "publisher": "Gaceta Oficial del Estado Plurinacional de Bolivia",
+    "URL": "https://www.minsalud.gob.bo/images/Documentacion/normativa/Ley%203131%20Ejercicio%20Mdico.pdf"
   },
   {
     "id": "lundberg2017",
@@ -1843,5 +1902,34 @@
     },
     "publisher": "World Health Organization",
     "URL": "https://iris.who.int/handle/10665/341996"
+  },
+  {
+    "id": "who_gho_diabetes",
+    "type": "dataset",
+    "title": "Prevalence of diabetes, age-standardized (indicator NCD_DIABETES_PREVALENCE_AGESTD)",
+    "author": [
+      {
+        "literal": "World Health Organization"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "publisher": "Global Health Observatory, World Health Organization",
+    "genre": "Conjunto de datos",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          2
+        ]
+      ]
+    },
+    "URL": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/prevalence-of-diabetes-age-standardized"
   }
 ]
