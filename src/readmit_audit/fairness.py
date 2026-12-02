@@ -101,6 +101,10 @@ def intersectional(y, yhat, A: pd.DataFrame, n_boot: int = 1000, seed: int = SEE
 
 def _extremes(frame: pd.DataFrame, prefix: str) -> dict:
     f = frame[frame["reliable"] & frame["fnr"].notna()]
+    if f.empty:  # tiny samples (smoke test): no reliable group
+        nan = float("nan")
+        return {f"{prefix}_fnr_max": nan, f"{prefix}_fnr_min": nan,
+                f"{prefix}_fnr_max_group": "", f"{prefix}_fnr_min_group": ""}
     hi, lo = f["fnr"].idxmax(), f["fnr"].idxmin()
     return {f"{prefix}_fnr_max": float(f.loc[hi, "fnr"]), f"{prefix}_fnr_min": float(f.loc[lo, "fnr"]),
             f"{prefix}_fnr_max_group": str(hi), f"{prefix}_fnr_min_group": str(lo)}

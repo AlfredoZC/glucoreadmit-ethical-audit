@@ -73,3 +73,16 @@ def test_few_positives_group_excluded_from_deltas():
     d = equalized_odds_deltas(frame)
     assert d["delta_tpr"] == pytest.approx(0.02, abs=1e-9)
     assert d["delta_fpr"] == pytest.approx(0.01, abs=1e-9)
+
+
+def test_extremes_without_reliable_groups_is_nan():
+    """Tiny samples (5 % smoke run): no reliable group must not crash."""
+    import math
+
+    from readmit_audit.fairness import _extremes, equalized_odds_deltas
+
+    fr = pd.DataFrame({"fnr": [0.5], "tpr": [0.5], "fpr": [0.1], "reliable": [False]}, index=["a"])
+    out = _extremes(fr, "p")
+    assert math.isnan(out["p_fnr_max"]) and out["p_fnr_max_group"] == ""
+    d = equalized_odds_deltas(fr)
+    assert math.isnan(d["delta_tpr"]) and math.isnan(d["delta_fpr"])

@@ -207,18 +207,19 @@ def main() -> None:
     # 3. OOD / illusion of certainty
     pre = model.named_steps["pre"]
     rng = np.random.default_rng(SEED)
-    sel = rng.choice(len(X_te), OOD_N, replace=False)
+    n_ood = min(OOD_N, len(X_te))  # == OOD_N on full data; smaller only in smoke runs
+    sel = rng.choice(len(X_te), n_ood, replace=False)
     X_id = X_te.iloc[sel]
     X_ood = X_id.copy()
     for c in numeric_raw_cols(X):
         X_ood[c] = X_ood[c] * OOD_FACTOR
     (s_id, s_ood), s_thr = ood_scores(pre.transform(X_tr), pre.transform(X_id), pre.transform(X_ood))
-    auc = float(roc_auc_score(np.r_[np.zeros(OOD_N), np.ones(OOD_N)], np.r_[s_id, s_ood]))
+    auc = float(roc_auc_score(np.r_[np.zeros(n_ood), np.ones(n_ood)], np.r_[s_id, s_ood]))
     pc_id, pc_ood = cal.predict_proba(X_id)[:, 1], cal.predict_proba(X_ood)[:, 1]
     pr_id, pr_ood = model.predict_proba(X_id)[:, 1], model.predict_proba(X_ood)[:, 1]
     rows = []
     for label, s, pr, pc in (("in_distribution", s_id, pr_id, pc_id), ("ood_x3", s_ood, pr_ood, pc_ood)):
-        rows.append({"set": label, "n": OOD_N, "mean_prob_raw": float(pr.mean()), "mean_prob_calibrated": float(pc.mean()),
+        rows.append({"set": label, "n": n_ood, "mean_prob_raw": float(pr.mean()), "mean_prob_calibrated": float(pc.mean()),
                      "pct_predicted_positive": float((pr >= thr).mean() * 100),
                      "pct_flagged_ood": float((s > s_thr).mean() * 100),
                      "pct_in_abstention_band": float((np.abs(pc - cthr) < ABSTAIN_WIDTH).mean() * 100),
