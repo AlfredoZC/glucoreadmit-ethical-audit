@@ -29,7 +29,8 @@ PAGE_CONTENT_PT = 22.86 / 2.54 * 72  # usable page height (27.94 - 2 x 2.54 cm)
 REQUIRED_SECTIONS = ["Introducción", "Metodología", "Resultados y discusión", "Conclusiones", "Referencias",
                      "Sobre el autor", "Financiamiento de la investigación", "Declaración de intereses",
                      "Declaración de consentimiento informado", "Derechos de uso"]
-LIMITS = {"pages": (6, 12), "refs": (10, 50), "abstract_words": 200, "title_words": 12, "results_pages": 3.0,
+# 16 = page limit agreed with the teacher (CLI --max-pages)
+LIMITS = {"pages": (6, 16), "refs": (10, 50), "abstract_words": 200, "title_words": 12, "results_pages": 3.0,
           "link_ratio": 0.9, "keywords": (3, 5)}
 
 
@@ -93,6 +94,17 @@ def results_length_pages(pdf: str | Path) -> float | None:
 
 
 # ----------------------------------------------------------------- checks
+def _entries_for(entries: list[str], item: dict) -> list[int]:
+    """Indexes of the reference entries that belong to a cited item: same first author, same year (a year suffix
+    such as 2019a/2019b allowed); when several share author+year, the title tells them apart."""
+    fam, yr = author_year(item)
+    hits = [i for i, e in enumerate(entries) if e.startswith(fam) and re.search(rf"\({re.escape(yr)}[a-z]?\)", e)]
+    if len(hits) > 1 and item.get("title"):
+        by_title = [i for i in hits if fold(item["title"])[:30] in fold(entries[i])]
+        hits = by_title or hits
+    return hits
+
+
 # ----------------------------------------------------------------- sober style
 def _is_grey(hex_: str, lo: int = 0x80) -> bool:
     """Grey (R = G = B) between `lo` and white; 'auto' counts as neutral."""
@@ -158,7 +170,8 @@ def style_violations(d) -> list[str]:
     return bad
 
 
-def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: bool = False) -> list[Result]:
+def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: bool = False,
+               max_pages: int | None = None) -> list[Result]:
     path = Path(docx_path)
     d = docx.Document(str(path))
     P = d.paragraphs
@@ -282,7 +295,7 @@ def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: b
     unmatched_cites, used = [], set()
     for k, it in cited.items():
         fam, yr = author_year(it)
-        hit = [i for i, e in enumerate(entries) if e.startswith(fam) and f"({yr})" in e]
+        hit = _entries_for(entries, it)
         if not hit:
             unmatched_cites.append(f"{fam} {yr}")
         used.update(hit)
@@ -298,7 +311,8 @@ def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: b
         doi = it.get("DOI")
         if doi:
             fam, yr = author_year(it)
-            ent = next((e for e in entries if e.startswith(fam) and f"({yr})" in e), "")
+            ent = next(iter(_entries_for(entries, it)), None)
+            ent = entries[ent] if ent is not None else ""
             if ent and f"https://doi.org/{doi}".lower() not in ent.lower():
                 missing_doi.append(f"{fam} {yr}")
     add("F22-doi-printed", "Referencias con DOI imprimen https://doi.org/<doi>", not missing_doi, f"sin DOI impreso: {missing_doi}")
@@ -427,15 +441,16 @@ def run_checks(docx_path: str | Path, pdf: str | Path | None = None, skip_pdf: b
     # ---- pages
     if skip_pdf:
         return res
+    lo, hi_ = LIMITS["pages"][0], max_pages or LIMITS["pages"][1]
+    pages_name = f"{lo}-{hi_} páginas (PDF de LibreOffice)"
     try:
         pdf_path = Path(pdf) if pdf else docx_to_pdf(path)
         n = count_pages(pdf_path)
     except Exception as e:  # noqa: BLE001 - the report must say what failed, not crash
-        add("F30-pages", "6-12 páginas (PDF de LibreOffice)", False, f"LibreOffice/PDF: {e}")
+        add("F30-pages", pages_name, False, f"LibreOffice/PDF: {e}")
         add("F12-results-length", "Resultados y discusión ≥ 3 páginas", False, "sin PDF")
         return res
-    lo, hi_ = LIMITS["pages"]
-    add("F30-pages", "6-12 páginas (PDF de LibreOffice)", lo <= n <= hi_, f"{n} páginas")
+    add("F30-pages", pages_name, lo <= n <= hi_, f"{n} páginas")
     rl = results_length_pages(pdf_path)
     add("F12-results-length", "Resultados y discusión ≥ 3 páginas", rl is not None and rl >= LIMITS["results_pages"],
         "no se encontró el encabezado" if rl is None else f"{rl:.1f} páginas")
@@ -460,8 +475,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("docx")
     ap.add_argument("--pdf")
+    ap.add_argument("--max-pages", type=int, default=LIMITS["pages"][1],
+                    help="maximum page count (default 16, agreed with the teacher; minimum stays 6)")
     a = ap.parse_args(argv)
-    results = run_checks(a.docx, pdf=a.pdf)
+    results = run_checks(a.docx, pdf=a.pdf, max_pages=a.max_pages)
     print(format_table(results))
     return 1 if any(r.status == "FAIL" for r in results) else 0
 

@@ -520,3 +520,74 @@ def test_supplement_escapes_markdown_specials_in_tables(tmp_path):
     assert "| a" + chr(92) * 2 + r" | x \[y\] \<z\> |" in t
     assert r"*Modelo \[x\] y\_z*" in t
     assert r"*Nota.* Ver \[1\] \<b\> y a\_b\*" in t
+
+
+# ------------------------------------------------------------------ round 4
+def test_page_limit_is_configurable_default_16_and_reported(toy_docx, toy_pdf, monkeypatch):
+    import checks.check_format as cf
+
+    res = run_checks(toy_docx, pdf=toy_pdf)
+    assert "6-16" in next(r for r in res if r.id == "F30-pages").name
+    monkeypatch.setattr(cf, "count_pages", lambda p: 15)
+    r = next(r for r in run_checks(toy_docx, pdf=toy_pdf) if r.id == "F30-pages")
+    assert r.status == "PASS" and "15 páginas" in r.detail
+    monkeypatch.setattr(cf, "count_pages", lambda p: 17)
+    assert status(run_checks(toy_docx, pdf=toy_pdf), "F30-pages") == "FAIL"
+    r = next(r for r in run_checks(toy_docx, pdf=toy_pdf, max_pages=20) if r.id == "F30-pages")
+    assert r.status == "PASS" and "6-20" in r.name
+    monkeypatch.setattr(cf, "count_pages", lambda p: 5)
+    assert status(run_checks(toy_docx, pdf=toy_pdf), "F30-pages") == "FAIL"  # the minimum stays
+
+
+def test_cli_accepts_max_pages(toy_docx, toy_pdf, capsys):
+    format_main([str(toy_docx), "--pdf", str(toy_pdf), "--max-pages", "30"])
+    assert "6-30" in capsys.readouterr().out
+
+
+def test_year_suffixed_citations_pass_f23_and_hand_typed_ones_are_detected(tmp_path):
+    from checks.common import find_hand_typed_citations
+
+    for fn in ("tables.yaml", "figures.yaml", "equations.yaml"):
+        (tmp_path / fn).write_bytes((TOY.parent / fn).read_bytes())
+    art = tmp_path / "a.md"
+    art.write_text(TOY.read_text(encoding="utf-8").replace(
+        "[@obermeyer2019]", "[@obermeyer2019; @obermeyer_data2019]", 1), encoding="utf-8")
+    out = tmp_path / "s.docx"
+    build(art, out)
+    res = run_checks(out, pdf=None, skip_pdf=True)
+    text = "\n".join(p.text for p in docx.Document(out).paragraphs)
+    assert "2019a" in text and "2019b" in text
+    assert status(res, "F23-citations") == "PASS", [r.detail for r in res if r.id == "F23-citations"]
+    assert status(res, "F22-doi-printed") == "PASS"
+    assert find_hand_typed_citations("fue (Obermeyer et al., 2019a, 2019b) o Obermeyer et al. (2019b)") == [
+        "(Obermeyer et al., 2019a, 2019b)", "Obermeyer et al. (2019b)"]
+
+
+def test_negative_numbers_from_csv_tables_are_not_miscounted(tmp_path):
+    import json
+
+    from build_supplement import build_supplement
+    from checks.check_coherence import check_md_numbers
+
+    res = tmp_path / "results"
+    (res / "tables").mkdir(parents=True)
+    (res / "metrics.json").write_text(json.dumps({"a": 1.0}), encoding="utf-8")
+    (res / "tables" / "neg.csv").write_text("g,d\nx,-0.052\ny,0.031\n", encoding="utf-8")
+    (tmp_path / "supplement_tables.yaml").write_text(
+        'tables:\n  t1:\n    title: "Brechas"\n    csv: neg.csv\n    columns: [g, d]\n    formats: {d: f3}\n', encoding="utf-8")
+    src = tmp_path / "s.md"
+    src.write_text('---\ntitle: "T"\n---\n\n{{table:t1}}\n', encoding="utf-8")
+    out = tmp_path / "o.md"
+    build_supplement(src, out, results_dir=res)
+    kw = dict(metrics_path=res / "metrics.json", tables_dir=res / "tables")
+    assert check_md_numbers(out, **kw) == []
+    for variant in ("\u22120.052", "-0.052"):  # Unicode minus or hyphen
+        out2 = tmp_path / "o2.md"
+        out2.write_text(out.read_text(encoding="utf-8").replace("-0.052", variant) + "\nY otra: " + variant + "\n",
+                        encoding="utf-8")
+        (tmp_path / "o2.md.numbers.json").write_text(Path(str(out) + ".numbers.json").read_text(encoding="utf-8"))
+        issues = check_md_numbers(out2, **kw)
+        assert [i.text for i in issues] == ["0.052"]  # exactly the extra occurrence
+    out3 = tmp_path / "o3.md"  # weak (manifest-less) mode accepts the negative spelling too
+    out3.write_text("# T\n\nBrecha \u22120.052 y -0.052\n", encoding="utf-8")
+    assert check_md_numbers(out3, **kw) == []

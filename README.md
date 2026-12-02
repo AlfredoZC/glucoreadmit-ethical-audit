@@ -45,4 +45,7 @@ Dependencies (already in `.venv`; otherwise `uv pip install --python .venv/Scrip
 .venv/Scripts/python paper/checks/check_links.py MATERIAL_SUPLEMENTARIO.md
 .venv/Scripts/python -m pytest tests/test_check_links.py tests/test_build_docx.py tests/test_checks.py
 ```
+Page limit: límite acordado con el docente: hasta 16 páginas (`check_format.py --max-pages N`, default 16; el mínimo sigue en 6).
+Tables accept an optional `widths_cm: [..]` in `tables.yaml` (otherwise columns are sized by content; ignored in the Markdown supplement).
+
 References print the DOI link (`--link-policy doi`, default); `open_url` stored in `paper/references.json` is an alternative landing page that is not printed.

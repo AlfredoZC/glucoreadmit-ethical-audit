@@ -230,6 +230,27 @@ class Builder:
             b.append(e)
         tcPr.append(b)
 
+    @staticmethod
+    def column_widths(spec: dict, header: list[str], rows: list[list[str]]) -> list[float]:
+        """Column widths in cm: `widths_cm` from the spec (validated), else proportional to content length
+        (longest body cell or longest header word, capped) scaled to the text width."""
+        cols = len(header)
+        if spec.get("widths_cm") is not None:
+            w = [float(x) for x in spec["widths_cm"]]
+            if len(w) != cols or any(x <= 0 for x in w) or sum(w) > TEXT_WIDTH_CM + 0.01:
+                raise BuildError(f"widths_cm debe tener {cols} valores positivos que sumen ≤ {TEXT_WIDTH_CM} cm")
+            return w
+        weights = []
+        for ci in range(cols):
+            longest_word = max((len(x) for x in header[ci].split()), default=1)
+            body = max((len(r[ci]) for r in rows), default=1)
+            weights.append(min(max(body, longest_word), 45) + 3)
+        raw = [TEXT_WIDTH_CM * x / sum(weights) for x in weights]
+        low = [max(r, 1.2) for r in raw]  # floor, then rescale the rest so the table keeps the text width
+        extra = sum(low) - TEXT_WIDTH_CM
+        free = sum(x for x in low if x > 1.2)
+        return [x - extra * x / free if x > 1.2 else x for x in low]
+
     def table(self, ident: str, specs: dict) -> None:
         if ident not in specs:
             raise BuildError(f"{{{{table:{ident}}}}}: '{ident}' no está definido en tables.yaml")
@@ -239,7 +260,10 @@ class Builder:
         self.caption(f"Tabla {n}", inline_plain_text(spec["title"], self.metrics, self.numbering, self.manifest))
         t = self.doc.add_table(rows=1 + len(rows), cols=len(header))
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
-        t.autofit = True
+        t.autofit = False
+        widths = self.column_widths(spec, header, rows)
+        for ci, w in enumerate(widths):
+            t.columns[ci].width = Cm(w)
         mar = OxmlElement("w:tblCellMar")  # tight cell margins (twips)
         for side, w in (("top", 15), ("left", 70), ("bottom", 15), ("right", 70)):
             e = OxmlElement(f"w:{side}")
@@ -254,6 +278,7 @@ class Builder:
         for ri, vals in enumerate([header, *rows]):
             for ci, v in enumerate(vals):
                 cell = t.cell(ri, ci)
+                cell.width = Cm(widths[ci])
                 self._cell_borders(cell, top=(ri == 0), bottom=(ri == 0 or ri == len(rows)))
                 p = cell.paragraphs[0]
                 fmt_para(p, align=WD_ALIGN_PARAGRAPH.LEFT if ci == 0 and ri > 0 else WD_ALIGN_PARAGRAPH.CENTER,

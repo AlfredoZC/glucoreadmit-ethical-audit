@@ -612,3 +612,53 @@ def test_webpage_with_accessed_date_prints_recuperado_el():
     assert "Recuperado el 2 de diciembre de 2026, de https://www.dlapiperdataprotection.com" in entry
     other = CiteRenderer(refs).bibliography(["char2018"])["char2018"]
     assert "Recuperado" not in other
+
+
+# ---------------------------------------------------------------- round 4: widths, figures
+def _table_widths(d, idx):
+    t = d.tables[idx]
+    return [int(g.get(f"{{{W}}}w")) for g in t._tbl.tblGrid.findall(f"{{{W}}}gridCol")]
+
+
+def test_table_widths_cm_is_honoured(tmp_path):
+    t = (TOY.parent / "tables.yaml").read_text(encoding="utf-8")
+    marker = '    header: [Grupo, n, Reingreso]\n'
+    assert marker in t
+    for fn in ("figures.yaml", "equations.yaml"):
+        (tmp_path / fn).write_bytes((TOY.parent / fn).read_bytes())
+    (tmp_path / "tables.yaml").write_text(t.replace(marker, marker + "    widths_cm: [8, 3, 5]\n"), encoding="utf-8")
+    art = tmp_path / "a.md"
+    art.write_text(TOY.read_text(encoding="utf-8"), encoding="utf-8")
+    build(art, tmp_path / "o.docx")
+    d = docx.Document(tmp_path / "o.docx")
+    assert _table_widths(d, 1) == [round(Cm(w).twips) for w in (8, 3, 5)]
+    assert abs(d.tables[1].cell(1, 0).width - Cm(8)) < 1000
+
+
+def test_table_without_widths_sizes_columns_by_content(doc):
+    w = _table_widths(doc, 1)  # tab_race: Grupo / n / Reingreso
+    assert w[0] > w[1]  # the text column is wider than the short number column
+    assert abs(sum(w) - round(Cm(16.51).twips)) <= 3 and min(w) >= round(Cm(1.2).twips)
+    tab_perf = _table_widths(doc, 0)
+    assert len(set(tab_perf)) > 1  # not equal widths
+
+
+def test_four_figures_render_with_original_png_bytes(tmp_path):
+    import shutil
+
+    for fn in ("tables.yaml", "equations.yaml"):
+        (tmp_path / fn).write_bytes((TOY.parent / fn).read_bytes())
+    figs = "figures:\n" + "".join(
+        f'  f{i}:\n    title: "Figura de prueba {i}"\n    path: results/figures/calibration.png\n    width_cm: {8 + i}\n'
+        for i in range(4))
+    (tmp_path / "figures.yaml").write_text(figs, encoding="utf-8")
+    src = TOY.read_text(encoding="utf-8").replace("{{figure:fig_cal}}", "\n\n".join("{{figure:f%d}}" % i for i in range(4)))
+    src = src.replace("La {{ref:fig_cal}}", "La {{ref:f0}}")
+    (tmp_path / "a.md").write_text(src, encoding="utf-8")
+    build(tmp_path / "a.md", tmp_path / "o.docx")
+    d = docx.Document(tmp_path / "o.docx")
+    assert [s.width for s in d.inline_shapes] == [Cm(8 + i) for i in range(4)]
+    png = (ROOT / "results" / "figures" / "calibration.png").read_bytes()
+    with zipfile.ZipFile(tmp_path / "o.docx") as z:
+        media = [z.read(n) for n in z.namelist() if n.startswith("word/media/")]
+    assert png in media and all(m == png for m in media if len(m) > 5000)  # embedded untouched: 300 dpi source kept

@@ -105,7 +105,7 @@ class Registry:
 
     def __init__(self, values: list[float]):
         self.s: set[str] = set()
-        for v in values:
+        for v in (abs(x) for x in values):  # tokens carry no sign
             for d in range(0, 5):
                 self.s.add(f"{v:.{d}f}")
                 self.s.add(f"{v * 100:.{d}f}")
@@ -141,7 +141,8 @@ def _docx_texts(document: docx.document.Document):
 
 
 def _norm(token: str) -> str:
-    return token.replace(" ", "").replace(" ", "").replace("%", "")
+    """Comparable form of a figure: no whitespace/NBSP, no %, no sign (hyphen, Unicode minus, en dash)."""
+    return re.sub(r"\s", "", token).replace("%", "").lstrip("-−–")
 
 
 def _stale_issues(manifest: list[dict], metrics_path, tables_dir) -> list[Issue]:
