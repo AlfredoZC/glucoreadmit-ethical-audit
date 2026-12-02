@@ -335,8 +335,8 @@ def s03(prs):
 
 def s04(prs):
     s = new_slide(prs, "El error no se reparte por igual", NOTES[4])
-    box(s, MX, 1.4, CW, 4.0, name="Panel figura")
-    picture(s, FIG / "fnr_by_group.png", MX + 0.1, 1.5, w=CW - 0.2, name="Figura FNR por grupo",
+    box(s, MX, 1.35, CW, 4.05, name="Panel figura")
+    picture(s, FIG / "fnr_by_group.png", MX + 0.03, 1.4, w=CW - 0.06, name="Figura FNR por grupo",
             alt="Tasa de falsos negativos por raza, sexo y edad con intervalos de confianza")
     cw, g = 2.9, 0.17
     items = [("Edad", m("fair_age_delta_tpr"), m("fair_age_delta_fpr"), ALERT),
@@ -389,7 +389,7 @@ def s05(prs):
 
 
 def s06(prs):
-    s = new_slide(prs, "Explicable, pero no fiel; privado, pero reidentificable", NOTES[6])
+    s = new_slide(prs, "Explicable en promedio, sensible en el individuo", NOTES[6])
     cw, g = (CW - 0.5) / 3, 0.25
     xs = [MX + i * (cw + g) for i in range(3)]
     # column 1: SHAP bars
@@ -404,11 +404,11 @@ def s06(prs):
     hbars(s, xs[0] + 0.25, 2.5, cw - 0.5, items, vmax=0.3, bar_h=0.24, gap=0.84, label_size=16)
     # column 2: counterfactual
     box(s, xs[1], 1.5, cw, 5.3, fill=ALERT_TINT, line=None, name="Panel contrafactual")
-    text(s, xs[1] + 0.25, 1.7, cw - 0.5, 0.7, "Prueba contrafactual", size=18, bold=True, color=ALERT)
-    text(s, xs[1] + 0.25, 2.5, cw - 0.5, 1.0, m("cf_payer_flip_pct_max", "f2") + " %", size=54, bold=True,
+    text(s, xs[1] + 0.25, 1.7, cw - 0.5, 0.7, "Plausibilidad ≠ fidelidad", size=18, bold=True, color=ALERT)
+    text(s, xs[1] + 0.25, 2.5, cw - 0.5, 1.0, "hasta " + m("cf_payer_flip_pct_max", "f2") + " %", size=44, bold=True,
          color=ALERT)
     text(s, xs[1] + 0.25, 3.7, cw - 0.5, 2.8,
-         "de las decisiones cambia al cambiar solo el seguro del paciente. Plausible no es fiel.", size=20)
+         "de las decisiones cambia al cambiar solo el seguro del paciente: el promedio global oculta efectos individuales.", size=20)
     # column 3: privacy
     box(s, xs[2], 1.5, cw, 5.3, name="Panel privacidad")
     text(s, xs[2] + 0.25, 1.7, cw - 0.5, 0.7, "Privacidad", size=18, bold=True, color=MUTED)
@@ -422,23 +422,32 @@ def s06(prs):
 
 def s07(prs):
     s = new_slide(prs, "La supervisión humana debe ser viable", NOTES[7])
-    shot = REPO / "app" / "screenshots" / "desktop.png"
-    im = Image.open(shot)
-    crops = [(150, 255, 1290, 830), (150, 840, 1290, 1240)]
-    paths = []
-    for i, box_ in enumerate(crops):
-        p = OUT / f"demo_crop{i}.png"
-        im.crop(box_).save(p)
-        paths.append((p, box_))
-    pw = 5.2
-    y = 1.5
-    for p, b in paths:
-        hh = pw * (b[3] - b[1]) / (b[2] - b[0])
-        box(s, MX - 0.05, y - 0.05, pw + 0.1, hh + 0.1, line=LINE, name="Marco demo")
-        picture(s, p, MX, y, w=pw, name="Captura de la demo",
-                alt="Demo en Streamlit: riesgo calibrado, explicación SHAP y decisión del profesional")
-        y += hh + 0.22
-    text(s, MX, y - 0.05, pw, 0.3, "Demo: la decisión del profesional queda registrada", size=12, color=MUTED)
+    im = Image.open(REPO / "app" / "screenshots" / "desktop.png")
+    b = (150, 525, 1290, 1240)
+    crop = OUT / "demo_crop.png"
+    cr = im.convert('RGB').crop(b)
+    # the SHAP card above is cut by the crop: paint its remnant with the page background
+    page_bg = im.convert('RGB').getpixel((720, 600))
+    for xx in range(560, cr.width):
+        for yy_ in range(0, 205):
+            cr.putpixel((xx, yy_), page_bg)
+    cr.save(crop)
+    pw = 6.2
+    hh = pw * (b[3] - b[1]) / (b[2] - b[0])
+    box(s, MX - 0.05, 1.45, pw + 0.1, hh + 0.1, line=LINE, name="Marco demo")
+    picture(s, crop, MX, 1.5, w=pw, name="Captura de la demo",
+            alt="Demo en Streamlit: riesgo calibrado, sugerencia y decisión registrada del profesional")
+    text(s, MX, 1.5 + hh + 0.12, pw, 0.3, "Demo: la decisión del profesional queda registrada", size=12, color=MUTED)
+    ry = 1.5 + hh + 0.55
+    cw3, g3 = (pw - 0.3) / 3, 0.15
+    for i, (a, bb) in enumerate([("Responsibility", "proveedor y equipo de datos"),
+                                 ("Accountability", "profesional y comité"),
+                                 ("Liability", "institución y proveedor")]):
+        x = MX + i * (cw3 + g3)
+        box(s, x, ry, cw3, 6.85 - ry, fill=ACCENT_TINT, line=None, name=a)
+        text(s, x + 0.12, ry + 0.05, cw3 - 0.24, 6.85 - ry - 0.1,
+             [[(a, {"bold": True, "color": ACCENT, "size": 15})], [(bb, {"size": 15})]], size=15,
+             anchor=MSO_ANCHOR.MIDDLE)
     x2 = MX + pw + 0.45
     rw = W - MX - x2
     rows = [
@@ -449,21 +458,13 @@ def s07(prs):
         ("Abstención de banda fija", m("abstention_pct_escalated", "f2") + " % escalado", ALERT,
          f"Inviable: la capacidad humana es {m('abstention_cap10_pct_escalated', 'int')} %."),
     ]
-    yy = 1.5
+    yy, rh = 1.5, 1.62
     for a, big, col, small in rows:
-        box(s, x2, yy, rw, 1.3, name="Fila cifra")
-        text(s, x2 + 0.25, yy + 0.1, rw - 0.5, 0.3, a, size=16, bold=True, color=MUTED)
-        text(s, x2 + 0.25, yy + 0.4, rw - 0.5, 0.5, big, size=28, bold=True, color=col)
-        text(s, x2 + 0.25, yy + 0.9, rw - 0.5, 0.35, small, size=16, color=INK)
-        yy += 1.45
-    cw3, g3 = (rw - 0.3) / 3, 0.15
-    for i, (a, b) in enumerate([("Responsibility", "proveedor y equipo de datos"),
-                                ("Accountability", "profesional y comité"),
-                                ("Liability", "institución y proveedor")]):
-        x = x2 + i * (cw3 + g3)
-        box(s, x, yy + 0.05, cw3, 1.05, fill=ACCENT_TINT, line=None, name=a)
-        text(s, x + 0.12, yy + 0.12, cw3 - 0.24, 0.9, [[(a, {"bold": True, "color": ACCENT, "size": 14})],
-                                                     [(b, {"size": 14})]], size=14, anchor=MSO_ANCHOR.MIDDLE)
+        box(s, x2, yy, rw, rh, name="Fila cifra")
+        text(s, x2 + 0.3, yy + 0.14, rw - 0.6, 0.3, a, size=17, bold=True, color=MUTED)
+        text(s, x2 + 0.3, yy + 0.5, rw - 0.6, 0.6, big, size=34, bold=True, color=col)
+        text(s, x2 + 0.3, yy + 1.15, rw - 0.6, 0.35, small, size=17, color=INK)
+        yy += rh + 0.2
     return s
 
 
@@ -531,31 +532,23 @@ def s08(prs):
 
 def s09(prs):
     s = new_slide(prs, "Mitigación: cuánto cuesta la equidad", NOTES[9])
-    fw = 8.35
+    fw = 10.5
     fh = fw * 1560 / 3750
-    box(s, MX, 1.45, fw + 0.2, fh + 0.2, name="Panel Pareto")
-    picture(s, FIG / "pareto_tradeoff.png", MX + 0.1, 1.55, w=fw, name="Figura Pareto",
+    box(s, MX, 1.35, CW, fh + 0.14, name="Panel Pareto")
+    picture(s, FIG / "pareto_tradeoff.png", MX + (CW - fw) / 2, 1.42, w=fw, name="Figura Pareto",
             alt="Compromiso entre brecha de TPR y exactitud balanceada para cada mitigación")
-    yb = 1.45 + fh + 0.2 + 0.2
-    box(s, MX, yb, fw + 0.2, 6.8 - yb, fill=ALERT_TINT, line=None, name="Intervalos")
-    text(s, MX + 0.25, yb + 0.1, fw - 0.3, 6.8 - yb - 0.2, [
-        [("Intervalos de confianza de ΔTPR por edad: ", {"bold": True, "color": ALERT}),
-         (f"línea base de {m('mitig_age_baseline_delta_tpr_ci_low')} a {m('mitig_age_baseline_delta_tpr_ci_high')}"
-          f", reponderación de {m('mitig_age_reweighing_delta_tpr_ci_low')} a "
-          f"{m('mitig_age_reweighing_delta_tpr_ci_high')}. Se solapan: la mejora no es estadísticamente distinguible.", {})]],
-         size=16, anchor=MSO_ANCHOR.MIDDLE)
-    x2 = MX + fw + 0.2 + 0.3
-    rw = W - MX - x2
-    box(s, x2, 1.45, rw, 2.5, name="Reponderación")
-    text(s, x2 + 0.22, 1.55, rw - 0.44, 0.35, "Reponderación (edad)", size=16, bold=True, color=ACCENT)
-    text(s, x2 + 0.22, 1.95, rw - 0.44, 0.5, f"ΔTPR {m('mitig_age_baseline_delta_tpr')} → {m('mitig_age_reweighing_delta_tpr')}",
-         size=24, bold=True, color=ACCENT)
-    text(s, x2 + 0.22, 2.7, rw - 0.44, 1.2, "Preferida: no usa el atributo sensible al decidir.", size=17)
-    box(s, x2, 4.1, rw, 2.7, fill=CARD, name="Atributo sensible")
-    text(s, x2 + 0.22, 4.2, rw - 0.44, 0.35, "Con atributo sensible", size=16, bold=True, color=ALERT)
-    text(s, x2 + 0.22, 4.65, rw - 0.44, 2.1,
-         "CorrelationRemover y umbrales por grupo lo usan al decidir: dos pacientes iguales, trato distinto.",
-         size=17)
+    yb = 1.35 + fh + 0.14 + 0.13
+    hb = 6.9 - yb
+    cw3, g3 = (CW - 0.4) / 3, 0.2
+    cards = [("Reponderación (edad)", f"ΔTPR {m('mitig_age_baseline_delta_tpr')} → {m('mitig_age_reweighing_delta_tpr')}: preferida", ACCENT_TINT, ACCENT),
+             ("Con atributo sensible", "Lo usan al decidir: dos pacientes iguales, trato distinto.", CARD, ALERT),
+             ("Intervalos de confianza", "Se solapan con la línea base: mejora no distinguible.", ALERT_TINT, ALERT)]
+    for i, (a, bb, fill, col) in enumerate(cards):
+        x = MX + i * (cw3 + g3)
+        box(s, x, yb, cw3, hb, fill=fill, line=LINE if fill == CARD else None, name=a)
+        text(s, x + 0.2, yb + 0.04, cw3 - 0.4, hb - 0.08,
+             [[(a, {"bold": True, "color": col, "size": 16})], [(bb, {"size": 16})]], size=16,
+             anchor=MSO_ANCHOR.MIDDLE)
     return s
 
 
@@ -629,7 +622,7 @@ NOTES = {
 3: "Intervienen nueve actores: los hospitales que aportan los datos, el equipo de ciencia de datos, el desarrollador, el proveedor del modelo, el integrador, la empresa, la institución que despliega, el profesional clínico y el paciente. Fíjense en el último: es quien carga con las consecuencias y no participa en el diseño. Los datos son {{m:n_clean:int}} encuentros de {{m:n_patients:int}} pacientes, con una tasa base de reingreso de {{m:readmit_rate_clean:pct2}}. Son datos de salud, una categoría sensible según el artículo 9 del RGPD. Y hay un vacío importante: no incluyen nivel socioeconómico, justo lo que más condiciona el acceso a la atención. Además son de Estados Unidos, entre 1999 y 2008, lejos de la realidad boliviana.",
 4: "Aquí está el hallazgo central de fairness. Cada punto es la tasa de falsos negativos de un grupo: pacientes que sí reingresaron y el modelo no marcó. Si el modelo fuera parejo, todos estarían sobre la línea punteada. No lo están. La mayor brecha de sensibilidad es por edad: Delta TPR de {{m:fair_age_delta_tpr:f3}}. Por sexo es {{m:fair_gender_delta_tpr:f3}}, y los hombres quedan peor. Por raza es {{m:fair_race_delta_tpr:f3}}, con intervalos amplios en los grupos pequeños. Elegí priorizar este error y no otro porque el falso negativo es el paciente que no recibe el seguimiento que necesitaba. Elegir qué error minimizar es una declaración de valores morales. Y el teorema de imposibilidad nos impide cumplir todas las métricas a la vez.",
 5: "El sistema nunca recibe la raza. Es fairness through unawareness. Pero la raza no está en X, y aun así la probabilidad de la raza dado X es alta: un clasificador que usa solo las entradas del modelo la reconstruye con un AUROC de {{m:race_leakage_auc:f3}}. Los proxies principales son la especialidad, el pagador, el tipo y el origen de la admisión y el número de diagnósticos. Aun quitando esos cinco, el AUROC solo baja a {{m:race_leakage_auc_without_top5:f3}}. Es la falacia de la ceguera: suprimir variables no basta. A la derecha, el caso de Obermeyer: cuando la etiqueta es el costo, los pacientes negros son el {{m:obermeyer_black_share_top3_cost:pct2}} del tres por ciento de mayor riesgo; con la necesidad como etiqueta llegan al {{m:obermeyer_black_share_top3_need:pct2}}. La etiqueta también discrimina.",
-6: "En explicabilidad, SHAP muestra que lo que más pesa es plausible: hospitalizaciones previas, destino al alta y diagnóstico principal, con una importancia de {{c:shap_global_importance.csv:mean_abs_shap:0:f3}} para la primera. Pero plausible no es fiel. En la prueba contrafactual cambiamos solo el seguro del paciente, y hasta un {{m:cf_payer_flip_pct_max:f2}} por ciento de las decisiones cambia. El seguro, un proxy socioeconómico, mueve sugerencias que la explicación global no deja ver. En privacidad, con tres atributos casi nadie es único, pero con nueve cuasi-identificadores, el conjunto que llamo QI3, el {{m:kanon_qi3_pct_unique:f2}} por ciento de los pacientes es único: seudonimizar no es anonimizar. La buena noticia: el ataque de inferencia de membresía queda en {{m:mia_auc_hgb:f3}}, casi azar.",
+6: "En explicabilidad, SHAP muestra que lo que más pesa es plausible: hospitalizaciones previas, destino al alta y diagnóstico principal, con una importancia de {{c:shap_global_importance.csv:mean_abs_shap:0:f3}} para la primera. Pero la importancia global promedia y esconde lo individual: plausibilidad no es fidelidad. En la prueba contrafactual cambiamos solo el seguro del paciente, y hasta un {{m:cf_payer_flip_pct_max:f2}} por ciento de las decisiones cambia. El seguro, un proxy socioeconómico, mueve sugerencias que la explicación global no deja ver. En privacidad, con tres atributos casi nadie es único, pero con nueve cuasi-identificadores, el conjunto que llamo QI3, el {{m:kanon_qi3_pct_unique:f2}} por ciento de los pacientes es único: seudonimizar no es anonimizar. La buena noticia: el ataque de inferencia de membresía queda en {{m:mia_auc_hgb:f3}}, casi azar.",
 7: "Un humano en el circuito solo funciona si puede hacer su trabajo. Primero, calibración: el Brier baja de {{m:brier_test_raw:f3}} a {{m:brier_test_calibrated:f3}} al calibrar, así que la probabilidad se puede leer como riesgo. Segundo, ilusión de certeza: ante datos fuera de distribución, el modelo no dice no lo sé; su probabilidad media sube de {{m:id_mean_prob:f3}} a {{m:ood_mean_prob:f3}}. Tercero, la abstención: una banda fija de más o menos cinco centésimas alrededor del umbral escalaría el {{m:abstention_pct_escalated:f2}} por ciento de los casos, algo inviable frente a una capacidad humana del {{m:abstention_cap10_pct_escalated:int}} por ciento. Y la responsabilidad se reparte: Responsibility en el proveedor y el equipo de datos, Accountability en el profesional y el comité, y Liability en la institución. A la izquierda, la demo con la decisión registrada.",
 8: "Este es el mapa de riesgos, con probabilidad por impacto: es un juicio del autor, no un cálculo. En rojo están los críticos: la discriminación por edad y sexo, la revisión superficial, donde el profesional solo firma lo que dice la máquina, y el uso por aseguradoras. Este último es redlining digital: un puntaje que reconstruye la raza podría servir para fijar primas. En gris oscuro están los altos: la reidentificación, la deriva de datos al cambiar de hospital y la influencia opaca del pagador. Para Bolivia el riesgo crece. Según NCD-RisC, cerca de una de cada seis personas adultas vive con diabetes, y hasta donde alcanza esta revisión no existe una ley integral de datos comparable al RGPD. Además, los datos de entrenamiento son de otro país y otra época.",
 9: "¿Cuánto cuesta la equidad? Comparé técnicas antes, durante y después del entrenamiento, con atributos agrupados; por eso estas cifras no se comparan con las brechas de la diapositiva cuatro. Para la edad, la reponderación baja Delta TPR de {{m:mitig_age_baseline_delta_tpr:f3}} a {{m:mitig_age_reweighing_delta_tpr:f3}} y la exactitud balanceada sube de {{m:mitig_age_baseline_balanced_accuracy:f3}} a {{m:mitig_age_reweighing_balanced_accuracy:f3}}. CorrelationRemover y los umbrales por grupo logran brechas menores en algún atributo, pero usan el atributo sensible al decidir: dos pacientes idénticos reciben trato distinto por su grupo. La reponderación no lo hace, y por eso es la preferida. Pero cuidado: los intervalos al noventa y cinco por ciento se solapan con la línea base, de {{m:mitig_age_baseline_delta_tpr_ci_low:f3}} a {{m:mitig_age_baseline_delta_tpr_ci_high:f3}}. La mejora no es estadísticamente distinguible.",

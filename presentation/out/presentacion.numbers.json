@@ -392,34 +392,6 @@
  },
  {
   "source": "metrics",
-  "key": "mitig_age_baseline_delta_tpr_ci_low",
-  "fmt": "f3",
-  "value": 0.020915945552788133,
-  "text": "0.021"
- },
- {
-  "source": "metrics",
-  "key": "mitig_age_baseline_delta_tpr_ci_high",
-  "fmt": "f3",
-  "value": 0.15618615800283533,
-  "text": "0.156"
- },
- {
-  "source": "metrics",
-  "key": "mitig_age_reweighing_delta_tpr_ci_low",
-  "fmt": "f3",
-  "value": 0.008727164309655398,
-  "text": "0.009"
- },
- {
-  "source": "metrics",
-  "key": "mitig_age_reweighing_delta_tpr_ci_high",
-  "fmt": "f3",
-  "value": 0.13753134639874517,
-  "text": "0.138"
- },
- {
-  "source": "metrics",
   "key": "mitig_age_baseline_delta_tpr",
   "fmt": "f3",
   "value": 0.06352672750977839,

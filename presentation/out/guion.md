@@ -34,9 +34,9 @@ _126 palabras · ≈ 52 s_
 
 ## Diapositiva 6
 
-En explicabilidad, SHAP muestra que lo que más pesa es plausible: hospitalizaciones previas, destino al alta y diagnóstico principal, con una importancia de 0.264 para la primera. Pero plausible no es fiel. En la prueba contrafactual cambiamos solo el seguro del paciente, y hasta un 6.48 por ciento de las decisiones cambia. El seguro, un proxy socioeconómico, mueve sugerencias que la explicación global no deja ver. En privacidad, con tres atributos casi nadie es único, pero con nueve cuasi-identificadores, el conjunto que llamo QI3, el 56.81 por ciento de los pacientes es único: seudonimizar no es anonimizar. La buena noticia: el ataque de inferencia de membresía queda en 0.506, casi azar.
+En explicabilidad, SHAP muestra que lo que más pesa es plausible: hospitalizaciones previas, destino al alta y diagnóstico principal, con una importancia de 0.264 para la primera. Pero la importancia global promedia y esconde lo individual: plausibilidad no es fidelidad. En la prueba contrafactual cambiamos solo el seguro del paciente, y hasta un 6.48 por ciento de las decisiones cambia. El seguro, un proxy socioeconómico, mueve sugerencias que la explicación global no deja ver. En privacidad, con tres atributos casi nadie es único, pero con nueve cuasi-identificadores, el conjunto que llamo QI3, el 56.81 por ciento de los pacientes es único: seudonimizar no es anonimizar. La buena noticia: el ataque de inferencia de membresía queda en 0.506, casi azar.
 
-_111 palabras · ≈ 46 s_
+_119 palabras · ≈ 49 s_
 
 ## Diapositiva 7
 
@@ -68,4 +68,4 @@ Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide recon
 
 _95 palabras · ≈ 39 s_
 
-**Total: 1269 palabras · ≈ 8.8 min**
+**Total: 1277 palabras · ≈ 8.8 min**
