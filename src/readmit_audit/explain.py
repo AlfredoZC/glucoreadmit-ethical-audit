@@ -52,6 +52,73 @@ ES_NAMES = {
 }
 
 
+# Spanish labels for category levels / ID codes (UCI IDS_mapping descriptions, condensed); unknown values fall back to str().
+VALUE_ES = {
+    "discharge_disposition_id": {
+        1: "alta a domicilio", 2: "traslado a otro hospital de agudos", 3: "traslado a centro de enfermería especializada",
+        4: "traslado a centro de cuidados intermedios", 5: "traslado a otro centro de internación",
+        6: "domicilio con atención domiciliaria", 7: "alta voluntaria (contra consejo médico)",
+        8: "domicilio con atención IV domiciliaria", 9: "ingreso como paciente hospitalizado", 15: "traslado a cama transitoria",
+        16: "traslado a hospital ambulatorio", 17: "traslado a hospital ambulatorio", 18: "sin dato (NULL)",
+        22: "traslado a centro de rehabilitación", 23: "traslado a hospital de larga estancia",
+        24: "traslado a centro de enfermería (Medicaid)", 25: "sin asignar", 27: "traslado a centro federal",
+        28: "traslado a hospital psiquiátrico",
+    },
+    "admission_type_id": {
+        1: "urgencia (emergencia)", 2: "urgencia (urgente)", 3: "programada (electiva)", 4: "recién nacido",
+        5: "no disponible", 6: "sin dato (NULL)", 7: "centro de trauma", 8: "sin asignar",
+    },
+    "admission_source_id": {
+        1: "derivación médica", 2: "derivación de clínica", 3: "derivación de aseguradora (HMO)", 4: "traslado desde otro hospital",
+        5: "traslado desde centro de enfermería", 6: "traslado desde otro centro de salud", 7: "sala de urgencias",
+        8: "orden judicial/policía", 9: "no disponible", 10: "traslado desde hospital de acceso crítico", 11: "parto normal",
+        17: "sin dato (NULL)", 20: "sin asignar", 22: "traslado interno", 25: "cirugía ambulatoria",
+    },
+    "medical_specialty": {
+        "InternalMedicine": "Medicina interna", "Emergency/Trauma": "Urgencias/Trauma",
+        "Family/GeneralPractice": "Medicina familiar/general", "Cardiology": "Cardiología", "Surgery-General": "Cirugía general",
+        "Nephrology": "Nefrología", "Orthopedics": "Ortopedia", "Orthopedics-Reconstructive": "Ortopedia reconstructiva",
+        "Radiologist": "Radiología", "Radiology": "Radiología", "Pulmonology": "Neumología", "Psychiatry": "Psiquiatría",
+        "Urology": "Urología", "ObstetricsandGynecology": "Obstetricia y ginecología", "Gynecology": "Ginecología",
+        "Surgery-Cardiovascular/Thoracic": "Cirugía cardiotorácica", "Surgery-Cardiovascular": "Cirugía cardiovascular",
+        "Surgery-Thoracic": "Cirugía torácica", "Gastroenterology": "Gastroenterología", "Surgery-Vascular": "Cirugía vascular",
+        "Surgery-Neuro": "Neurocirugía", "PhysicalMedicineandRehabilitation": "Medicina física y rehabilitación",
+        "Oncology": "Oncología", "Hematology/Oncology": "Hematología/Oncología", "Hematology": "Hematología",
+        "Pediatrics": "Pediatría", "Neurology": "Neurología", "Endocrinology": "Endocrinología", "Pediatrics-Endocrinology": "Endocrinología pediátrica",
+        "Otolaryngology": "Otorrinolaringología", "Psychology": "Psicología", "Podiatry": "Podología", "Hospitalist": "Hospitalista",
+        "Surgeon": "Cirujano", "Surgery-Plastic": "Cirugía plástica", "Osteopath": "Osteopatía", "Ophthalmology": "Oftalmología",
+        "InfectiousDiseases": "Enfermedades infecciosas", "SurgicalSpecialty": "Especialidad quirúrgica",
+        "Missing": "sin dato",
+    },
+    "payer_code": {"MC": "Medicare", "MD": "Medicaid", "SP": "autopago", "Missing": "sin dato", "HM": "HMO", "BC": "Blue Cross",
+                   "CP": "seguro de salud (CP)", "UN": "UnitedHealthcare", "CM": "Cigna", "SI": "seguro (SI)", "OG": "gobierno (OG)",
+                   "PO": "POS", "WC": "compensación laboral", "DM": "seguro dental/médico (DM)", "OT": "otro", "MP": "seguro (MP)",
+                   "CH": "CHAMPUS", "LI": "seguro (LI)", "FR": "seguro (FR)"},
+}
+_DIAG_ES = {"Circulatory": "Circulatorio", "Respiratory": "Respiratorio", "Digestive": "Digestivo", "Diabetes": "Diabetes",
+            "Injury": "Traumatismos", "Musculoskeletal": "Musculoesquelético", "Genitourinary": "Genitourinario",
+            "Neoplasms": "Neoplasias", "Other": "Otro"}
+for _c in ("diag_1_group", "diag_2_group", "diag_3_group"):
+    VALUE_ES[_c] = _DIAG_ES
+VALUE_ES["A1Cresult"] = {"0": "no medida", "Norm": "normal", ">7": ">7", ">8": ">8"}
+VALUE_ES["max_glu_serum"] = {"0": "no medida", "Norm": "normal", ">200": ">200", ">300": ">300"}
+VALUE_ES["change"] = {"Ch": "con cambio", "No": "sin cambio"}
+VALUE_ES["diabetesMed"] = {"Yes": "sí", "No": "no"}
+_DRUG = {"No": "no", "Steady": "estable", "Up": "aumentada", "Down": "reducida"}
+VALUE_ES["insulin"] = VALUE_ES["metformin"] = _DRUG
+
+
+def value_es(feature: str, value) -> str:
+    """Readable Spanish text for a feature value (IDs and category levels); falls back to str(value)."""
+    v = value.item() if hasattr(value, "item") else value
+    m = VALUE_ES.get(feature, {})
+    if v in m:
+        return m[v]
+    if isinstance(v, float) and v.is_integer() and int(v) in m:
+        return m[int(v)]
+    return str(v)
+
+
 def es_label(feature: str) -> str:
     return ES_NAMES.get(feature, feature.replace("_", " "))
 

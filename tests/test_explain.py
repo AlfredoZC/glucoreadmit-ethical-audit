@@ -125,3 +125,14 @@ def test_choose_example_is_flagged_true_positive_closest_to_median():
     # flagged true positives: 10 (.9), 11 (.6), 12 (.72); 13/15 are false positives, 14 is not flagged
     # median = .72 -> patient 12
     assert choose_example(y, p, thr=0.5) == (12, 0.72)
+
+
+def test_value_es_translates_codes_and_levels():
+    from readmit_audit.explain import value_es
+
+    assert value_es("discharge_disposition_id", 5) == "traslado a otro centro de internación"
+    assert value_es("admission_type_id", 6) == "sin dato (NULL)"
+    assert value_es("medical_specialty", "Cardiology") == "Cardiología"
+    assert value_es("diag_1_group", "Respiratory") == "Respiratorio"
+    assert value_es("number_inpatient", 2) == "2"
+    assert value_es("medical_specialty", "UnknownThing") == "UnknownThing"

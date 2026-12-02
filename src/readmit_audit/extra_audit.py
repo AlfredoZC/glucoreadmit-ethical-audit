@@ -227,24 +227,26 @@ def plot_shap_local_top(contrib: pd.Series, row: pd.Series, path, k: int = 6) ->
     """Top-k SHAP drivers of one patient (log-odds): vermillion raises risk, blue lowers it."""
     from matplotlib.patches import Patch
 
-    from readmit_audit.explain import es_label
+    from readmit_audit.explain import es_label, value_es
 
     plt = _style()
     top = contrib.reindex(contrib.abs().sort_values(ascending=False, kind="stable").index).head(k)
-    labels = [f"{es_label(f)} = {row[f]}" for f in top.index][::-1]
+    import textwrap
+
+    labels = ["\n".join(textwrap.wrap(f"{es_label(f)}: {value_es(f, row[f])}", 30)) for f in top.index][::-1]
     vals = top.to_numpy()[::-1]
-    fig, ax = plt.subplots(figsize=(FIG_W, 0.9 + 0.38 * len(top)), layout="constrained")
+    fig, ax = plt.subplots(figsize=(FIG_W, 1.2 + 0.5 * len(top)), layout="constrained")
     ax.barh(labels, vals, color=[VERMILION if v > 0 else BLUE for v in vals], height=0.62)
     ax.axvline(0, color="black", lw=0.8)
     span = float(np.abs(vals).max())
     for i, v in enumerate(vals):
         ax.text(v + (0.02 * span if v >= 0 else -0.02 * span), i, f"{v:+.2f}", va="center",
                 ha="left" if v >= 0 else "right", fontsize=9)
-    ax.set_xlim(min(vals.min(), 0) - 0.22 * span, max(vals.max(), 0) + 0.22 * span)
+    ax.set_xlim(min(vals.min(), 0) - 0.3 * span, max(vals.max(), 0) + 0.25 * span)
     ax.set_xlabel("Contribución SHAP (log-odds)")
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(handles=[Patch(color=VERMILION, label="Aumenta el riesgo"), Patch(color=BLUE, label="Reduce el riesgo")],
-              frameon=False, loc="lower right")
+              frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, borderaxespad=0.2)
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=DPI)
     plt.close(fig)
