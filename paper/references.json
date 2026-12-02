@@ -479,6 +479,24 @@
     "title": "TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods"
   },
   {
+    "id": "edpb2018automated",
+    "type": "report",
+    "title": "Guidelines on automated individual decision-making and profiling for the purposes of Regulation 2016/679 (WP251rev.01)",
+    "author": [
+      {
+        "literal": "Article 29 Data Protection Working Party"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "URL": "https://ec.europa.eu/newsroom/article29/items/612053"
+  },
+  {
     "id": "floridi2018",
     "type": "article-journal",
     "author": [
@@ -722,6 +740,26 @@
     "publisher": "Springer Science and Business Media LLC",
     "title": "Application of machine learning in predicting hospital readmissions: A scoping review of the literature",
     "page": "96"
+  },
+  {
+    "id": "iso42001",
+    "type": "report",
+    "title": "ISO/IEC 42001:2023: Information technology — Artificial intelligence — Management system",
+    "author": [
+      {
+        "literal": "International Organization for Standardization"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "publisher": "International Organization for Standardization",
+    "URL": "https://www.bsigroup.com/en-GB/products-and-services/standards/iso-42001-ai-management-system/",
+    "official_url": "https://www.iso.org/standard/81230.html"
   },
   {
     "id": "jobin2019",
@@ -1174,6 +1212,29 @@
     "title": "Worldwide trends in diabetes prevalence and treatment from 1990 to 2022: A pooled analysis of 1108 population-representative studies with 141 million participants"
   },
   {
+    "id": "nist2023airmf",
+    "type": "report",
+    "title": "Artificial intelligence risk management framework (AI RMF 1.0)",
+    "author": [
+      {
+        "family": "Tabassi",
+        "given": "Elham"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "publisher": "National Institute of Standards and Technology",
+    "number": "NIST AI 100-1",
+    "DOI": "10.6028/NIST.AI.100-1",
+    "URL": "https://doi.org/10.6028/NIST.AI.100-1",
+    "open_url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+  },
+  {
     "id": "obermeyer2019",
     "type": "article-journal",
     "author": [
@@ -1364,6 +1425,26 @@
     "URL": "https://doi.org/10.1016/j.health.2022.100100",
     "publisher": "Elsevier BV",
     "title": "A machine learning model for predicting, diagnosing, and mitigating health disparities in hospital readmission"
+  },
+  {
+    "id": "rgpd2016",
+    "type": "report",
+    "title": "Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos (Reglamento general de protección de datos)",
+    "author": [
+      {
+        "literal": "Parlamento Europeo y Consejo de la Unión Europea"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "publisher": "Diario Oficial de la Unión Europea",
+    "number": "L 119",
+    "URL": "http://data.europa.eu/eli/reg/2016/679/oj"
   },
   {
     "id": "rocher2019",

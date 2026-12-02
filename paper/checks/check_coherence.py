@@ -22,6 +22,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from checks.common import load_allowlist, sections  # noqa: E402
+from checks.manifest import read_manifest  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 NUM_RE = re.compile(r"(?<![\w.])(\d{1,3}(?:[  ]\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?!\w)")
@@ -171,23 +172,15 @@ def _stale_issues(manifest: list[dict], metrics_path, tables_dir) -> list[Issue]
     return issues
 
 
-def check_docx_numbers(path: str | Path, metrics_path=None, tables_dir=None, manifest=None) -> list[Issue]:
-    """Every number in the docx must come from results/.
-
-    With the build manifest (`<docx>.numbers.json`) the check is exact: each number token must be one
-    that a marker injected (multiset), and each injected value must still match results/. Without it,
-    falls back to 'the number exists somewhere in results/' (weak: any 0.xxx matches some CSV cell)."""
-    path = Path(path)
-    d = docx.Document(str(path))
+def _check_texts(texts, man: list[dict] | None, metrics_path, tables_dir) -> list[Issue]:
+    """Exact check with a manifest (multiset of injected figures + staleness); weak pool check without one."""
     allow = load_allowlist()
-    man_path = Path(manifest) if manifest else path.with_suffix(".numbers.json")
     issues: list[Issue] = []
-    if man_path.exists():
+    if man is not None:
         from collections import Counter
 
-        man = json.loads(man_path.read_text(encoding="utf-8"))
         budget = Counter(_norm(m["text"]) for m in man)
-        for where, text in _docx_texts(d):
+        for where, text in texts:
             masked = _mask(text, allow)
             for t in _tokens(masked):
                 key = _norm(t.group(1))
@@ -199,9 +192,15 @@ def check_docx_numbers(path: str | Path, metrics_path=None, tables_dir=None, man
         issues += _stale_issues(man, metrics_path, tables_dir)
     else:
         reg = Registry(source_values(metrics_path, tables_dir))
-        for where, text in _docx_texts(d):
+        for where, text in texts:
             issues += _check_text(text, where, reg, allow)
     return issues
+
+
+def check_docx_numbers(path: str | Path, metrics_path=None, tables_dir=None, manifest=None) -> list[Issue]:
+    """Every number in the docx must come from results/ (exact with `<docx>.numbers.json`, weak without)."""
+    d = docx.Document(str(path))
+    return _check_texts(_docx_texts(d), read_manifest(path, manifest), metrics_path, tables_dir)
 
 
 # ----------------------------------------------------------------- pptx
@@ -223,16 +222,12 @@ def _pptx_texts(prs):
             yield f"notas {i}", slide.notes_slide.notes_text_frame.text
 
 
-def check_pptx_numbers(path: str | Path, metrics_path=None, tables_dir=None) -> list[Issue]:
+def check_pptx_numbers(path: str | Path, metrics_path=None, tables_dir=None, manifest=None) -> list[Issue]:
+    """Same as check_docx_numbers for a .pptx (slides + notes); a pptx builder should write a manifest."""
     from pptx import Presentation
 
     prs = Presentation(str(path))
-    reg = Registry(source_values(metrics_path, tables_dir))
-    allow = load_allowlist()
-    issues: list[Issue] = []
-    for where, text in _pptx_texts(prs):
-        issues += _check_text(text, where, reg, allow)
-    return issues
+    return _check_texts(_pptx_texts(prs), read_manifest(path, manifest), metrics_path, tables_dir)
 
 
 def main(argv: list[str] | None = None) -> int:

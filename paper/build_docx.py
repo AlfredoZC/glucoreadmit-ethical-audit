@@ -22,6 +22,7 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
+from checks.manifest import write_manifest
 from omml import latex_to_omml
 from render import (BuildError, Tok, format_metric, inline_plain_text, load_yaml_section, number_blocks,
                     parse_article, parse_body, table_rows, tokenize)
@@ -173,22 +174,22 @@ class Builder:
             ("Resumo", meta["abstract_pt"], "Palavras-chave", meta["keywords_pt"]),
         ):
             self.plain(head, align=WD_ALIGN_PARAGRAPH.LEFT, bold=True, keep_next=True, before=6)
-            self.para(abstract.strip(), after=6)
-            p = self.para(after=6)
+            self.para(abstract.strip(), after=6, spacing=1.15, style="Body Text")
+            p = self.para(after=6, spacing=1.15, style="Body Text")
             style_run(p.add_run(f"{label}: "), 12, bold=True)
             style_run(p.add_run(", ".join(kws)), 12)
 
     # -------- blocks
     def caption(self, label: str, title: str) -> None:
         p = self.plain(label, align=WD_ALIGN_PARAGRAPH.LEFT, spacing=1.0, after=0, before=6, bold=True,
-                       keep_next=True)
-        self.plain(title, align=WD_ALIGN_PARAGRAPH.LEFT, spacing=1.0, after=4, italic=True, keep_next=True)
+                       keep_next=True, size=10)
+        self.plain(title, align=WD_ALIGN_PARAGRAPH.LEFT, spacing=1.0, after=3, italic=True, keep_next=True, size=10)
         return p
 
     def note(self, text: str) -> None:
-        p = self.para(align=WD_ALIGN_PARAGRAPH.JUSTIFY, spacing=1.0, after=10, before=4)
-        style_run(p.add_run("Nota. "), 10, italic=True)
-        self.add_inline(p, text, size=10)
+        p = self.para(align=WD_ALIGN_PARAGRAPH.JUSTIFY, spacing=1.0, after=8, before=3)
+        style_run(p.add_run("Nota. "), 9, italic=True)
+        self.add_inline(p, text, size=9)
 
     @staticmethod
     def _cell_borders(cell, top: bool, bottom: bool) -> None:
@@ -214,14 +215,21 @@ class Builder:
         t = self.doc.add_table(rows=1 + len(rows), cols=len(header))
         t.alignment = WD_TABLE_ALIGNMENT.CENTER
         t.autofit = True
+        mar = OxmlElement("w:tblCellMar")  # tight cell margins (twips)
+        for side, w in (("top", 15), ("left", 70), ("bottom", 15), ("right", 70)):
+            e = OxmlElement(f"w:{side}")
+            e.set(qn("w:w"), str(w))
+            e.set(qn("w:type"), "dxa")
+            mar.append(e)
+        t._tbl.tblPr.append(mar)
         for ri, vals in enumerate([header, *rows]):
             for ci, v in enumerate(vals):
                 cell = t.cell(ri, ci)
                 self._cell_borders(cell, top=(ri == 0), bottom=(ri == 0 or ri == len(rows)))
                 p = cell.paragraphs[0]
                 fmt_para(p, align=WD_ALIGN_PARAGRAPH.LEFT if ci == 0 and ri > 0 else WD_ALIGN_PARAGRAPH.CENTER,
-                         spacing=1.0, after=2, before=2)
-                style_run(p.add_run(v), 10, bold=True if ri == 0 else None)
+                         spacing=1.0, after=0, before=0)
+                style_run(p.add_run(v), 9, bold=True if ri == 0 else None)
         self.note(spec.get("note", ""))
 
     def figure(self, ident: str, specs: dict) -> None:
@@ -233,7 +241,7 @@ class Builder:
             raise BuildError(f"imagen no encontrada: {path}")
         n = self.numbering[ident][1]
         self.caption(f"Figura {n}", inline_plain_text(spec["title"], self.metrics, self.numbering, self.manifest))
-        self.doc.add_picture(str(path), width=Cm(15))
+        self.doc.add_picture(str(path), width=Cm(float(spec.get("width_cm", 15))))
         p = self.doc.paragraphs[-1]
         fmt_para(p, align=WD_ALIGN_PARAGRAPH.CENTER, spacing=1.0, after=4)
         self.note(spec.get("note", ""))
@@ -256,7 +264,7 @@ class Builder:
         entries = self.cr.bibliography_list(self.cited)
         for i, (key, entry_html) in enumerate(entries):
             p = self.doc.add_paragraph()
-            fmt_para(p, align=WD_ALIGN_PARAGRAPH.LEFT, spacing=1.5, after=0, left=Cm(1.27), first=Cm(-1.27))
+            fmt_para(p, align=WD_ALIGN_PARAGRAPH.LEFT, spacing=1.0, after=4, left=Cm(1.27), first=Cm(-1.27))
             if i == 0:
                 for x in [fld("begin"), *instr_runs(BIBL_INSTR), fld("separate")]:
                     p._p.append(parse_xml(x))
@@ -327,7 +335,7 @@ def _inject_custom_props(path: Path) -> None:
 
 
 def build(article_md, out_docx, *, metrics_path=None, results_dir=None, refs_path=None, template=None,
-          link_policy: str = "open") -> Path:
+          link_policy: str = "doi") -> Path:
     out = Path(out_docx)
     out.parent.mkdir(parents=True, exist_ok=True)
     b = Builder(Path(article_md), metrics_path=metrics_path, results_dir=results_dir, refs_path=refs_path,
@@ -335,7 +343,7 @@ def build(article_md, out_docx, *, metrics_path=None, results_dir=None, refs_pat
     doc = b.run()
     doc.save(str(out))
     _inject_custom_props(out)
-    out.with_suffix(".numbers.json").write_text(json.dumps(b.manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_manifest(out, b.manifest)
     return out
 
 
@@ -343,7 +351,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("article", nargs="?", default=str(PAPER_DIR / "article.md"))
     ap.add_argument("out", nargs="?", default=str(PAPER_DIR / "out" / "articulo.docx"))
-    ap.add_argument("--link-policy", choices=("open", "doi"), default="open")
+    ap.add_argument("--link-policy", choices=("open", "doi"), default="doi")
     a = ap.parse_args(argv)
     try:
         out = build(a.article, a.out, link_policy=a.link_policy)

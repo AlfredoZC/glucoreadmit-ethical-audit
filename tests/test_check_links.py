@@ -122,16 +122,34 @@ def test_urls_from_references_collects_url_and_doi(tmp_path):
     assert doi_map == {"https://doi.org/10.1/x": "10.1/x"}
 
 
-def test_open_url_overrides_doi_link_when_present(tmp_path):
+def test_default_policy_checks_the_doi_link_and_open_policy_the_alternative(tmp_path):
     refs = tmp_path / "r.json"
     refs.write_text(json.dumps([
         {"id": "a", "DOI": "10.1/x", "URL": "https://doi.org/10.1/x", "open_url": "https://pmc.example.org/PMC1/"},
     ]))
     urls, doi_map = urls_from_references(refs)
+    assert urls == ["https://doi.org/10.1/x"] and doi_map == {"https://doi.org/10.1/x": "10.1/x"}
+    urls, doi_map = urls_from_references(refs, policy="open")
     assert urls == ["https://pmc.example.org/PMC1/"]
     assert doi_map == {"https://pmc.example.org/PMC1/": "10.1/x"}
-    urls, _ = urls_from_references(refs, policy="doi")
-    assert urls == ["https://doi.org/10.1/x"]
+
+
+def test_blocked_doi_counts_as_pass(base):
+    url = f"{base}/blocked"
+    df = check_links([url], doi_map={url: "10.1/good"}, doi_api=f"{base}/api/handles/", retry_delay=0)
+    assert bool(df.iloc[0].passed) is True
+    df = check_links([f"{base}/missing"], retry_delay=0)
+    assert bool(df.iloc[0].passed) is False
+
+
+def test_extract_urls_ghassemi_and_ncdrisc_dois_are_complete(tmp_path):
+    import docx
+
+    d = docx.Document()
+    d.add_paragraph("https://doi.org/10.1016/S2589-7500(21)00208-9. Y https://doi.org/10.1016/S0140-6736(24)02317-1.")
+    d.save(tmp_path / "g.docx")
+    assert extract_urls(tmp_path / "g.docx") == ["https://doi.org/10.1016/S2589-7500(21)00208-9",
+                                                 "https://doi.org/10.1016/S0140-6736(24)02317-1"]
 
 
 def test_extract_urls_keeps_balanced_parentheses_in_dois(tmp_path):

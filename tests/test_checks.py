@@ -215,6 +215,28 @@ def test_pptx_numbers_checked_against_results(tmp_path):
     s.notes_slide.notes_text_frame.text = "Guion: 14 901 pacientes de prueba."
     prs.save(tmp_path / "ok.pptx")
     assert check_pptx_numbers(tmp_path / "ok.pptx") == []
-    s.shapes.title.text = "AUROC 0.777"
+    s.shapes.title.text = "AUROC 0.77712"
     prs.save(tmp_path / "bad.pptx")
-    assert [i.text for i in check_pptx_numbers(tmp_path / "bad.pptx")] == ["0.777"]
+    assert [i.text for i in check_pptx_numbers(tmp_path / "bad.pptx")] == ["0.77712"]
+
+
+def test_pptx_manifest_helper_gives_exact_check(tmp_path):
+    import json
+
+    from pptx import Presentation
+
+    from checks.manifest import entry_for_metric, manifest_path, write_manifest
+
+    prs = Presentation()
+    s = prs.slides.add_slide(prs.slide_layouts[5])
+    s.shapes.title.text = "AUROC 0.689"  # 0.689 may exist somewhere in results/: only the manifest can tell
+    f = tmp_path / "p.pptx"
+    prs.save(f)
+    write_manifest(f, [entry_for_metric("hgb_test_auroc", "f3", 0.6792376041173496, "0.679")])
+    assert manifest_path(f) == tmp_path / "p.numbers.json"
+    assert json.loads(manifest_path(f).read_text(encoding="utf-8"))[0]["text"] == "0.679"
+    issues = check_pptx_numbers(f)
+    assert [(i.kind, i.text) for i in issues] == [("number-not-from-marker", "0.689")]
+    s.shapes.title.text = "AUROC 0.679"
+    prs.save(f)
+    assert check_pptx_numbers(f) == []

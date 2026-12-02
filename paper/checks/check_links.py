@@ -89,13 +89,15 @@ def check_links(
         else:
             verdict = "broken"
         rows.append({"url": url, "status": status, "final_url": final, "ok": ok, "doi": doi,
-                     "doi_valid": doi_valid, "error": err, "verdict": verdict})
-    return pd.DataFrame(rows, columns=["url", "status", "final_url", "ok", "doi", "doi_valid", "error", "verdict"])
+                     "doi_valid": doi_valid, "error": err, "verdict": verdict,
+                     "passed": verdict != "broken"})  # blocked_but_doi_valid counts as pass
+    return pd.DataFrame(rows, columns=["url", "status", "final_url", "ok", "doi", "doi_valid", "error", "verdict",
+                                       "passed"])
 
 
-def urls_from_references(path: str | Path, policy: str = "open") -> tuple[list[str], dict[str, str]]:
-    """Link of each reference. policy 'open': the `open_url` (a landing page that does not block bots)
-    when the reference defines one, else URL; policy 'doi': always URL (the DOI link)."""
+def urls_from_references(path: str | Path, policy: str = "doi") -> tuple[list[str], dict[str, str]]:
+    """Link of each reference. policy 'doi' (default, what the manuscript prints): the URL (DOI link when there
+    is a DOI); policy 'open': the stored `open_url` (landing page that does not block bots) when defined."""
     refs = json.loads(Path(path).read_text(encoding="utf-8"))
     urls, doi_map = [], {}
     for r in refs:
@@ -146,9 +148,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="*")
     ap.add_argument("--refs", default=str(Path(__file__).resolve().parents[1] / "references.json"))
+    ap.add_argument("--policy", choices=("doi", "open"), default="doi")
     ap.add_argument("--out", default=str(Path(__file__).resolve().parents[1] / "out" / "links_report.csv"))
     a = ap.parse_args(argv)
-    urls, doi_map = urls_from_references(a.refs)
+    urls, doi_map = urls_from_references(a.refs, a.policy)
     for f in a.files:
         urls += extract_urls(f)
     df = check_links(urls, doi_map=doi_map)

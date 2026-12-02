@@ -31,3 +31,15 @@ y figuras, e imprime una tabla de tiempos. Variables opcionales: `READMIT_RESULT
 Experimento de sesgo de etiqueta (Obermeyer et al., 2019): `obermeyer.py` descarga
 `data_new.csv` a `data/raw/` (ignorado por git; el repositorio origen no tiene licencia, así que
 **no se versiona ni se redistribuye**).
+
+## Manuscript build (paper/)
+Dependencies (already in `.venv`; otherwise `uv pip install --python .venv/Scripts/python.exe ".[paper]"`).
+
+```
+.venv/Scripts/python paper/build_docx.py paper/article.md paper/out/articulo.docx   # Word + Zotero fields
+.venv/Scripts/python paper/checks/check_format.py paper/out/articulo.docx            # F1-F30 PASS/FAIL (needs LibreOffice)
+.venv/Scripts/python paper/checks/check_coherence.py --docx paper/out/articulo.docx  # numbers vs results/
+.venv/Scripts/python paper/checks/check_links.py paper/out/articulo.docx             # every URL opens
+.venv/Scripts/python -m pytest tests/test_check_links.py tests/test_build_docx.py tests/test_checks.py
+```
+References print the DOI link (`--link-policy doi`, default); `open_url` stored in `paper/references.json` is an alternative landing page that is not printed.

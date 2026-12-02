@@ -21,7 +21,7 @@ CSL_DIR = Path(__file__).resolve().parent / "csl"
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 CSL_SCHEMA = "https://github.com/citation-style-language/schema/raw/master/csl-citation.json"
-NON_CSL_FIELDS = ("open_url",)
+NON_CSL_FIELDS = ("open_url", "official_url")
 URL_RE = re.compile(r"(https?://[^\s<>]+)")
 
 
@@ -45,7 +45,7 @@ def _sort_key(item: dict) -> tuple:
 
 
 class CiteRenderer:
-    def __init__(self, refs: list[dict], link_policy: str = "open", locale: str = "es-ES"):
+    def __init__(self, refs: list[dict], link_policy: str = "doi", locale: str = "es-ES"):
         if link_policy not in ("open", "doi"):
             raise BuildError("link_policy debe ser 'open' o 'doi'")
         self.refs = refs

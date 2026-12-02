@@ -79,7 +79,7 @@ def test_apa_bibliography_entries_match_hand_written_strings(cr):
         "Obermeyer, Z., Powers, B., Vogeli, C. y Mullainathan, S. (2019). Dissecting racial bias in an algorithm "
         "used to manage the health of populations. Science, 366(6464), 447–453. "
         "https://doi.org/10.1126/science.aax2342"
-    ) or entries["obermeyer2019"].endswith("https://api.crossref.org/works/10.1126/science.aax2342")
+    )
     assert entries["clore2014"] == (
         "Clore, J., Cios, K., DeShazo, J. y Strack, B. (2014). Diabetes 130-US hospitals for years 1999–2008 "
         "[Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J"
@@ -97,10 +97,30 @@ def test_bibliography_is_alphabetical_and_marks_italics(cr):
     assert "<i>Science</i>" in dict(items)["obermeyer2019"]
 
 
-def test_link_policy_doi_prints_doi_and_open_prints_alternative(cr):
-    doi_cr = CiteRenderer(cr.refs, link_policy="doi")
-    assert "https://doi.org/10.1126/science.aax2342" in doi_cr.bibliography(["obermeyer2019"])["obermeyer2019"]
-    assert "api.crossref.org" in cr.bibliography(["obermeyer2019"])["obermeyer2019"]
+def test_default_policy_prints_doi_and_never_the_stored_open_url(cr):
+    entry = cr.bibliography(["obermeyer2019"])["obermeyer2019"]
+    assert "https://doi.org/10.1126/science.aax2342" in entry
+    assert "crossref" not in entry
+    assert cr.by_id["obermeyer2019"]["open_url"].startswith("https://")  # kept in the record
+
+
+def test_open_policy_prints_the_alternative_url(cr):
+    open_cr = CiteRenderer(cr.refs, link_policy="open")
+    assert "api.crossref.org" in open_cr.bibliography(["obermeyer2019"])["obermeyer2019"]
+
+
+def test_entries_without_doi_keep_their_url(cr):
+    assert "https://iris.who.int/handle/10665/341996" in cr.bibliography(["who2021"])["who2021"]
+
+
+def test_new_normative_references_exist_with_links():
+    refs = {r["id"]: r for r in json.loads((ROOT / "paper" / "references.json").read_text(encoding="utf-8"))}
+    assert refs["rgpd2016"]["URL"] == "http://data.europa.eu/eli/reg/2016/679/oj"
+    assert refs["nist2023airmf"]["DOI"] == "10.6028/NIST.AI.100-1"
+    assert "42001" in refs["iso42001"]["title"] and refs["iso42001"]["URL"].startswith("https://")
+    assert refs["edpb2018automated"]["URL"].startswith("https://ec.europa.eu/")
+    for k in ("rgpd2016", "nist2023airmf", "iso42001", "edpb2018automated"):
+        assert refs[k]["title"] and refs[k]["issued"]
 
 
 def test_unknown_citation_key_fails_loudly(cr):
@@ -261,7 +281,9 @@ def test_tables_are_editable_apa_style_with_caption_and_note(doc):
     last = tbl.findall(".//w:tr[last()]//w:tcBorders/w:bottom", NS)
     assert last and all(e.get(f"{{{W}}}val") == "single" for e in last)
     # Arial 10 in cells
-    assert t.rows[1].cells[0].paragraphs[0].runs[0].font.size.pt == 10
+    assert t.rows[1].cells[0].paragraphs[0].runs[0].font.size.pt == 9
+    assert t.rows[1].cells[0].paragraphs[0].paragraph_format.line_spacing == 1.0
+    assert tbl.findall(".//w:tblPr/w:tblCellMar", NS)  # tight cell margins
     # inline-rows table resolves markers
     assert doc.tables[1].rows[2].cells[1].text == "628"
 
@@ -351,3 +373,41 @@ def test_no_orphan_hyperlinks_left_from_the_template(built):
             (a, b) for b, a in re.findall(r'Target="(https?://[^"]+)"[^>]*Id="(rId\d+)"', rels)]:
         assert f'"{rid}"' in xml, f"relación externa huérfana {rid} -> {target}"
     assert "scielo" not in rels
+
+
+def test_density_references_single_spaced_4pt_hanging(doc):
+    start = next(i for i, p in enumerate(doc.paragraphs) if p.text.strip() == "Referencias")
+    refs = [p for p in doc.paragraphs[start + 1:start + 8]]
+    for p in refs:
+        assert p.paragraph_format.line_spacing == 1.0
+        assert p.paragraph_format.space_after.pt == 4
+        assert p.paragraph_format.left_indent == Cm(1.27) and p.paragraph_format.first_line_indent == Cm(-1.27)
+
+
+def test_density_captions_and_notes_are_compact(doc):
+    paras = [p for p in doc.paragraphs]
+    texts = [p.text for p in paras]
+    i = texts.index("Tabla 1")
+    for p in (paras[i], paras[i + 1]):
+        assert p.paragraph_format.line_spacing == 1.0
+        assert all(r.font.size.pt in (9, 10) for r in p.runs)
+    note = next(p for p in paras if p.text.startswith("Nota."))
+    assert note.paragraph_format.line_spacing == 1.0 and all(r.font.size.pt in (9, 10) for r in note.runs)
+
+
+def test_abstract_paragraphs_follow_template_body_text_1_15(doc):
+    p = next(p for p in doc.paragraphs if p.text.startswith("El objetivo fue realizar"))
+    assert p.style.name == "Body Text" and p.paragraph_format.line_spacing == 1.15
+
+
+def test_figure_honours_width_cm_from_yaml(tmp_path):
+    for fn in ("tables.yaml", "equations.yaml"):
+        (tmp_path / fn).write_bytes((TOY.parent / fn).read_bytes())
+    (tmp_path / "figures.yaml").write_text(
+        (TOY.parent / "figures.yaml").read_text(encoding="utf-8").replace("    note:", "    width_cm: 10" + chr(10) + "    note:"),
+        encoding="utf-8")
+    art = tmp_path / "a.md"
+    art.write_text(TOY.read_text(encoding="utf-8"), encoding="utf-8")
+    out = tmp_path / "o.docx"
+    build(art, out)
+    assert docx.Document(out).inline_shapes[0].width == Cm(10)
