@@ -99,5 +99,18 @@
   "fair_intersectional_fnr_min": 0.05128205128205132,
   "fair_intersectional_fnr_max_group": "Caucasian | Male | [50-60)",
   "fair_intersectional_fnr_min_group": "Caucasian | Female | [20-30)",
-  "fair_overall_fnr": 0.36572438162544174
+  "fair_overall_fnr": 0.36572438162544174,
+  "race_leakage_auc": 0.7428824792391178,
+  "race_leakage_auc_std": 0.006307135877128737,
+  "race_leakage_n": 92992,
+  "gender_leakage_auc": 0.6123642636989702,
+  "gender_leakage_auc_std": 0.003252952418011975,
+  "race_leakage_auc_without_top5": 0.6653420641648404,
+  "proxy_top5": [
+    "medical_specialty",
+    "payer_code",
+    "admission_type_id",
+    "admission_source_id",
+    "number_diagnoses"
+  ]
 }
