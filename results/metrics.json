@@ -53,5 +53,22 @@
     "[70-80)": 0.12057325595167595,
     "[80-90)": 0.12565413167822806,
     "[90-100)": 0.11896485129393589
-  }
+  },
+  "logreg_val_auroc": 0.6705897232620175,
+  "logreg_test_auroc": 0.6718485474666811,
+  "logreg_test_auprc": 0.22017095285266514,
+  "logreg_test_brier": 0.22515169360956183,
+  "logreg_threshold": 0.47288980821894716,
+  "logreg_test_recall": 0.6283863368669023,
+  "logreg_test_precision": 0.17110327132777423,
+  "logreg_test_selection_rate": 0.41849540299308774,
+  "hgb_val_auroc": 0.6744775828185134,
+  "hgb_test_auroc": 0.6792376041173496,
+  "hgb_test_auprc": 0.24042750503149846,
+  "hgb_test_brier": 0.21562219325430326,
+  "hgb_threshold": 0.47546406977541855,
+  "hgb_test_recall": 0.6342756183745583,
+  "hgb_test_precision": 0.17517891997397528,
+  "hgb_test_selection_rate": 0.412589759076572,
+  "audited_model": "hgb"
 }
