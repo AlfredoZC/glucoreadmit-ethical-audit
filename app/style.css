@@ -1,0 +1,118 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg: #F2F5F9;
+  --surface: #FFFFFF;
+  --ink: #14212B;
+  --muted: #546474;
+  --line: #DCE3EB;
+  --primary: #1F5FA8;
+  --primary-soft: #E7F0FA;
+  --alto: #B42318;   --alto-soft: #FDECEA;
+  --mod: #8A4B08;    --mod-soft: #FEF3DC;
+  --bajo: #0B6B45;   --bajo-soft: #E3F4EC;
+  --up: #C24A00;     /* increases risk (vermilion, Okabe-Ito family) */
+  --down: #0B64A6;   /* decreases risk (blue) */
+  --radius: 14px;
+}
+
+html, body, .stApp, [class*="st-"], button, input, textarea {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.stApp { background: var(--bg); color: var(--ink); }
+header[data-testid="stHeader"], #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none; }
+.block-container { max-width: 1180px; padding: 1.6rem 1.5rem 3rem; }
+h1, h2, h3, h4 { color: var(--ink); letter-spacing: -0.01em; }
+
+/* keyboard focus must always be visible (WCAG 2.4.7) */
+:focus-visible { outline: 3px solid var(--primary) !important; outline-offset: 2px; }
+
+/* ---- header (selectors beat Streamlit's own heading rules) ---- */
+.stApp .stMarkdown h1.gr-title, .stApp .stMarkdown h2.gr-h {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); padding: 0;
+}
+.stApp .stMarkdown h1.gr-title { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
+.gr-sub { color: var(--muted); font-size: .95rem; margin: .3rem 0 1rem; }
+.gr-notice {
+  display: flex; gap: .7rem; align-items: flex-start;
+  background: var(--mod-soft); border: 1px solid #EAD3A0; border-left: 5px solid #B8741A;
+  color: #4A2D05; border-radius: 10px; padding: .75rem 1rem; font-size: .92rem; line-height: 1.45;
+}
+.gr-notice svg { flex: none; margin-top: 2px; }
+
+/* ---- cards ---- */
+[class*="st-key-card"] {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.25rem 1.35rem; box-shadow: 0 1px 2px rgba(20,33,43,.04);
+}
+[class*="st-key-card"] > div { gap: .8rem; }
+.stApp .stMarkdown h2.gr-h { font-size: 1.05rem; font-weight: 650; line-height: 1.3; margin: 0 0 .15rem; }
+.stApp .stMarkdown p.gr-cap { color: var(--muted); font-size: .84rem; line-height: 1.45; margin: 0; }
+
+/* ---- summary ---- */
+.gr-dl { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem 1.4rem; margin: .4rem 0 0; }
+.gr-dl div { border-top: 1px solid var(--line); padding-top: .5rem; }
+.gr-dl dt { color: var(--muted); font-size: .8rem; margin: 0; }
+.gr-dl dd { margin: .1rem 0 0; font-weight: 600; font-size: 1.02rem; }
+
+/* ---- risk card ---- */
+.gr-risk-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.gr-prob { font-size: 3rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.gr-prob small { font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: .35rem; }
+.gr-badge { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .8rem; border-radius: 999px; font-weight: 650; font-size: .95rem; border: 1px solid transparent; }
+.gr-badge.alto { background: var(--alto-soft); color: var(--alto); border-color: #F2B8B2; }
+.gr-badge.moderado { background: var(--mod-soft); color: var(--mod); border-color: #EAD3A0; }
+.gr-badge.bajo { background: var(--bajo-soft); color: var(--bajo); border-color: #A9DCC3; }
+.gr-scale { position: relative; height: 10px; border-radius: 99px; background: linear-gradient(90deg, #E3F4EC, #E3F4EC 55%, #FDECEA); margin: 1.5rem 0 .4rem; }
+.gr-scale .zone { position: absolute; top: -3px; bottom: -3px; background: rgba(184,116,26,.28); border: 1px dashed #B8741A; border-radius: 4px; }
+.gr-scale .thr { position: absolute; top: -9px; bottom: -9px; width: 2px; background: var(--ink); }
+.gr-scale .me { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--primary); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--primary); }
+.gr-scale-lbl { display: flex; justify-content: space-between; font-size: .76rem; color: var(--muted); }
+.gr-suggest { margin-top: .9rem; padding: .8rem 1rem; border-radius: 10px; background: var(--primary-soft); border: 1px solid #C5DAF0; font-weight: 600; color: #123F73; }
+
+/* ---- drivers ---- */
+.stApp .stMarkdown ul.gr-bars { width: 100%; list-style: none; margin: .6rem 0 .2rem; padding: 0; display: grid; gap: .55rem; }
+.stApp .stMarkdown ul.gr-bars li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: .8rem; }
+.gr-bars .lbl { font-size: .9rem; line-height: 1.25; }
+.gr-bars .lbl em { display: block; font-style: normal; color: var(--muted); font-size: .76rem; }
+.gr-track { display: block; position: relative; height: 22px; }
+.gr-track::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: #9AA8B6; }
+.gr-bar { display: block; position: absolute; top: 3px; height: 16px; border-radius: 4px; }
+.gr-bar.up { left: 50%; background: var(--up); }
+.gr-bar.down { right: 50%; background: var(--down); background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 3px, transparent 3px 7px); }
+.gr-val { display: block; position: absolute; top: 2px; font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gr-legend { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: .82rem; color: var(--muted); margin: .3rem 0 .6rem; }
+.gr-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .4rem; vertical-align: -1px; }
+.stApp .stMarkdown p.gr-note { margin: .4rem 0 .6rem; border-left: 3px solid var(--primary); padding: .15rem 0 .15rem .8rem; font-size: .9rem; }
+
+/* ---- log ---- */
+.gr-table-wrap { overflow-x: auto; }
+.gr-table { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 760px; }
+.gr-table caption { text-align: left; color: var(--muted); font-size: .82rem; padding-bottom: .5rem; }
+.gr-table th { text-align: left; font-weight: 600; color: var(--muted); padding: .45rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.gr-table td { padding: .55rem .6rem; border-bottom: 1px solid #EDF1F5; vertical-align: top; }
+.gr-table .ov { color: var(--alto); font-weight: 600; }
+.gr-empty { background: #F7F9FB; border: 1px dashed #C4CFDA; border-radius: 10px; padding: 1rem; color: var(--muted); font-size: .9rem; }
+
+.gr-foot { margin-top: 1.6rem; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.gr-foot a { color: var(--primary); font-weight: 600; text-underline-offset: 3px; }
+
+/* ---- Streamlit widgets: align with the system ---- */
+.stButton > button, .stFormSubmitButton > button { min-height: 44px; border-radius: 10px; font-weight: 600; }
+[data-testid="stBaseButton-secondary"] { background: #fff; border: 1px solid #B9C5D1; color: var(--ink); }
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+[data-testid="stForm"] { border: 0; padding: 0; }
+[data-testid="stWidgetLabel"] p { font-weight: 600; font-size: .9rem; }
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="textarea"] { border-radius: 10px; background: #fff; border: 1px solid #8C9BAA; }
+[data-baseweb="input"] > div, [data-baseweb="textarea"] > div { background: #fff; }
+[data-testid="stRadio"] label > div:first-child { border-color: #5E6E7E; }
+.stApp .stMarkdown h3.gr-h { font-size: .95rem; font-weight: 650; margin: 1.1rem 0 .5rem; }
+
+@media (max-width: 640px) {
+  .block-container { padding: 1rem 1rem 2.5rem; }
+  .stApp .stMarkdown h1.gr-title { font-size: 1.3rem; }
+  .gr-prob { font-size: 2.5rem; }
+  [class*="st-key-card"] { padding: 1rem; }
+  .gr-bars li { grid-template-columns: 1fr; gap: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
