@@ -369,24 +369,24 @@ El pagador ocupa un lugar intermedio en la importancia global (Tabla S15), pero 
 
 ## S8. Condiciones de despliegue medibles
 
-**Tabla S17.** *Condiciones medibles para un piloto de GlucoReadmit*
+La Tabla S17 amplía la Tabla 6 del artículo con la misma codificación (C1 a C10) que usa la matriz de auditoría (Tabla 4 del artículo).
+
+**Tabla S17.** *Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 6 del artículo)*
 
 | Condición | Métrica y umbral | Frecuencia | Responsable |
 | --- | :---: | :---: | :---: |
-| Validación local prospectiva | AUROC local no menor que 0.672; si el HGB no supera a la RL, se despliega la RL | Antes del piloto y cada semestre | Equipo de datos |
-| Equidad por edad, sexo y raza | ΔTPR no mayor que con reponderación en esta auditoría (edad 0.041; sexo 0.072; raza 0.055), con IC bootstrap | Trimestral | Comité de equidad |
-| Atributos locales protegidos | Brechas medidas también por pueblo indígena originario campesino, área urbana o rural e idioma | Trimestral | Comité de equidad |
-| Calibración | Brecha de calibración por grupo no mayor que 0.02 | Trimestral | Equipo de datos |
-| Capacidad de revisión | Revisión obligatoria de la fracción 0.10 más dudosa y capacidad de seguimiento no menor que la tasa de selección (0.413) | Mensual | Jefatura clínica |
-| Supervisión significativa | Toda anulación con motivo registrado; auditoría de la tasa de aceptación | Mensual | Jefatura clínica |
-| Minimización | Pagador retirado de las entradas; seudonimización en producción | Antes del piloto | Proveedor y delegado de datos |
-| Robustez | Detector fuera de distribución activo; casos anómalos derivados a humano | Continuo | Equipo de datos |
-| Trazabilidad | Registro inmutable de quién, qué, cuándo y por qué | Continuo | Institución |
-| Gobernanza | Comité de ética con representación de pacientes; ficha de modelo publicada | Antes del piloto | Institución |
-| Finalidad | Prohibición contractual de uso por aseguradoras para primas o coberturas | Contrato | Dirección jurídica |
-| Reclamación | Canal de reclamo del paciente y vía de la Acción de Protección de Privacidad | Continuo | Institución |
+| C1. Validación local prospectiva | AUROC local no menor que 0.672 (RL); si el HGB no supera a la RL en la validación local, se despliega la RL | Antes del piloto y cada semestre | Equipo de datos |
+| C2. Equidad con atributos locales | ΔTPR no mayor que con reponderación en esta auditoría (edad 0.041; sexo 0.072; raza 0.055), con IC bootstrap, medida también por pueblo indígena originario campesino, área urbana o rural e idioma (Ley 045) | Trimestral | Comité de equidad |
+| C3. Calibración por grupo | Brecha de calibración por grupo no mayor que 0.02 (Tabla S6); si se supera, recalibrar | Trimestral | Equipo de datos |
+| C4. Capacidad y punto de operación | Seguimiento telefónico disponible para la fracción seleccionada (0.413) y revisión experta de la fracción 0.10 más dudosa | Mensual | Jefatura clínica |
+| C5. Supervisión significativa | Toda anulación con motivo registrado; auditoría de la tasa de aceptación con casos de control; formación previa del personal | Mensual | Jefatura clínica |
+| C6. Minimización y privacidad | Pagador retirado de las entradas; seudonimización en producción; acceso por roles; evaluación de impacto en protección de datos y en derechos fundamentales (art. 27 del Reglamento de IA) | Antes del piloto y cada año | Delegado de protección de datos y proveedor |
+| C7. Robustez y seguridad | Detector fuera de distribución activo; validación de esquema; decisiones que cambian con ruido no mayores que 15.12 % | Cada versión | Equipo de datos y de seguridad |
+| C8. Trazabilidad | Registro inmutable de quién, qué, cuándo y por qué; ficha de modelo publicada; vigilancia poscomercialización e incidentes graves (arts. 72 y 73) | Continua | Proveedor e institución |
+| C9. Gobernanza y reclamación | Comité de ética con representación de pacientes; canal de reclamo del paciente; vía de la Acción de Protección de Privacidad | Continua | Institución |
+| C10. Finalidad | Prohibición contractual del uso del puntaje por aseguradoras para primas o coberturas | Cada contrato | Dirección jurídica |
 
-*Nota.* Umbrales tomados de la auditoría (results/metrics.json) o de las constantes de diseño; si una condición no se cumple, el piloto se detiene. Elaboración propia.
+*Nota.* Los códigos C1 a C10 coinciden con la Tabla 6 y la Tabla 4 del artículo. Umbrales tomados de la auditoría (results/metrics.json) o de las constantes de diseño; si una condición no se cumple, el piloto se detiene hasta corregirla. Elaboración propia.
 
 ## S9. Trazabilidad de conceptos del curso
 
@@ -401,14 +401,14 @@ El pagador ocupa un lugar intermedio en la importancia global (Tabla S15), pero 
 | Taxonomía del sesgo; fairness through unawareness; A ∉ X pero P(A\|X) alta | Artículo: Sesgos; Tabla S8 a Tabla S11 |
 | Paridad demográfica, equalized odds, paridad de valor predictivo; Teorema de Imposibilidad | Artículo: Tabla 1; Sesgos |
 | Asimetría del error; Giustizia frente a Equità | Artículo: Sesgos |
-| Minimización; anonimización frente a seudonimización; inferencia de membresía; regularización | Artículo: Privacidad; Tabla S13 y Tabla S14 |
+| Minimización; anonimización frente a seudonimización; inferencia de membresía; regularización | Artículo: Privacidad, Tabla 3; Tabla S13 y Tabla S14 |
 | SHAP; plausibilidad frente a fidelidad; prueba contrafactual; explicación legítima | Artículo: Explicabilidad; Tabla S15 y Tabla S16 |
-| HITL, HOTL y HOOTL; matriz de calibración de autonomía; sesgo de automatización; pérdida de habilidades | Artículo: Supervisión |
+| HITL, HOTL y HOOTL; matriz de calibración de autonomía; sesgo de automatización; pérdida de habilidades | Artículo: Supervisión, Tabla 3 |
 | Ilusión de certeza; desplazamiento de distribución entre hospitales | Artículo: Seguridad; Tabla S4 y Tabla S5 |
 | Lista de ocho puntos; arquitectura de siete pasos; amenazas por etapa | Tabla S3 |
 | Responsibility, Accountability y Liability; falso negativo médico | Artículo: Responsabilidad; Tabla S7 |
-| Pre, in y posprocesamiento; pérdida penalizada | Artículo: Mitigación; Tabla S12 |
-| Gobernanza como ingeniería del compromiso ético | Artículo: Conclusión; Tabla S17 |
+| Pre, in y posprocesamiento; pérdida penalizada | Artículo: Mitigación, Tabla 5; Tabla S12 |
+| Gobernanza como ingeniería del compromiso ético | Artículo: Tabla 4 y Tabla 6; Tabla S17 |
 
 *Nota.* Elaboración propia.
 

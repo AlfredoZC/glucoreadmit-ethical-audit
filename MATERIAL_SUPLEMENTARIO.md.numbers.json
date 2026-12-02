@@ -5776,6 +5776,13 @@
  },
  {
   "source": "metrics",
+  "key": "fair_overall_selection_rate",
+  "fmt": "f3",
+  "value": 0.412589759076572,
+  "text": "0.413"
+ },
+ {
+  "source": "metrics",
   "key": "cfg_capacity_pct",
   "fmt": "f2",
   "value": 0.1,
@@ -5783,10 +5790,10 @@
  },
  {
   "source": "metrics",
-  "key": "fair_overall_selection_rate",
-  "fmt": "f3",
-  "value": 0.412589759076572,
-  "text": "0.413"
+  "key": "noise_flip_pct_sigma_0_5",
+  "fmt": "f2",
+  "value": 15.119790618079323,
+  "text": "15.12"
  },
  {
   "source": "metrics",

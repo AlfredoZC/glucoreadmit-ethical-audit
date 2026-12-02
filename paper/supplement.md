@@ -104,6 +104,8 @@ El pagador ocupa un lugar intermedio en la importancia global ({{ref:s_shap}}), 
 
 ## S8. Condiciones de despliegue medibles
 
+La {{ref:s_conditions}} amplía la Tabla 6 del artículo con la misma codificación (C1 a C10) que usa la matriz de auditoría (Tabla 4 del artículo).
+
 {{table:s_conditions}}
 
 ## S9. Trazabilidad de conceptos del curso
