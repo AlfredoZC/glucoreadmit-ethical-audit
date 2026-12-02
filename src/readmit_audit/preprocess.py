@@ -13,7 +13,9 @@ from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, OrdinalEnc
 from readmit_audit.config import CSV_NAME, DATA_RAW, SEED, SENSITIVE
 
 EXCLUDED_DISCHARGE = [11, 13, 14, 19, 20, 21]
-SPLIT_TRAIN, SPLIT_VAL, SPLIT_TEST = 0.70, 0.15, 0.15  # realised by split_by_patient (7 of 10 folds / 50-50 of the rest)
+N_FOLDS, HELD_FOLDS = 10, 3  # split_by_patient: 3 of 10 grouped folds are held out, then halved into val/test
+SPLIT_TRAIN = 1 - HELD_FOLDS / N_FOLDS
+SPLIT_VAL = SPLIT_TEST = HELD_FOLDS / N_FOLDS / 2
 DROP_COLS = ["weight", "encounter_id", "examide", "citoglipton"]
 # Drug columns left after dropping examide and citoglipton (the two constant ones).
 DRUG_COLS = [
@@ -105,11 +107,11 @@ def split_by_patient(df: pd.DataFrame, seed: int) -> tuple[pd.Index, pd.Index, p
     y, g = df["readmit_30"].to_numpy(), df["patient_nbr"].to_numpy()
     pos = np.arange(len(df))
     # step 1: 10 grouped folds, three of them (~30%) held out
-    folds = StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=seed)
+    folds = StratifiedGroupKFold(n_splits=N_FOLDS, shuffle=True, random_state=seed)
     fold_id = np.empty(len(df), dtype=int)
     for k, (_, te) in enumerate(folds.split(pos, y, g)):
         fold_id[te] = k
-    held = fold_id < 3
+    held = fold_id < HELD_FOLDS
     train, rest = pos[~held], pos[held]
     # step 2: 50/50 of the held-out 30%
     halves = StratifiedGroupKFold(n_splits=2, shuffle=True, random_state=seed)

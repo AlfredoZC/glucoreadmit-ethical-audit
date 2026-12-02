@@ -101,7 +101,10 @@ def intersectional(y, yhat, A: pd.DataFrame, n_boot: int = 1000, seed: int = SEE
 
 
 def parity_metrics(frame: pd.DataFrame, prefix: str) -> dict:
-    """Demographic-parity difference (max - min selection rate) and PPV gap (max - min PPV) over reliable groups."""
+    """Demographic-parity difference (max - min selection rate) and PPV gap (max - min PPV) over reliable groups.
+
+    The reliable filter uses n and n_pos only: the PPV gap may be noisy for groups with few predicted positives.
+    """
     f = frame[frame["reliable"]]
     out = {}
     for col, key in (("selection_rate", "selection_rate"), ("ppv", "ppv")):

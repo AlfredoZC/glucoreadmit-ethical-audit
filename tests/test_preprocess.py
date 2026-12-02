@@ -107,3 +107,17 @@ def test_update_metrics_merges(tmp_path, monkeypatch):
     results.update_metrics({"a": 1})
     results.update_metrics({"b": 2})
     assert json.loads(f.read_text()) == {"a": 1, "b": 2}
+
+
+def test_split_fractions_match_design_constants():
+    import numpy as np
+    import pandas as pd
+    from readmit_audit import preprocess as pp
+    rng = np.random.default_rng(0)
+    n = 6000
+    df = pd.DataFrame({"patient_nbr": rng.integers(0, 3000, n), "readmit_30": (rng.random(n) < 0.1).astype(int)})
+    tr, va, te = pp.split_by_patient(df, 42)
+    for part, frac in ((tr, pp.SPLIT_TRAIN), (va, pp.SPLIT_VAL), (te, pp.SPLIT_TEST)):
+        assert abs(len(part) / n - frac) < 0.03
+    assert pp.SPLIT_TRAIN == pytest.approx(1 - pp.HELD_FOLDS / pp.N_FOLDS)
+    assert pp.SPLIT_VAL == pp.SPLIT_TEST == pytest.approx(pp.HELD_FOLDS / pp.N_FOLDS / 2)
