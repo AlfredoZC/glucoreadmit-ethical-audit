@@ -1,0 +1,9 @@
+equations:
+  eq_tpr:
+    latex: '\Delta TPR = \max_{g} TPR_{g} - \min_{g} TPR_{g}, \quad TPR_{g} = \frac{VP_{g}}{VP_{g} + FN_{g}} = 1 - FNR_{g}'
+  eq_fpr:
+    latex: '\Delta FPR = \max_{g} FPR_{g} - \min_{g} FPR_{g}, \quad FPR_{g} = \frac{FP_{g}}{FP_{g} + VN_{g}}'
+  eq_shap:
+    latex: 'f(x) = \phi_{0} + \sum_{j=1}^{M} \phi_{j}, \quad \phi_{j} = \sum_{S \subseteq F \setminus \{j\}} \frac{|S|!\,(M - |S| - 1)!}{M!} \left[ f_{S \cup \{j\}}(x) - f_{S}(x) \right]'
+  eq_penalty:
+    latex: '\min_{\theta} \; L(\theta) + \lambda \left( \Delta TPR(\theta) + \Delta FPR(\theta) \right)'
