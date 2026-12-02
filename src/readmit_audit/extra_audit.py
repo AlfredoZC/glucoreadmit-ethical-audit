@@ -62,6 +62,7 @@ def ablation_row(y, p, thr: float, A: pd.DataFrame) -> dict:
         "selection_rate": float(yhat.mean()),
     }
     for attr, short in ATTRS.items():
+        # n_boot=1: only the point TPR/FPR deltas are used here, so bootstrap CIs are skipped (not reported)
         d = equalized_odds_deltas(group_metrics(y, yhat, A[attr], n_boot=1))
         out[f"{short}_delta_tpr"], out[f"{short}_delta_fpr"] = d["delta_tpr"], d["delta_fpr"]
     return out

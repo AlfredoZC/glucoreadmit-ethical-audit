@@ -184,3 +184,26 @@ def test_figures_written_at_300dpi(tmp_path):
     p3 = tmp_path / "c.png"
     ea.plot_impact({"detected": 260, "missed": 150, "false_positives": 330, "capacity": 100}, p3)
     assert Image.open(p3).size[0] == 1800
+
+
+def test_stored_refit_auroc_diff_is_zero_when_present():
+    import json
+
+    from readmit_audit.results import METRICS_PATH
+
+    if not METRICS_PATH.exists():
+        pytest.skip("no metrics.json")
+    m = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+    if "abl_baseline_refit_auroc_diff" not in m:
+        pytest.skip("extra_audit not run yet")
+    assert abs(m["abl_baseline_refit_auroc_diff"]) < 1e-9
+
+
+def test_value_es_covers_all_official_uci_codes():
+    from readmit_audit.explain import VALUE_ES
+
+    for c in [*range(1, 19), *range(19, 31)]:
+        assert c in VALUE_ES["discharge_disposition_id"], c
+    assert VALUE_ES["discharge_disposition_id"][17] == "derivación a esta institución para atención ambulatoria"
+    for c in [*range(1, 16), 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]:
+        assert c in VALUE_ES["admission_source_id"], c
