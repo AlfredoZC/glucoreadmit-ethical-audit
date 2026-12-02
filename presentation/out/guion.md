@@ -10,13 +10,13 @@ _117 palabras · ≈ 48 s_
 
 ## Diapositiva 2
 
-GlucoReadmit no decide: sugiere. Recibe datos del alta, como diagnósticos, medicación y destino, y devuelve una probabilidad de reingreso. Con eso, el profesional clínico acepta o anula la sugerencia. Su objetivo es de beneficencia: concentrar llamadas y citas tempranas en quienes más lo necesitan. Pero el nivel de riesgo es alto. Bajo el EU AI Act, un software médico o que condiciona el acceso a servicios de salud es de alto riesgo. Y en el marco de decisión basado en riesgo que vimos en clase, una diagnosis médica es una decisión crítica. Eso significa dos cosas obligatorias: supervisión humana, es decir HITL, y explicabilidad, es decir XAI. Con esa vara vamos a medirlo.
+GlucoReadmit no decide: sugiere. Recibe datos del alta, como diagnósticos, medicación y destino, y devuelve una probabilidad de reingreso. Con eso, el profesional clínico acepta o anula la sugerencia. Su objetivo es de beneficencia: concentrar llamadas y citas tempranas en quienes más lo necesitan. Pero el nivel de riesgo es previsiblemente alto. Según el Reglamento europeo de inteligencia artificial, un software médico o que condiciona el acceso a servicios de salud sería de alto riesgo. Y en el marco de decisión basado en riesgo que vimos en clase, una diagnosis médica es una decisión crítica. Eso significa dos cosas obligatorias: supervisión humana, es decir HITL, y explicabilidad, es decir XAI. Con esa vara vamos a medirlo.
 
-_113 palabras · ≈ 47 s_
+_116 palabras · ≈ 48 s_
 
 ## Diapositiva 3
 
-Intervienen nueve actores: los hospitales que aportan los datos, el equipo de ciencia de datos, el desarrollador, el proveedor del modelo, el integrador, la empresa, la institución que despliega, el profesional clínico y el paciente. Fíjense en el último: es quien carga con las consecuencias y no participa en el diseño. Los datos son 99 340 encuentros de 69 987 pacientes, con una tasa base de reingreso de 11.39 %. Son datos de salud, una categoría sensible según el artículo 9 del RGPD. Y hay un vacío importante: no incluyen nivel socioeconómico, justo lo que más condiciona el acceso a la atención. Además son de Estados Unidos, entre 1999 y 2008, lejos de la realidad boliviana.
+Intervienen nueve actores: los hospitales que aportan los datos, el equipo de ciencia de datos, el desarrollador, el proveedor del modelo, el integrador, la empresa, la institución que despliega, el profesional clínico y el paciente. Fíjense en el último: es quien carga con las consecuencias y no participa en el diseño. Los datos son 99 340 encuentros de 69 987 pacientes, con una tasa base de reingreso de 11.39 %. Son datos de salud, una categoría sensible según el artículo 9 del RGPD. Y hay un vacío importante: no incluyen nivel socioeconómico, justo lo que más condiciona el acceso a la atención. Además son de Estados Unidos, entre 1999 y 2008, lejos de la realidad boliviana.
 
 _116 palabras · ≈ 48 s_
 
@@ -28,7 +28,7 @@ _118 palabras · ≈ 49 s_
 
 ## Diapositiva 5
 
-El sistema nunca recibe la raza. Es fairness through unawareness. Pero la raza no está en X, y aun así la probabilidad de la raza dado X es alta: un clasificador que usa solo las entradas del modelo la reconstruye con un AUROC de 0.743. Los proxies principales son la especialidad, el pagador, el tipo y el origen de la admisión y el número de diagnósticos. Aun quitando esos cinco, el AUROC solo baja a 0.665. Es la falacia de la ceguera: suprimir variables no basta. A la derecha, el caso de Obermeyer: cuando la etiqueta es el costo, los pacientes negros son el 17.14 % del tres por ciento de mayor riesgo; con la necesidad como etiqueta llegan al 25.00 %. La etiqueta también discrimina.
+El sistema nunca recibe la raza. Es fairness through unawareness. Pero la raza no está en X, y aun así la probabilidad de la raza dado X es alta: un clasificador que usa solo las entradas del modelo la reconstruye con un AUROC de 0.743. Los proxies principales son la especialidad, el pagador, el tipo y el origen de la admisión y el número de diagnósticos. Aun quitando esos cinco, el AUROC solo baja a 0.665. Es la falacia de la ceguera: suprimir variables no basta. A la derecha, el caso de Obermeyer: cuando la etiqueta es el costo, los pacientes negros son el 17.14 % del tres por ciento de mayor riesgo; con la necesidad como etiqueta llegan al 25.00 %. La etiqueta también discrimina.
 
 _126 palabras · ≈ 52 s_
 
@@ -46,9 +46,9 @@ _125 palabras · ≈ 52 s_
 
 ## Diapositiva 8
 
-Este es el mapa de riesgos, con probabilidad por impacto: es un juicio del autor, no un cálculo. En rojo están los críticos: la discriminación por edad y sexo, la revisión superficial, donde el profesional solo firma lo que dice la máquina, y el uso por aseguradoras. Este último es redlining digital: un puntaje que reconstruye la raza podría servir para fijar primas. En gris oscuro están los altos: la reidentificación, la deriva de datos al cambiar de hospital y la influencia opaca del pagador. Para Bolivia el riesgo crece. Según NCD-RisC, cerca de una de cada seis personas adultas vive con diabetes, y hasta donde alcanza esta revisión no existe una ley integral de datos comparable al RGPD. Además, los datos de entrenamiento son de otro país y otra época.
+Este es el mapa de riesgos, con probabilidad por impacto: es un juicio del autor, no un cálculo. Cuanto más oscura la celda, mayor el riesgo. Los críticos son: la discriminación por edad y sexo, la revisión superficial, donde el profesional solo firma lo que dice la máquina, y el uso por aseguradoras. Este último es redlining digital: un puntaje que reconstruye la raza podría servir para fijar primas. Los altos son: la reidentificación, la deriva de datos al cambiar de hospital y la influencia opaca del pagador. Para Bolivia el riesgo crece. Según NCD-RisC, cerca de una de cada seis personas adultas vive con diabetes, y hasta donde alcanza esta revisión no existe una ley integral de datos comparable al RGPD. Además, los datos de entrenamiento son de otro país y otra época.
 
-_131 palabras · ≈ 54 s_
+_134 palabras · ≈ 55 s_
 
 ## Diapositiva 9
 
@@ -64,8 +64,8 @@ _102 palabras · ≈ 42 s_
 
 ## Diapositiva 11
 
-Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide reconstruir la raza ni repartir desigualmente los falsos negativos, y que una explicación plausible puede esconder una variable socioeconómica. Todo lo que mostré es reproducible: el código, los datos y cada cifra de estas diapositivas salen del repositorio abierto que ven en pantalla, y el artículo usa las mismas cifras. Abajo dejo las cinco referencias clave: Obermeyer, Kleinberg, Ghassemi, el conjunto de datos de Strack y el Reglamento europeo de inteligencia artificial. Muchas gracias por su atención. Con gusto respondo sus preguntas.
+Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide reconstruir la raza ni repartir desigualmente los falsos negativos, y que una explicación plausible puede esconder una variable socioeconómica. Todo lo que mostré es reproducible: el código, los datos y cada cifra de estas diapositivas salen del repositorio abierto que ven en pantalla, y el artículo usa las mismas cifras. Abajo dejo las cinco referencias clave: Obermeyer, Kleinberg, Ghassemi, el conjunto de datos de Clore y colaboradores y el Reglamento europeo de inteligencia artificial. Muchas gracias por su atención. Con gusto respondo sus preguntas.
 
-_95 palabras · ≈ 39 s_
+_97 palabras · ≈ 40 s_
 
-**Total: 1277 palabras · ≈ 8.8 min**
+**Total: 1285 palabras · ≈ 8.9 min**

@@ -11,7 +11,7 @@
   "key": "readmit_rate_clean",
   "fmt": "pct2",
   "value": 0.1138916851218039,
-  "text": "11.39 %"
+  "text": "11.39 %"
  },
  {
   "source": "metrics",
@@ -32,7 +32,7 @@
   "key": "readmit_rate_clean",
   "fmt": "pct2",
   "value": 0.1138916851218039,
-  "text": "11.39 %"
+  "text": "11.39 %"
  },
  {
   "source": "metrics",
@@ -53,7 +53,7 @@
   "key": "readmit_rate_clean",
   "fmt": "pct2",
   "value": 0.1138916851218039,
-  "text": "11.39 %"
+  "text": "11.39 %"
  },
  {
   "source": "metrics",
@@ -137,14 +137,14 @@
   "key": "obermeyer_black_share_top3_cost",
   "fmt": "pct2",
   "value": 0.17144808743169399,
-  "text": "17.14 %"
+  "text": "17.14 %"
  },
  {
   "source": "metrics",
   "key": "obermeyer_black_share_top3_need",
   "fmt": "pct2",
   "value": 0.25,
-  "text": "25.00 %"
+  "text": "25.00 %"
  },
  {
   "source": "metrics",
@@ -165,14 +165,14 @@
   "key": "obermeyer_black_share_top3_cost",
   "fmt": "pct2",
   "value": 0.17144808743169399,
-  "text": "17.14 %"
+  "text": "17.14 %"
  },
  {
   "source": "metrics",
   "key": "obermeyer_black_share_top3_need",
   "fmt": "pct2",
   "value": 0.25,
-  "text": "25.00 %"
+  "text": "25.00 %"
  },
  {
   "source": "csv",
