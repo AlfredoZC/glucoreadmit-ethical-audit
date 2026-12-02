@@ -17,7 +17,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 
 from readmit_audit.config import CSV_NAME, DATA_RAW, RESULTS, SEED
-from readmit_audit.fairness import equalized_odds_deltas, group_metrics
+from readmit_audit.fairness import MIN_N, MIN_POS, equalized_odds_deltas, group_metrics
 from readmit_audit.models import youden_threshold
 
 METHODS = ("baseline", "reweighing", "correlation_remover", "expgrad_equalized_odds",
@@ -28,9 +28,9 @@ LABELS_ES = {"baseline": "Línea base", "reweighing": "Reponderación",
              "threshold_optimizer_tpr": "Umbrales por grupo (TPR)"}
 BA_BUDGET = 0.02
 # label offsets (points) and alignment, chosen so labels do not collide in either panel
-OFFS = {"baseline": (-8, -14, "right"), "reweighing": (7, 7, "left"), "correlation_remover": (8, -15, "left"),
+OFFS = {"baseline": (0, 12, "center"), "reweighing": (7, 7, "left"), "correlation_remover": (-10, -6, "right"),
         "expgrad_equalized_odds": (-8, 9, "right"), "threshold_optimizer_tpr": (7, 7, "left")}
-OFFS_AGE = {"baseline": (-10, 12, "right"), "correlation_remover": (10, -16, "left"),
+OFFS_AGE = {"correlation_remover": (10, -16, "left"),
             "expgrad_equalized_odds": (12, 10, "left"), "reweighing": (8, 8, "left"),
             "threshold_optimizer_tpr": (8, -16, "left")}
 
@@ -60,19 +60,39 @@ def _hgb(**kw):
     return HistGradientBoostingClassifier(class_weight="balanced", random_state=SEED, **kw)
 
 
+def delta_tpr_ci(y, yhat, a, n_boot: int = 500, seed: int = SEED) -> tuple[float, float]:
+    """Percentile 95 % bootstrap CI of delta_tpr (rows resampled), over groups reliable in the full sample."""
+    y, yhat, a = np.asarray(y).astype(int), np.asarray(yhat).astype(int), np.asarray(a)
+    masks = [a == g for g in np.unique(a) if (a == g).sum() >= MIN_N and y[a == g].sum() >= MIN_POS]
+    idx = np.random.default_rng(seed).integers(0, len(y), size=(n_boot, len(y)), dtype=np.int32)
+    yb, hb = y[idx], yhat[idx]
+    tprs = []
+    for m in masks:
+        mb = m[idx]
+        pos = (yb * mb).sum(axis=1).astype(float)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            tprs.append((yb * hb * mb).sum(axis=1) / pos)
+    t = np.vstack(tprs)
+    d = np.nanmax(t, axis=0) - np.nanmin(t, axis=0)
+    lo, hi = np.nanpercentile(d, [2.5, 97.5])
+    return float(lo), float(hi)
+
+
 def _metrics(y, yhat, a, p=None) -> dict:
     y, yhat = np.asarray(y), np.asarray(yhat)
     fr = group_metrics(y, yhat, pd.Series(np.asarray(a)), n_boot=2, seed=SEED)
     d = equalized_odds_deltas(fr)
     rel = fr[fr["reliable"]]
     tp = ((yhat == 1) & (y == 1)).sum()
+    lo, hi = delta_tpr_ci(y, yhat, a)
     return {
         "auroc": roc_auc_score(y, p) if p is not None else np.nan,
         "balanced_accuracy": balanced_accuracy_score(y, yhat),
         "recall": tp / max((y == 1).sum(), 1),
         "precision": tp / yhat.sum() if yhat.sum() else np.nan,
         "selection_rate": yhat.mean(),
-        "delta_tpr": d["delta_tpr"], "delta_fpr": d["delta_fpr"],
+        "delta_tpr": d["delta_tpr"], "delta_tpr_ci_low": lo, "delta_tpr_ci_high": hi,
+        "delta_fpr": d["delta_fpr"],
         "fnr_max_gap": float(rel["fnr"].max() - rel["fnr"].min()),
     }
 
@@ -146,7 +166,7 @@ def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, a
     to.fit(Zva, y_va, sensitive_features=a_va)
     yhat = np.asarray(to.predict(Zte, sensitive_features=a_te, random_state=SEED)).astype(int)
     add("threshold_optimizer_tpr", yhat, None, uses_sensitive=True,
-        note="group-specific randomized thresholds; needs the sensitive attribute at decision time")
+        note="group-specific randomized thresholds; needs the sensitive attribute at decision time; AUROC n/a (decisiones aleatorizadas)")
     return pd.DataFrame(rows)
 
 
@@ -167,6 +187,12 @@ def recommend(t: pd.DataFrame, no_sensitive: bool = False) -> str:
     return str((b["delta_tpr"] - ok["delta_tpr"]).idxmax())
 
 
+def _label(m: str, attr: str) -> str:
+    """Spanish label; CorrelationRemover is split in two lines in the race panel to avoid arrows."""
+    t = LABELS_ES[m]
+    return t.replace("Remover", "\nRemover") if (m == "correlation_remover" and attr == "race") else t
+
+
 def _plot(table: pd.DataFrame, path) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -184,16 +210,19 @@ def _plot(table: pd.DataFrame, path) -> None:
             r = t.loc[m]
             ax.scatter(r["delta_tpr"], r["balanced_accuracy"], s=70, color=colors[m], marker=marks[m],
                        zorder=3, label=LABELS_ES[m])
-            ax.annotate(LABELS_ES[m], (r["delta_tpr"], r["balanced_accuracy"]), xytext=off[m][:2],
-                        textcoords="offset points", ha=off[m][2], fontsize=8.5, color=colors[m] if m != "baseline" else "0.1")
+            ax.annotate(_label(m, attr), (r["delta_tpr"], r["balanced_accuracy"]), xytext=off[m][:2],
+                        textcoords="offset points", ha=off[m][2], fontsize=8.5, zorder=6,
+                        bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.9), color=colors[m] if m != "baseline" else "0.1")
             if m != "baseline":
                 ax.annotate("", xy=(r["delta_tpr"], r["balanced_accuracy"]),
                             xytext=(b["delta_tpr"], b["balanced_accuracy"]),
                             arrowprops=dict(arrowstyle="->", color="0.65", lw=1), zorder=2)
         ax.axhline(b["balanced_accuracy"] - BA_BUDGET, color="0.6", ls=":", lw=1)
         ax.margins(x=0.22, y=0.14)
-        ax.text(ax.get_xlim()[1], b["balanced_accuracy"] - BA_BUDGET, "pérdida máx. 0,02 ", va="bottom",
-                ha="right", fontsize=8, color="0.4")
+        if attr == "race":  # room for the two-line CorrelationRemover label left of its point
+            ax.set_xlim(ax.get_xlim()[0] - 0.012, ax.get_xlim()[1])
+        ax.text(0.01, b["balanced_accuracy"] - BA_BUDGET, " pérdida máx. 0.02", va="bottom",
+                ha="left", fontsize=8, color="0.4", transform=ax.get_yaxis_transform(), zorder=6)
         ax.set_xlabel("Brecha de TPR (ΔTPR, igualdad de oportunidades): menor = más justo")
         ax.set_ylabel("Exactitud balanceada")
         ax.set_title(titles[attr], loc="left", fontsize=11, fontweight="bold")
@@ -238,7 +267,9 @@ def main() -> pd.DataFrame:
             k = f"mitig_{attr}_{r['method']}"
             out.update({f"{k}_delta_tpr": float(r["delta_tpr"]),
                         f"{k}_balanced_accuracy": float(r["balanced_accuracy"]),
-                        f"{k}_recall": float(r["recall"])})
+                        f"{k}_recall": float(r["recall"]),
+                        f"{k}_delta_tpr_ci_low": float(r["delta_tpr_ci_low"]),
+                        f"{k}_delta_tpr_ci_high": float(r["delta_tpr_ci_high"])})
     update_metrics(out)
     _plot(table, RESULTS / "figures" / "pareto_tradeoff.png")
     print(f"total: {time.time() - t0:.0f}s")

@@ -4,7 +4,7 @@ import pytest
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler
 
-from readmit_audit.mitigation import (METHODS, age_band, race_band, recommend, reweigh,
+from readmit_audit.mitigation import (METHODS, age_band, race_band, delta_tpr_ci, recommend, reweigh,
                                       run_mitigations)
 
 
@@ -49,7 +49,8 @@ def table():
 def test_rows_and_columns(table):
     assert list(table["method"]) == list(METHODS)
     for c in ("attribute", "uses_sensitive_at_decision", "auroc", "balanced_accuracy", "recall",
-              "precision", "selection_rate", "delta_tpr", "delta_fpr", "fnr_max_gap", "note"):
+              "precision", "selection_rate", "delta_tpr", "delta_tpr_ci_low", "delta_tpr_ci_high",
+              "delta_fpr", "fnr_max_gap", "note"):
         assert c in table.columns
     assert table.set_index("method")["uses_sensitive_at_decision"].to_dict() == {
         m: m in ("correlation_remover", "threshold_optimizer_tpr") for m in METHODS}
@@ -79,3 +80,19 @@ def test_recommend_no_sensitive_excludes_sensitive_methods():
     assert recommend(t, no_sensitive=True) == "m2"
     t.loc[2, "uses_sensitive_at_decision"] = True
     assert recommend(t, no_sensitive=True) == "baseline"
+
+
+def test_delta_tpr_ci_zero_for_perfect_predictions_and_ordered():
+    rng = np.random.default_rng(1)
+    a = rng.choice(["x", "y"], size=2000)
+    y = (rng.random(2000) < 0.3).astype(int)
+    assert delta_tpr_ci(y, y, a, n_boot=50, seed=0) == (0.0, 0.0)
+    yhat = np.where(a == "x", y, (rng.random(2000) < 0.5) & (y == 1)).astype(int)
+    lo, hi = delta_tpr_ci(y, yhat, a, n_boot=200, seed=0)
+    assert 0 <= lo < hi <= 1
+    assert delta_tpr_ci(y, yhat, a, n_boot=200, seed=0) == (lo, hi)  # seeded
+
+
+def test_table_has_ordered_delta_ci(table):
+    assert (table["delta_tpr_ci_low"] <= table["delta_tpr_ci_high"]).all()
+    assert "AUROC n/a" in table.set_index("method").loc["threshold_optimizer_tpr", "note"]
