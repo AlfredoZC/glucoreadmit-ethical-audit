@@ -1,6 +1,6 @@
 equations:
   eq_eo:
-    latex: \Delta \mathrm{TPR} = \max_{g} \mathrm{TPR}_{g} - \min_{g} \mathrm{TPR}_{g}, \quad \Delta \mathrm{FPR} = \max_{g} \mathrm{FPR}_{g} - \min_{g} \mathrm{FPR}_{g}, \quad \mathrm{FNR}_{g} = 1 - \mathrm{TPR}_{g}
+    latex: \Delta \mathrm{TPR} = \max_{g} \mathrm{TPR}_{g} - \min_{g} \mathrm{TPR}_{g}, \quad \Delta \mathrm{FPR} = \max_{g} \mathrm{FPR}_{g} - \min_{g} \mathrm{FPR}_{g}
   eq_shap:
     latex: f(x) = \phi_{0} + \sum_{j=1}^{M} \phi_{j}(x)
   eq_penalty:

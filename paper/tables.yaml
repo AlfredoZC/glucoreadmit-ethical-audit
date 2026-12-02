@@ -1,305 +1,225 @@
 tables:
   tab_model:
-    title: Desempeño y equidad de la regresión logística y del modelo auditado en el conjunto de prueba
-    note: 'RL: regresión logística; HGB: HistGradientBoosting (auditado). Proporciones sobre las {{m:n_test:int}} altas de prueba con el umbral de Youden; brechas según la ecuación {{ref:eq_eo}} entre grupos
-      con al menos {{m:cfg_min_n:int}} encuentros y {{m:cfg_min_pos:int}} positivos; Δ selección: paridad demográfica; Δ PPV: paridad de valor predictivo. Elaboración propia con datos de @clore2014.'
+    title: Desempeño, equidad y fuga de raza de la regresión logística, del modelo auditado y del modelo reentrenado sin pagador o sin los cinco proxies
+    note: 'RL: regresión logística; HGB: HistGradientBoosting auditado, también reentrenado sin pagador o sin cinco proxies (con su umbral de Youden); —: no calculado. {{m:n_test:int}} altas de prueba;
+      brechas de la ecuación {{ref:eq_eo}} entre grupos fiables; fuga: AUROC de predicción de la raza. HGB: AUPRC {{m:hgb_test_auprc:f3}}, Brier {{m:hgb_test_brier:f3}}, PPV {{m:hgb_test_precision:f3}};
+      RL: AUPRC {{m:logreg_test_auprc:f3}}, Brier {{m:logreg_test_brier:f3}}; Δ selección / Δ PPV del HGB: raza {{m:fair_race_dp_diff:f3}} / {{m:fair_race_ppv_gap:f3}}, sexo {{m:fair_gender_dp_diff:f3}}
+      / {{m:fair_gender_ppv_gap:f3}}, edad {{m:fair_age_dp_diff:f3}} / {{m:fair_age_ppv_gap:f3}}. Elaboración propia con datos de @clore2014.'
     widths_cm:
-    - 8.5
-    - 4
-    - 4
+    - 5.1
+    - 2.7
+    - 2.7
+    - 2.9
+    - 3.1
     header:
     - Indicador
     - RL
     - HGB
+    - Sin pagador
+    - Sin cinco proxies
     rows:
     - - AUROC
       - '{{m:logreg_test_auroc:f3}}'
       - '{{m:hgb_test_auroc:f3}}'
-    - - AUPRC
-      - '{{m:logreg_test_auprc:f3}}'
-      - '{{m:hgb_test_auprc:f3}}'
-    - - Brier (sin calibrar)
-      - '{{m:logreg_test_brier:f3}}'
-      - '{{m:hgb_test_brier:f3}}'
+      - '{{m:abl_nopayer_auroc:f3}}'
+      - '{{m:abl_notop5_auroc:f3}}'
     - - Sensibilidad (TPR)
       - '{{m:logreg_test_recall:f3}}'
       - '{{m:hgb_test_recall:f3}}'
-    - - Precisión (PPV)
-      - '{{m:logreg_test_precision:f3}}'
-      - '{{m:hgb_test_precision:f3}}'
+      - '{{m:abl_nopayer_recall:f3}}'
+      - '{{m:abl_notop5_recall:f3}}'
     - - Tasa de selección
       - '{{m:logreg_test_selection_rate:f3}}'
       - '{{m:hgb_test_selection_rate:f3}}'
+      - '{{m:abl_nopayer_selection_rate:f3}}'
+      - '{{m:abl_notop5_selection_rate:f3}}'
     - - 'Raza: ΔTPR / ΔFPR'
       - '{{m:fair_logreg_race_delta_tpr:f3}} / {{m:fair_logreg_race_delta_fpr:f3}}'
       - '{{m:fair_race_delta_tpr:f3}} / {{m:fair_race_delta_fpr:f3}}'
+      - '{{m:abl_nopayer_race_delta_tpr:f3}} / {{m:abl_nopayer_race_delta_fpr:f3}}'
+      - '{{m:abl_notop5_race_delta_tpr:f3}} / {{m:abl_notop5_race_delta_fpr:f3}}'
     - - 'Sexo: ΔTPR / ΔFPR'
       - '{{m:fair_logreg_gender_delta_tpr:f3}} / {{m:fair_logreg_gender_delta_fpr:f3}}'
       - '{{m:fair_gender_delta_tpr:f3}} / {{m:fair_gender_delta_fpr:f3}}'
+      - '{{m:abl_nopayer_gender_delta_tpr:f3}} / {{m:abl_nopayer_gender_delta_fpr:f3}}'
+      - '{{m:abl_notop5_gender_delta_tpr:f3}} / {{m:abl_notop5_gender_delta_fpr:f3}}'
     - - 'Edad: ΔTPR / ΔFPR'
       - '{{m:fair_logreg_age_delta_tpr:f3}} / {{m:fair_logreg_age_delta_fpr:f3}}'
       - '{{m:fair_age_delta_tpr:f3}} / {{m:fair_age_delta_fpr:f3}}'
-    - - 'Raza: Δ selección / Δ PPV'
-      - '—'
-      - '{{m:fair_race_dp_diff:f3}} / {{m:fair_race_ppv_gap:f3}}'
-    - - 'Sexo: Δ selección / Δ PPV'
-      - '—'
-      - '{{m:fair_gender_dp_diff:f3}} / {{m:fair_gender_ppv_gap:f3}}'
-    - - 'Edad: Δ selección / Δ PPV'
-      - '—'
-      - '{{m:fair_age_dp_diff:f3}} / {{m:fair_age_ppv_gap:f3}}'
+      - '{{m:abl_nopayer_age_delta_tpr:f3}} / {{m:abl_nopayer_age_delta_fpr:f3}}'
+      - '{{m:abl_notop5_age_delta_tpr:f3}} / {{m:abl_notop5_age_delta_fpr:f3}}'
+    - - Fuga de raza (AUROC)
+      - —
+      - '{{m:race_leakage_auc:f3}}'
+      - '{{m:abl_nopayer_race_leakage_auc:f3}}'
+      - '{{m:abl_notop5_race_leakage_auc:f3}}'
   tab_stake:
-    title: Stakeholders de GlucoReadmit por capa del ecosistema de decisión
-    note: Nueve actores del curso por capa, más actores externos; conflictos en la Tabla S1. Elaboración propia.
+    title: Los nueve actores del ecosistema de decisión de GlucoReadmit y los actores externos
+    note: 'Poder: capacidad de cambiar el diseño o el uso del sistema; detalle en la Tabla S1. Elaboración propia.'
     widths_cm:
-    - 5.6
-    - 3.8
-    - 4.8
-    - 2.3
+    - 6.0
+    - 4.4
+    - 1.5
+    - 4.6
     header:
     - Actor (capa)
-    - Interés
     - Beneficio / daño posible
-    - Poder y voz
+    - Poder
+    - Conflicto principal
     rows:
     - - Proveedor de datos (origen)
-      - Uso legítimo de datos
       - Ciencia / reidentificación
-      - Alto, datos
+      - Alto
+      - Uso secundario
     - - Científico de datos (origen)
-      - Desempeño medible
       - Prestigio / sesgo oculto
-      - Alto técnico
+      - Alto
+      - Media frente a peor grupo
     - - Desarrollador (origen)
-      - Software estable
       - Producto / fallos
-      - Alto técnico
-    - - Proveedor y empresa (integración)
-      - Producto vendible
+      - Alto
+      - Plazos frente a pruebas
+    - - Proveedor del modelo (integración)
       - Ingresos / art. 16
       - Alto
-    - - Hospital, SUS o caja (integración)
-      - Menos reingresos
+      - Reserva comercial
+    - - Fabricante o integrador (integración)
+      - Contratos / fallos de interfaz
+      - Medio
+      - Usabilidad frente a control
+    - - Empresa comercial (integración)
+      - Ventas / responsabilidad
+      - Alto
+      - Venta a aseguradoras
+    - - Institución, SUS o caja (integración)
       - Ahorro / art. 26
       - Muy alto
-    - - Comité de ética (integración)
-      - Proteger derechos
-      - Legitimidad / carga
-      - Veto
+      - Eficiencia frente a equidad
     - - Médico y enfermería (aplicación)
-      - Apoyo con criterio
       - Priorizar / más llamadas
       - Medio
+      - Carga frente a revisión
     - - Paciente y familia (aplicación)
-      - Atención y privacidad
       - Seguimiento / falso negativo
-      - Bajo, sin voz
+      - Bajo
+      - Sin voz en el diseño
+    - - Comité de ética (externo)
+      - Legitimidad / carga
+      - Veto
+      - Rapidez frente a deliberación
     - - Aseguradoras (externo)
-      - Reducir costos
       - Eficiencia / primas
       - Alto
+      - Desvío de finalidad
     - - Reguladores UE y Bolivia (externo)
-      - Cumplimiento
       - Control / sin ley de datos
-      - Alto legal
-  tab_evid:
-    title: Pruebas de privacidad, fidelidad, seguridad y escalamiento humano del modelo auditado
-    note: 'k-anonimato con un registro por paciente ({{m:n_patients:int}} pacientes); decisiones y escalados sobre las {{m:n_test:int}} altas de prueba; AUROC calibrado global: {{m:auroc_test_calibrated:f3}};
-      fuera de distribución: variables numéricas multiplicadas por {{m:cfg_ood_multiplier:f2}}. Elaboración propia.'
-    widths_cm:
-    - 10.5
-    - 6.0
-    header:
-    - 'Dimensión: prueba'
-    - Resultado
-    rows:
-    - - 'Pacientes únicos: edad, sexo y raza / + pagador y admisión / + clínicas'
-      - '{{m:kanon_qi1_pct_unique:f2}} % / {{m:kanon_qi2_pct_unique:f2}} % / {{m:kanon_qi3_pct_unique:f2}} %'
-    - - 'Membresía: AUC del ataque / brecha entrenamiento-prueba (HGB; RL)'
-      - '{{m:mia_auc_hgb:f3}} / {{m:train_test_gap_hgb:f3}}; {{m:mia_auc_logreg:f3}} / {{m:train_test_gap_logreg:f3}}'
-    - - 'Fidelidad: decisiones cambiadas al fijar pagador / origen de admisión'
-      - '{{m:cf_payer_flip_pct_max:f2}} % / {{m:cf_admission_flip_pct:f2}} %'
-    - - 'Calibración: Brier sin calibrar / calibrado'
-      - '{{m:brier_test_raw:f3}} / {{m:brier_test_calibrated:f3}}'
-    - - 'Calibración: brecha global sin calibrar / calibrada'
-      - '{{m:calib_gap_overall_raw:f3}} / {{m:calib_gap_overall_calibrated:f3}}'
-    - - 'Ruido gaussiano: AUROC / decisiones que cambian'
-      - '{{m:noise_auroc_sigma_0_5:f3}} / {{m:noise_flip_pct_sigma_0_5:f2}} %'
-    - - 'Fuera de distribución: probabilidad media dentro / fuera; detector'
-      - '{{m:id_mean_prob:f3}} / {{m:ood_mean_prob:f3}}; AUROC {{m:ood_detection_auroc:f3}}'
-    - - 'Banda fija de ±{{m:cfg_abstention_halfwidth:f2}}: escalados / AUROC del resto'
-      - '{{m:abstention_pct_escalated:f2}} % / {{m:abstention_auroc_rest:f3}}'
-    - - 'Regla de capacidad ({{m:cfg_capacity_pct:f2}}): escalados / AUROC del resto'
-      - '{{m:abstention_cap10_pct_escalated:f2}} % / {{m:abstention_cap10_auroc_rest:f3}}'
-  tab_matrix:
-    title: Matriz de auditoría ética y de riesgos de GlucoReadmit
-    note: 'P / I: probabilidad e impacto (M: media; A: alta; MA: muy alta). Condiciones en la {{ref:tab_conditions}}; registro completo en la Tabla S2 del Material suplementario. Elaboración propia.'
-    widths_cm:
-    - 3.8
-    - 7.6
-    - 2.9
-    - 2.2
-    header:
-    - Contenido
-    - Hallazgo
-    - P / I (nivel)
-    - Condición
-    rows:
-    - - Descripción del sistema
-      - 'HGB apenas supera a la RL (AUROC {{m:hgb_test_auroc:f3}} y {{m:logreg_test_auroc:f3}})'
-      - M / M (medio)
-      - C1, C8
-    - - Objetivo
-      - 'Selecciona {{m:fair_overall_selection_rate:f3}} de altas; FNR {{m:fair_overall_fnr:f3}}'
-      - A / M (alto)
-      - C4
-    - - Stakeholders
-      - Paciente sin voz; eficiencia frente a equidad
-      - A / M (alto)
-      - C9, C10
-    - - Datos utilizados
-      - EE. UU. 1999–2008; sin grupos bolivianos
-      - A / A (crítico)
-      - C1, C2
-    - - Posibles sesgos
-      - 'Fuga de raza (AUROC {{m:race_leakage_auc:f3}}); etiqueta de acceso'
-      - M / A (alto)
-      - C2, C6
-    - - Análisis de fairness
-      - 'FNR desigual por edad (ΔTPR {{m:fair_age_delta_tpr:f3}}) y sexo'
-      - A / A (crítico)
-      - C2, C3
-    - - Privacidad
-      - '{{m:kanon_qi3_pct_unique:f2}} % de pacientes únicos'
-      - M / A (alto)
-      - C6
-    - - Explicabilidad
-      - Pagador subestimado por SHAP global
-      - M / M (medio)
-      - C6, C8
-    - - Supervisión humana
-      - 'Banda fija: {{m:abstention_pct_escalated:f2}} % escalados'
-      - A / A (crítico)
-      - C4, C5
-    - - Seguridad
-      - Descalibración; certeza ante datos atípicos
-      - M / A (alto)
-      - C3, C7
-    - - Responsabilidad
-      - Rendición de cuentas difusa sin ley local
-      - M / A (alto)
-      - C8, C9
-    - - Impacto social
-      - Exclusión rural; uso por aseguradoras
-      - M / MA (crítico)
-      - C2, C10
-    - - Riesgos
-      - Deriva; sesgo de automatización
-      - A / M (alto)
-      - C3, C5, C7
-    - - Medidas de mitigación
-      - Ninguna concluyente; reponderación
-      - M / M (medio)
-      - C2
-    - - Conclusión de despliegue
-      - No desplegar así; piloto condicionado
-      - '—'
-      - C1 a C10
+      - Alto
+      - Innovar frente a proteger
   tab_mitig:
-    title: Mitigaciones evaluadas por atributo en el conjunto de prueba
-    csv: mitigation.csv
-    columns:
-    - attribute
-    - method
-    - balanced_accuracy
-    - recall
-    - selection_rate
-    - delta_tpr
-    - delta_tpr_ci_low
-    - delta_tpr_ci_high
-    - delta_fpr
-    rename:
-      attribute: Atributo
-      method: Técnica
-      balanced_accuracy: Exactitud
-      recall: TPR
-      selection_rate: Selección
-      delta_tpr: ΔTPR
-      delta_tpr_ci_low: IC inf.
-      delta_tpr_ci_high: IC sup.
-      delta_fpr: ΔFPR
-    formats:
-      balanced_accuracy: f3
-      recall: f3
-      selection_rate: f3
-      delta_tpr: f3
-      delta_tpr_ci_low: f3
-      delta_tpr_ci_high: f3
-      delta_fpr: f3
+    title: Mitigaciones evaluadas con atributos agrupados en el conjunto de prueba
+    note: 'Grupos agrupados para tener muestra suficiente: raza blanca, afroamericana y otra (que reúne hispana, asiática, otra y desconocida); edad de menores de 40, de 40 a 69 y de 70 o más años; sexo.
+      Por eso la línea base difiere de la {{ref:tab_model}}, que compara todos los grupos fiables. Uso del atributo: en el entrenamiento (pondera) o en la decisión (cambia el puntaje o el umbral de cada
+      paciente). IC bootstrap del 95 % de ΔTPR. Todas las técnicas en la Tabla S12. Elaboración propia.'
     widths_cm:
-    - 1.5
-    - 3.8
-    - 1.8
-    - 2.0
-    - 1.8
-    - 1.3
-    - 1.4
-    - 1.4
-    - 1.4
-    note: 'Exactitud: exactitud balanceada; TPR: sensibilidad; race: raza; gender: sexo; age: edad (menores de 40, de 40 a 69 y de 70 o más años); baseline: línea base; reweighing: reponderación; expgrad: gradiente exponenciado;
-      threshold_optimizer: umbrales por grupo, que como CorrelationRemover usan el atributo al decidir. IC bootstrap del 95 % de ΔTPR. Elaboración propia.'
-  tab_conditions:
-    title: Condiciones medibles para un piloto de GlucoReadmit
-    note: Si una condición falla, el piloto se detiene (detalle en la Tabla S17). Elaboración propia.
-    widths_cm:
-    - 3.4
-    - 8.2
-    - 2.8
-    - 2.1
+    - 5.6
+    - 2.7
+    - 2.3
+    - 1.9
+    - 4.0
     header:
-    - Condición
-    - Métrica y umbral
-    - Responsable
-    - Frecuencia
+    - Atributo y técnica
+    - Uso del atributo
+    - Exactitud balanceada
+    - TPR
+    - ΔTPR [IC 95 %]
     rows:
-    - - C1. Validación local
-      - 'AUROC local ≥ {{m:logreg_test_auroc:f3}} (RL); si el HGB no supera a la RL, se usa la RL'
-      - Equipo de datos
-      - Semestral
-    - - C2. Equidad local
-      - 'ΔTPR ≤ reponderación (edad {{m:mitig_age_reweighing_delta_tpr:f3}}; sexo {{m:mitig_gender_reweighing_delta_tpr:f3}}; raza {{m:mitig_race_reweighing_delta_tpr:f3}}) con IC, también por pueblo indígena,
-        área rural e idioma'
-      - Comité de equidad
-      - Trimestral
-    - - C3. Calibración
-      - 'Brecha de calibración por grupo ≤ {{m:cfg_eo_difference_bound:f2}}; si no, recalibrar'
-      - Equipo de datos
-      - Trimestral
-    - - C4. Capacidad
-      - 'Seguimiento para la selección ({{m:fair_overall_selection_rate:f3}}) y revisión de la fracción {{m:cfg_capacity_pct:f2}} más dudosa'
-      - Jefatura clínica
-      - Mensual
-    - - C5. Supervisión
-      - Anulaciones con motivo; tasa de aceptación y casos de control auditados
-      - Jefatura clínica
-      - Mensual
-    - - C6. Privacidad
-      - Sin pagador; seudonimización; acceso por roles; evaluación de impacto (art. 27)
-      - Delegado de datos
-      - Anual
-    - - C7. Robustez
-      - 'Detector de datos atípicos; validación de esquema; cambios con ruido ≤ {{m:noise_flip_pct_sigma_0_5:f2}} %'
-      - Equipo de seguridad
-      - Por versión
-    - - C8. Trazabilidad
-      - Registro inmutable (quién, qué, cuándo, por qué); ficha de modelo; arts. 72 y 73
-      - Proveedor e institución
-      - Continua
-    - - C9. Reclamación
-      - Comité con pacientes; canal de reclamo; Acción de Protección de Privacidad
-      - Institución
-      - Continua
-    - - C10. Finalidad
-      - Prohibición contractual del uso por aseguradoras
-      - Dirección jurídica
-      - Por contrato
+    - - 'Raza: línea base'
+      - 'No'
+      - '{{m:mitig_race_baseline_balanced_accuracy:f3}}'
+      - '{{m:mitig_race_baseline_recall:f3}}'
+      - '{{m:mitig_race_baseline_delta_tpr:f3}} [{{m:mitig_race_baseline_delta_tpr_ci_low:f3}}–{{m:mitig_race_baseline_delta_tpr_ci_high:f3}}]'
+    - - 'Raza: reponderación'
+      - Entrenamiento
+      - '{{m:mitig_race_reweighing_balanced_accuracy:f3}}'
+      - '{{m:mitig_race_reweighing_recall:f3}}'
+      - '{{m:mitig_race_reweighing_delta_tpr:f3}} [{{m:mitig_race_reweighing_delta_tpr_ci_low:f3}}–{{m:mitig_race_reweighing_delta_tpr_ci_high:f3}}]'
+    - - 'Raza: CorrelationRemover'
+      - Decisión
+      - '{{m:mitig_race_correlation_remover_balanced_accuracy:f3}}'
+      - '{{m:mitig_race_correlation_remover_recall:f3}}'
+      - '{{m:mitig_race_correlation_remover_delta_tpr:f3}} [{{m:mitig_race_correlation_remover_delta_tpr_ci_low:f3}}–{{m:mitig_race_correlation_remover_delta_tpr_ci_high:f3}}]'
+    - - 'Edad: línea base'
+      - 'No'
+      - '{{m:mitig_age_baseline_balanced_accuracy:f3}}'
+      - '{{m:mitig_age_baseline_recall:f3}}'
+      - '{{m:mitig_age_baseline_delta_tpr:f3}} [{{m:mitig_age_baseline_delta_tpr_ci_low:f3}}–{{m:mitig_age_baseline_delta_tpr_ci_high:f3}}]'
+    - - 'Edad: reponderación'
+      - Entrenamiento
+      - '{{m:mitig_age_reweighing_balanced_accuracy:f3}}'
+      - '{{m:mitig_age_reweighing_recall:f3}}'
+      - '{{m:mitig_age_reweighing_delta_tpr:f3}} [{{m:mitig_age_reweighing_delta_tpr_ci_low:f3}}–{{m:mitig_age_reweighing_delta_tpr_ci_high:f3}}]'
+    - - 'Edad: umbrales por grupo'
+      - Decisión
+      - '{{m:mitig_age_threshold_optimizer_tpr_balanced_accuracy:f3}}'
+      - '{{m:mitig_age_threshold_optimizer_tpr_recall:f3}}'
+      - '{{m:mitig_age_threshold_optimizer_tpr_delta_tpr:f3}} [{{m:mitig_age_threshold_optimizer_tpr_delta_tpr_ci_low:f3}}–{{m:mitig_age_threshold_optimizer_tpr_delta_tpr_ci_high:f3}}]'
+    - - 'Sexo: línea base'
+      - 'No'
+      - '{{m:mitig_gender_baseline_balanced_accuracy:f3}}'
+      - '{{m:mitig_gender_baseline_recall:f3}}'
+      - '{{m:mitig_gender_baseline_delta_tpr:f3}} [{{m:mitig_gender_baseline_delta_tpr_ci_low:f3}}–{{m:mitig_gender_baseline_delta_tpr_ci_high:f3}}]'
+    - - 'Sexo: reponderación'
+      - Entrenamiento
+      - '{{m:mitig_gender_reweighing_balanced_accuracy:f3}}'
+      - '{{m:mitig_gender_reweighing_recall:f3}}'
+      - '{{m:mitig_gender_reweighing_delta_tpr:f3}} [{{m:mitig_gender_reweighing_delta_tpr_ci_low:f3}}–{{m:mitig_gender_reweighing_delta_tpr_ci_high:f3}}]'
+    - - 'Sexo: umbrales por grupo'
+      - Decisión
+      - '{{m:mitig_gender_threshold_optimizer_tpr_balanced_accuracy:f3}}'
+      - '{{m:mitig_gender_threshold_optimizer_tpr_recall:f3}}'
+      - '{{m:mitig_gender_threshold_optimizer_tpr_delta_tpr:f3}} [{{m:mitig_gender_threshold_optimizer_tpr_delta_tpr_ci_low:f3}}–{{m:mitig_gender_threshold_optimizer_tpr_delta_tpr_ci_high:f3}}]'
+  tab_conditions:
+    title: Matriz de riesgos y condiciones medibles para un piloto de GlucoReadmit, con su cumplimiento actual
+    note: 'P (probabilidad): A si el mecanismo del daño se observa en esta auditoría sin acción deliberada; M si requiere un ataque, un desvío o un hecho futuro. I (impacto): M, daño reversible; A, daño
+      a la salud o a derechos de un grupo; MA, daño grave y masivo. Nivel: crítico si I es MA o si P e I son A; si no, alto. Hoy: C2, {{ref:fig_fnr}}; C3, Tabla S6; C4, {{m:impact_per1000_flagged:int}}
+      marcados frente a {{m:impact_per1000_capacity:int}} llamadas por cada 1 000 altas; C7, {{m:noise_flip_pct_sigma_0_5:f2}} % (n = {{m:n_test:int}}) y {{m:adv_flip_pct_1unit:f2}} % (n = {{m:adv_n_flagged_sampled:int}}).
+      Si una condición falla, el piloto se detiene (Tablas S2 y S17). Elaboración propia.'
+    widths_cm:
+    - 3.0
+    - 4.3
+    - 9.2
+    header:
+    - Condición (hoy)
+    - 'Riesgo controlado: contenido (P / I, nivel)'
+    - Métrica y umbral (fundamento); responsable, frecuencia
+    rows:
+    - - C1. Validación local (por verificar)
+      - 'Transferencia sin validar: datos (A / A, crítico)'
+      - AUROC local con IC no menor que el de la RL; si el HGB no la supera, se usa la RL. Equipo de datos, semestral
+    - - C2. Equidad (no se cumple)
+      - 'Discriminación indirecta: fairness (A / A, crítico)'
+      - Ningún grupo fiable, también indígena, rural o por idioma, con IC 95 % de la FNR sobre la global (igualdad de oportunidades). Comité de equidad, trimestral
+    - - C3. Calibración (no se cumple)
+      - 'Descalibración: seguridad (A / M, alto)'
+      - Brecha calibrada por grupo de hasta {{m:cfg_eo_difference_bound:f2}}, menos de la quinta parte de la tasa base (suficiencia). Equipo de datos, trimestral
+    - - C4. Capacidad (no se cumple)
+      - 'Supervisión inviable: objetivo (A / A, crítico)'
+      - Marcados no mayores que la capacidad medida; si la superan, prioridad por probabilidad calibrada. Jefatura clínica, mensual
+    - - C5. Supervisión (por verificar)
+      - 'Sesgo de automatización: supervisión (M / A, alto)'
+      - Anulación con motivo; auditoría si la aceptación supera el 95 % o las anulaciones son menos del 2 %. Jefatura clínica, mensual
+    - - C6. Privacidad (parcial)
+      - 'Reidentificación: privacidad (M / A, alto)'
+      - Sin pagador; seudonimización; evaluación de impacto (art. 35 del RGPD; art. 27 si aplica); registros seis meses. Delegado de datos, anual
+    - - C7. Robustez (no se cumple)
+      - 'Evasión y deriva: seguridad (M / A, alto)'
+      - Decisiones que cambian con ruido como máximo el 10 % y desmarcados por una unidad como máximo el 5 % (error de registro tolerable). Seguridad, cada versión
+    - - C8. Trazabilidad (parcial)
+      - 'Explicación infiel: explicabilidad (A / M, alto)'
+      - Registro inmutable de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad. Proveedor e institución, continua
+    - - C9. Reclamación (pendiente)
+      - 'Rendición difusa: responsabilidad (M / A, alto)'
+      - Comité con pacientes; canal de reclamo; conciliación (Ley 3131); incidentes (art. 73). Institución, continua
+    - - C10. Finalidad (pendiente)
+      - 'Uso por aseguradoras: impacto social (M / MA, crítico)'
+      - Prohibición contractual del uso del puntaje para primas. Dirección jurídica, por contrato

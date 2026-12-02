@@ -6,7 +6,7 @@ Este material acompaña al artículo y contiene el detalle que no cabe en él. T
 
 ## S1. Stakeholders
 
-El ecosistema de decisión del curso distingue nueve actores en tres capas: origen (proveedor de datos, científico de datos, desarrollador), integración (proveedor del modelo, fabricante, empresa, institución) y aplicación (profesional y paciente o usuario). A ellos se suman el comité de ética, la familia, las aseguradoras y los reguladores. La Tabla S1 detalla intereses, beneficios, daños, poder y conflictos.
+El ecosistema de decisión distingue nueve actores en tres capas: origen (proveedor de datos, científico de datos, desarrollador), integración (proveedor del modelo, fabricante o integrador, empresa comercial, institución) y aplicación (profesional y paciente o usuario, con su familia). Fuera del ecosistema actúan el comité de ética, las aseguradoras y los reguladores. Son los mismos actores de la Tabla 2 del artículo; la Tabla S1 detalla intereses, beneficios, daños, poder y conflictos.
 
 **Tabla S1.** *Mapa completo de stakeholders de GlucoReadmit*
 
@@ -36,26 +36,24 @@ Los conflictos centrales son tres:
 
 ## S2. Matriz de riesgos
 
-La Tabla S2 es el registro de riesgos con probabilidad, impacto, nivel, indicador, mitigación y responsable. Los cuatro riesgos críticos coinciden con los de la Tabla 4 del artículo.
+La Tabla S2 amplía la matriz de riesgos de la Tabla 4 del artículo con indicador, mitigación y responsable, y usa la misma escala: probabilidad alta si el mecanismo del daño se observa en la auditoría sin una acción deliberada y media si requiere un ataque, un desvío de uso o un hecho futuro; impacto medio si el daño es reversible, alto si afecta la salud o los derechos de un grupo y muy alto si es grave y masivo; nivel crítico si el impacto es muy alto o si probabilidad e impacto son altos. Los cuatro riesgos críticos coinciden con los del artículo.
 
 **Tabla S2.** *Registro de riesgos (probabilidad × impacto) con responsable e indicador*
 
 | Riesgo | Probabilidad | Impacto | Nivel | Indicador y disparador | Mitigación | Responsable |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Transferencia a Bolivia sin validar (población, época, categorías) | Alta | Alta | Crítico | AUROC local menor que 0.672 o brechas mayores que las auditadas | Validación local prospectiva antes del piloto | Equipo de datos y comité de ética |
-| Discriminación por edad y sexo (FNR desigual) | Alta | Alta | Crítico | ΔTPR por edad mayor que 0.041 o por sexo mayor que 0.072 | Reponderación y monitoreo trimestral por subgrupo | Comité de equidad |
-| Supervisión humana inviable o superficial | Alta | Alta | Crítico | Escalados por encima de la fracción 0.10 o tasa de anulación sin variación | Regla de capacidad, formación, auditoría de anulaciones | Jefatura clínica |
-| Uso del puntaje por aseguradoras | Media | Muy alta | Crítico | Cualquier solicitud de acceso por pagadores | Prohibición contractual y control de acceso | Dirección jurídica |
-| Proxies de raza y pagador | Media | Alta | Alto | Fuga de raza con AUROC mayor que 0.665 tras retirar proxies | Retirar el pagador; auditar con atributos locales | Equipo de datos |
-| Reidentificación | Media | Alta | Alto | Pacientes únicos con cuasi-identificadores clínicos (56.81 % en la auditoría) | Seudonimización, generalización y control de acceso | Delegado de protección de datos |
-| Descalibración y deriva (drift) | Alta | Media | Alto | Brecha de calibración por grupo mayor que 0.02 | Recalibración trimestral | Equipo de datos |
-| Fallo silencioso fuera de distribución | Media | Alta | Alto | Casos marcados por el detector (AUROC de detección 0.727) | Detector previo a la inferencia y derivación a humano | Equipo de datos |
-| Sesgo de automatización y pérdida de habilidades | Alta | Media | Alto | Proporción de sugerencias aceptadas sin cambios | Formación y casos de control | Jefatura clínica |
-| Vacío de rendición de cuentas | Media | Alta | Alto | Sugerencias sin registro completo | Registro inmutable y responsable designado | Institución y proveedor |
-| Envenenamiento o manipulación de datos | Baja | Alta | Medio | Cambios abruptos en la distribución de entradas | Procedencia de datos y validación de esquema | Equipo de seguridad |
-| Explicación engañosa (plausible pero no fiel) | Media | Media | Medio | Decisiones que cambian al fijar variables no clínicas (6.48 % con el pagador) | Pruebas de fidelidad en cada versión | Proveedor |
+| Transferencia a Bolivia sin validar (población, época, categorías) | Alta | Alta | Crítico | AUROC local menor que el de la RL (0.672 en la auditoría) o un grupo local con FNR sobre la global | Validación local prospectiva antes del piloto (C1, C2) | Equipo de datos y comité de ética |
+| Discriminación indirecta (proxies de raza; FNR de hombres 0.409 frente a 0.366 global) | Alta | Alta | Crítico | Algún grupo fiable con IC 95 % de la FNR por encima de la global | Reponderación, retiro del pagador, monitoreo trimestral (C2, C3) | Comité de equidad |
+| Supervisión humana inviable | Alta | Alta | Crítico | Marcados por encima de la capacidad (413 frente a 100 por cada 1 000 altas) | Regla de capacidad y prioridad por probabilidad calibrada (C4) | Jefatura clínica |
+| Uso del puntaje por aseguradoras | Media | Muy alta | Crítico | Cualquier solicitud de acceso por pagadores | Prohibición contractual y control de acceso (C10) | Dirección jurídica |
+| Sesgo de automatización y pérdida de habilidades | Media | Alta | Alto | Aceptación por encima del 95 % o anulaciones por debajo del 2 % | Formación, casos de control, auditoría de anulaciones (C5) | Jefatura clínica |
+| Reidentificación | Media | Alta | Alto | Pacientes únicos con cuasi-identificadores clínicos (56.81 % en la auditoría) | Seudonimización, generalización, control de acceso y evaluación de impacto (C6) | Delegado de protección de datos |
+| Evasión o manipulación de entradas, ruido y deriva | Media | Alta | Alto | Desmarcados por una unidad por encima del 5 % (32.85 % en la auditoría) o decisiones que cambian con ruido por encima del 10 % (15.12 %) | Contraste con la historia clínica, validación de esquema, detector fuera de distribución (C7) | Equipo de seguridad |
+| Descalibración en grupos pequeños | Alta | Media | Alto | Brecha calibrada por grupo mayor que 0.02 | Recalibración trimestral (C3) | Equipo de datos |
+| Explicación infiel (plausible pero no fiel) | Alta | Media | Alto | Decisiones que cambian al fijar variables no clínicas (6.48 % con el pagador) | Pruebas de fidelidad en cada versión y ficha de modelo (C8) | Proveedor |
+| Rendición de cuentas difusa | Media | Alta | Alto | Sugerencias sin registro completo o reclamos sin respuesta | Registro inmutable, responsable designado y canal de reclamo (C8, C9) | Institución y proveedor |
 
-*Nota.* Probabilidad e impacto: baja, media, alta o muy alta; nivel crítico cuando el daño es grave o irreversible. Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
+*Nota.* Escala igual a la de la Tabla 4 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
 
 ## S3. Seguridad: modelo de amenazas, lista de verificación y robustez
 
@@ -81,7 +79,7 @@ La Tabla S3 aplica la lista de ocho puntos para ingenieros de IA del curso y las
 
 *Nota.* Los ocho puntos siguen la lista para ingenieros de IA del curso; las amenazas, la matriz por etapa del ciclo de vida. Elaboración propia.
 
-La robustez se midió con ruido gaussiano (Tabla S4) y con entradas fuera de distribución (Tabla S5). Con el ruido más intenso el AUROC del modelo auditado baja a 0.666 y cambia el 15.12 % de las decisiones. Ante entradas fuera de distribución la probabilidad media sube de 0.449 a 0.519: el modelo no dice «no lo sé» (ilusión de certeza). La prueba es sintética (variables multiplicadas por 3.00) y no sustituye la validación en hospitales bolivianos; como mitigación adicional se propone la exposición a valores atípicos (Outlier Exposure) en el reentrenamiento.
+La prueba de evasión (Tabla S21, en S11) toma 2 000 pacientes marcados y cambia una sola entrada editable: con una unidad de un conteo se desmarca el 32.85 %, con dos unidades el 45.95 % y al sustituir el origen de la admisión o el destino al alta el 33.65 %; la variable más sensible es `number_inpatient` (hospitalizaciones previas). Muchos marcados están cerca del umbral, por lo que un error de registro o una edición interesada basta para cambiar la decisión. La robustez se midió además con ruido gaussiano (Tabla S4) y con entradas fuera de distribución (Tabla S5). Con el ruido más intenso el AUROC del modelo auditado baja a 0.666 y cambia el 15.12 % de las decisiones. Ante entradas fuera de distribución la probabilidad media sube de 0.449 a 0.519: el modelo no dice «no lo sé» (ilusión de certeza). La prueba es sintética (variables multiplicadas por 3.00) y no sustituye la validación en hospitales bolivianos; como mitigación adicional se propone la exposición a valores atípicos (Outlier Exposure) en el reentrenamiento.
 
 **Tabla S4.** *Robustez frente a ruido gaussiano en las variables numéricas*
 
@@ -105,33 +103,33 @@ La robustez se midió con ruido gaussiano (Tabla S4) y con entradas fuera de dis
 
 *Nota.* in\_distribution: muestra del conjunto de prueba; ood\_x3: la misma muestra con las variables numéricas multiplicadas por 3.00. Porcentajes sobre cada muestra.
 
-La calibración isotónica reduce la brecha global de calibración de 0.338 a 0.001 y el Brier de 0.216 a 0.096, con un AUROC de 0.678; la Tabla S6 muestra la calibración por grupo. Como la calibración isotónica produce mesetas, muchas altas comparten la misma probabilidad calibrada en el umbral (semiancho efectivo de la regla de capacidad: 0.00); por eso el desempate de la regla de capacidad usa la distancia de la probabilidad sin calibrar al umbral original. La banda fija de ±0.05 escala el 54.70 % de los casos, mientras la regla de capacidad escala el 10.00 % con un AUROC del resto de 0.689.
+La calibración isotónica reduce la brecha global de calibración de 0.338 a 0.001 y el Brier de 0.216 a 0.096, con un AUROC de 0.678; la Tabla S6 muestra la calibración por grupo antes y después de calibrar: la brecha calibrada supera 0.02 en valor absoluto solo en grupos pequeños (hispano, [20-30) y [10-20)), por lo que la condición C3 no se cumple hoy. Como la calibración isotónica produce mesetas, muchas altas comparten la misma probabilidad calibrada en el umbral (semiancho efectivo de la regla de capacidad: 0.00); por eso el desempate de la regla de capacidad usa la distancia de la probabilidad sin calibrar al umbral original. La banda fija de ±0.05 escala el 54.70 % de los casos, mientras la regla de capacidad escala el 10.00 % con un AUROC del resto de 0.689.
 
 **Tabla S6.** *Calibración por grupo antes y después de la calibración isotónica*
 
-| Atributo | Grupo | n | Tasa base | Brecha sin calibrar | Brier sin calibrar | Brier calibrado |
-| --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| overall | all | 14 901 | 0.114 | 0.338 | 0.216 | 0.096 |
-| race | AfricanAmerican | 2 900 | 0.105 | 0.352 | 0.222 | 0.090 |
-| race | Asian | 98 | 0.082 | 0.331 | 0.173 | 0.067 |
-| race | Caucasian | 11 016 | 0.116 | 0.337 | 0.216 | 0.097 |
-| race | Hispanic | 360 | 0.167 | 0.293 | 0.211 | 0.123 |
-| race | Other | 223 | 0.094 | 0.318 | 0.192 | 0.081 |
-| race | Unknown | 304 | 0.086 | 0.319 | 0.177 | 0.073 |
-| gender | Female | 8 093 | 0.117 | 0.342 | 0.220 | 0.097 |
-| gender | Male | 6 808 | 0.110 | 0.333 | 0.211 | 0.094 |
-| age\_group | \[0-10) | 35 | 0.029 | 0.185 | 0.077 | 0.030 |
-| age\_group | \[10-20) | 116 | 0.052 | 0.295 | 0.151 | 0.049 |
-| age\_group | \[20-30) | 258 | 0.205 | 0.270 | 0.196 | 0.129 |
-| age\_group | \[30-40) | 562 | 0.107 | 0.309 | 0.195 | 0.091 |
-| age\_group | \[40-50) | 1 455 | 0.102 | 0.325 | 0.197 | 0.084 |
-| age\_group | \[50-60) | 2 595 | 0.092 | 0.343 | 0.203 | 0.079 |
-| age\_group | \[60-70) | 3 235 | 0.117 | 0.330 | 0.213 | 0.099 |
-| age\_group | \[70-80) | 3 782 | 0.120 | 0.345 | 0.224 | 0.100 |
-| age\_group | \[80-90) | 2 473 | 0.126 | 0.354 | 0.239 | 0.108 |
-| age\_group | \[90-100) | 390 | 0.118 | 0.356 | 0.234 | 0.102 |
+| Atributo | Grupo | n | Tasa base | Brecha sin calibrar | Brecha calibrada | Brier sin calibrar | Brier calibrado |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| overall | all | 14 901 | 0.114 | 0.338 | 0.001 | 0.216 | 0.096 |
+| race | AfricanAmerican | 2 900 | 0.105 | 0.352 | 0.014 | 0.222 | 0.090 |
+| race | Asian | 98 | 0.082 | 0.331 | 0.017 | 0.173 | 0.067 |
+| race | Caucasian | 11 016 | 0.116 | 0.337 | -0.002 | 0.216 | 0.097 |
+| race | Hispanic | 360 | 0.167 | 0.293 | -0.041 | 0.211 | 0.123 |
+| race | Other | 223 | 0.094 | 0.318 | 0.002 | 0.192 | 0.081 |
+| race | Unknown | 304 | 0.086 | 0.319 | 0.007 | 0.177 | 0.073 |
+| gender | Female | 8 093 | 0.117 | 0.342 | 0.001 | 0.220 | 0.097 |
+| gender | Male | 6 808 | 0.110 | 0.333 | 0.000 | 0.211 | 0.094 |
+| age\_group | \[0-10) | 35 | 0.029 | 0.185 | 0.007 | 0.077 | 0.030 |
+| age\_group | \[10-20) | 116 | 0.052 | 0.295 | 0.027 | 0.151 | 0.049 |
+| age\_group | \[20-30) | 258 | 0.205 | 0.270 | -0.052 | 0.196 | 0.129 |
+| age\_group | \[30-40) | 562 | 0.107 | 0.309 | -0.002 | 0.195 | 0.091 |
+| age\_group | \[40-50) | 1 455 | 0.102 | 0.325 | 0.007 | 0.197 | 0.084 |
+| age\_group | \[50-60) | 2 595 | 0.092 | 0.343 | 0.016 | 0.203 | 0.079 |
+| age\_group | \[60-70) | 3 235 | 0.117 | 0.330 | -0.005 | 0.213 | 0.099 |
+| age\_group | \[70-80) | 3 782 | 0.120 | 0.345 | -0.002 | 0.224 | 0.100 |
+| age\_group | \[80-90) | 2 473 | 0.126 | 0.354 | -0.003 | 0.239 | 0.108 |
+| age\_group | \[90-100) | 390 | 0.118 | 0.356 | 0.001 | 0.234 | 0.102 |
 
-*Nota.* Brecha = probabilidad media predicha menos tasa observada antes de calibrar; después de calibrar la brecha global es 0.001 y las brechas por grupo están en results/tables/calibration\_before\_after.csv. overall: todos; race: raza; gender: sexo; age\_group: edad.
+*Nota.* Brecha = probabilidad media predicha menos tasa observada, antes y después de la calibración isotónica (global calibrada: 0.001). overall: todos; race: raza; gender: sexo; age\_group: edad.
 
 El Blueprint del ingeniero de IA ético del curso se aplica así:
 
@@ -149,26 +147,28 @@ El Blueprint del ingeniero de IA ético del curso se aplica así:
 | Reglamento (UE) 2024/1689 | Art. 9, sistema de gestión de riesgos; art. 10, datos y gobernanza de datos | Registro de riesgos (Tabla S2) y auditoría de sesgos |
 | Reglamento (UE) 2024/1689 | Art. 13, transparencia; art. 14, supervisión humana | Ficha de modelo; HITL con anulación |
 | Reglamento (UE) 2024/1689 | Art. 16, obligaciones de los proveedores; art. 26, obligaciones de los responsables del despliegue | Reparto de Responsibility, Accountability y Liability |
-| Reglamento (UE) 2024/1689 | Art. 27, evaluación de impacto en derechos fundamentales; arts. 72 y 73, vigilancia poscomercialización e incidentes graves | Condiciones del piloto (Tabla S17) |
-| Reglamento (UE) 2024/1689 | Art. 86, derecho a explicación de decisiones individuales; Anexo III, apartado 5, letra a | Explicación local; alto riesgo solo si decide el acceso a prestaciones públicas |
+| Reglamento (UE) 2024/1689 | Art. 27, evaluación de impacto en derechos fundamentales (solo organismos públicos o prestadores de servicios públicos); arts. 72 y 73, vigilancia poscomercialización e incidentes graves | Condiciones del piloto (Tabla S17) |
+| Reglamento (UE) 2024/1689 | Art. 86, derecho a explicación de decisiones individuales; Anexo III, apartado 5, letra a | Solo si el sistema figura en el Anexo III; alto riesgo por el Anexo III solo si decide el acceso a prestaciones públicas |
 | Reglamento (UE) 2026/1744 | Aplaza las obligaciones de alto riesgo (Anexo III a diciembre de 2027; Anexo I a agosto de 2028) y regula el tratamiento de categorías especiales para detectar sesgos | Calendario de cumplimiento; base para auditar con atributos sensibles |
-| Reglamento (UE) 2016/679 (RGPD) | Art. 9.2.h, asistencia sanitaria; art. 22, decisiones automatizadas; art. 22.3, derecho a impugnar | Base legal; revisión humana significativa |
+| Reglamento (UE) 2016/679 (RGPD) | Art. 9.2.h, asistencia sanitaria; art. 22, decisiones automatizadas; art. 35, evaluación de impacto relativa a la protección de datos | Base legal; revisión humana significativa |
 | Directrices del Grupo del Artículo 29 (WP251rev.01) | Intervención humana significativa, no aprobación automática | Diseño de la revisión |
 | Constitución Política del Estado (Bolivia) | Art. 21, intimidad; art. 130, Acción de Protección de Privacidad | Vía de reclamo del paciente boliviano |
 | Ley 045 (Bolivia) | Contra el racismo y toda forma de discriminación | Grupos protegidos locales en la validación |
+| Ley 3131 (Bolivia) | Art. 4, acto médico; art. 12, deber de informar los riesgos; arts. 15 y 16, auditoría médica; art. 18, conciliación y arbitraje | Deber de informar el uso de la herramienta; vía de conciliación; sin régimen propio de responsabilidad |
+| Código Civil (Bolivia) | Art. 984, resarcimiento por hecho ilícito; art. 992, responsabilidad por dependientes | Reparación del daño por un falso negativo culposo; responde la institución |
 | Ley 164 (Bolivia) | Protección de datos personales en telecomunicaciones y validez de documentos digitales | Protección parcial; no es una ley integral |
 | Ley 1152 (Bolivia) | Sistema Único de Salud, universal y gratuito | Contexto de despliegue y equidad de acceso |
 | ISO/IEC 42001 y NIST AI RMF | Sistema de gestión de IA; funciones Gobernar, Mapear, Medir y Gestionar | Gobernanza y auditoría periódica |
 
 *Nota.* Títulos de artículos según el texto en español del Diario Oficial de la Unión Europea. En Bolivia no existe una ley integral de protección de datos personales. Elaboración propia.
 
-Sobre la clasificación de riesgo: el Anexo III, apartado 5, letra a, del Reglamento (UE) 2024/1689 cubre los sistemas usados por autoridades públicas, o en su nombre, para evaluar el derecho a prestaciones y servicios públicos esenciales, incluidos los servicios de asistencia sanitaria. Un predictor de reingreso no figura literalmente; sería de alto riesgo por esa vía solo si condiciona el acceso a prestaciones públicas, y por el Anexo I si se certifica como software de un producto sanitario. Según la modificación de 2026 (Reglamento (UE) 2026/1744), las obligaciones del capítulo III se aplican desde el 02-12-2027 (Anexo III) y el 02-08-2028 (Anexo I). En Bolivia no existe una ley integral de protección de datos personales (DLA Piper, 2026); la protección se apoya en la Constitución (Constitución Política, 2009), cuya Acción de Protección de Privacidad analiza Bohórquez Cruz (2024), y en normas sectoriales como la Ley N.º 164 (2011).
+Sobre la clasificación de riesgo: el Anexo III, apartado 5, letra a, del Reglamento (UE) 2024/1689 cubre los sistemas usados por autoridades públicas, o en su nombre, para evaluar el derecho a prestaciones y servicios públicos esenciales, incluidos los servicios de asistencia sanitaria. Un predictor de reingreso no figura literalmente; sería de alto riesgo por esa vía solo si condiciona el acceso a prestaciones públicas, y por el Anexo I si se certifica como software de un producto sanitario. Según la modificación de 2026 (Reglamento (UE) 2026/1744), las obligaciones del capítulo III se aplican desde el 02-12-2027 (Anexo III) y el 02-08-2028 (Anexo I). En Bolivia no existe una ley integral de protección de datos personales (DLA Piper, 2026; Fundación InternetBolivia.org, 2024); la protección se apoya en la Constitución (Constitución Política, 2009), cuya Acción de Protección de Privacidad analiza Bohórquez Cruz (2024), y en normas sectoriales como la Ley N.º 164 (2011). La responsabilidad por daños se rige por el art. 984 del Código Civil (1975) (resarcimiento del daño causado con dolo o culpa) y su art. 992 (responsabilidad de patronos y comitentes por sus dependientes); la Ley N.º 3131 (2005) regula el acto médico (art. 4), el deber de informar los riesgos (art. 12), la auditoría médica (arts. 15 y 16) y la conciliación y el arbitraje (art. 18), pero no contiene un régimen de responsabilidad propio.
 
-Sobre el art. 22 del RGPD: si la revisión humana es real, competente y capaz de cambiar la decisión, la sugerencia no es una decisión «basada únicamente» en el tratamiento automatizado y el art. 22 no se activa (Article 29 Data Protection Working Party, 2018). Si el profesional solo firma la sugerencia, la decisión se vuelve automatizada y el paciente tiene derecho a intervención humana, a expresar su punto de vista y a impugnar (art. 22.3). El art. 86 del Reglamento de IA añade el derecho a una explicación clara del papel del sistema en la decisión.
+Sobre el art. 22 del RGPD: si la revisión humana es real, competente y capaz de cambiar la decisión, la sugerencia no es una decisión «basada únicamente» en el tratamiento automatizado y el art. 22 no se activa (Article 29 Data Protection Working Party, 2018). Si el profesional solo firma la sugerencia, la decisión se vuelve automatizada y el paciente tiene derecho a intervención humana, a expresar su punto de vista y a impugnar (art. 22.3). El art. 86 del Reglamento de IA da derecho a una explicación clara del papel del sistema solo cuando la decisión se basa en un sistema de alto riesgo del Anexo III; si GlucoReadmit fuera de alto riesgo únicamente por el Anexo I, ese artículo no se aplicaría. La evaluación de impacto en derechos fundamentales del art. 27 obliga solo a responsables del despliegue que sean organismos públicos o entidades privadas que prestan servicios públicos, mientras que la evaluación de impacto relativa a la protección de datos del art. 35 del RGPD sí se exige por tratar datos de salud a gran escala.
 
 ## S5. Equidad ampliada
 
-Las Tablas Tabla S8 a Tabla S11 muestran todas las métricas por grupo con sus intervalos. La brecha racial del artículo (ΔTPR 0.121) compara el grupo blanco con el hispano, que tiene pocos positivos y un intervalo amplio; asiáticos, otra y desconocida no alcanzan muestra suficiente. Las brechas «máximo menos mínimo» crecen con el número de grupos, por lo que la edad, con más tramos, tiende a mostrar brechas mayores. Las diferencias de selección (paridad demográfica) son 0.035 por raza, 0.067 por sexo y 0.212 por edad; las de PPV, 0.121, 0.003 y 0.280.
+Las tablas siguientes (Tabla S8 a Tabla S11) muestran todas las métricas por grupo con sus intervalos. La brecha racial del artículo (ΔTPR 0.121) compara el grupo blanco con el hispano, que tiene pocos positivos y un intervalo amplio; asiáticos, otra y desconocida no alcanzan muestra suficiente. La brecha por edad (0.284) se debe al tramo [20-30), con pocos positivos y una FNR baja; [90-100) tiene la FNR más alta, pero su intervalo incluye la global, y [70-80) y [80-90) quedan por debajo de ella. El único grupo fiable cuyo intervalo de FNR excluye la FNR global (0.366) es el de los hombres (0.409). Las brechas «máximo menos mínimo» crecen con el número de grupos, por lo que la edad, con más tramos, tiende a mostrar brechas mayores. Las diferencias de selección (paridad demográfica) son 0.035 por raza, 0.067 por sexo y 0.212 por edad; las de PPV, 0.121, 0.003 y 0.280.
 
 ![Figura S1. Tasa de falsos negativos por raza, sexo y edad con intervalos bootstrap](results/figures/fnr_by_group.png)
 
@@ -244,12 +244,12 @@ Las Tablas Tabla S8 a Tabla S11 muestran todas las métricas por grupo con sus i
 
 *Nota.* Solo celdas con al menos 100 encuentros. IC bootstrap del 95 % de la FNR.
 
-El sesgo de etiqueta se replicó con los datos sintéticos públicos de Obermeyer et al. (2019) (deciles en results/tables/obermeyer_label_bias.csv): con el mismo tamaño de selección (1 464 pacientes), la proporción de pacientes negros es 0.171 al ordenar por costo y 0.250 al ordenar por necesidad. La fuga de raza se midió solo entre las categorías blanca y afroamericana (92 992 encuentros); los cinco proxies principales por V de Cramér son `medical_specialty`, `payer_code`, `admission_type_id`, `admission_source_id` y `number_diagnoses`.
+El sesgo de etiqueta descrito por Obermeyer et al. (2019) se replicó con sus datos sintéticos públicos (Obermeyer et al., 2019) (deciles en results/tables/obermeyer_label_bias.csv): con el mismo tamaño de selección (1 464 pacientes), la proporción de pacientes negros es 0.171 al ordenar por costo y 0.250 al ordenar por necesidad. La fuga de raza se midió solo entre las categorías blanca y afroamericana (92 992 encuentros); los cinco proxies principales por V de Cramér son `medical_specialty`, `payer_code`, `admission_type_id`, `admission_source_id` y `number_diagnoses`.
 ![Figura S2. Variables de entrada más asociadas con la raza](results/figures/proxies_top10.png)
 
 **Figura S2.** V de Cramér entre cada variable de entrada y la raza (blanca o afroamericana).
 
-La Tabla S12 muestra todas las técnicas para raza, edad y sexo, con ΔFPR y tasa de selección. La reponderación eleva la selección y ΔFPR en raza; los umbrales por grupo y CorrelationRemover usan el atributo al decidir; el gradiente exponenciado (Agarwal et al., 2018), implementado con Fairlearn (Weerts et al., 2023), es negativo para raza y edad y positivo para sexo. Todos los intervalos se superponen con la línea base.
+La Tabla S12 muestra todas las técnicas para raza, edad y sexo, con ΔFPR y tasa de selección. Para tener muestra suficiente, la mitigación agrupa la raza en blanca, afroamericana y otra (que reúne hispana, asiática, otra y desconocida) y la edad en menores de 40, de 40 a 69 y de 70 o más años; por eso su línea base (ΔTPR racial 0.076) difiere de la brecha entre todos los grupos fiables de la Tabla 1 del artículo (0.121). La reponderación usa el atributo en el entrenamiento y eleva la selección por encima de la mitad de las altas en raza y cerca de la mitad en sexo, lejos de la capacidad de enfermería; los umbrales por grupo logran la menor brecha en edad y sexo y CorrelationRemover en raza, pero ambos usan el atributo al decidir; el gradiente exponenciado (Agarwal et al., 2018), implementado con Fairlearn (Weerts et al., 2023), reduce la brecha por sexo pero baja la sensibilidad. Todos los intervalos se superponen con la línea base.
 
 **Tabla S12.** *Mitigación completa con atributos agrupados (raza, edad y sexo)*
 
@@ -298,7 +298,7 @@ La Tabla S12 muestra todas las técnicas para raza, edad y sexo, con ΔFPR y tas
 
 *Nota.* Ataque por umbral de pérdida con 5 000 miembros y 5 000 no miembros; un AUC cercano a la mitad equivale al azar. logreg: regresión logística; hgb: modelo auditado.
 
-En el ejemplo de diabetes del curso, anonimizar conserva el valor estadístico pero impide volver a la persona; GlucoReadmit necesita lo contrario en producción (seguimiento, auditoría de decisiones individuales, derechos de acceso y rectificación), por lo que se seudonimiza y se anonimiza solo para publicar o investigar. La gobernanza del dato sigue el ciclo del curso: minimizar → cifrar → aislar → autorizar → validar → monitorear → eliminar, con retención limitada al periodo del piloto y registro de accesos. La base legal es la asistencia sanitaria (art. 9.2.h del RGPD) y no el consentimiento, porque retirar un dato de un modelo entrenado no siempre es posible. La privacidad diferencial y los límites de consulta son mitigaciones opcionales frente a la inversión del modelo.
+En el ejemplo de diabetes del curso, anonimizar conserva el valor estadístico pero impide volver a la persona; GlucoReadmit necesita lo contrario en producción (seguimiento, auditoría de decisiones individuales, derechos de acceso y rectificación), por lo que se seudonimiza y se anonimiza solo para publicar o investigar. La gobernanza del dato sigue el ciclo del curso: minimizar → cifrar → aislar → autorizar → validar → monitorear → eliminar, con retención limitada al periodo del piloto y registro de accesos. La base legal es la asistencia sanitaria (art. 9.2.h del RGPD) y no el consentimiento, porque retirar un dato de un modelo entrenado no siempre es posible. Los registros se conservan al menos seis meses (art. 26.6 del Reglamento de IA) y se eliminan al cerrar la auditoría del piloto. La privacidad diferencial y los límites de consulta son mitigaciones frente a la inversión del modelo que esta auditoría no probó; el ataque de membresía por umbral de pérdida es el más débil, de modo que su resultado en el azar es una cota optimista.
 
 ## S7. Explicabilidad
 
@@ -354,39 +354,43 @@ En el ejemplo de diabetes del curso, anonimizar conserva el valor estadístico p
 
 ![Figura S4. Explicación local SHAP de un paciente de ejemplo](results/figures/shap_local_example.png)
 
-**Figura S4.** Explicación local para el paciente de prueba número 12 432, con probabilidad sin calibrar 0.611: las barras muestran qué variables elevan o reducen su riesgo. Esta es la vista para el clínico; el paciente recibe una explicación contrafactual accionable y el auditor la importancia global con las pruebas de fidelidad.
+**Figura S4.** Explicación local para el paciente de prueba número 12 432, con probabilidad sin calibrar 0.611 y calibrada 0.178 (la que ve el clínico); la Figura 2 del artículo muestra las seis variables principales con sus códigos traducidos. Como sus factores principales (destino al alta y hospitalizaciones previas) no son accionables, el paciente recibe el motivo en lenguaje llano y un plan de seguimiento, no un contrafactual sobre esas variables.
 
 **Tabla S16.** *Prueba contrafactual de fidelidad: fijar pagador u origen de la admisión*
 
-| Variable fijada | Cambio medio absoluto de probabilidad | Decisiones que cambian |
-| --- | :---: | :---: |
-| Pagador (payer\_code) | 0.018 | 6.48 % |
-| Origen de la admisión (admission\_source\_id) | — | 1.71 % |
+| Variable fijada | Valor | Cambio medio absoluto | Cambio máximo absoluto | % de decisiones que cambian |
+| --- | :---: | :---: | :---: | :---: |
+| payer\_code | MC | 0.014 | 0.190 | 4.52 |
+| payer\_code | MD | 0.018 | 0.216 | 6.48 |
+| payer\_code | SP | 0.017 | 0.229 | 5.60 |
+| payer\_code | Missing | 0.016 | 0.224 | 4.66 |
+| admission\_source\_id | 1 | 0.006 | 0.200 | 1.71 |
+| admission\_source\_id | 7 | 0.004 | 0.179 | 1.18 |
 
-*Nota.* Se fija un mismo valor para todos los pacientes de prueba (14 901 altas) y se compara con la predicción original; se muestra el valor más influyente de cada variable. Detalle por valor en results/tables/counterfactual\_payer\_admission.csv.
+*Nota.* Se fija el mismo valor para las 14 901 altas de prueba y se compara con la predicción original. payer\_code: pagador; admission\_source\_id: origen de la admisión; Missing: sin dato. Cambio medio absoluto de la probabilidad y porcentaje de decisiones que cambian.
 
-El pagador ocupa un lugar intermedio en la importancia global (Tabla S15), pero fijarlo cambia hasta el 6.48 % de las decisiones, más que el origen de la admisión (1.71 %): la explicación global es plausible pero subestima su influencia, por lo que se exige fidelidad y se retira el pagador. La estabilidad del orden SHAP entre submuestras es alta (Spearman 0.998) (Lundberg et al., 2020). La pirámide del curso se cubre así: explicabilidad (SHAP local), interpretabilidad (RL como caja de cristal), transparencia (ficha de modelo), auditabilidad (este material y el código) y trazabilidad (registro de cada sugerencia).
+El pagador ocupa un lugar intermedio en la importancia global (Tabla S15), pero fijarlo cambia hasta el 6.48 % de las decisiones, más que el origen de la admisión (1.71 %): la explicación global es plausible pero subestima su influencia, por lo que se exige fidelidad y se retira el pagador. La ablación (Tabla S19, en S11) muestra que el modelo sin pagador conserva un AUROC de 0.675 y reduce la fuga de raza a 0.717, aunque marca más altas (selección 0.458). La estabilidad del orden SHAP entre submuestras es alta (Spearman 0.998) (Lundberg et al., 2020). La pirámide del curso se cubre así: explicabilidad (SHAP local), interpretabilidad (RL como caja de cristal), transparencia (ficha de modelo), auditabilidad (este material y el código) y trazabilidad (registro de cada sugerencia).
 
 ## S8. Condiciones de despliegue medibles
 
-La Tabla S17 amplía la Tabla 6 del artículo con la misma codificación (C1 a C10) que usa la matriz de auditoría (Tabla 4 del artículo).
+La Tabla S17 amplía la Tabla 4 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales no reproducen valores observados: se fundan en la igualdad de oportunidades (C2), en la suficiencia de la calibración (C3), en la capacidad real de enfermería (C4), en la detección del sesgo de automatización (C5) y en un error de registro tolerable (C7).
 
-**Tabla S17.** *Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 6 del artículo)*
+**Tabla S17.** *Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 4 del artículo)*
 
-| Condición | Métrica y umbral | Frecuencia | Responsable |
-| --- | :---: | :---: | :---: |
-| C1. Validación local prospectiva | AUROC local no menor que 0.672 (RL); si el HGB no supera a la RL en la validación local, se despliega la RL | Antes del piloto y cada semestre | Equipo de datos |
-| C2. Equidad con atributos locales | ΔTPR no mayor que con reponderación en esta auditoría (edad 0.041; sexo 0.072; raza 0.055), con IC bootstrap, medida también por pueblo indígena originario campesino, área urbana o rural e idioma (Ley 045) | Trimestral | Comité de equidad |
-| C3. Calibración por grupo | Brecha de calibración por grupo no mayor que 0.02 (Tabla S6); si se supera, recalibrar | Trimestral | Equipo de datos |
-| C4. Capacidad y punto de operación | Seguimiento telefónico disponible para la fracción seleccionada (0.413) y revisión experta de la fracción 0.10 más dudosa | Mensual | Jefatura clínica |
-| C5. Supervisión significativa | Toda anulación con motivo registrado; auditoría de la tasa de aceptación con casos de control; formación previa del personal | Mensual | Jefatura clínica |
-| C6. Minimización y privacidad | Pagador retirado de las entradas; seudonimización en producción; acceso por roles; evaluación de impacto en protección de datos y en derechos fundamentales (art. 27 del Reglamento de IA) | Antes del piloto y cada año | Delegado de protección de datos y proveedor |
-| C7. Robustez y seguridad | Detector fuera de distribución activo; validación de esquema; decisiones que cambian con ruido no mayores que 15.12 % | Cada versión | Equipo de datos y de seguridad |
-| C8. Trazabilidad | Registro inmutable de quién, qué, cuándo y por qué; ficha de modelo publicada; vigilancia poscomercialización e incidentes graves (arts. 72 y 73) | Continua | Proveedor e institución |
-| C9. Gobernanza y reclamación | Comité de ética con representación de pacientes; canal de reclamo del paciente; vía de la Acción de Protección de Privacidad | Continua | Institución |
-| C10. Finalidad | Prohibición contractual del uso del puntaje por aseguradoras para primas o coberturas | Cada contrato | Dirección jurídica |
+| Condición | Riesgo controlado (P / I, nivel) | Métrica y umbral | Fundamento del umbral | Responsable y frecuencia | Hoy |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| C1. Validación local prospectiva | Transferencia sin validar (A / A, crítico) | AUROC local con IC no menor que el de la RL; si el HGB no la supera, se despliega la RL | Interpretabilidad: la caja negra solo se justifica si gana | Equipo de datos; antes del piloto y cada semestre | Por verificar (sin datos bolivianos) |
+| C2. Equidad con atributos locales | Discriminación indirecta (A / A, crítico) | Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % de la FNR por encima de la FNR global | Igualdad de oportunidades: ningún grupo con menos detección que el promedio | Comité de equidad; trimestral | No se cumple: hombres, FNR 0.409 |
+| C3. Calibración por grupo | Descalibración (A / M, alto) | Brecha calibrada por grupo de hasta 0.02 en valor absoluto (Tabla S6) | Suficiencia: menos de la quinta parte de la tasa base (0.114) | Equipo de datos; trimestral | No se cumple en grupos pequeños |
+| C4. Capacidad y punto de operación | Supervisión inviable (A / A, crítico) | Marcados no mayores que la capacidad medida de enfermería; si la superan, prioridad por probabilidad calibrada y el resto a atención habitual con registro | Capacidad real del servicio | Jefatura clínica; mensual | No se cumple: 413 frente a 100 por cada 1 000 altas |
+| C5. Supervisión significativa | Sesgo de automatización (M / A, alto) | Toda anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % o las anulaciones son menos del 2 %; formación previa | Una aceptación casi total indica aprobación automática | Jefatura clínica; mensual | Por verificar en el piloto |
+| C6. Minimización y privacidad | Reidentificación (M / A, alto) | Pagador retirado; seudonimización; acceso por roles; evaluación de impacto (art. 35 del RGPD y, si aplica, art. 27 del Reglamento de IA); registros por al menos seis meses | Minimización y art. 26.6 del Reglamento de IA | Delegado de protección de datos; antes del piloto y cada año | Parcial: ablación sin pagador hecha |
+| C7. Robustez y seguridad | Evasión y deriva (M / A, alto) | Decisiones que cambian con ruido como máximo el 10 %; marcados que se desmarcan con una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema | Error de registro tolerable | Equipo de seguridad; cada versión | No se cumple: 15.12 % y 32.85 % |
+| C8. Trazabilidad | Explicación infiel (A / M, alto) | Registro inmutable de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad | Rendición de cuentas y fidelidad | Proveedor e institución; continua | Parcial: la demo registra cada decisión |
+| C9. Gobernanza y reclamación | Rendición difusa (M / A, alto) | Comité de ética con pacientes; canal de reclamo con respuesta registrada; conciliación (Ley 3131); incidentes graves (art. 73) | Participación y reparación | Institución; continua | Pendiente |
+| C10. Finalidad | Uso por aseguradoras (M / MA, crítico) | Prohibición contractual del uso del puntaje para primas o coberturas | Desvío de finalidad de alto impacto | Dirección jurídica; cada contrato | Pendiente |
 
-*Nota.* Los códigos C1 a C10 coinciden con la Tabla 6 y la Tabla 4 del artículo. Umbrales tomados de la auditoría (results/metrics.json) o de las constantes de diseño; si una condición no se cumple, el piloto se detiene hasta corregirla. Elaboración propia.
+*Nota.* Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 4 del artículo. Si una condición no se cumple durante el piloto, este se detiene hasta corregirla. Elaboración propia.
 
 ## S9. Trazabilidad de conceptos del curso
 
@@ -396,19 +400,20 @@ La Tabla S17 amplía la Tabla 6 del artículo con la misma codificación (C1 a C
 | --- | :---: |
 | Provocación central; técnicamente correcto no equivale a éticamente aceptable | Artículo: Introducción |
 | Paradigma sociotécnico; beneficencia y no maleficencia | Artículo: Descripción del sistema; Sesgos |
-| Marco de decisión basado en riesgo; niveles del Reglamento de IA | Artículo: Descripción; Tabla S7 |
+| Enfoque basado en el riesgo del Reglamento de IA | Artículo: Descripción; Tabla S7 |
 | Nueve actores; capas de origen, integración y aplicación | Artículo: Tabla 2; Tabla S1 |
-| Taxonomía del sesgo; fairness through unawareness; A ∉ X pero P(A\|X) alta | Artículo: Sesgos; Tabla S8 a Tabla S11 |
-| Paridad demográfica, equalized odds, paridad de valor predictivo; Teorema de Imposibilidad | Artículo: Tabla 1; Sesgos |
+| Taxonomía del sesgo; fairness through unawareness; A ∉ X pero P(A\|X) alta; discriminación directa e indirecta | Artículo: Sesgos; Tabla S8 a Tabla S11 |
+| Paridad demográfica, equalized odds, paridad de valor predictivo; Teorema de Imposibilidad; injusticia compuesta | Artículo: Tabla 1, Figura 1; Sesgos |
 | Asimetría del error; Giustizia frente a Equità | Artículo: Sesgos |
-| Minimización; anonimización frente a seudonimización; inferencia de membresía; regularización | Artículo: Privacidad, Tabla 3; Tabla S13 y Tabla S14 |
-| SHAP; plausibilidad frente a fidelidad; prueba contrafactual; explicación legítima | Artículo: Explicabilidad; Tabla S15 y Tabla S16 |
-| HITL, HOTL y HOOTL; matriz de calibración de autonomía; sesgo de automatización; pérdida de habilidades | Artículo: Supervisión, Tabla 3 |
-| Ilusión de certeza; desplazamiento de distribución entre hospitales | Artículo: Seguridad; Tabla S4 y Tabla S5 |
+| Minimización; anonimización frente a seudonimización; inferencia de membresía; regularización | Artículo: Privacidad; Tabla S13 y Tabla S14 |
+| SHAP; plausibilidad frente a fidelidad; prueba contrafactual; paradoja de la explicación | Artículo: Explicabilidad, Figura 2; Tabla S15 y Tabla S16 |
+| HITL, HOTL y HOOTL; IA propone no equivale a IA autorizada; sesgo de automatización; pérdida de habilidades | Artículo: Supervisión; Tabla 4 (C4, C5) |
+| Ilusión de certeza; desplazamiento de distribución entre hospitales; modelo de amenazas; evasión | Artículo: Seguridad; Tabla S4, Tabla S5 y Tabla S21 |
 | Lista de ocho puntos; arquitectura de siete pasos; amenazas por etapa | Tabla S3 |
-| Responsibility, Accountability y Liability; falso negativo médico | Artículo: Responsabilidad; Tabla S7 |
-| Pre, in y posprocesamiento; pérdida penalizada | Artículo: Mitigación, Tabla 5; Tabla S12 |
-| Gobernanza como ingeniería del compromiso ético | Artículo: Tabla 4 y Tabla 6; Tabla S17 |
+| Responsibility, Accountability y Liability; falso negativo médico; NIST AI RMF (Gobernar, Mapear, Medir, Gestionar) | Artículo: Responsabilidad; Tabla S7 |
+| Impacto laboral (congelación, no despido); redlining digital | Artículo: Impacto social; Tabla S20 |
+| Pre, in y posprocesamiento; pérdida penalizada | Artículo: Mitigación, Tabla 3; Tabla S12 y Tabla S19 |
+| Gobernanza como ingeniería del compromiso ético | Artículo: Tabla 4; Tabla S17 |
 
 *Nota.* Elaboración propia.
 
@@ -420,6 +425,49 @@ La Tabla S17 amplía la Tabla 6 del artículo con la misma codificación (C1 a C
 - Versiones de Python y de las librerías (scikit-learn, Fairlearn, SHAP, pandas, NumPy): clave `versions` de `results/metrics.json` y `pyproject.toml`.
 - Ejecución completa: `python scripts/run_all.py` (escribe `results/metrics.json`, tablas y figuras); artículo: `python paper/build_docx.py`; este material: `python paper/build_supplement.py`.
 
+## S11. Ablación del pagador, impacto por cada 1 000 altas y prueba de evasión
+
+La Tabla S19 compara el modelo auditado con el mismo HGB reentrenado sin el pagador y sin los cinco proxies principales, cada uno con su umbral de Youden. La Tabla S20 expresa el resultado del umbral de Youden por cada 1 000 altas de cada grupo: las pérdidas de reingresos son parecidas entre tramos de edad, pero el tramo de mayor edad recibe más llamadas y más falsos positivos. La Tabla S21 detalla la prueba de evasión por variable editable.
+
+**Tabla S19.** *Ablación: modelo auditado frente al HGB reentrenado sin pagador o sin los cinco proxies principales*
+
+| Modelo | AUROC | Exactitud balanceada | TPR | Selección | ΔTPR raza | ΔTPR sexo | ΔTPR edad | Fuga de raza |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| baseline | 0.679 | 0.625 | 0.634 | 0.413 | 0.121 | 0.077 | 0.284 | 0.743 |
+| sin\_pagador | 0.675 | 0.620 | 0.671 | 0.458 | 0.109 | 0.053 | 0.280 | 0.717 |
+| sin\_top5\_proxies | 0.674 | 0.619 | 0.602 | 0.390 | 0.068 | 0.062 | 0.316 | 0.665 |
+
+*Nota.* baseline: modelo auditado; sin\_pagador: sin payer\_code; sin\_top5\_proxies: sin especialidad, pagador, tipo y origen de la admisión y número de diagnósticos. ΔTPR entre grupos fiables (raza, sexo, edad); fuga: AUROC al predecir la raza blanca frente a la afroamericana. 14 901 altas de prueba.
+
+**Tabla S20.** *Impacto del umbral de Youden por cada 1 000 altas de cada grupo*
+
+| Ámbito | Grupo | n | Positivos | Reingresos | Detectados | Perdidos | Marcados | Falsos positivos | Llamadas por detectado |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| overall | all | 14 901 | 1 698 | 113.95 | 72.28 | 41.68 | 412.59 | 340.31 | 5.71 |
+| age\_band | \<40 | 971 | 120 | 123.58 | 83.42 | 40.16 | 315.14 | 231.72 | 3.78 |
+| age\_band | 40-69 | 7 285 | 767 | 105.28 | 64.38 | 40.91 | 364.86 | 300.48 | 5.67 |
+| age\_band | \>=70 | 6 645 | 811 | 122.05 | 79.31 | 42.74 | 479.16 | 399.85 | 6.04 |
+| race | AfricanAmerican | 2 900 | 304 | 104.83 | 66.21 | 38.62 | 423.45 | 357.24 | 6.40 |
+| race | Caucasian | 11 016 | 1 279 | 116.10 | 72.98 | 43.12 | 415.21 | 342.23 | 5.69 |
+| race | Hispanic | 360 | 60 | 166.67 | 125.00 | 41.67 | 450.00 | 325.00 | 3.60 |
+
+*Nota.* overall: todas las altas de prueba; age\_band: tramo de edad; race: raza con muestra suficiente (AfricanAmerican: afroamericana; Caucasian: blanca; Hispanic: hispana). n: altas del grupo; positivos: reingresos observados. Las columnas de impacto se expresan por cada 1 000 altas del propio grupo; llamadas por detectado = marcados / detectados.
+
+**Tabla S21.** *Prueba de evasión: porcentaje de pacientes marcados que dejan de estarlo con una sola edición*
+
+| Variable | Tipo | % con una unidad | % con dos unidades | % al sustituir |
+| --- | :---: | :---: | :---: | :---: |
+| number\_outpatient | numeric | 3.80 | 6.00 |  |
+| number\_emergency | numeric | 3.85 | 5.40 |  |
+| number\_inpatient | numeric | 25.50 | 34.75 |  |
+| num\_medications | numeric | 2.15 | 3.95 |  |
+| num\_lab\_procedures | numeric | 0.70 | 1.25 |  |
+| time\_in\_hospital | numeric | 4.40 | 9.10 |  |
+| admission\_source\_id | categorical |  |  | 2.90 |
+| discharge\_disposition\_id | categorical |  |  | 32.00 |
+
+*Nota.* 2 000 pacientes marcados del conjunto de prueba. numeric: conteo editado en una o dos unidades (sin bajar de cero); categorical: sustitución por el valor más frecuente. number\_inpatient: hospitalizaciones previas; number\_emergency: urgencias; number\_outpatient: consultas ambulatorias; num\_medications: medicamentos; num\_lab\_procedures: pruebas de laboratorio; time\_in\_hospital: días de estancia; admission\_source\_id: origen de la admisión; discharge\_disposition\_id: destino al alta.
+
 ## Referencias
 
 Agarwal, A., Beygelzimer, A., Dudík, M., Langford, J. y Wallach, H. (2018). A reductions approach to fair classification. *Proceedings of the 35th International Conference on Machine Learning*, *80*, 60–69. [https://proceedings.mlr.press/v80/agarwal18a.html](https://proceedings.mlr.press/v80/agarwal18a.html)
@@ -430,13 +478,21 @@ Bohórquez Cruz, L. C. (2024). Aplicabilidad de la Acción de Protección de Pri
 
 Clore, J., Cios, K., DeShazo, J. y Strack, B. (2014). *Diabetes 130-US hospitals for years 1999–2008* \[Conjunto de datos\]. UCI Machine Learning Repository. [https://doi.org/10.24432/C5230J](https://doi.org/10.24432/C5230J)
 
+Código Civil, Decreto Ley N.º 12760, de 6 de agosto de 1975, Gaceta Oficial de Bolivia, Decreto Ley 12760 (1975). [https://servdmzw.asfi.gob.bo/circular/leyes/CCIV.pdf](https://servdmzw.asfi.gob.bo/circular/leyes/CCIV.pdf)
+
 Constitución Política del Estado Plurinacional de Bolivia, Gaceta Oficial del Estado Plurinacional de Bolivia (2009). [https://www.bcb.gob.bo/webdocs/NUEVA_CONSTITUCION_POLITICA_DEL_ESTADO.pdf](https://www.bcb.gob.bo/webdocs/NUEVA_CONSTITUCION_POLITICA_DEL_ESTADO.pdf)
 
 DLA Piper. (2026). *Data protection laws of the world: Bolivia*. DLA Piper Intelligence. Recuperado el 2 de diciembre de 2026, de [https://www.dlapiperdataprotection.com/?c=BO&t=law](https://www.dlapiperdataprotection.com/?c=BO&t=law)
 
+Fundación InternetBolivia.org. (2024). *Documento de análisis: privacidad y protección de datos, propuestas pre-electorales 2024-2025 (Proyecto Caminos posibles para los derechos digitales en Bolivia)*. Fundación InternetBolivia.org. [https://internetbolivia.org/file/2024/11/fdd_03.pdf](https://internetbolivia.org/file/2024/11/fdd_03.pdf)
+
 Ley N.º 164, de 8 de agosto de 2011, General de Telecomunicaciones, Tecnologías de Información y Comunicación, Gaceta Oficial del Estado Plurinacional de Bolivia, Edición 287NEC (2011). [https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/139394](https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/139394)
 
+Ley N.º 3131, de 8 de agosto de 2005, del Ejercicio Profesional Médico, Gaceta Oficial del Estado Plurinacional de Bolivia (2005). [https://www.minsalud.gob.bo/images/Documentacion/normativa/Ley%203131%20Ejercicio%20Mdico.pdf](https://www.minsalud.gob.bo/images/Documentacion/normativa/Ley%203131%20Ejercicio%20Mdico.pdf)
+
 Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B., Katz, R., Himmelfarb, J., Bansal, N. y Lee, S.-I. (2020). From local explanations to global understanding with explainable AI for trees. *Nature Machine Intelligence*, *2*(1), 56–67. [https://doi.org/10.1038/s42256-019-0138-9](https://doi.org/10.1038/s42256-019-0138-9)
+
+Obermeyer, Z., Powers, B., Vogeli, C. y Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. *Science*, *366*(6464), 447–453. [https://doi.org/10.1126/science.aax2342](https://doi.org/10.1126/science.aax2342)
 
 Obermeyer, Z., Powers, B., Vogeli, C. y Mullainathan, S. (2019). *Dissecting racial bias in an algorithm used to manage the health of populations: Public release synthetic data and code* \[Data set\]. GitLab. [https://gitlab.com/labsysmed/dissecting-bias](https://gitlab.com/labsysmed/dissecting-bias)
 

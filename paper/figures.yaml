@@ -1,1 +1,11 @@
-figures: {}
+figures:
+  fig_fnr:
+    title: "Tasa de falsos negativos por grupo fiable con intervalos bootstrap del 95 %"
+    path: results/figures/article_fnr_reliable.png
+    width_cm: 10.5
+    note: "Grupos con al menos {{m:cfg_min_n:int}} altas y {{m:cfg_min_pos:int}} positivos en prueba, con su número de altas; la línea discontinua es la FNR global. Elaboración propia con datos de @clore2014."
+  fig_shap:
+    title: "Explicación local SHAP del paciente de prueba {{m:shap_example_index:int}}"
+    path: results/figures/article_shap_local.png
+    width_cm: 10.5
+    note: "Contribuciones en log-odds a la probabilidad sin calibrar ({{m:shap_example_prob_raw:f3}}); la calibrada que ve el clínico es {{m:shap_example_prob_calibrated:f3}}. Los códigos del conjunto de datos se muestran traducidos, como debe hacerlo la interfaz. Elaboración propia."

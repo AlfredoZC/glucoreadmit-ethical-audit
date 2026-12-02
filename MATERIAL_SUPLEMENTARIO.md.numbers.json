@@ -15,31 +15,31 @@
  },
  {
   "source": "metrics",
-  "key": "mitig_age_reweighing_delta_tpr",
+  "key": "fair_gender_fnr_max",
   "fmt": "f3",
-  "value": 0.041362451108213905,
-  "text": "0.041"
+  "value": 0.40878828229027964,
+  "text": "0.409"
  },
  {
   "source": "metrics",
-  "key": "mitig_gender_reweighing_delta_tpr",
+  "key": "fair_overall_fnr",
   "fmt": "f3",
-  "value": 0.0719730257579827,
-  "text": "0.072"
+  "value": 0.36572438162544174,
+  "text": "0.366"
  },
  {
   "source": "metrics",
-  "key": "cfg_capacity_pct",
-  "fmt": "f2",
-  "value": 0.1,
-  "text": "0.10"
+  "key": "impact_per1000_flagged",
+  "fmt": "int",
+  "value": 412.589759076572,
+  "text": "413"
  },
  {
   "source": "metrics",
-  "key": "race_leakage_auc_without_top5",
-  "fmt": "f3",
-  "value": 0.6653420641648404,
-  "text": "0.665"
+  "key": "impact_per1000_capacity",
+  "fmt": "int",
+  "value": 100.0,
+  "text": "100"
  },
  {
   "source": "metrics",
@@ -50,17 +50,24 @@
  },
  {
   "source": "metrics",
+  "key": "adv_flip_pct_1unit",
+  "fmt": "f2",
+  "value": 32.85,
+  "text": "32.85"
+ },
+ {
+  "source": "metrics",
+  "key": "noise_flip_pct_sigma_0_5",
+  "fmt": "f2",
+  "value": 15.119790618079323,
+  "text": "15.12"
+ },
+ {
+  "source": "metrics",
   "key": "cfg_eo_difference_bound",
   "fmt": "f2",
   "value": 0.02,
   "text": "0.02"
- },
- {
-  "source": "metrics",
-  "key": "ood_detection_auroc",
-  "fmt": "f3",
-  "value": 0.72674575,
-  "text": "0.727"
  },
  {
   "source": "metrics",
@@ -110,6 +117,41 @@
   "fmt": "f3",
   "value": 0.50591762,
   "text": "0.506"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_n_flagged_sampled",
+  "fmt": "int",
+  "value": 2000,
+  "text": "2 000"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_flip_pct_1unit",
+  "fmt": "f2",
+  "value": 32.85,
+  "text": "32.85"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_flip_pct_2unit",
+  "fmt": "f2",
+  "value": 45.95,
+  "text": "45.95"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_flip_pct_categorical",
+  "fmt": "f2",
+  "value": 33.650000000000006,
+  "text": "33.65"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_top_feature",
+  "fmt": null,
+  "value": "number_inpatient",
+  "text": "number_inpatient"
  },
  {
   "source": "metrics",
@@ -437,6 +479,13 @@
  },
  {
   "source": "metrics",
+  "key": "cfg_eo_difference_bound",
+  "fmt": "f2",
+  "value": 0.02,
+  "text": "0.02"
+ },
+ {
+  "source": "metrics",
   "key": "abstention_cap10_halfwidth",
   "fmt": "f2",
   "value": 0.0,
@@ -497,6 +546,14 @@
  {
   "source": "csv",
   "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.0005975313748920463,
+  "text": "0.001"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
   "column": "brier_raw",
   "fmt": "f3",
   "value": 0.21562219325430326,
@@ -533,6 +590,14 @@
   "fmt": "f3",
   "value": 0.351798654220442,
   "text": "0.352"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.013634786902658513,
+  "text": "0.014"
  },
  {
   "source": "csv",
@@ -577,6 +642,14 @@
  {
   "source": "csv",
   "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.016907026275635825,
+  "text": "0.017"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
   "column": "brier_raw",
   "fmt": "f3",
   "value": 0.17312962501188203,
@@ -613,6 +686,14 @@
   "fmt": "f3",
   "value": 0.33674992334666476,
   "text": "0.337"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": -0.0018488504508098053,
+  "text": "-0.002"
  },
  {
   "source": "csv",
@@ -657,6 +738,14 @@
  {
   "source": "csv",
   "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": -0.04057181193141007,
+  "text": "-0.041"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
   "column": "brier_raw",
   "fmt": "f3",
   "value": 0.211486403419616,
@@ -693,6 +782,14 @@
   "fmt": "f3",
   "value": 0.31831185648914717,
   "text": "0.318"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.0024605392742236554,
+  "text": "0.002"
  },
  {
   "source": "csv",
@@ -737,6 +834,14 @@
  {
   "source": "csv",
   "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.0070070165388845945,
+  "text": "0.007"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
   "column": "brier_raw",
   "fmt": "f3",
   "value": 0.17679038635023145,
@@ -773,6 +878,14 @@
   "fmt": "f3",
   "value": 0.34173031250121827,
   "text": "0.342"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.0007243742271947073,
+  "text": "0.001"
  },
  {
   "source": "csv",
@@ -817,6 +930,14 @@
  {
   "source": "csv",
   "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.0004467471205316931,
+  "text": "0.000"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
   "column": "brier_raw",
   "fmt": "f3",
   "value": 0.21083002572444956,
@@ -853,6 +974,14 @@
   "fmt": "f3",
   "value": 0.18524648378281336,
   "text": "0.185"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.006946049019526761,
+  "text": "0.007"
  },
  {
   "source": "csv",
@@ -897,6 +1026,14 @@
  {
   "source": "csv",
   "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.02740810066155027,
+  "text": "0.027"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
   "column": "brier_raw",
   "fmt": "f3",
   "value": 0.15117811025320152,
@@ -933,6 +1070,14 @@
   "fmt": "f3",
   "value": 0.27025681516154576,
   "text": "0.270"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": -0.05192055089465311,
+  "text": "-0.052"
  },
  {
   "source": "csv",
@@ -977,6 +1122,14 @@
  {
   "source": "csv",
   "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": -0.0016918710354009575,
+  "text": "-0.002"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
   "column": "brier_raw",
   "fmt": "f3",
   "value": 0.1947480427027959,
@@ -1013,6 +1166,14 @@
   "fmt": "f3",
   "value": 0.3253632335252825,
   "text": "0.325"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.006515285757901293,
+  "text": "0.007"
  },
  {
   "source": "csv",
@@ -1057,6 +1218,14 @@
  {
   "source": "csv",
   "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.015623483232732813,
+  "text": "0.016"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
   "column": "brier_raw",
   "fmt": "f3",
   "value": 0.20285672983780448,
@@ -1093,6 +1262,14 @@
   "fmt": "f3",
   "value": 0.3304703190090254,
   "text": "0.330"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": -0.005206077203961129,
+  "text": "-0.005"
  },
  {
   "source": "csv",
@@ -1137,6 +1314,14 @@
  {
   "source": "csv",
   "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": -0.001833970018010278,
+  "text": "-0.002"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
   "column": "brier_raw",
   "fmt": "f3",
   "value": 0.22412628462751527,
@@ -1177,6 +1362,14 @@
  {
   "source": "csv",
   "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": -0.002785698541135015,
+  "text": "-0.003"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
   "column": "brier_raw",
   "fmt": "f3",
   "value": 0.23883747939686767,
@@ -1213,6 +1406,14 @@
   "fmt": "f3",
   "value": 0.35571027858285176,
   "text": "0.356"
+ },
+ {
+  "source": "csv",
+  "file": "calibration_before_after.csv",
+  "column": "gap_calibrated",
+  "fmt": "f3",
+  "value": 0.0012097035026335107,
+  "text": "0.001"
  },
  {
   "source": "csv",
@@ -1292,6 +1493,27 @@
   "fmt": "f3",
   "value": 0.12138389366692726,
   "text": "0.121"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_age_delta_tpr",
+  "fmt": "f3",
+  "value": 0.28383921246923716,
+  "text": "0.284"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_overall_fnr",
+  "fmt": "f3",
+  "value": 0.36572438162544174,
+  "text": "0.366"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_gender_fnr_max",
+  "fmt": "f3",
+  "value": 0.40878828229027964,
+  "text": "0.409"
  },
  {
   "source": "metrics",
@@ -4361,6 +4583,20 @@
   "text": "92 992"
  },
  {
+  "source": "metrics",
+  "key": "mitig_race_baseline_delta_tpr",
+  "fmt": "f3",
+  "value": 0.07573171975388382,
+  "text": "0.076"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_race_delta_tpr",
+  "fmt": "f3",
+  "value": 0.12138389366692726,
+  "text": "0.121"
+ },
+ {
   "source": "csv",
   "file": "mitigation.csv",
   "column": "balanced_accuracy",
@@ -5685,31 +5921,161 @@
  },
  {
   "source": "metrics",
-  "key": "shap_example_prob",
+  "key": "shap_example_prob_raw",
   "fmt": "f3",
   "value": 0.610850582848843,
   "text": "0.611"
  },
  {
   "source": "metrics",
-  "key": "cf_payer_max_mean_abs_delta",
+  "key": "shap_example_prob_calibrated",
+  "fmt": "f3",
+  "value": 0.17785843920145192,
+  "text": "0.178"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "mean_abs_delta",
+  "fmt": "f3",
+  "value": 0.01378173793593906,
+  "text": "0.014"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "max_abs_delta",
+  "fmt": "f3",
+  "value": 0.18955510731815522,
+  "text": "0.190"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "flip_pct",
+  "fmt": "f2",
+  "value": 4.52318636333132,
+  "text": "4.52"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "mean_abs_delta",
   "fmt": "f3",
   "value": 0.017569868222389935,
   "text": "0.018"
  },
  {
-  "source": "metrics",
-  "key": "cf_payer_flip_pct_max",
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "max_abs_delta",
+  "fmt": "f3",
+  "value": 0.21560346303770955,
+  "text": "0.216"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "flip_pct",
   "fmt": "f2",
   "value": 6.482786390175156,
   "text": "6.48"
  },
  {
-  "source": "metrics",
-  "key": "cf_admission_flip_pct",
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "mean_abs_delta",
+  "fmt": "f3",
+  "value": 0.016616762379690526,
+  "text": "0.017"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "max_abs_delta",
+  "fmt": "f3",
+  "value": 0.22854327368868732,
+  "text": "0.229"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "flip_pct",
+  "fmt": "f2",
+  "value": 5.596939802697806,
+  "text": "5.60"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "mean_abs_delta",
+  "fmt": "f3",
+  "value": 0.01646423572832405,
+  "text": "0.016"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "max_abs_delta",
+  "fmt": "f3",
+  "value": 0.22392742430513923,
+  "text": "0.224"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "flip_pct",
+  "fmt": "f2",
+  "value": 4.664116502248171,
+  "text": "4.66"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "mean_abs_delta",
+  "fmt": "f3",
+  "value": 0.0061172347360850645,
+  "text": "0.006"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "max_abs_delta",
+  "fmt": "f3",
+  "value": 0.2001446971056009,
+  "text": "0.200"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "flip_pct",
   "fmt": "f2",
   "value": 1.7112945439903362,
   "text": "1.71"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "mean_abs_delta",
+  "fmt": "f3",
+  "value": 0.004319172620708569,
+  "text": "0.004"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "max_abs_delta",
+  "fmt": "f3",
+  "value": 0.1787219964847256,
+  "text": "0.179"
+ },
+ {
+  "source": "csv",
+  "file": "counterfactual_payer_admission.csv",
+  "column": "flip_pct",
+  "fmt": "f2",
+  "value": 1.181128783303134,
+  "text": "1.18"
  },
  {
   "source": "metrics",
@@ -5734,6 +6100,27 @@
  },
  {
   "source": "metrics",
+  "key": "abl_nopayer_auroc",
+  "fmt": "f3",
+  "value": 0.675235876808881,
+  "text": "0.675"
+ },
+ {
+  "source": "metrics",
+  "key": "abl_nopayer_race_leakage_auc",
+  "fmt": "f3",
+  "value": 0.7168991692645788,
+  "text": "0.717"
+ },
+ {
+  "source": "metrics",
+  "key": "abl_nopayer_selection_rate",
+  "fmt": "f3",
+  "value": 0.4580900610697269,
+  "text": "0.458"
+ },
+ {
+  "source": "metrics",
   "key": "shap_stability_spearman",
   "fmt": "f3",
   "value": 0.998217007010058,
@@ -5741,31 +6128,10 @@
  },
  {
   "source": "metrics",
-  "key": "logreg_test_auroc",
+  "key": "fair_gender_fnr_max",
   "fmt": "f3",
-  "value": 0.6718485474666811,
-  "text": "0.672"
- },
- {
-  "source": "metrics",
-  "key": "mitig_age_reweighing_delta_tpr",
-  "fmt": "f3",
-  "value": 0.041362451108213905,
-  "text": "0.041"
- },
- {
-  "source": "metrics",
-  "key": "mitig_gender_reweighing_delta_tpr",
-  "fmt": "f3",
-  "value": 0.0719730257579827,
-  "text": "0.072"
- },
- {
-  "source": "metrics",
-  "key": "mitig_race_reweighing_delta_tpr",
-  "fmt": "f3",
-  "value": 0.05469107551487418,
-  "text": "0.055"
+  "value": 0.40878828229027964,
+  "text": "0.409"
  },
  {
   "source": "metrics",
@@ -5776,17 +6142,24 @@
  },
  {
   "source": "metrics",
-  "key": "fair_overall_selection_rate",
+  "key": "readmit_rate_clean",
   "fmt": "f3",
-  "value": 0.412589759076572,
-  "text": "0.413"
+  "value": 0.1138916851218039,
+  "text": "0.114"
  },
  {
   "source": "metrics",
-  "key": "cfg_capacity_pct",
-  "fmt": "f2",
-  "value": 0.1,
-  "text": "0.10"
+  "key": "impact_per1000_flagged",
+  "fmt": "int",
+  "value": 412.589759076572,
+  "text": "413"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_capacity",
+  "fmt": "int",
+  "value": 100.0,
+  "text": "100"
  },
  {
   "source": "metrics",
@@ -5794,6 +6167,13 @@
   "fmt": "f2",
   "value": 15.119790618079323,
   "text": "15.12"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_flip_pct_1unit",
+  "fmt": "f2",
+  "value": 32.85,
+  "text": "32.85"
  },
  {
   "source": "metrics",
@@ -5815,5 +6195,771 @@
   "fmt": "int",
   "value": 500,
   "text": "500"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "auroc",
+  "fmt": "f3",
+  "value": 0.6792376041173496,
+  "text": "0.679"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6250981212375708,
+  "text": "0.625"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6342756183745583,
+  "text": "0.634"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.412589759076572,
+  "text": "0.413"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "race_delta_tpr",
+  "fmt": "f3",
+  "value": 0.12138389366692726,
+  "text": "0.121"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "gender_delta_tpr",
+  "fmt": "f3",
+  "value": 0.07721489263874848,
+  "text": "0.077"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "age_delta_tpr",
+  "fmt": "f3",
+  "value": 0.28383921246923716,
+  "text": "0.284"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "race_leakage_auc",
+  "fmt": "f3",
+  "value": 0.7428824792391178,
+  "text": "0.743"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "auroc",
+  "fmt": "f3",
+  "value": 0.675235876808881,
+  "text": "0.675"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6203591966597162,
+  "text": "0.620"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6713780918727915,
+  "text": "0.671"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.4580900610697269,
+  "text": "0.458"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "race_delta_tpr",
+  "fmt": "f3",
+  "value": 0.10877192982456141,
+  "text": "0.109"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "gender_delta_tpr",
+  "fmt": "f3",
+  "value": 0.05301484680053481,
+  "text": "0.053"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "age_delta_tpr",
+  "fmt": "f3",
+  "value": 0.280188679245283,
+  "text": "0.280"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "race_leakage_auc",
+  "fmt": "f3",
+  "value": 0.7168991692645788,
+  "text": "0.717"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "auroc",
+  "fmt": "f3",
+  "value": 0.6739271252821417,
+  "text": "0.674"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "balanced_accuracy",
+  "fmt": "f3",
+  "value": 0.6194683775959473,
+  "text": "0.619"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6018845700824499,
+  "text": "0.602"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.39017515602979663,
+  "text": "0.390"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "race_delta_tpr",
+  "fmt": "f3",
+  "value": 0.06798245614035081,
+  "text": "0.068"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "gender_delta_tpr",
+  "fmt": "f3",
+  "value": 0.062112185512593565,
+  "text": "0.062"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "age_delta_tpr",
+  "fmt": "f3",
+  "value": 0.3157232704402516,
+  "text": "0.316"
+ },
+ {
+  "source": "csv",
+  "file": "ablation_payer.csv",
+  "column": "race_leakage_auc",
+  "fmt": "f3",
+  "value": 0.6653420641648404,
+  "text": "0.665"
+ },
+ {
+  "source": "metrics",
+  "key": "n_test",
+  "fmt": "int",
+  "value": 14901,
+  "text": "14 901"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 14901.0,
+  "text": "14 901"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1698.0,
+  "text": "1 698"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 113.95208375276826,
+  "text": "113.95"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 72.27702838735655,
+  "text": "72.28"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 41.675055365411716,
+  "text": "41.68"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 412.589759076572,
+  "text": "412.59"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 340.31273068921547,
+  "text": "340.31"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 5.70844939647168,
+  "text": "5.71"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 971.0,
+  "text": "971"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 120.0,
+  "text": "120"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 123.5839340885685,
+  "text": "123.58"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 83.41915550978374,
+  "text": "83.42"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 40.16477857878476,
+  "text": "40.16"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 315.1390319258497,
+  "text": "315.14"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 231.71987641606592,
+  "text": "231.72"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 3.7777777777777777,
+  "text": "3.78"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 7285.0,
+  "text": "7 285"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 767.0,
+  "text": "767"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 105.28483184625944,
+  "text": "105.28"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 64.37886067261496,
+  "text": "64.38"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 40.905971173644474,
+  "text": "40.91"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 364.85929993136585,
+  "text": "364.86"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 300.4804392587509,
+  "text": "300.48"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 5.667377398720682,
+  "text": "5.67"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 6645.0,
+  "text": "6 645"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 811.0,
+  "text": "811"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 122.04665161775772,
+  "text": "122.05"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 79.30775018811137,
+  "text": "79.31"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 42.738901429646354,
+  "text": "42.74"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 479.15726109857036,
+  "text": "479.16"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 399.849510910459,
+  "text": "399.85"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 6.041745730550285,
+  "text": "6.04"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2900.0,
+  "text": "2 900"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 304.0,
+  "text": "304"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 104.82758620689656,
+  "text": "104.83"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 66.20689655172414,
+  "text": "66.21"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 38.62068965517241,
+  "text": "38.62"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 423.448275862069,
+  "text": "423.45"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 357.2413793103448,
+  "text": "357.24"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 6.395833333333333,
+  "text": "6.40"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 11016.0,
+  "text": "11 016"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1279.0,
+  "text": "1 279"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 116.1038489469862,
+  "text": "116.10"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 72.98474945533769,
+  "text": "72.98"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 43.11909949164851,
+  "text": "43.12"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 415.2142338416848,
+  "text": "415.21"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 342.2294843863471,
+  "text": "342.23"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 5.689054726368159,
+  "text": "5.69"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 360.0,
+  "text": "360"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 60.0,
+  "text": "60"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 166.66666666666666,
+  "text": "166.67"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 125.0,
+  "text": "125.00"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 41.666666666666664,
+  "text": "41.67"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 450.0,
+  "text": "450.00"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 325.0,
+  "text": "325.00"
+ },
+ {
+  "source": "csv",
+  "file": "impact_per1000.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 3.6,
+  "text": "3.60"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_1unit",
+  "fmt": "f2",
+  "value": 3.8,
+  "text": "3.80"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_2unit",
+  "fmt": "f2",
+  "value": 6.0,
+  "text": "6.00"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_1unit",
+  "fmt": "f2",
+  "value": 3.85,
+  "text": "3.85"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_2unit",
+  "fmt": "f2",
+  "value": 5.4,
+  "text": "5.40"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_1unit",
+  "fmt": "f2",
+  "value": 25.5,
+  "text": "25.50"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_2unit",
+  "fmt": "f2",
+  "value": 34.75,
+  "text": "34.75"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_1unit",
+  "fmt": "f2",
+  "value": 2.15,
+  "text": "2.15"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_2unit",
+  "fmt": "f2",
+  "value": 3.95,
+  "text": "3.95"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_1unit",
+  "fmt": "f2",
+  "value": 0.7000000000000001,
+  "text": "0.70"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_2unit",
+  "fmt": "f2",
+  "value": 1.25,
+  "text": "1.25"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_1unit",
+  "fmt": "f2",
+  "value": 4.3999999999999995,
+  "text": "4.40"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_2unit",
+  "fmt": "f2",
+  "value": 9.1,
+  "text": "9.10"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_swap",
+  "fmt": "f2",
+  "value": 2.9000000000000004,
+  "text": "2.90"
+ },
+ {
+  "source": "csv",
+  "file": "adversarial_evasion.csv",
+  "column": "flip_pct_swap",
+  "fmt": "f2",
+  "value": 32.0,
+  "text": "32.00"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_n_flagged_sampled",
+  "fmt": "int",
+  "value": 2000,
+  "text": "2 000"
  }
 ]

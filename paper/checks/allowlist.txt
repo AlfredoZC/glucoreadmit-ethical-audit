@@ -73,3 +73,15 @@ https?://\S+
 \b3 % de mayor puntaje\b
 # 30-day readmission target (English compound adjective)
 \b30-day\b
+# --- writer (task 4, revision 4) ---
+# Normalisation unit of the impact analysis: counts per 1 000 discharges (constant, not a result)
+\b1\s000\s+(?:altas|discharges)\b
+# Normative thresholds of the deployment conditions C5 and C7 (author design choices with their rationale, article Tabla 4 and supplement)
+\b(?:aceptación supera el|aceptación por encima del) 95 %
+\banulaciones (?:son menos del|por debajo del) 2 %
+\b(?:ruido como máximo el|ruido por encima del) 10 %
+\b(?:unidad como máximo el|unidad por encima del) 5 %
+# Age-band labels of the impact table (constants in src/readmit_audit/extra_audit.py), as rendered in Markdown
+\<40\b|\b40-69\b|\>=70\b
+# UCI admission_source_id category codes shown in the counterfactual table (codes, not results)
+admission\\_source\\_id \| \d{1,2} \|
