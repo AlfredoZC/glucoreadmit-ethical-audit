@@ -129,6 +129,57 @@
     "page": "671–732"
   },
   {
+    "id": "bohorquez2024",
+    "type": "article-journal",
+    "title": "Aplicabilidad de la Acción de Protección de Privacidad en el actual contexto tecnológico",
+    "author": [
+      {
+        "family": "Bohórquez Cruz",
+        "given": "Lyudmila Cesilia"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "Omnia. Derecho y sociedad",
+    "volume": "7",
+    "issue": "1",
+    "page": "73–90",
+    "URL": "https://revistas.ucasal.edu.ar/index.php/RO/article/view/564"
+  },
+  {
+    "id": "bolivia_datos_dlapiper2026",
+    "type": "webpage",
+    "title": "Data protection laws of the world: Bolivia",
+    "author": [
+      {
+        "literal": "DLA Piper"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "DLA Piper Intelligence",
+    "accessed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          2
+        ]
+      ]
+    },
+    "URL": "https://www.dlapiperdataprotection.com/?c=BO&t=law"
+  },
+  {
     "id": "char2018",
     "type": "article-journal",
     "author": [
@@ -478,6 +529,22 @@
     "title": "TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods"
   },
   {
+    "id": "cpe2009",
+    "type": "report",
+    "title-short": "Constitución Política",
+    "title": "Constitución Política del Estado Plurinacional de Bolivia",
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "publisher": "Gaceta Oficial del Estado Plurinacional de Bolivia",
+    "URL": "https://www.bcb.gob.bo/webdocs/NUEVA_CONSTITUCION_POLITICA_DEL_ESTADO.pdf",
+    "official_url": "https://tcpbolivia.bo/wp-content/uploads/2025/04/CPE_2009.pdf"
+  },
+  {
     "id": "edpb2018automated",
     "type": "report",
     "title": "Guidelines on automated individual decision-making and profiling for the purposes of Regulation 2016/679 (WP251rev.01)",
@@ -756,8 +823,8 @@
       ]
     },
     "publisher": "International Organization for Standardization",
-    "URL": "https://www.bsigroup.com/en-GB/products-and-services/standards/iso-42001-ai-management-system/",
-    "official_url": "https://www.iso.org/standard/81230.html"
+    "URL": "https://www.iso.org/standard/81230.html",
+    "official_url": "https://www.bsigroup.com/en-GB/products-and-services/standards/iso-42001-ai-management-system/"
   },
   {
     "id": "jobin2019",
@@ -908,6 +975,56 @@
     ],
     "DOI": "10.4230/LIPIcs.ITCS.2017.43",
     "URL": "https://doi.org/10.4230/LIPIcs.ITCS.2017.43"
+  },
+  {
+    "id": "ley045_2010",
+    "type": "report",
+    "title-short": "Ley N.º 045",
+    "title": "Ley N.º 045, de 8 de octubre de 2010, contra el Racismo y toda forma de Discriminación",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "publisher": "Gaceta Oficial del Estado Plurinacional de Bolivia",
+    "URL": "https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/138670",
+    "number": "Edición 178NEC",
+    "official_url": "https://www.bcb.gob.bo/webdocs/normativa/leyes/Ley045.pdf"
+  },
+  {
+    "id": "ley1152_2019",
+    "type": "report",
+    "title-short": "Ley N.º 1152",
+    "title": "Ley N.º 1152, de 20 de febrero de 2019, modificatoria a la Ley N.º 475 de Prestaciones de Servicios de Salud Integral del Estado Plurinacional de Bolivia («Hacia el Sistema Único de Salud, Universal y Gratuito»)",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "publisher": "Gaceta Oficial del Estado Plurinacional de Bolivia",
+    "URL": "https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/161279",
+    "number": "Edición 1144NEC"
+  },
+  {
+    "id": "ley164_2011",
+    "type": "report",
+    "title-short": "Ley N.º 164",
+    "title": "Ley N.º 164, de 8 de agosto de 2011, General de Telecomunicaciones, Tecnologías de Información y Comunicación",
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "publisher": "Gaceta Oficial del Estado Plurinacional de Bolivia",
+    "URL": "https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/139394",
+    "number": "Edición 287NEC",
+    "official_url": "https://www.bcb.gob.bo/webdocs/normativa/2011%20-%20LEY%200164%20-%20Telecomunicaciones%20y%20Tecnolog%C3%ADas%20de%20la%20Informaci%C3%B3n.pdf"
   },
   {
     "id": "lundberg2017",
@@ -1270,6 +1387,39 @@
     "open_url": "https://api.crossref.org/works/10.1126/science.aax2342"
   },
   {
+    "id": "obermeyer_data2019",
+    "type": "dataset",
+    "title": "Dissecting racial bias in an algorithm used to manage the health of populations: Public release synthetic data and code",
+    "author": [
+      {
+        "family": "Obermeyer",
+        "given": "Ziad"
+      },
+      {
+        "family": "Powers",
+        "given": "Brian"
+      },
+      {
+        "family": "Vogeli",
+        "given": "Christine"
+      },
+      {
+        "family": "Mullainathan",
+        "given": "Sendhil"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "genre": "Data set",
+    "publisher": "GitLab",
+    "URL": "https://gitlab.com/labsysmed/dissecting-bias"
+  },
+  {
     "id": "pfohl2021",
     "type": "article-journal",
     "author": [
@@ -1595,7 +1745,8 @@
       ]
     },
     "publisher": "UNESCO",
-    "URL": "https://digitallibrary.un.org/record/4062376"
+    "URL": "https://unesdoc.unesco.org/ark:/48223/pf0000381137_spa",
+    "official_url": "https://digitallibrary.un.org/record/4062376"
   },
   {
     "id": "vyas2020",
