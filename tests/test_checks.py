@@ -587,7 +587,42 @@ def test_negative_numbers_from_csv_tables_are_not_miscounted(tmp_path):
                         encoding="utf-8")
         (tmp_path / "o2.md.numbers.json").write_text(Path(str(out) + ".numbers.json").read_text(encoding="utf-8"))
         issues = check_md_numbers(out2, **kw)
-        assert [i.text for i in issues] == ["0.052"]  # exactly the extra occurrence
+        assert [i.text for i in issues] == ["-0.052"]  # the extra occurrence, with its sign
     out3 = tmp_path / "o3.md"  # weak (manifest-less) mode accepts the negative spelling too
     out3.write_text("# T\n\nBrecha \u22120.052 y -0.052\n", encoding="utf-8")
     assert check_md_numbers(out3, **kw) == []
+
+
+def test_sign_is_compared_and_en_dash_ranges_are_separators(tmp_path):
+    import json
+
+    from build_supplement import build_supplement
+    from checks.check_coherence import check_md_numbers
+
+    res = tmp_path / "results"
+    (res / "tables").mkdir(parents=True)
+    (res / "metrics.json").write_text(json.dumps({"lo": 7.9, "hi": 29.7}), encoding="utf-8")
+    (res / "tables" / "neg.csv").write_text("g,d\nx,-0.052\n", encoding="utf-8")
+    (tmp_path / "supplement_tables.yaml").write_text(
+        'tables:\n  t1:\n    title: "B"\n    csv: neg.csv\n    columns: [g, d]\n    formats: {d: f3}\n', encoding="utf-8")
+    src = tmp_path / "s.md"
+    src.write_text('---\ntitle: "T"\n---\n\nIC {{m:lo:f2}}\u2013{{m:hi:f2}}\n\n{{table:t1}}\n', encoding="utf-8")
+    out = tmp_path / "o.md"
+    build_supplement(src, out, results_dir=res)
+    kw = dict(metrics_path=res / "metrics.json", tables_dir=res / "tables")
+    assert check_md_numbers(out, **kw) == []  # the en dash range is two positive numbers
+    base = out.read_text(encoding="utf-8")
+    manifest = Path(str(out) + ".numbers.json").read_text(encoding="utf-8")
+
+    def check(text):
+        o = tmp_path / "x.md"
+        o.write_text(text, encoding="utf-8")
+        (tmp_path / "x.md.numbers.json").write_text(manifest, encoding="utf-8")
+        return [i.text for i in check_md_numbers(o, **kw)]
+
+    assert check(base.replace("-0.052", "\u22120.052")) == []  # Unicode minus equals the CSV value
+    assert check(base.replace("-0.052", "0.052")) == ["0.052"]  # a lost sign is an error
+    assert check(base.replace("-0.052", "\u20130.052")) == []  # en dash used as a minus
+    weak = tmp_path / "w.md"
+    weak.write_text("# T\n\nBrecha \u22120.052 y IC 7.9\u201329.7 y 0.052\n", encoding="utf-8")
+    assert [i.text for i in check_md_numbers(weak, **kw)] == ["0.052"]

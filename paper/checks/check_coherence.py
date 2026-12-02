@@ -51,9 +51,24 @@ def _mask(text: str, patterns: list[re.Pattern]) -> str:
     return "".join(chars)
 
 
+MINUS = "-−–"  # hyphen-minus, Unicode minus, en dash
+
+
 def _tokens(masked: str):
     for m in NUM_RE.finditer(masked):
         yield m
+
+
+def _signed(masked: str, m: re.Match) -> str:
+    """Number text with its sign normalised to '-'. A minus glued to the digits is a sign unless it follows a
+    letter/digit/closing bracket: then it is a separator (ranges 1999-2008, 7.9–29.7 = two positive numbers)."""
+    a = m.start(1)
+    num = m.group(1)
+    if a > 0 and masked[a - 1] in MINUS:
+        before = masked[a - 2] if a > 1 else " "
+        if not (before.isalnum() or before in ")]%"):
+            return "-" + num
+    return num
 
 
 # ----------------------------------------------------------------- article.md
@@ -70,7 +85,7 @@ def check_article_md(path: str | Path, allowlist: Path | None = None) -> list[Is
     for t in _tokens(masked):
         line = body[: t.start()].count("\n") + 1 + offset_lines
         ctx = body[max(0, t.start() - 30): t.end() + 30].replace("\n", " ")
-        issues.append(Issue("hand-written-number", t.group(1).replace(" ", " "), f"line {line}", ctx))
+        issues.append(Issue("hand-written-number", _signed(masked, t), f"line {line}", ctx))
     return issues
 
 
@@ -105,21 +120,22 @@ class Registry:
 
     def __init__(self, values: list[float]):
         self.s: set[str] = set()
-        for v in (abs(x) for x in values):  # tokens carry no sign
+        for v in values:  # signed spellings: a lost minus must not pass
             for d in range(0, 5):
                 self.s.add(f"{v:.{d}f}")
                 self.s.add(f"{v * 100:.{d}f}")
 
     def has(self, token: str) -> bool:
-        t = token.replace(" ", "").replace(" ", "")
+        t = re.sub(r"\s", "", token)
+        t = "-" + t[1:] if t[:1] in MINUS else t
         return t in self.s
 
 
 def _check_text(text: str, where: str, reg: Registry, allow: list[re.Pattern]) -> list[Issue]:
     masked = _mask(text, allow)
-    return [Issue("number-not-in-results", t.group(1).replace(" ", " "), where,
+    return [Issue("number-not-in-results", _signed(masked, t), where,
                   text[max(0, t.start() - 30): t.end() + 30])
-            for t in _tokens(masked) if not reg.has(t.group(1))]
+            for t in _tokens(masked) if not reg.has(_signed(masked, t))]
 
 
 # ----------------------------------------------------------------- docx
@@ -141,8 +157,9 @@ def _docx_texts(document: docx.document.Document):
 
 
 def _norm(token: str) -> str:
-    """Comparable form of a figure: no whitespace/NBSP, no %, no sign (hyphen, Unicode minus, en dash)."""
-    return re.sub(r"\s", "", token).replace("%", "").lstrip("-−–")
+    """Comparable form of a figure: no whitespace/NBSP, no %, any minus variant normalised to '-'."""
+    t = re.sub(r"\s", "", token).replace("%", "")
+    return "-" + t[1:] if t[:1] in MINUS else t
 
 
 def _stale_issues(manifest: list[dict], metrics_path, tables_dir) -> list[Issue]:
@@ -187,11 +204,11 @@ def _check_texts(texts, man: list[dict] | None, metrics_path, tables_dir) -> lis
         for where, text in texts:
             masked = _mask(text, allow)
             for t in _tokens(masked):
-                key = _norm(t.group(1))
+                key = _norm(_signed(masked, t))
                 if budget[key] > 0:
                     budget[key] -= 1
                 else:
-                    issues.append(Issue("number-not-from-marker", t.group(1).replace(" ", " "), where,
+                    issues.append(Issue("number-not-from-marker", _signed(masked, t), where,
                                         text[max(0, t.start() - 30): t.end() + 30]))
         issues += _stale_issues(man, metrics_path, tables_dir)
     else:
