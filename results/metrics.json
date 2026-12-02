@@ -112,5 +112,18 @@
     "admission_type_id",
     "admission_source_id",
     "number_diagnoses"
-  ]
+  ],
+  "shap_top5": [
+    "number_inpatient",
+    "discharge_disposition_id",
+    "diag_1_group",
+    "number_diagnoses",
+    "medical_specialty"
+  ],
+  "shap_example_index": 12432,
+  "shap_example_prob": 0.610850582848843,
+  "cf_payer_max_mean_abs_delta": 0.017569868222389935,
+  "cf_payer_flip_pct_max": 6.482786390175156,
+  "cf_admission_flip_pct": 1.7112945439903362,
+  "shap_stability_spearman": 0.998217007010058
 }
