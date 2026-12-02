@@ -110,6 +110,8 @@ def _leakage(X, target, pre, seed, groups=None, n_splits=5):
     t = pd.Series(np.asarray(target)).astype(str)
     classes = sorted(t.unique())
     assert len(classes) == 2, f"binary target expected, got {classes}"
+    # orientation: the alphabetically later class is the positive one (AUC is symmetric in this
+    # choice only up to 1-AUC, so it is fixed deterministically).
     yb = (t == classes[1]).astype(int).to_numpy()
     X = X.reset_index(drop=True)
     dense = clone(pre).set_params(sparse_threshold=0.0)

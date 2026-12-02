@@ -28,6 +28,18 @@ def test_cramers_v_random_is_small():
     assert cramers_v(x, r) < 0.05
 
 
+def test_cramers_v_bias_correction_removes_cardinality_bias():
+    from scipy.stats import chi2_contingency
+
+    rng = np.random.default_rng(0)
+    x = pd.Series(rng.integers(0, 20, 500)).astype(str)
+    y = pd.Series(rng.choice(["a", "b"], 500))
+    tab = pd.crosstab(x, y).to_numpy()
+    plain = np.sqrt(chi2_contingency(tab, correction=False)[0] / tab.sum() / (min(tab.shape) - 1))
+    assert plain > 0.1  # independent variables, yet plain V is inflated by 20 levels
+    assert cramers_v(x, y) < 0.05
+
+
 def test_cramers_v_bias_correction_in_range_on_tiny_sample():
     r = pd.Series(["a", "b", "a", "b", "a", "b"])
     x = pd.Series(["x", "y", "y", "x", "z", "z"])
@@ -90,3 +102,51 @@ def test_gender_leakage_auc_runs():
     X, race, g = _toy()
     gender = race.map({"AfricanAmerican": "Female", "Caucasian": "Male"})
     assert gender_leakage_auc(X, gender, build_preprocessor(X), seed=42, groups=g) > 0.8
+
+
+def _patient_toy(n_pat=500, rows=4, seed=5):
+    """Label constant per patient; a per-patient random id-like value is repeated on its rows."""
+    rng = np.random.default_rng(seed)
+    lab = rng.choice(["AfricanAmerican", "Caucasian"], size=n_pat)
+    pid = rng.normal(size=n_pat)
+    g = np.repeat(np.arange(n_pat), rows)
+    X = pd.DataFrame({"a": pid[g], "c": rng.choice(list("xyz"), size=n_pat * rows),
+                      "A1Cresult": "0", "max_glu_serum": "0"})
+    return X, pd.Series(lab[g]), pd.Series(g)
+
+
+def test_grouping_is_exercised_and_patients_are_disjoint(monkeypatch):
+    import readmit_audit.proxies as px
+
+    X, race, g = _patient_toy()
+    pre = build_preprocessor(X)
+    ungrouped = race_leakage_auc(X, race, pre, seed=42)
+    seen = []
+    orig = px.StratifiedGroupKFold.split
+
+    def spy(self, Xs, ys, groups):
+        for tr, te in orig(self, Xs, ys, groups):
+            seen.append((set(np.asarray(groups)[tr]), set(np.asarray(groups)[te])))
+            yield tr, te
+
+    monkeypatch.setattr(px.StratifiedGroupKFold, "split", spy)
+    grouped = race_leakage_auc(X, race, pre, seed=42, groups=g)
+    assert ungrouped > 0.7  # per-patient id memorised when patients leak across folds
+    assert grouped < 0.6
+    assert len(seen) == 5 and all(not (tr & te) for tr, te in seen)
+
+
+def test_preprocessor_is_fitted_inside_each_fold(monkeypatch):
+    from sklearn.compose import ColumnTransformer
+
+    X, race, g = _toy()
+    sizes = []
+    orig = ColumnTransformer.fit_transform
+
+    def spy(self, Xs, y=None, **kw):
+        sizes.append(len(Xs))
+        return orig(self, Xs, y, **kw)
+
+    monkeypatch.setattr(ColumnTransformer, "fit_transform", spy)
+    race_leakage_auc(X, race, build_preprocessor(X), seed=42, groups=g)
+    assert len(sizes) == 5 and max(sizes) < len(X)
