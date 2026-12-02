@@ -1,0 +1,16 @@
+tables:
+  tab_perf:
+    title: "Desempeño del modelo en el conjunto de prueba"
+    note: "Elaboración propia con los resultados de la auditoría."
+    csv: model_performance.csv
+    filter: {split: test}
+    columns: [model, auroc, auprc, brier, recall]
+    rename: {model: Modelo, auroc: AUROC, auprc: AUPRC, brier: Brier, recall: Sensibilidad}
+    formats: {auroc: f3, auprc: f3, brier: f3, recall: pct2}
+  tab_race:
+    title: "Casos y tasa de reingreso por raza"
+    note: "n = número de encuentros. Datos de {{m:n_clean:int}} encuentros."
+    header: [Grupo, n, Reingreso]
+    rows:
+      - [Caucásico, "{{m:counts_race.Caucasian:int}}", "{{m:readmit_rate_race.Caucasian:pct2}}"]
+      - [Asiático, "{{m:counts_race.Asian:int}}", "{{m:readmit_rate_race.Asian:pct2}}"]

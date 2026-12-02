@@ -1,0 +1,5 @@
+figures:
+  fig_cal:
+    title: "Curva de calibración del modelo de gradiente"
+    path: results/figures/calibration.png
+    note: "Elaboración propia."

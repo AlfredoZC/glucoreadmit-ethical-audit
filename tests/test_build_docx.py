@@ -1,0 +1,343 @@
+"""Tests for the manuscript builder (paper/render.py, zotero.py, omml.py, build_docx.py)."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+import docx
+import pytest
+from docx.shared import Cm
+from lxml import etree
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "paper"))
+
+from build_docx import build  # noqa: E402
+from omml import latex_to_omml  # noqa: E402
+from render import BuildError, format_metric, resolve_metric  # noqa: E402
+from zotero import CiteRenderer  # noqa: E402
+
+W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+NS = {"w": W, "m": M}
+TOY = ROOT / "paper" / "examples" / "toy_article.md"
+NBSP = " "
+
+
+# ---------------------------------------------------------------- render.py
+def test_format_metric_int_pct2_f2_f3():
+    assert format_metric(101766, "int") == f"101{NBSP}766"
+    assert format_metric(11315, "int") == f"11{NBSP}315"
+    assert format_metric(999, "int") == "999"
+    assert format_metric(0.1138916851218039, "pct2") == "11.39 %"
+    assert format_metric(0.6792376, "f3") == "0.679"
+    assert format_metric(0.47288, "f2") == "0.47"
+    assert format_metric(0.1138916851218039, None) == "0.1138916851218039"
+
+
+def test_format_metric_rejects_unknown_format():
+    with pytest.raises(BuildError, match="formato"):
+        format_metric(1.0, "f9")
+
+
+def test_resolve_metric_supports_dotted_paths_and_fails_loudly():
+    metrics = {"n": 5, "counts": {"Asian": 628}}
+    assert resolve_metric(metrics, "n") == 5
+    assert resolve_metric(metrics, "counts.Asian") == 628
+    with pytest.raises(BuildError, match="no_existe"):
+        resolve_metric(metrics, "no_existe")
+
+
+# ---------------------------------------------------------------- zotero.py (APA 7, es-ES)
+@pytest.fixture(scope="module")
+def cr():
+    return CiteRenderer(json.loads((ROOT / "paper" / "references.json").read_text(encoding="utf-8")))
+
+
+def norm(s: str) -> str:
+    return s.replace(NBSP, " ")
+
+
+def test_apa_in_text_parenthetical_et_al_and_two_authors(cr):
+    assert norm(cr.cite(["obermeyer2019"])) == "(Obermeyer et al., 2019)"
+    assert norm(cr.cite(["lundberg2017"])) == "(Lundberg y Lee, 2017)"
+    assert norm(cr.cite(["obermeyer2019", "raji2020"])) == "(Obermeyer et al., 2019; Raji et al., 2020)"
+
+
+def test_apa_in_text_narrative(cr):
+    assert norm(cr.narrative("lundberg2017")) == "Lundberg y Lee (2017)"
+    assert norm(cr.narrative("obermeyer2019")) == "Obermeyer et al. (2019)"
+
+
+def test_apa_bibliography_entries_match_hand_written_strings(cr):
+    entries = {k: norm(re.sub(r"<[^>]+>", "", v)) for k, v in cr.bibliography(
+        ["obermeyer2019", "clore2014", "kleinberg2017"]).items()}
+    assert entries["obermeyer2019"] == (
+        "Obermeyer, Z., Powers, B., Vogeli, C. y Mullainathan, S. (2019). Dissecting racial bias in an algorithm "
+        "used to manage the health of populations. Science, 366(6464), 447–453. "
+        "https://doi.org/10.1126/science.aax2342"
+    ) or entries["obermeyer2019"].endswith("https://api.crossref.org/works/10.1126/science.aax2342")
+    assert entries["clore2014"] == (
+        "Clore, J., Cios, K., DeShazo, J. y Strack, B. (2014). Diabetes 130-US hospitals for years 1999–2008 "
+        "[Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J"
+    )
+    assert entries["kleinberg2017"].startswith(
+        "Kleinberg, J., Mullainathan, S. y Raghavan, M. (2017). Inherent trade-offs in the fair determination "
+        "of risk scores. En C. H. Papadimitriou (ed.), 8th Innovations in Theoretical Computer Science Conference "
+        "(ITCS 2017) (Vol. 67, pp. 43:1–43:23)."
+    )
+
+
+def test_bibliography_is_alphabetical_and_marks_italics(cr):
+    items = cr.bibliography_list(["raji2020", "obermeyer2019", "agarwal2018"])
+    assert [k for k, _ in items] == ["agarwal2018", "obermeyer2019", "raji2020"]
+    assert "<i>Science</i>" in dict(items)["obermeyer2019"]
+
+
+def test_link_policy_doi_prints_doi_and_open_prints_alternative(cr):
+    doi_cr = CiteRenderer(cr.refs, link_policy="doi")
+    assert "https://doi.org/10.1126/science.aax2342" in doi_cr.bibliography(["obermeyer2019"])["obermeyer2019"]
+    assert "api.crossref.org" in cr.bibliography(["obermeyer2019"])["obermeyer2019"]
+
+
+def test_unknown_citation_key_fails_loudly(cr):
+    with pytest.raises(BuildError, match="zzz"):
+        cr.cite(["zzz"])
+
+
+# ---------------------------------------------------------------- omml.py
+def test_latex_to_omml_produces_word_math_with_fraction():
+    el = latex_to_omml(r"\frac{a}{b}+x^2")
+    assert etree.QName(el).localname == "oMath"
+    assert el.findall(".//m:f", NS) and el.findall(".//m:sSup", NS)
+
+
+def test_nary_operator_gets_its_operand_so_word_shows_no_empty_box():
+    el = latex_to_omml(r"\sum_{i=1}^{N}\left(p_i - y_i\right)^2 + x")
+    nary = el.find(".//m:nary", NS)
+    e = nary.find("m:e", NS)
+    assert len(e) == 1 and e[0].tag.endswith("sSup")  # operand moved inside
+    assert "+x" in "".join(el.itertext())  # trailing term stays outside
+
+
+# ---------------------------------------------------------------- build_docx.py
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    out = tmp_path_factory.mktemp("o") / "toy.docx"
+    build(TOY, out)
+    return out
+
+
+@pytest.fixture(scope="module")
+def doc(built):
+    return docx.Document(built)
+
+
+@pytest.fixture(scope="module")
+def body(doc):
+    return doc.element.body
+
+
+def instr_texts(body):
+    """Concatenated instrText per complex field (begin..end)."""
+    fields, cur, depth = [], None, 0
+    for el in body.iter():
+        tag = etree.QName(el).localname if isinstance(el.tag, str) else ""
+        if tag == "fldChar":
+            t = el.get(f"{{{W}}}fldCharType")
+            if t == "begin":
+                depth += 1
+                if depth == 1:
+                    cur = {"instr": "", "result": "", "state": "instr"}
+            elif t == "separate" and depth == 1:
+                cur["state"] = "result"
+            elif t == "end":
+                if depth == 1 and cur is not None:
+                    fields.append(cur)
+                    cur = None
+                depth -= 1
+        elif cur is not None and tag == "instrText" and cur["state"] == "instr":
+            cur["instr"] += el.text or ""
+        elif cur is not None and tag == "t" and cur["state"] == "result":
+            cur["result"] += el.text or ""
+    return fields
+
+
+def test_zotero_item_fields_have_parseable_json_and_matching_visible_text(body):
+    items = [f for f in instr_texts(body) if f["instr"].strip().startswith("ADDIN ZOTERO_ITEM CSL_CITATION")]
+    assert len(items) >= 5
+    for f in items:
+        payload = json.loads(f["instr"].strip()[len("ADDIN ZOTERO_ITEM CSL_CITATION"):])
+        assert len(payload["citationID"]) == 8
+        assert payload["properties"]["noteIndex"] == 0
+        assert payload["schema"] == "https://github.com/citation-style-language/schema/raw/master/csl-citation.json"
+        ci = payload["citationItems"]
+        assert ci and all(i["itemData"]["id"] and i["itemData"]["title"] for i in ci)
+        assert payload["properties"]["formattedCitation"] == f["result"]
+        assert payload["properties"]["plainCitation"] == f["result"]
+
+
+def test_narrative_citation_visible_text(body):
+    texts = [f["result"] for f in instr_texts(body)]
+    assert any(norm(t) == "Obermeyer et al. (2019)" for t in texts)
+    assert any(norm(t) == "(Chouldechova, 2017; Kleinberg et al., 2017)" for t in texts)
+
+
+def test_single_bibliography_field_with_hanging_indent_and_alphabetical(doc, body):
+    bibs = [f for f in instr_texts(body) if "ZOTERO_BIBL" in f["instr"]]
+    assert len(bibs) == 1
+    assert bibs[0]["instr"].strip() == 'ADDIN ZOTERO_BIBL {"uncited":[],"omitted":[],"custom":[]} CSL_BIBLIOGRAPHY'
+    start = next(i for i, p in enumerate(doc.paragraphs) if p.text.strip() == "Referencias")
+    refs = []
+    for p in doc.paragraphs[start + 1:]:
+        if p.paragraph_format.first_line_indent is None:
+            break
+        refs.append(p)
+    assert len(refs) == 7
+    for p in refs:
+        assert p.paragraph_format.left_indent == Cm(1.27)
+        assert p.paragraph_format.first_line_indent == Cm(-1.27)
+    firsts = [p.text.split(",")[0].lower() for p in refs]
+    assert firsts == sorted(firsts)
+
+
+def test_every_doi_in_bibliography_is_a_hyperlink(doc, built):
+    with zipfile.ZipFile(built) as z:
+        rels = z.read("word/_rels/document.xml.rels").decode()
+        xml = z.read("word/document.xml").decode()
+    assert rels.count('TargetMode="External"') >= 6
+    assert "<w:hyperlink" in xml
+
+
+def test_equation_is_omml_numbered_and_centered(doc, body):
+    assert len(body.findall(".//m:oMath", NS)) >= 1
+    p = next(p for p in doc.paragraphs if "[1]" in p.text and p._p.findall(".//m:oMath", NS))
+    assert "\t[1]" in p.text
+    tabs = p._p.findall(".//w:tabs/w:tab", NS)
+    assert {t.get(f"{{{W}}}val") for t in tabs} == {"center", "right"}
+    assert any("en [1]" in q.text for q in doc.paragraphs)  # {{ref:brier}} -> [1]
+
+
+def test_metrics_injected_with_formats(doc):
+    text = "\n".join(p.text for p in doc.paragraphs)
+    assert f"101{NBSP}766 encuentros" in text
+    assert "11.39 %" in text
+    assert "0.679" in text
+    assert "El umbral fue 0.47" in text
+    assert "con 628 casos" in text
+
+
+def test_no_list_styles_numbering_or_footnotes(body, built):
+    assert not body.findall(".//w:numPr", NS)
+    assert not body.findall(".//w:footnoteReference", NS)
+    for p in docx.Document(built).paragraphs:
+        assert "List" not in p.style.name
+
+
+def test_tables_are_editable_apa_style_with_caption_and_note(doc):
+    assert len(doc.tables) == 2
+    paras = [p.text for p in doc.paragraphs]
+    assert "Tabla 1" in paras and "Tabla 2" in paras and "Figura 1" in paras
+    i = paras.index("Tabla 1")
+    assert paras[i + 1] == "Desempeño del modelo en el conjunto de prueba"
+    assert any(t.startswith("Nota. Elaboración propia") for t in paras)
+    cap = doc.paragraphs[i]
+    assert cap.runs[0].bold and not doc.paragraphs[i + 1].runs[0].bold and doc.paragraphs[i + 1].runs[0].italic
+    t = doc.tables[0]
+    assert [c.text for c in t.rows[0].cells] == ["Modelo", "AUROC", "AUPRC", "Brier", "Sensibilidad"]
+    assert t.rows[2].cells[1].text == "0.679"  # hgb (row 2) test AUROC from the CSV, f3
+    assert re.fullmatch(r"\d\d\.\d\d %", t.rows[1].cells[4].text)
+    # horizontal rules only: top of header, bottom of header, bottom of last row; never vertical
+    tbl = t._tbl
+    assert not tbl.findall(".//w:tcBorders/w:left", NS) or all(
+        e.get(f"{{{W}}}val") == "nil" for e in tbl.findall(".//w:tcBorders/w:left", NS))
+    top = tbl.findall(".//w:tr[1]//w:tcBorders/w:top", NS)
+    assert top and all(e.get(f"{{{W}}}val") == "single" for e in top)
+    bottoms_header = tbl.findall(".//w:tr[1]//w:tcBorders/w:bottom", NS)
+    assert bottoms_header and all(e.get(f"{{{W}}}val") == "single" for e in bottoms_header)
+    last = tbl.findall(".//w:tr[last()]//w:tcBorders/w:bottom", NS)
+    assert last and all(e.get(f"{{{W}}}val") == "single" for e in last)
+    # Arial 10 in cells
+    assert t.rows[1].cells[0].paragraphs[0].runs[0].font.size.pt == 10
+    # inline-rows table resolves markers
+    assert doc.tables[1].rows[2].cells[1].text == "628"
+
+
+def test_figure_is_15cm_with_caption_and_note(doc):
+    assert len(doc.inline_shapes) == 1
+    assert doc.inline_shapes[0].width == Cm(15)
+    paras = [p.text for p in doc.paragraphs]
+    j = paras.index("Figura 1")
+    assert paras[j + 1] == "Curva de calibración del modelo de gradiente"
+
+
+def test_front_matter_order_and_headings(doc):
+    texts = [p.text for p in doc.paragraphs if p.text.strip()]
+    assert texts[0] == "Artículo científico"
+    assert texts[1].startswith("Auditoría de equidad")
+    assert texts[2].startswith("Fairness audit")
+    assert texts[3].startswith("Auditoria de equidade")
+    assert "Autor de Prueba" in texts[4]
+    assert any(t == "Recibido: 03-12-2026" for t in texts)
+    order = [texts.index(h) for h in ("Resumen", "Abstract", "Resumo", "Introducción", "Metodología",
+                                       "Resultados y discusión", "Conclusiones", "Referencias",
+                                       "Sobre el autor", "Financiamiento de la investigación",
+                                       "Declaración de intereses", "Declaración de consentimiento informado",
+                                       "Derechos de uso")]
+    assert order == sorted(order)
+    assert "Agradecimientos" not in texts
+    assert any(t.startswith("Palabras clave: equidad, reingreso hospitalario, diabetes") for t in texts)
+    assert any(t.startswith("Keywords: fairness") for t in texts)
+    assert any(t.startswith("Palavras-chave: equidade") for t in texts)
+    styles = {p.text: p.style.name for p in doc.paragraphs}
+    assert styles["Introducción"] == "Heading 1"
+    assert styles["Desempeño global"] == "Heading 2"
+    assert styles["Lectura de la tabla"] == "Heading 3"
+
+
+def test_body_paragraph_format_arial12_justified_15_no_indent(doc):
+    p = next(p for p in doc.paragraphs if p.text.startswith("La diabetes es un problema"))
+    pf = p.paragraph_format
+    assert pf.alignment == docx.enum.text.WD_ALIGN_PARAGRAPH.JUSTIFY
+    assert pf.line_spacing == 1.5
+    assert not pf.first_line_indent and not pf.left_indent
+    assert all(r.font.size.pt == 12 for r in p.runs if r.font.size) and p.runs[0].font.name == "Arial"
+    assert pf.space_after and pf.space_after.pt >= 6
+
+
+def test_template_page_setup_and_empty_header_footer(doc):
+    s = doc.sections[0]
+    assert round(s.page_width.cm, 2) == 21.59 and round(s.left_margin.cm, 2) == 2.54
+    assert not any(p.text.strip() for p in s.header.paragraphs) and not any(p.text.strip() for p in s.footer.paragraphs)
+    assert "Revista" not in "\n".join(p.text for p in doc.paragraphs)
+
+
+def test_zotero_document_properties(built):
+    with zipfile.ZipFile(built) as z:
+        custom = z.read("docProps/custom.xml").decode()
+        assert "[Content_Types].xml" in z.namelist()
+        assert "custom-properties" in z.read("[Content_Types].xml").decode()
+        assert "customXml" not in custom
+        rels = z.read("_rels/.rels").decode()
+    assert "ZOTERO_PREF_1" in custom
+    assert "http://www.zotero.org/styles/apa" in custom and 'locale="es-ES"' in custom
+    assert "custom-properties" in rels
+
+
+def test_template_sample_text_removed(doc):
+    text = "\n".join(p.text for p in doc.paragraphs)
+    assert "OPCIONES" not in text and "Colocar" not in text and "[fenómeno" not in text
+
+
+def test_unknown_metric_or_citation_breaks_the_build(tmp_path):
+    for bad, msg in [("{{m:no_existe:int}}", "no_existe"), ("[@zzz]", "zzz"), ("{{table:nope}}", "nope")]:
+        art = tmp_path / "a.md"
+        src = TOY.read_text(encoding="utf-8").replace("{{m:n_raw:int}}", bad, 1)
+        art.write_text(src, encoding="utf-8")
+        for name in ("tables.yaml", "figures.yaml", "equations.yaml"):
+            (tmp_path / name).write_bytes((TOY.parent / name).read_bytes())
+        with pytest.raises(BuildError, match=msg):
+            build(art, tmp_path / "x.docx")
