@@ -56,3 +56,20 @@ def test_intersectional_only_cells_n_ge_100():
     y = rng.integers(0, 2, n); yhat = rng.integers(0, 2, n)
     out = intersectional(y, yhat, A, n_boot=20, seed=1)
     assert (out["n"] >= 100).all() and len(out) > 0
+
+
+def test_few_positives_group_excluded_from_deltas():
+    from readmit_audit.fairness import MIN_POS
+
+    y, yhat, g = _teacher_data()
+    # group C: n=200 but only 10 positives, all missed -> must be flagged unreliable and ignored
+    yc = np.r_[[1] * 10, [0] * 190]
+    y = np.r_[y, yc]; yhat = np.r_[yhat, np.zeros(200, int)]
+    g = pd.concat([g, pd.Series(["C"] * 200)], ignore_index=True)
+    frame = group_metrics(y, yhat, g, n_boot=20, seed=1)
+    assert MIN_POS == 30
+    assert frame.loc["C", "n"] == 200 and not frame.loc["C", "reliable"]
+    assert frame.loc[["A", "B"], "reliable"].all()
+    d = equalized_odds_deltas(frame)
+    assert d["delta_tpr"] == pytest.approx(0.02, abs=1e-9)
+    assert d["delta_fpr"] == pytest.approx(0.01, abs=1e-9)

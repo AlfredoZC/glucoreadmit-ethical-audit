@@ -1,7 +1,7 @@
 """Per-group error rates (the course professor's equalized-odds procedure) with bootstrap CIs.
 
 delta_TPR = max_g TPR_g - min_g TPR_g, delta_FPR likewise (two groups: |A - B|), over groups
-with n >= MIN_N. Point metrics via fairlearn MetricFrame; CIs by own percentile bootstrap.
+with n >= MIN_N and n_pos >= MIN_POS (column `reliable`). Point metrics via fairlearn MetricFrame; CIs by own percentile bootstrap.
 """
 from __future__ import annotations
 
@@ -15,7 +15,8 @@ from sklearn.metrics import roc_auc_score
 
 from readmit_audit.config import CSV_NAME, DATA_RAW, RESULTS, SEED
 
-MIN_N = 100
+MIN_N = 100  # minimum group size
+MIN_POS = 30  # minimum positives for a stable TPR/FNR
 
 ES_NAMES = {
     "Caucasian": "Blanca", "AfricanAmerican": "Afroamericana", "Hispanic": "Hispana",
@@ -74,15 +75,16 @@ def group_metrics(y, yhat, groups: pd.Series, n_boot: int = 1000, seed: int = SE
         rows[grp] = r
     out = out.join(pd.DataFrame.from_dict(rows, orient="index"))
     out["ci_low"], out["ci_high"] = out["ci_low_fnr"], out["ci_high_fnr"]
-    cols = ["n", "n_pos", "base_rate", "selection_rate", "tpr", "fpr", "fnr", "ppv",
+    out["reliable"] = (out["n"] >= MIN_N) & (out["n_pos"] >= MIN_POS)
+    cols = ["n", "n_pos", "reliable", "base_rate", "selection_rate", "tpr", "fpr", "fnr", "ppv",
             "ci_low", "ci_high", "ci_low_fnr", "ci_high_fnr", "ci_low_tpr", "ci_high_tpr"]
     cols += [c for c in ("auroc", "calibration_gap") if c in out.columns]
     return out[cols]
 
 
-def equalized_odds_deltas(frame: pd.DataFrame, min_n: int = MIN_N) -> dict:
-    """delta_tpr / delta_fpr = max - min across groups with n >= min_n (|A-B| for two groups)."""
-    f = frame[frame["n"] >= min_n]
+def equalized_odds_deltas(frame: pd.DataFrame) -> dict:
+    """delta_tpr / delta_fpr = max - min across reliable groups (n >= MIN_N, n_pos >= MIN_POS)."""
+    f = frame[frame["reliable"]]
     return {
         "delta_tpr": float(f["tpr"].max() - f["tpr"].min()),
         "delta_fpr": float(f["fpr"].max() - f["fpr"].min()),
@@ -97,8 +99,8 @@ def intersectional(y, yhat, A: pd.DataFrame, n_boot: int = 1000, seed: int = SEE
     return fr[fr["n"] >= min_n]
 
 
-def _extremes(frame: pd.DataFrame, prefix: str, min_n: int = MIN_N) -> dict:
-    f = frame[(frame["n"] >= min_n) & frame["fnr"].notna()]
+def _extremes(frame: pd.DataFrame, prefix: str) -> dict:
+    f = frame[frame["reliable"] & frame["fnr"].notna()]
     hi, lo = f["fnr"].idxmax(), f["fnr"].idxmin()
     return {f"{prefix}_fnr_max": float(f.loc[hi, "fnr"]), f"{prefix}_fnr_min": float(f.loc[lo, "fnr"]),
             f"{prefix}_fnr_max_group": str(hi), f"{prefix}_fnr_min_group": str(lo)}
@@ -125,7 +127,13 @@ def _plot(frames: dict[str, pd.DataFrame], overall_fnr: float, path) -> None:
     for ax, (attr, fr) in zip(axes, frames.items()):
         x = np.arange(len(fr))
         err = np.vstack([fr["fnr"] - fr["ci_low_fnr"], fr["ci_high_fnr"] - fr["fnr"]])
-        ax.errorbar(x, fr["fnr"], yerr=err, fmt="o", color=color, ecolor=color, capsize=3, ms=6)
+        rel = fr["reliable"].to_numpy()
+        ax.errorbar(x, fr["fnr"], yerr=err, fmt="none", ecolor=color, capsize=3, alpha=1.0)
+        ax.plot(x[rel], fr["fnr"].to_numpy()[rel], "o", color=color, ms=6)
+        ax.plot(x[~rel], fr["fnr"].to_numpy()[~rel], "o", mfc="white", mec=color, mew=1.3, ms=6, alpha=0.8)
+        if attr == "race":
+            ax.plot([], [], "o", color=color, ms=6, label="muestra suficiente")
+            ax.plot([], [], "o", mfc="white", mec=color, mew=1.3, ms=6, label="n positivos < 30 (muestra insuficiente)")
         ax.axhline(overall_fnr, color=ref, ls="--", lw=1.2, label=f"FNR global ({overall_fnr:.2f})")
         labels = [f"{ES_NAMES.get(i, i)}\nn={n:,}".replace(",", " ") for i, n in zip(fr.index, fr["n"])]
         old = attr == "age_group"
@@ -135,9 +143,10 @@ def _plot(frames: dict[str, pd.DataFrame], overall_fnr: float, path) -> None:
         ax.set_xlim(-0.6, len(fr) - 0.4)
     axes[0].set_ylabel("Tasa de falsos negativos (FNR)")
     axes[0].set_ylim(0, 1)
-    axes[0].legend(frameon=False, fontsize=8, loc="lower left")
+    h, lb = axes[0].get_legend_handles_labels()
+    fig.legend(h, lb, frameon=False, fontsize=8, loc="upper right", ncol=3)
     fig.suptitle("FNR por grupo en el conjunto de prueba (IC 95 % bootstrap)", fontsize=12, x=0.01, ha="left")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=300)
     plt.close(fig)
