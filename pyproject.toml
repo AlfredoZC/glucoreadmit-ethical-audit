@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "readmit_audit"
+version = "0.1.0"
+description = "Ethical audit of a 30-day readmission model (UCI Diabetes 130-US)"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "scikit-learn==1.9.1",
+    "fairlearn==0.15.0",
+    "shap==0.54.1",
+    "pandas==3.1.2",
+    "numpy==2.5.5",
+    "matplotlib==3.11.2",
+    "scipy==1.18.1",
+    "certifi==2026.11.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
