@@ -30,6 +30,9 @@ BA_BUDGET = 0.02
 # label offsets (points) and alignment, chosen so labels do not collide in either panel
 OFFS = {"baseline": (-8, -14, "right"), "reweighing": (7, 7, "left"), "correlation_remover": (8, -15, "left"),
         "expgrad_equalized_odds": (-8, 9, "right"), "threshold_optimizer_tpr": (7, 7, "left")}
+OFFS_AGE = {"baseline": (-10, 12, "right"), "correlation_remover": (10, -16, "left"),
+            "expgrad_equalized_odds": (12, 10, "left"), "reweighing": (8, 8, "left"),
+            "threshold_optimizer_tpr": (8, -16, "left")}
 
 
 def race_band(race: pd.Series) -> pd.Series:
@@ -80,7 +83,7 @@ def _thr_pred(model, Zv, yv, Zt):
     return (p >= thr).astype(int), p
 
 
-def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, attribute: str = "attr",
+def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, attribute: str = "attr", groups: str = "",
                     fast: bool = False) -> pd.DataFrame:
     """Fit the five methods for one (already grouped) sensitive attribute; one row per method.
 
@@ -98,7 +101,8 @@ def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, a
     rows = []
 
     def add(method, yhat, p, note="", uses_sensitive=False):
-        rows.append({"attribute": attribute, "method": method, "uses_sensitive_at_decision": uses_sensitive,
+        rows.append({"attribute": attribute, "method": method, "groups": groups,
+                     "uses_sensitive_at_decision": uses_sensitive,
                      **_metrics(y_te, yhat, a_te, p), "note": note})
 
     # baseline and data level: reweighing
@@ -121,6 +125,7 @@ def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, a
     Ctr, Cva, Cte = (cr.transform(frame(Z, a)) for Z, a in ((Ztr, a_tr), (Zva, a_va), (Zte, a_te)))
     crm = _hgb().fit(Ctr, y_tr)
     add("correlation_remover", *_thr_pred(crm, Cva, y_va, Cte),
+        uses_sensitive=True,
         note="transform needs the sensitive attribute at inference (input decorrelation)")
 
     # in-processing: ExponentiatedGradient with EqualizedOdds
@@ -130,10 +135,10 @@ def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, a
         est, kw = _hgb(max_iter=100), {"max_iter": 30}
     eg = ExponentiatedGradient(est, constraints=EqualizedOdds(difference_bound=0.02), eps=0.02, **kw)
     eg.fit(Ztr, y_tr, sensitive_features=a_tr)
-    pv = eg._pmf_predict(Zva)[:, 1]
     pt = eg._pmf_predict(Zte)[:, 1]
-    thr = youden_threshold(y_va, pv)
-    add("expgrad_equalized_odds", (pt >= thr).astype(int), pt, note="Youden threshold on mixture P(yhat=1)")
+    yhat_eg = np.asarray(eg.predict(Zte, random_state=SEED)).astype(int)
+    add("expgrad_equalized_odds", yhat_eg, pt,
+        note="randomized predict (seeded); AUROC from mixture P(yhat=1)")
 
     # post-processing: ThresholdOptimizer on the baseline, fitted on validation
     to = ThresholdOptimizer(estimator=base, constraints="true_positive_rate_parity",
@@ -145,11 +150,16 @@ def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, a
     return pd.DataFrame(rows)
 
 
-def recommend(t: pd.DataFrame) -> str:
-    """Method with the largest delta_tpr reduction vs baseline s.t. balanced_accuracy loss <= BA_BUDGET."""
+def recommend(t: pd.DataFrame, no_sensitive: bool = False) -> str:
+    """Method with the largest delta_tpr reduction vs baseline s.t. balanced_accuracy loss <= BA_BUDGET.
+
+    no_sensitive=True restricts to methods that do not use the sensitive attribute at decision time.
+    """
     t = t.set_index("method")
     b = t.loc["baseline"]
     ok = t.drop(index="baseline")
+    if no_sensitive:
+        ok = ok[~ok["uses_sensitive_at_decision"].astype(bool)]
     ok = ok[(b["balanced_accuracy"] - ok["balanced_accuracy"] <= BA_BUDGET + 1e-12)
             & (b["delta_tpr"] - ok["delta_tpr"] > 0)]
     if ok.empty:
@@ -169,12 +179,13 @@ def _plot(table: pd.DataFrame, path) -> None:
     for ax, (attr, t) in zip(axes, table.groupby("attribute", sort=False)):
         t = t.set_index("method")
         b = t.loc["baseline"]
+        off = {**OFFS, **OFFS_AGE} if attr == "age" else OFFS
         for m in METHODS:
             r = t.loc[m]
             ax.scatter(r["delta_tpr"], r["balanced_accuracy"], s=70, color=colors[m], marker=marks[m],
                        zorder=3, label=LABELS_ES[m])
-            ax.annotate(LABELS_ES[m], (r["delta_tpr"], r["balanced_accuracy"]), xytext=OFFS[m][:2],
-                        textcoords="offset points", ha=OFFS[m][2], fontsize=8.5, color=colors[m] if m != "baseline" else "0.1")
+            ax.annotate(LABELS_ES[m], (r["delta_tpr"], r["balanced_accuracy"]), xytext=off[m][:2],
+                        textcoords="offset points", ha=off[m][2], fontsize=8.5, color=colors[m] if m != "baseline" else "0.1")
             if m != "baseline":
                 ax.annotate("", xy=(r["delta_tpr"], r["balanced_accuracy"]),
                             xytext=(b["delta_tpr"], b["balanced_accuracy"]),
@@ -196,6 +207,9 @@ def _plot(table: pd.DataFrame, path) -> None:
     plt.close(fig)
 
 
+GROUPS = {"race": "Caucasian/AfricanAmerican/Otra", "age": "<40/40-69/>=70"}
+
+
 def main() -> pd.DataFrame:
     from readmit_audit.data import load_raw
     from readmit_audit.preprocess import build_preprocessor, clean, split_xya
@@ -211,7 +225,7 @@ def main() -> pd.DataFrame:
     for attr, g in groups.items():
         sp = [(X.loc[idx[k]], y.loc[idx[k]], g.loc[idx[k]]) for k in ("train", "val", "test")]
         t1 = time.time()
-        parts.append(run_mitigations(*sp[0], *sp[1], *sp[2], pre, attribute=attr))
+        parts.append(run_mitigations(*sp[0], *sp[1], *sp[2], pre, attribute=attr, groups=GROUPS[attr]))
         print(f"{attr}: {time.time() - t1:.0f}s", flush=True)
     table = pd.concat(parts, ignore_index=True)
     (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
@@ -219,6 +233,7 @@ def main() -> pd.DataFrame:
     out = {}
     for attr, t in table.groupby("attribute"):
         out[f"mitig_recommended_{attr}"] = recommend(t)
+        out[f"mitig_recommended_{attr}_no_sensitive"] = recommend(t, no_sensitive=True)
         for _, r in t.iterrows():
             k = f"mitig_{attr}_{r['method']}"
             out.update({f"{k}_delta_tpr": float(r["delta_tpr"]),

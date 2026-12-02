@@ -43,7 +43,7 @@ def table():
     s = slice(0, 1000), slice(1000, 2000), slice(2000, 3000)
     parts = [(X.iloc[i], y.iloc[i], a.iloc[i]) for i in s]
     return run_mitigations(*parts[0], *parts[1], *parts[2], pre, attribute="race",
-                           fast=True)
+                           groups="g1/g2/g3", fast=True)
 
 
 def test_rows_and_columns(table):
@@ -52,7 +52,9 @@ def test_rows_and_columns(table):
               "precision", "selection_rate", "delta_tpr", "delta_fpr", "fnr_max_gap", "note"):
         assert c in table.columns
     assert table.set_index("method")["uses_sensitive_at_decision"].to_dict() == {
-        m: m == "threshold_optimizer_tpr" for m in METHODS}
+        m: m in ("correlation_remover", "threshold_optimizer_tpr") for m in METHODS}
+    assert (table["groups"] == "g1/g2/g3").all()
+    assert "randomized predict" in table.set_index("method").loc["expgrad_equalized_odds", "note"]
 
 
 def test_selection_rate_in_open_unit_interval(table):
@@ -66,3 +68,14 @@ def test_recommend_respects_balanced_accuracy_budget():
     assert recommend(t) == "m2"  # m1 loses 0.05 > 0.02; m3 does not reduce delta
     t.loc[2, "balanced_accuracy"] = 0.60
     assert recommend(t) == "baseline"
+
+
+def test_recommend_no_sensitive_excludes_sensitive_methods():
+    t = pd.DataFrame({"method": ["baseline", "m1", "m2"],
+                      "delta_tpr": [0.3, 0.05, 0.2],
+                      "balanced_accuracy": [0.65, 0.65, 0.65],
+                      "uses_sensitive_at_decision": [False, True, False]})
+    assert recommend(t) == "m1"
+    assert recommend(t, no_sensitive=True) == "m2"
+    t.loc[2, "uses_sensitive_at_decision"] = True
+    assert recommend(t, no_sensitive=True) == "baseline"
