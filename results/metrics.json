@@ -151,5 +151,8 @@
   "id_mean_prob": 0.4490986571110586,
   "abstention_pct_escalated": 54.701026776726394,
   "abstention_auroc_rest": 0.7409496656170439,
-  "abstention_auroc_all": 0.6776582748308175
+  "abstention_auroc_all": 0.6776582748308175,
+  "abstention_cap10_halfwidth": 0.0,
+  "abstention_cap10_pct_escalated": 9.999328904100397,
+  "abstention_cap10_auroc_rest": 0.6885451957093038
 }

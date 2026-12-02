@@ -67,6 +67,26 @@ def abstention_band(p, thr: float, width: float = ABSTAIN_WIDTH, y=None) -> dict
     return out
 
 
+def abstention_capped(p, thr: float, target_pct: float = 0.10, y=None, tiebreak=None) -> dict:
+    """Capacity-based escalation: the target_pct share of cases closest to thr go to a human.
+
+    Isotonic probabilities are step-wise, so many cases tie at |p - thr|; `tiebreak` (a score to
+    rank ties by, e.g. |raw_p - raw_thr|) makes the share exact. Returns the implied band
+    half-width (in p units), % escalated and (with y) AUROC of the rest.
+    """
+    p = np.asarray(p)
+    dist = np.abs(p - thr)
+    tb = np.zeros(len(p)) if tiebreak is None else np.asarray(tiebreak)
+    k = int(round(target_pct * len(p)))
+    esc = np.zeros(len(p), bool)
+    esc[np.lexsort((tb, dist))[:k]] = True
+    out = {"halfwidth": float(dist[esc].max()) if k else 0.0, "pct_escalated": float(esc.mean() * 100)}
+    if y is not None:
+        y = np.asarray(y)
+        out["auroc_rest"] = float(roc_auc_score(y[~esc], p[~esc]))
+    return out
+
+
 def calibrated_threshold(p_raw, p_cal, thr: float) -> tuple[float, float]:
     """Threshold on calibrated p that best reproduces the decisions (p_raw >= thr); returns (t, agreement)."""
     target = np.asarray(p_raw) >= thr
@@ -212,6 +232,9 @@ def main() -> None:
     ab = abstention_band(p_cal, cthr, ABSTAIN_WIDTH, y=y_te)
     m.update(abstention_pct_escalated=ab["pct_escalated"], abstention_auroc_rest=ab["auroc_rest"],
              abstention_auroc_all=ab["auroc_all"])
+    cap = abstention_capped(p_cal, cthr, 0.10, y=y_te, tiebreak=np.abs(p_raw - thr))
+    m.update(abstention_cap10_halfwidth=cap["halfwidth"], abstention_cap10_pct_escalated=cap["pct_escalated"],
+             abstention_cap10_auroc_rest=cap["auroc_rest"])
     update_metrics(m)
     print(pd.concat(nz).to_string(index=False))
     print(cb.to_string(index=False))

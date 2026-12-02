@@ -7,7 +7,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
 from readmit_audit.privacy import k_anonymity, membership_inference_auc, train_test_gap
-from readmit_audit.robustness import abstention_band, noise_robustness, ood_detection
+from readmit_audit.robustness import abstention_band, abstention_capped, noise_robustness, ood_detection
 
 
 def test_k_anonymity_toy():
@@ -73,3 +73,15 @@ def test_ood_detection_separates_far_points():
     Z_ood = rng.normal(size=(300, 4)) * 6
     auc = ood_detection(Z_tr, Z_id, Z_ood, seed=0)
     assert auc > 0.9
+
+
+def test_abstention_capped_escalates_target_pct():
+    rng = np.random.default_rng(0)
+    p = rng.random(1000)
+    y = (rng.random(1000) < p).astype(int)
+    r = abstention_capped(p, 0.5, 0.10, y=y)
+    assert abs(r["pct_escalated"] - 10.0) < 0.5
+    esc = np.abs(p - 0.5) <= r["halfwidth"]
+    assert abs(esc.mean() * 100 - 10.0) < 0.5
+    assert 0 < r["halfwidth"] < 0.2
+    assert r["auroc_rest"] > 0.5
