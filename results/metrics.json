@@ -208,5 +208,18 @@
   "mitig_race_expgrad_equalized_odds_delta_tpr_ci_low": 0.03793504494457969,
   "mitig_race_expgrad_equalized_odds_delta_tpr_ci_high": 0.20664234864420505,
   "mitig_race_threshold_optimizer_tpr_delta_tpr_ci_low": 0.027886765016175128,
-  "mitig_race_threshold_optimizer_tpr_delta_tpr_ci_high": 0.17575819995929534
+  "mitig_race_threshold_optimizer_tpr_delta_tpr_ci_high": 0.17575819995929534,
+  "obermeyer_black_share_top3_cost": 0.17133105802047782,
+  "obermeyer_black_share_top3_need": 0.23299632352941177,
+  "obermeyer_n": 48784,
+  "generated_at": "2026-12-02T04:44:12+00:00",
+  "versions": {
+    "python": "3.13.3",
+    "scikit_learn": "1.9.1",
+    "fairlearn": "0.15.0",
+    "shap": "0.54.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  },
+  "sample_frac": 1.0
 }
