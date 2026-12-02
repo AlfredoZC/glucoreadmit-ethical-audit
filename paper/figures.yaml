@@ -1,19 +1,11 @@
 figures:
-  fig_proxies:
-    title: "Variables de entrada más asociadas con la raza (V de Cramér)"
-    path: results/figures/proxies_top10.png
-    width_cm: 11
-    note: "Asociación entre cada variable de entrada y la raza (afroamericana o blanca) en {{m:race_leakage_n:int}} encuentros. Ninguna variable es la raza, pero en conjunto permiten reconstruirla con un AUROC de {{m:race_leakage_auc:f3}}. Elaboración propia con datos de @clore2014."
   fig_fnr:
     title: "Tasa de falsos negativos por raza, sexo y edad en el conjunto de prueba"
     path: results/figures/fnr_by_group.png
-    note: "Barras: intervalo de confianza del noventa y cinco por ciento por bootstrap. Puntos huecos: grupos con menos de treinta positivos, excluidos del cálculo de brechas. Línea discontinua: FNR global ({{m:fair_overall_fnr:pct2}}). Elaboración propia."
-  fig_shap:
-    title: "Importancia global de las variables del modelo auditado (media del valor SHAP absoluto)"
-    path: results/figures/shap_global.png
-    width_cm: 10
-    note: "Valores en log-odds sobre una muestra del conjunto de prueba; los valores de las variables categóricas se suman por variable original. Estabilidad del orden entre submuestras: Spearman de {{m:shap_stability_spearman:f3}}. Elaboración propia."
+    width_cm: 13
+    note: "Barras: intervalo bootstrap del noventa y cinco por ciento. Puntos huecos: grupos con menos de treinta positivos, excluidos de las brechas. Línea discontinua: FNR global. Elaboración propia con datos de @clore2014."
   fig_pareto:
     title: "Compromiso entre equidad (ΔTPR) y exactitud balanceada de las técnicas de mitigación"
     path: results/figures/pareto_tradeoff.png
-    note: "Atributos agrupados: raza en blanca, afroamericana y otra; edad en menores de cuarenta, de cuarenta a sesenta y nueve y de setenta o más años. Las flechas parten de la línea base; la línea punteada marca la pérdida máxima de exactitud balanceada admitida. Elaboración propia."
+    width_cm: 11.5
+    note: "Atributos agrupados. Las flechas parten de la línea base; la línea punteada marca la pérdida máxima de exactitud balanceada admitida. Elaboración propia."
