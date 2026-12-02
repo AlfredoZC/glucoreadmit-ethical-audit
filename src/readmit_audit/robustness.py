@@ -13,6 +13,7 @@ NOISE_SIGMAS = [0.1, 0.25, 0.5]
 OOD_FACTOR = 3.0
 OOD_N = 2000
 ABSTAIN_WIDTH = 0.05
+CAPACITY_PCT = 0.10  # share of cases a human can review
 
 
 def numeric_raw_cols(X: pd.DataFrame) -> list[str]:
@@ -67,7 +68,7 @@ def abstention_band(p, thr: float, width: float = ABSTAIN_WIDTH, y=None) -> dict
     return out
 
 
-def abstention_capped(p, thr: float, target_pct: float = 0.10, y=None, tiebreak=None) -> dict:
+def abstention_capped(p, thr: float, target_pct: float = CAPACITY_PCT, y=None, tiebreak=None) -> dict:
     """Capacity-based escalation: the target_pct share of cases closest to thr go to a human.
 
     Isotonic probabilities are step-wise, so many cases tie at |p - thr|; `tiebreak` (a score to
@@ -238,7 +239,7 @@ def main() -> None:
     ab = abstention_band(p_cal, cthr, ABSTAIN_WIDTH, y=y_te)
     m.update(abstention_pct_escalated=ab["pct_escalated"], abstention_auroc_rest=ab["auroc_rest"],
              abstention_auroc_all=ab["auroc_all"])
-    cap = abstention_capped(p_cal, cthr, 0.10, y=y_te, tiebreak=np.abs(p_raw - thr))
+    cap = abstention_capped(p_cal, cthr, CAPACITY_PCT, y=y_te, tiebreak=np.abs(p_raw - thr))
     m.update(abstention_cap10_halfwidth=cap["halfwidth"], abstention_cap10_pct_escalated=cap["pct_escalated"],
              abstention_cap10_auroc_rest=cap["auroc_rest"])
     update_metrics(m)

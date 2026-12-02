@@ -17,6 +17,7 @@ from readmit_audit.config import CSV_NAME, DATA_RAW, RESULTS, SEED
 
 MIN_N = 100  # minimum group size
 MIN_POS = 30  # minimum positives for a stable TPR/FNR
+N_BOOT_FAIRNESS = 1000  # bootstrap replicates for per-group CIs
 
 ES_NAMES = {
     "Caucasian": "Blanca", "AfricanAmerican": "Afroamericana", "Hispanic": "Hispana",
@@ -99,6 +100,24 @@ def intersectional(y, yhat, A: pd.DataFrame, n_boot: int = 1000, seed: int = SEE
     return fr[fr["n"] >= min_n]
 
 
+def parity_metrics(frame: pd.DataFrame, prefix: str) -> dict:
+    """Demographic-parity difference (max - min selection rate) and PPV gap (max - min PPV) over reliable groups."""
+    f = frame[frame["reliable"]]
+    out = {}
+    for col, key in (("selection_rate", "selection_rate"), ("ppv", "ppv")):
+        g = f[f[col].notna()]
+        if g.empty:
+            out.update({f"{prefix}_{key}_max": float("nan"), f"{prefix}_{key}_min": float("nan"),
+                        f"{prefix}_{key}_max_group": "", f"{prefix}_{key}_min_group": ""})
+            continue
+        hi, lo = g[col].idxmax(), g[col].idxmin()
+        out.update({f"{prefix}_{key}_max": float(g.loc[hi, col]), f"{prefix}_{key}_min": float(g.loc[lo, col]),
+                    f"{prefix}_{key}_max_group": str(hi), f"{prefix}_{key}_min_group": str(lo)})
+    out[f"{prefix}_dp_diff"] = float(out[f"{prefix}_selection_rate_max"] - out[f"{prefix}_selection_rate_min"])
+    out[f"{prefix}_ppv_gap"] = float(out[f"{prefix}_ppv_max"] - out[f"{prefix}_ppv_min"])
+    return out
+
+
 def _extremes(frame: pd.DataFrame, prefix: str) -> dict:
     f = frame[frame["reliable"] & frame["fnr"].notna()]
     if f.empty:  # tiny samples (smoke test): no reliable group
@@ -156,7 +175,7 @@ def _plot(frames: dict[str, pd.DataFrame], overall_fnr: float, path) -> None:
     plt.close(fig)
 
 
-def main(n_boot: int = 1000, seed: int = SEED) -> dict:
+def main(n_boot: int = N_BOOT_FAIRNESS, seed: int = SEED) -> dict:
     from readmit_audit.results import update_metrics
 
     X, y, A = _test_data()
@@ -179,7 +198,8 @@ def main(n_boot: int = 1000, seed: int = SEED) -> dict:
                 fr.to_csv(tables / f"fairness_{short}.csv")
                 frames[attr] = fr
                 out.update({f"fair_{short}_delta_tpr": d["delta_tpr"], f"fair_{short}_delta_fpr": d["delta_fpr"],
-                            **_extremes(fr, f"fair_{short}")})
+                            **_extremes(fr, f"fair_{short}"),
+                            **parity_metrics(fr, f"fair_{short}")})
             else:
                 out.update({f"fair_{name}_{short}_delta_tpr": d["delta_tpr"],
                             f"fair_{name}_{short}_delta_fpr": d["delta_fpr"]})
@@ -188,9 +208,14 @@ def main(n_boot: int = 1000, seed: int = SEED) -> dict:
             inter.to_csv(tables / "fairness_intersectional.csv")
             out.update(_extremes(inter, "fair_intersectional"))
             yv = y.values
+            out["fair_overall_selection_rate"] = float(yhat.mean())
+            out["fair_overall_ppv"] = float(_ppv(yv, yhat))
             out["fair_overall_fnr"] = 1 - float(((yv == 1) & (yhat == 1)).sum() / (yv == 1).sum())
     _plot(frames, out["fair_overall_fnr"], RESULTS / "figures" / "fnr_by_group.png")
+    from readmit_audit.design_constants import write_design_constants
+
     update_metrics(out)
+    write_design_constants()
     return out
 
 

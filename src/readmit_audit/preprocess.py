@@ -13,6 +13,7 @@ from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, OrdinalEnc
 from readmit_audit.config import CSV_NAME, DATA_RAW, SEED, SENSITIVE
 
 EXCLUDED_DISCHARGE = [11, 13, 14, 19, 20, 21]
+SPLIT_TRAIN, SPLIT_VAL, SPLIT_TEST = 0.70, 0.15, 0.15  # realised by split_by_patient (7 of 10 folds / 50-50 of the rest)
 DROP_COLS = ["weight", "encounter_id", "examide", "citoglipton"]
 # Drug columns left after dropping examide and citoglipton (the two constant ones).
 DRUG_COLS = [

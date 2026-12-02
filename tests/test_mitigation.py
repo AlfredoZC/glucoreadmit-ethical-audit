@@ -96,3 +96,13 @@ def test_delta_tpr_ci_zero_for_perfect_predictions_and_ordered():
 def test_table_has_ordered_delta_ci(table):
     assert (table["delta_tpr_ci_low"] <= table["delta_tpr_ci_high"]).all()
     assert "AUROC n/a" in table.set_index("method").loc["threshold_optimizer_tpr", "note"]
+
+
+def test_mitigation_covers_gender_with_same_methods():
+    from readmit_audit import mitigation as m
+    assert list(m.GROUPS) == ["race", "age", "gender"]
+    assert m.GROUPS["gender"] == "Female/Male"
+    assert m.N_BOOT_MITIGATION == 500 and m.EO_DIFFERENCE_BOUND == 0.02 and m.BA_BUDGET == 0.02
+    A = pd.DataFrame({"race": ["Caucasian"], "age_group": ["[0-10)"], "gender": ["Female"]})
+    assert list(m.attribute_groups(A)) == ["race", "age", "gender"]
+    assert list(m.attribute_groups(A)["gender"]) == ["Female"]

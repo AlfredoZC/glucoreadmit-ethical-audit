@@ -13,6 +13,7 @@ QI2 = QI1 + ["payer_code", "admission_source_id"]
 QI3 = QI2 + ["medical_specialty", "discharge_disposition_id", "time_in_hospital", "diag_1_group"]
 QI_SETS = {"qi1": QI1, "qi2": QI2, "qi3": QI3}
 EPS = 1e-12
+MIA_N = 5000  # members / non-members per membership-inference attack
 
 
 def k_anonymity(df: pd.DataFrame, quasi_ids: list[str]) -> dict:
@@ -35,7 +36,7 @@ def _neg_loss(model, X, y) -> np.ndarray:
     return np.where(y == 1, np.log(p), np.log(1 - p))
 
 
-def membership_inference_auc(model, X_tr, y_tr, X_te, y_te, n: int = 5000, seed: int = SEED) -> float:
+def membership_inference_auc(model, X_tr, y_tr, X_te, y_te, n: int = MIA_N, seed: int = SEED) -> float:
     """AUC of a loss-threshold attack: n random train rows (members) vs n test rows (non-members).
 
     0.5 = no leakage; the further above 0.5, the more the model reveals who was in the training set.

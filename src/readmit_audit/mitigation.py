@@ -27,6 +27,8 @@ LABELS_ES = {"baseline": "Línea base", "reweighing": "Reponderación",
              "expgrad_equalized_odds": "Gradiente exponenciado (EO)",
              "threshold_optimizer_tpr": "Umbrales por grupo (TPR)"}
 BA_BUDGET = 0.02
+EO_DIFFERENCE_BOUND = 0.02
+N_BOOT_MITIGATION = 500
 # label offsets (points) and alignment, chosen so labels do not collide in either panel
 OFFS = {"baseline": (0, 12, "center"), "reweighing": (7, 7, "left"), "correlation_remover": (-10, -6, "right"),
         "expgrad_equalized_odds": (-8, 9, "right"), "threshold_optimizer_tpr": (7, 7, "left")}
@@ -60,7 +62,7 @@ def _hgb(**kw):
     return HistGradientBoostingClassifier(class_weight="balanced", random_state=SEED, **kw)
 
 
-def delta_tpr_ci(y, yhat, a, n_boot: int = 500, seed: int = SEED) -> tuple[float, float]:
+def delta_tpr_ci(y, yhat, a, n_boot: int = N_BOOT_MITIGATION, seed: int = SEED) -> tuple[float, float]:
     """Percentile 95 % bootstrap CI of delta_tpr (rows resampled), over groups reliable in the full sample."""
     y, yhat, a = np.asarray(y).astype(int), np.asarray(yhat).astype(int), np.asarray(a)
     masks = [a == g for g in np.unique(a) if (a == g).sum() >= MIN_N and y[a == g].sum() >= MIN_POS]
@@ -153,7 +155,7 @@ def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, a
         est, kw = _hgb(max_iter=20), {"max_iter": 4}
     else:
         est, kw = _hgb(max_iter=100), {"max_iter": 30}
-    eg = ExponentiatedGradient(est, constraints=EqualizedOdds(difference_bound=0.02), eps=0.02, **kw)
+    eg = ExponentiatedGradient(est, constraints=EqualizedOdds(difference_bound=EO_DIFFERENCE_BOUND), eps=EO_DIFFERENCE_BOUND, **kw)
     eg.fit(Ztr, y_tr, sensitive_features=a_tr)
     pt = eg._pmf_predict(Zte)[:, 1]
     yhat_eg = np.asarray(eg.predict(Zte, random_state=SEED)).astype(int)
@@ -201,6 +203,7 @@ def _plot(table: pd.DataFrame, path) -> None:
     colors = dict(zip(METHODS, ["#000000", "#0072B2", "#009E73", "#D55E00", "#CC79A7"]))
     marks = dict(zip(METHODS, ["o", "s", "^", "D", "P"]))
     titles = {"race": "Raza (Blanca / Afroamericana / Otra)", "age": "Edad (<40 / 40-69 / ≥70)"}
+    table = table[table["attribute"].isin(titles)]  # gender stays in the table/metrics only (panel not legible)
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.2))
     for ax, (attr, t) in zip(axes, table.groupby("attribute", sort=False)):
         t = t.set_index("method")
@@ -236,7 +239,12 @@ def _plot(table: pd.DataFrame, path) -> None:
     plt.close(fig)
 
 
-GROUPS = {"race": "Caucasian/AfricanAmerican/Otra", "age": "<40/40-69/>=70"}
+GROUPS = {"race": "Caucasian/AfricanAmerican/Otra", "age": "<40/40-69/>=70", "gender": "Female/Male"}
+
+
+def attribute_groups(A: pd.DataFrame) -> dict:
+    """Grouped sensitive attributes to mitigate, keyed like GROUPS."""
+    return {"race": race_band(A["race"]), "age": age_band(A["age_group"]), "gender": A["gender"].astype(str)}
 
 
 def main() -> pd.DataFrame:
@@ -249,7 +257,7 @@ def main() -> pd.DataFrame:
     X, y, A = split_xya(df)
     idx = joblib.load(RESULTS / "cache" / "split_idx.joblib")
     pre = build_preprocessor(X)
-    groups = {"race": race_band(A["race"]), "age": age_band(A["age_group"])}
+    groups = attribute_groups(A)
     parts = []
     for attr, g in groups.items():
         sp = [(X.loc[idx[k]], y.loc[idx[k]], g.loc[idx[k]]) for k in ("train", "val", "test")]
@@ -270,7 +278,10 @@ def main() -> pd.DataFrame:
                         f"{k}_recall": float(r["recall"]),
                         f"{k}_delta_tpr_ci_low": float(r["delta_tpr_ci_low"]),
                         f"{k}_delta_tpr_ci_high": float(r["delta_tpr_ci_high"])})
+    from readmit_audit.design_constants import write_design_constants
+
     update_metrics(out)
+    write_design_constants()
     _plot(table, RESULTS / "figures" / "pareto_tradeoff.png")
     print(f"total: {time.time() - t0:.0f}s")
     return table

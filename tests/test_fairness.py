@@ -86,3 +86,16 @@ def test_extremes_without_reliable_groups_is_nan():
     assert math.isnan(out["p_fnr_max"]) and out["p_fnr_max_group"] == ""
     d = equalized_odds_deltas(fr)
     assert math.isnan(d["delta_tpr"]) and math.isnan(d["delta_fpr"])
+
+
+def test_parity_metrics_dp_and_ppv_gaps_over_reliable_groups():
+    from readmit_audit.fairness import parity_metrics
+    fr = pd.DataFrame({"reliable": [True, True, False],
+                       "selection_rate": [0.30, 0.10, 0.90], "ppv": [0.2, 0.5, 0.99]},
+                      index=["a", "b", "tiny"])
+    out = parity_metrics(fr, "fair_x")
+    assert out["fair_x_dp_diff"] == pytest.approx(0.20)
+    assert out["fair_x_ppv_gap"] == pytest.approx(0.30)
+    assert out["fair_x_selection_rate_max"] == 0.30 and out["fair_x_selection_rate_max_group"] == "a"
+    assert out["fair_x_selection_rate_min"] == 0.10 and out["fair_x_selection_rate_min_group"] == "b"
+    assert out["fair_x_ppv_max_group"] == "b" and out["fair_x_ppv_min_group"] == "a"

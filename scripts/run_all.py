@@ -75,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
         import readmit_audit.config as cfg
         importlib.reload(cfg)
 
+    from readmit_audit.design_constants import write_design_constants
     from readmit_audit.results import update_metrics
 
     timings: list[tuple[str, float, str]] = []
@@ -97,6 +98,7 @@ def main(argv: list[str] | None = None) -> int:
         if failed:
             break
 
+    write_design_constants()
     update_metrics({
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "versions": version_info(),
