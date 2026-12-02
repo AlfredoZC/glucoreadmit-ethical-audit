@@ -1,0 +1,9 @@
+feature,kind,flip_pct_1unit,flip_pct_2unit,flip_pct_swap,flip_pct_any
+number_outpatient,numeric,3.8,6.0,,6.0
+number_emergency,numeric,3.85,5.4,,5.4
+number_inpatient,numeric,25.5,34.75,,34.75
+num_medications,numeric,2.15,3.95,,3.95
+num_lab_procedures,numeric,0.7000000000000001,1.25,,1.25
+time_in_hospital,numeric,4.3999999999999995,9.1,,9.1
+admission_source_id,categorical,,,2.9000000000000004,2.9000000000000004
+discharge_disposition_id,categorical,,,32.0,32.0
