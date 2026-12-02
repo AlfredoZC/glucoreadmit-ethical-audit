@@ -101,6 +101,7 @@ def main(argv: list[str] | None = None) -> int:
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "versions": version_info(),
         "sample_frac": args.sample_frac,
+        "pipeline_complete": not failed and all(not st.startswith("skipped") for _, _, st in timings),
     })
     print("\n{:<12} {:>9}  {}".format("stage", "seconds", "status"))
     for n, s, st in timings:

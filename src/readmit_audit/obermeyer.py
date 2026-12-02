@@ -6,6 +6,8 @@ data/raw/ and never redistributed.
 """
 from __future__ import annotations
 
+import math
+import os
 import ssl
 import urllib.request
 from pathlib import Path
@@ -18,7 +20,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from readmit_audit.config import ROOT  # noqa: E402
+from readmit_audit.config import ROOT, SEED  # noqa: E402
 
 OBERMEYER_URL = "https://gitlab.com/labsysmed/dissecting-bias/-/raw/master/data/data_new.csv"
 # Always the real data/raw: independent of the READMIT_DATA_RAW smoke-test override.
@@ -26,20 +28,42 @@ OBERMEYER_PATH = ROOT / "data" / "raw" / "obermeyer_data_new.csv"
 TOP_Q = 0.97
 
 
+REQUIRED_COLS = {"race", "cost_t", "gagne_sum_t"}
+
+
 def download(path: Path = OBERMEYER_PATH) -> Path:
+    """Fetch the CSV atomically (temp file + os.replace) after checking its columns."""
     if path.exists():
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
-    ctx = ssl.create_default_context(cafile=certifi.where())
-    with urllib.request.urlopen(OBERMEYER_URL, context=ctx, timeout=120) as r:
-        path.write_bytes(r.read())
+    tmp = path.with_name(path.name + ".tmp")
+    hint = f"place the file manually at data/raw/{OBERMEYER_PATH.name} (source: {OBERMEYER_URL})"
+    try:
+        ctx = ssl.create_default_context(cafile=certifi.where())
+        with urllib.request.urlopen(OBERMEYER_URL, context=ctx, timeout=120) as r:
+            tmp.write_bytes(r.read())
+        cols = set(pd.read_csv(tmp, nrows=0).columns)
+        if not REQUIRED_COLS <= cols:
+            raise ValueError(f"missing columns {sorted(REQUIRED_COLS - cols)}")
+        os.replace(tmp, path)
+    except Exception as exc:
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"Obermeyer download failed ({exc}); {hint}") from exc
     return path
 
 
+def top_k_index(df: pd.DataFrame, score: str, q: float = TOP_Q, seed: int = SEED) -> pd.Index:
+    """Exactly k = ceil((1-q)*n) rows with the highest score; ties broken by a seeded random key."""
+    k = math.ceil(round((1 - q) * len(df), 9))
+    tie = np.random.default_rng(seed).random(len(df))
+    order = pd.DataFrame({"s": df[score].to_numpy(), "r": tie}, index=df.index).sort_values(
+        ["s", "r"], ascending=[False, True])
+    return order.index[:k]
+
+
 def top_share(df: pd.DataFrame, score: str, q: float = TOP_Q) -> float:
-    """Share of Black patients among rows with score >= the q-quantile (ties are kept)."""
-    sel = df[df[score] >= df[score].quantile(q)]
-    return float((sel["race"] == "black").mean())
+    """Share of Black patients among the exact top-k rows by `score` (see top_k_index)."""
+    return float((df.loc[top_k_index(df, score, q), "race"] == "black").mean())
 
 
 def _bin_row(label, g: pd.DataFrame) -> dict:
@@ -60,7 +84,7 @@ def decile_table(df: pd.DataFrame) -> pd.DataFrame:
     dec = np.ceil(pct * 10).clip(1, 10).astype(int)
     rows = [_bin_row(str(d), df[dec == d]) for d in range(1, 11)]
     for label, score in (("top3_cost", "cost_t"), ("top3_need", "gagne_sum_t")):
-        rows.append(_bin_row(label, df[df[score] >= df[score].quantile(TOP_Q)]))
+        rows.append(_bin_row(label, df.loc[top_k_index(df, score)]))
     return pd.DataFrame(rows)
 
 
@@ -91,6 +115,8 @@ def run(df: pd.DataFrame, results: Path) -> dict:
         "obermeyer_black_share_top3_cost": top_share(df, "cost_t"),
         "obermeyer_black_share_top3_need": top_share(df, "gagne_sum_t"),
         "obermeyer_n": int(len(df)),
+        "obermeyer_n_top3_cost": int(len(top_k_index(df, "cost_t"))),
+        "obermeyer_n_top3_need": int(len(top_k_index(df, "gagne_sum_t"))),
     }
 
 

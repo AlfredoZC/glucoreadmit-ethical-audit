@@ -154,6 +154,11 @@ def calibration_before_after(y, A, p_raw, p_cal) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def ood_sample_size(n_test: int) -> int:
+    """OOD_N on full data; smaller only when the test set is smaller (smoke runs)."""
+    return min(OOD_N, n_test)
+
+
 def main() -> None:
     from readmit_audit.config import CSV_NAME
     from readmit_audit.data import load_raw
@@ -207,7 +212,7 @@ def main() -> None:
     # 3. OOD / illusion of certainty
     pre = model.named_steps["pre"]
     rng = np.random.default_rng(SEED)
-    n_ood = min(OOD_N, len(X_te))  # == OOD_N on full data; smaller only in smoke runs
+    n_ood = ood_sample_size(len(X_te))
     sel = rng.choice(len(X_te), n_ood, replace=False)
     X_id = X_te.iloc[sel]
     X_ood = X_id.copy()

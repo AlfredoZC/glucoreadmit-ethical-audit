@@ -63,3 +63,13 @@ def test_smoke_pipeline_5pct(tmp_path):
     for f in EXPECTED_FIGS:
         assert (res / "figures" / f).exists(), f
     assert (res / "cache" / "split_idx.joblib").exists()
+
+
+def test_update_metrics_writes_null_not_nan(tmp_path, monkeypatch):
+    import readmit_audit.results as res
+
+    monkeypatch.setattr(res, "METRICS_PATH", tmp_path / "m.json")
+    res.update_metrics({"a": float("nan"), "b": {"c": float("inf"), "d": 1.5}, "e": [float("nan"), 2]})
+    txt = (tmp_path / "m.json").read_text(encoding="utf-8")
+    assert "NaN" not in txt and "Infinity" not in txt
+    assert json.loads(txt) == {"a": None, "b": {"c": None, "d": 1.5}, "e": [None, 2]}
