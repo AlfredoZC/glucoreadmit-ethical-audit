@@ -133,7 +133,7 @@ tables:
       - Alta
       - Alta
       - Crítico
-      - Marcados por encima de la capacidad ({{m:impact_per1000_flagged:int}} frente a {{m:impact_per1000_capacity:int}} por cada 1 000 altas)
+      - Marcados por encima de la capacidad ({{m:impact_per1000_flagged:int}} marcados con el umbral auditado y {{m:capval_flagged_per1000:int}} con el corte fijado en validación frente a {{m:impact_per1000_capacity:int}} llamadas supuestas por cada 1 000 altas)
       - Corte fijado antes sobre la probabilidad sin calibrar, que es la que ordena las altas en la auditoría (C4)
       - Jefatura clínica
     - - Uso del puntaje por aseguradoras
@@ -644,7 +644,7 @@ tables:
       - 'E2: marcados por mes no mayores que las llamadas que el hospital mida. P: al menos el 90 % de las llamadas sugeridas hechas en plazo, y medir con un grupo de comparación si la llamada reduce reingresos (propuesta); solo con llamadas reales'
       - Capacidad real del servicio
       - Jefatura clínica; mensual
-      - 'No se cumple: {{m:impact_per1000_flagged:int}} frente a {{m:impact_per1000_capacity:int}} por cada 1 000 altas'
+      - 'No se cumple en ninguno de los dos puntos: {{m:impact_per1000_flagged:int}} marcados con el umbral auditado y {{m:capval_flagged_per1000:int}} con el corte fijado en validación frente a {{m:impact_per1000_capacity:int}} llamadas supuestas por cada 1 000 altas'
     - - C5. Supervisión significativa (P)
       - Sesgo de automatización (M / A, alto)
       - Toda anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % en un mes; formación previa

@@ -117,3 +117,6 @@ admission\\_source\\_id \| \d{1,2} \|
 \bAUROC local (?:de al menos|por debajo de) 0\.70\b
 \bcorte de 0\.70 sobre el que\b
 \bllega a 0\.70 \(HGB
+# --- writer (task 4, revision 9) ---
+# Rank of payer_code and number of variables in results/tables/shap_global_importance.csv (Tabla S15)
+\bnoveno de 43 variables\b
