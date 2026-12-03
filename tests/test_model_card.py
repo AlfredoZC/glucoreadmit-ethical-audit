@@ -1,0 +1,42 @@
+import json
+import re
+from pathlib import Path
+
+from readmit_audit import model_card as mc
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _metrics():
+    return json.loads((ROOT / "results" / "metrics.json").read_text(encoding="utf-8"))
+
+
+def test_render_uses_metrics_values():
+    m = _metrics()
+    txt = mc.render(m)
+    assert f"{m['hgb_test_auroc']:.3f}".replace(".", ",") in txt or f"{m['hgb_test_auroc']:.3f}" in txt
+    assert f"{m['n_test']:,}".replace(",", " ") in txt
+    assert "{" not in txt and "}" not in txt  # no unfilled placeholder
+
+
+def test_render_is_sober_spanish_without_emoji_or_rules():
+    txt = mc.render(_metrics())
+    assert not re.search(r"[\U0001F300-\U0001FAFF☀-➿]", txt)
+    assert "\n---" not in txt
+    for section in ("Uso previsto", "Datos", "Métricas", "Límites", "Equidad", "Supuestos"):
+        assert section in txt
+
+
+def test_render_handles_missing_keys_without_crashing():
+    txt = mc.render({"audited_model": "hgb"})
+    assert "no disponible" in txt
+
+
+def test_render_states_capacity_is_an_assumption():
+    txt = mc.render(_metrics())
+    assert "supuesto" in txt.lower() and "no son datos" in txt.lower()
+
+
+def test_render_is_deterministic():
+    m = _metrics()
+    assert mc.render(m) == mc.render(m)

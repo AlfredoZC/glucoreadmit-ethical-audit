@@ -44,9 +44,9 @@ def noise_robustness(model, X, y, sigmas, thr: float, seed: int = SEED) -> pd.Da
     return pd.DataFrame(rows)
 
 
-def ood_scores(Z_tr, *Zs, seed: int = SEED):
+def ood_scores(Z_tr, *Zs, seed: int = SEED, n_jobs: int = -1):
     """IsolationForest fit on Z_tr; returns (anomaly scores per Z in Zs, 95th pct of train scores)."""
-    f = IsolationForest(n_estimators=200, random_state=seed, n_jobs=-1).fit(Z_tr)
+    f = IsolationForest(n_estimators=200, random_state=seed, n_jobs=n_jobs).fit(Z_tr)
     return [-f.score_samples(Z) for Z in Zs], float(np.percentile(-f.score_samples(Z_tr), 95))
 
 

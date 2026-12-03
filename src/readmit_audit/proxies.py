@@ -105,7 +105,7 @@ def proxy_ranking(X_raw: pd.DataFrame, race: pd.Series) -> pd.DataFrame:
             .sort_values("cramers_v", ascending=False, kind="stable").reset_index(drop=True))
 
 
-def _leakage(X, target, pre, seed, groups=None, n_splits=5):
+def _leakage(X, target, pre, seed, groups=None, n_splits=5, estimator=None):
     """Out-of-fold AUROC (mean, std over folds) of HGB predicting a binary target from X."""
     t = pd.Series(np.asarray(target)).astype(str)
     classes = sorted(t.unique())
@@ -115,7 +115,8 @@ def _leakage(X, target, pre, seed, groups=None, n_splits=5):
     yb = (t == classes[1]).astype(int).to_numpy()
     X = X.reset_index(drop=True)
     dense = clone(pre).set_params(sparse_threshold=0.0)
-    pipe = Pipeline([("pre", dense), ("clf", HistGradientBoostingClassifier(random_state=seed))])
+    clf = HistGradientBoostingClassifier(random_state=seed) if estimator is None else clone(estimator)
+    pipe = Pipeline([("pre", dense), ("clf", clf)])
     if groups is not None:
         cv = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
         splits = cv.split(X, yb, np.asarray(groups))
@@ -128,9 +129,11 @@ def _leakage(X, target, pre, seed, groups=None, n_splits=5):
     return float(np.mean(aucs)), float(np.std(aucs))
 
 
-def race_leakage_auc(X, race, pre, seed=SEED, groups=None, return_std=False):
-    """Mean out-of-fold AUROC for predicting race (two classes) from X; (mean, std) if return_std."""
-    m, s = _leakage(X, race, pre, seed, groups)
+def race_leakage_auc(X, race, pre, seed=SEED, groups=None, return_std=False, estimator=None):
+    """Mean out-of-fold AUROC for predicting race (two classes) from X; (mean, std) if return_std.
+
+    estimator: any sklearn classifier (default HistGradientBoosting); same grouped 5-fold CV."""
+    m, s = _leakage(X, race, pre, seed, groups, estimator=estimator)
     return (m, s) if return_std else m
 
 

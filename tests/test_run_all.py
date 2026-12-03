@@ -41,9 +41,10 @@ def test_sample_by_patient_keeps_patients_whole():
     assert mod.sample_by_patient(df, 1.0).equals(df)
 
 
-def test_extra_audit_is_last_required_stage():
+def test_extra_audit_capacity_and_card_are_the_last_required_stages():
     mod = _load_script()
-    assert mod.STAGES[-1] == "extra_audit" and "extra_audit" not in mod.OPTIONAL
+    assert mod.STAGES[-3:] == ["extra_audit", "capacity_audit", "model_card"]
+    assert not {"extra_audit", "capacity_audit", "model_card"} & mod.OPTIONAL
 
 
 def test_version_info_has_libs():
