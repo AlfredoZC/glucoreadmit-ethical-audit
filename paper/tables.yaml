@@ -1,10 +1,8 @@
 tables:
   tab_model:
     title: Desempeño, equidad y fuga de raza de la regresión logística, del modelo auditado y del modelo reentrenado sin pagador o sin los cinco proxies
-    note: 'RL: regresión logística; HGB: HistGradientBoosting auditado, también reentrenado sin pagador o sin cinco proxies (con su umbral de Youden); —: no calculado. {{m:n_test:int}} altas de prueba;
-      brechas de la ecuación {{ref:eq_eo}} entre grupos fiables; fuga: AUROC de predicción de la raza. HGB: AUPRC {{m:hgb_test_auprc:f3}}, Brier {{m:hgb_test_brier:f3}}, PPV {{m:hgb_test_precision:f3}};
-      RL: AUPRC {{m:logreg_test_auprc:f3}}, Brier {{m:logreg_test_brier:f3}}; Δ selección / Δ PPV del HGB: raza {{m:fair_race_dp_diff:f3}} / {{m:fair_race_ppv_gap:f3}}, sexo {{m:fair_gender_dp_diff:f3}}
-      / {{m:fair_gender_ppv_gap:f3}}, edad {{m:fair_age_dp_diff:f3}} / {{m:fair_age_ppv_gap:f3}}. Elaboración propia con datos de @clore2014.'
+    note: 'RL: regresión logística; HGB: HistGradientBoosting auditado, también reentrenado sin pagador o sin cinco proxies (con su umbral de Youden). {{m:n_test:int}} altas de prueba;
+      brechas de la ecuación {{ref:eq_eo}} entre grupos fiables. Fuga: AUROC al predecir la raza; las entradas son las mismas en RL y HGB, y en la columna RL el predictor es una regresión logística. Elaboración propia con datos de @clore2014.'
     widths_cm:
     - 5.1
     - 2.7
@@ -49,7 +47,7 @@ tables:
       - '{{m:abl_nopayer_age_delta_tpr:f3}} / {{m:abl_nopayer_age_delta_fpr:f3}}'
       - '{{m:abl_notop5_age_delta_tpr:f3}} / {{m:abl_notop5_age_delta_fpr:f3}}'
     - - Fuga de raza (AUROC)
-      - —
+      - '{{m:race_leakage_auc_logreg:f3}}'
       - '{{m:race_leakage_auc:f3}}'
       - '{{m:abl_nopayer_race_leakage_auc:f3}}'
       - '{{m:abl_notop5_race_leakage_auc:f3}}'
@@ -80,7 +78,7 @@ tables:
       - Alto
       - Plazos frente a pruebas
     - - Proveedor del modelo (integración)
-      - Ingresos / art. 16
+      - Ingresos / sanciones
       - Alto
       - Reserva comercial
     - - Fabricante o integrador (integración)
@@ -92,7 +90,7 @@ tables:
       - Alto
       - Venta a aseguradoras
     - - Institución, SUS o caja (integración)
-      - Ahorro / art. 26
+      - Ahorro / deber de supervisar
       - Muy alto
       - Eficiencia frente a equidad
     - - Médico y enfermería (aplicación)
@@ -117,9 +115,8 @@ tables:
       - Innovar frente a proteger
   tab_mitig:
     title: Mitigaciones evaluadas con atributos agrupados en el conjunto de prueba
-    note: 'Grupos agrupados para tener muestra suficiente: raza blanca, afroamericana y otra (que reúne hispana, asiática, otra y desconocida); edad de menores de 40, de 40 a 69 y de 70 o más años; sexo.
-      Por eso la línea base difiere de la {{ref:tab_model}}, que compara todos los grupos fiables. Uso del atributo: en el entrenamiento (pondera) o en la decisión (cambia el puntaje o el umbral de cada
-      paciente). IC bootstrap del 95 % de ΔTPR. Todas las técnicas en la Tabla S12. Elaboración propia.'
+    note: 'Raza: blanca, afroamericana y otra (hispana, asiática, otra y desconocida); edad: menores de 40, de 40 a 69 y de 70 o más años; por eso la línea base difiere de la {{ref:tab_model}}. Uso del atributo: en el entrenamiento (pondera) o en la decisión (cambia el puntaje o el umbral de cada
+      paciente). IC bootstrap del 95 % de ΔTPR, por encuentro. Los umbrales por grupo deciden con un sorteo de semilla fija. Todas las técnicas en la Tabla S12. Elaboración propia.'
     widths_cm:
     - 5.6
     - 2.7
@@ -180,46 +177,47 @@ tables:
       - '{{m:mitig_gender_threshold_optimizer_tpr_delta_tpr:f3}} [{{m:mitig_gender_threshold_optimizer_tpr_delta_tpr_ci_low:f3}}–{{m:mitig_gender_threshold_optimizer_tpr_delta_tpr_ci_high:f3}}]'
   tab_conditions:
     title: Matriz de riesgos y condiciones medibles para un piloto de GlucoReadmit, con su cumplimiento actual
-    note: 'P (probabilidad): A si el mecanismo del daño se observa en esta auditoría sin acción deliberada; M si requiere un ataque, un desvío o un hecho futuro. I (impacto): M, daño reversible; A, daño
-      a la salud o a derechos de un grupo; MA, daño grave y masivo. Nivel: crítico si I es MA o si P e I son A; si no, alto. Hoy: C2, {{ref:fig_fnr}}; C3, Tabla S6; C4, {{m:impact_per1000_flagged:int}}
-      marcados frente a {{m:impact_per1000_capacity:int}} llamadas por cada 1 000 altas; C7, {{m:noise_flip_pct_sigma_0_5:f2}} % (n = {{m:n_test:int}}) y {{m:adv_flip_pct_1unit:f2}} % (n = {{m:adv_n_flagged_sampled:int}}).
-      Si una condición falla, el piloto se detiene (Tablas S2 y S17). Elaboración propia.'
+    note: 'P (probabilidad): B, sin mecanismo conocido; M, requiere un ataque, un desvío o un hecho futuro; A, el mecanismo se observa en esta auditoría o el uso propuesto lo presupone. I (impacto): B, ineficiencia; M, daño
+      reversible; A, daño a la salud o a derechos de un grupo; MA, daño grave y masivo. Nivel según el producto, con B = 1, M = 2, A = 3 y MA = 4: crítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2. E1: entrada, antes
+      de la fase silenciosa; E2: entrada, antes de la asistida; P: permanencia, durante el uso. Umbrales propuestos por el autor, a fijar con el hospital. Hoy: C2, {{ref:fig_fnr}} y Tabla S23; C3, Tabla S6; C4, {{m:impact_per1000_flagged:int}}
+      marcados frente a {{m:impact_per1000_capacity:int}} llamadas supuestas por cada 1 000 altas; C7, {{m:noise_flip_pct_sigma_0_5:f2}} % (n = {{m:noise_flip_n_sigma_0_5:int}}) y {{m:adv_flip_pct_1unit:f2}} % (n = {{m:adv_flip_n_1unit:int}}).
+      Elaboración propia.'
     widths_cm:
-    - 3.0
-    - 4.3
-    - 9.2
+    - 4.1
+    - 4.6
+    - 7.8
     header:
-    - Condición (hoy)
+    - Condición (fase; hoy)
     - 'Riesgo controlado: contenido (P / I, nivel)'
-    - Métrica y umbral (fundamento); responsable, frecuencia
+    - Métrica y umbral; responsable, frecuencia
     rows:
-    - - C1. Validación local (por verificar)
+    - - 'C1. Validación local (E2; por verificar)'
       - 'Transferencia sin validar: datos (A / A, crítico)'
-      - AUROC local con IC no menor que el de la RL; si el HGB no la supera, se usa la RL. Equipo de datos, semestral
-    - - C2. Equidad (no se cumple)
+      - 'AUROC local con IC no menor que el de la RL; si no, se usa la RL. Equipo de datos, semestral'
+    - - 'C2. Equidad (E2; no se cumple)'
       - 'Discriminación indirecta: fairness (A / A, crítico)'
-      - Ningún grupo fiable, también indígena, rural o por idioma, con IC 95 % de la FNR sobre la global (igualdad de oportunidades). Comité de equidad, trimestral
-    - - C3. Calibración (no se cumple)
+      - 'Ningún grupo fiable, también indígena, rural o por idioma, con IC 95 % de la FNR sobre la global. Comité de equidad, trimestral'
+    - - 'C3. Calibración (E2; no se cumple)'
       - 'Descalibración: seguridad (A / M, alto)'
-      - Brecha calibrada por grupo de hasta {{m:cfg_eo_difference_bound:f2}}, menos de la quinta parte de la tasa base (suficiencia). Equipo de datos, trimestral
-    - - C4. Capacidad (no se cumple)
+      - 'Brecha calibrada por grupo de hasta {{m:cfg_eo_difference_bound:f2}}, menos de la quinta parte de la tasa base. Equipo de datos, trimestral'
+    - - 'C4. Capacidad (E2; no se cumple)'
       - 'Supervisión inviable: objetivo (A / A, crítico)'
-      - Marcados no mayores que la capacidad medida; si la superan, prioridad por probabilidad calibrada. Jefatura clínica, mensual
-    - - C5. Supervisión (por verificar)
+      - 'Marcados por mes no mayores que las llamadas que el hospital mida, y al menos el 90 % de las llamadas sugeridas hechas en plazo. Jefatura clínica, mensual'
+    - - 'C5. Supervisión (P; por verificar)'
       - 'Sesgo de automatización: supervisión (M / A, alto)'
-      - Anulación con motivo; auditoría si la aceptación supera el 95 % o las anulaciones son menos del 2 %. Jefatura clínica, mensual
-    - - C6. Privacidad (parcial)
+      - 'Anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % en un mes. Jefatura clínica, mensual'
+    - - 'C6. Privacidad (E1; parcial)'
       - 'Reidentificación: privacidad (M / A, alto)'
-      - Sin pagador; seudonimización; evaluación de impacto (art. 35 del RGPD; art. 27 si aplica); registros seis meses. Delegado de datos, anual
-    - - C7. Robustez (no se cumple)
+      - 'Sin pagador; seudonimización; evaluación de impacto; registros de al menos seis meses. Delegado de datos, anual'
+    - - 'C7. Robustez (E2; no se cumple)'
       - 'Evasión y deriva: seguridad (M / A, alto)'
-      - Decisiones que cambian con ruido como máximo el 10 % y desmarcados por una unidad como máximo el 5 % (error de registro tolerable). Seguridad, cada versión
-    - - C8. Trazabilidad (parcial)
+      - 'Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; desmarcados por una unidad como máximo el 5 %. Seguridad, cada versión'
+    - - 'C8. Trazabilidad (E1; parcial)'
       - 'Explicación infiel: explicabilidad (A / M, alto)'
-      - Registro inmutable de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad. Proveedor e institución, continua
-    - - C9. Reclamación (pendiente)
-      - 'Rendición difusa: responsabilidad (M / A, alto)'
-      - Comité con pacientes; canal de reclamo; conciliación (Ley 3131); incidentes (art. 73). Institución, continua
-    - - C10. Finalidad (pendiente)
+      - 'Registro de solo anexado de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad. Proveedor e institución, continua'
+    - - 'C9. Reclamación (E1; pendiente)'
+      - 'Rendición difusa: responsabilidad (M / M, medio)'
+      - 'Comité con pacientes; canal de reclamo con respuesta; conciliación (Ley 3131). Institución, continua'
+    - - 'C10. Finalidad (E1; pendiente)'
       - 'Uso por aseguradoras: impacto social (M / MA, crítico)'
-      - Prohibición contractual del uso del puntaje para primas. Dirección jurídica, por contrato
+      - 'Prohibición contractual del uso del puntaje para primas. Dirección jurídica, por contrato'

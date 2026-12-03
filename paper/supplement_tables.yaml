@@ -62,7 +62,7 @@ tables:
       - Muy alto
       - Eficiencia frente a equidad
     - - Comité de ética asistencial
-      - Integración
+      - Externo
       - Proteger derechos
       - Legitimidad
       - Carga de revisión
@@ -105,7 +105,7 @@ tables:
       - Promover innovación frente a proteger
   s_risks:
     title: Registro de riesgos (probabilidad × impacto) con responsable e indicador
-    note: Escala igual a la de la Tabla 4 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
+    note: Escala igual a la de la Tabla 3 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
     header:
     - Riesgo
     - Probabilidad
@@ -147,7 +147,7 @@ tables:
       - Media
       - Alta
       - Alto
-      - Aceptación por encima del 95 % o anulaciones por debajo del 2 %
+      - Aceptación por encima del 95 % en un mes
       - Formación, casos de control, auditoría de anulaciones (C5)
       - Jefatura clínica
     - - Reidentificación
@@ -161,7 +161,7 @@ tables:
       - Media
       - Alta
       - Alto
-      - Desmarcados por una unidad por encima del 5 % ({{m:adv_flip_pct_1unit:f2}} % en la auditoría) o decisiones que cambian con ruido por encima del 10 % ({{m:noise_flip_pct_sigma_0_5:f2}} %)
+      - Desmarcados por una unidad por encima del 5 % ({{m:adv_flip_pct_1unit:f2}} % en la auditoría) o decisiones que cambian con ruido σ = 0.5 por encima del 10 % ({{m:noise_flip_pct_sigma_0_5:f2}} %)
       - Contraste con la historia clínica, validación de esquema, detector fuera de distribución (C7)
       - Equipo de seguridad
     - - Descalibración en grupos pequeños
@@ -180,10 +180,10 @@ tables:
       - Proveedor
     - - Rendición de cuentas difusa
       - Media
-      - Alta
-      - Alto
+      - Media
+      - Medio
       - Sugerencias sin registro completo o reclamos sin respuesta
-      - Registro inmutable, responsable designado y canal de reclamo (C8, C9)
+      - Registro de solo anexado, responsable designado y canal de reclamo (C8, C9)
       - Institución y proveedor
   s_security:
     title: Lista de verificación de ocho puntos del curso y modelo de amenazas aplicados a GlucoReadmit
@@ -231,7 +231,7 @@ tables:
       - AUC del ataque {{m:mia_auc_hgb:f3}} (azar)
     - - Alteración del registro de auditoría
       - Borrar anulaciones o motivos
-      - Registro inmutable y control de acceso por roles
+      - Registro de solo anexado y control de acceso por roles (propuesto)
   s_norm:
     title: Marco normativo aplicado a GlucoReadmit
     note: Títulos de artículos según el texto en español del Diario Oficial de la Unión Europea. En Bolivia no existe una ley integral de protección de datos personales. Elaboración propia.
@@ -248,7 +248,7 @@ tables:
       - Ficha de modelo; HITL con anulación
     - - Reglamento (UE) 2024/1689
       - Art. 16, obligaciones de los proveedores; art. 26, obligaciones de los responsables del despliegue
-      - Reparto de Responsibility, Accountability y Liability
+      - Reparto de Responsibility y Accountability como referencia; la Liability se rige por el derecho de daños
     - - Reglamento (UE) 2024/1689
       - Art. 27, evaluación de impacto en derechos fundamentales (solo organismos públicos o prestadores de servicios públicos); arts. 72 y 73, vigilancia poscomercialización e incidentes graves
       - Condiciones del piloto ({{ref:s_conditions}})
@@ -256,11 +256,11 @@ tables:
       - Art. 86, derecho a explicación de decisiones individuales; Anexo III, apartado 5, letra a
       - Solo si el sistema figura en el Anexo III; alto riesgo por el Anexo III solo si decide el acceso a prestaciones públicas
     - - Reglamento (UE) 2026/1744
-      - Aplaza las obligaciones de alto riesgo (Anexo III a diciembre de 2027; Anexo I a agosto de 2028) y regula el tratamiento de categorías especiales para detectar sesgos
+      - Aplaza las obligaciones de alto riesgo (Anexo III a diciembre de 2027; Anexo I a agosto de 2028) e introduce el art. 4 bis del Reglamento (UE) 2024/1689, que permite de forma excepcional tratar categorías especiales para corregir sesgos con estricta necesidad, seudonimización, control de acceso, sin cesión a terceros y con eliminación posterior
       - Calendario de cumplimiento; base para auditar con atributos sensibles
     - - Reglamento (UE) 2016/679 (RGPD)
-      - Art. 9.2.h, asistencia sanitaria; art. 22, decisiones automatizadas; art. 35, evaluación de impacto relativa a la protección de datos
-      - Base legal; revisión humana significativa
+      - Art. 6.1.e, interés público; art. 9.2.h, asistencia sanitaria; art. 22, decisiones automatizadas; art. 35, evaluación de impacto relativa a la protección de datos
+      - Estándar de referencia en Bolivia, no norma vigente para un hospital público; revisión humana significativa
     - - Directrices del Grupo del Artículo 29 (WP251rev.01)
       - Intervención humana significativa, no aprobación automática
       - Diseño de la revisión
@@ -611,9 +611,8 @@ tables:
       max_abs_delta: f3
       flip_pct: f2
   s_conditions:
-    title: Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 4 del artículo)
-    note: Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 4 del artículo. Si una condición no se cumple durante el piloto, este se detiene hasta corregirla. Elaboración
-      propia.
+    title: Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 3 del artículo)
+    note: 'Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 3 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si una condición exigida falla, el piloto vuelve a la fase silenciosa. Elaboración propia.'
     header:
     - Condición
     - Riesgo controlado (P / I, nivel)
@@ -622,61 +621,61 @@ tables:
     - Responsable y frecuencia
     - Hoy
     rows:
-    - - C1. Validación local prospectiva
+    - - C1. Validación local prospectiva (E2)
       - Transferencia sin validar (A / A, crítico)
       - AUROC local con IC no menor que el de la RL; si el HGB no la supera, se despliega la RL
       - 'Interpretabilidad: la caja negra solo se justifica si gana'
       - Equipo de datos; antes del piloto y cada semestre
       - Por verificar (sin datos bolivianos)
-    - - C2. Equidad con atributos locales
+    - - C2. Equidad con atributos locales (E2)
       - Discriminación indirecta (A / A, crítico)
       - Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % de la FNR por encima de la FNR global
       - 'Igualdad de oportunidades: ningún grupo con menos detección que el promedio'
       - Comité de equidad; trimestral
       - 'No se cumple: hombres, FNR {{m:fair_gender_fnr_max:f3}}'
-    - - C3. Calibración por grupo
+    - - C3. Calibración por grupo (E2)
       - Descalibración (A / M, alto)
       - Brecha calibrada por grupo de hasta {{m:cfg_eo_difference_bound:f2}} en valor absoluto ({{ref:s_calib}})
       - 'Suficiencia: menos de la quinta parte de la tasa base ({{m:readmit_rate_clean:f3}})'
       - Equipo de datos; trimestral
       - No se cumple en grupos pequeños
-    - - C4. Capacidad y punto de operación
+    - - C4. Capacidad y punto de operación (E2)
       - Supervisión inviable (A / A, crítico)
-      - Marcados no mayores que la capacidad medida de enfermería; si la superan, prioridad por probabilidad calibrada y el resto a atención habitual con registro
+      - Marcados por mes no mayores que las llamadas que el hospital mida, y al menos el 90 % de las llamadas sugeridas hechas en plazo
       - Capacidad real del servicio
       - Jefatura clínica; mensual
       - 'No se cumple: {{m:impact_per1000_flagged:int}} frente a {{m:impact_per1000_capacity:int}} por cada 1 000 altas'
-    - - C5. Supervisión significativa
+    - - C5. Supervisión significativa (P)
       - Sesgo de automatización (M / A, alto)
-      - Toda anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % o las anulaciones son menos del 2 %; formación previa
+      - Toda anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % en un mes; formación previa
       - Una aceptación casi total indica aprobación automática
       - Jefatura clínica; mensual
       - Por verificar en el piloto
-    - - C6. Minimización y privacidad
+    - - C6. Minimización y privacidad (E1)
       - Reidentificación (M / A, alto)
       - Pagador retirado; seudonimización; acceso por roles; evaluación de impacto (art. 35 del RGPD y, si aplica, art. 27 del Reglamento de IA); registros por al menos seis meses
       - Minimización y art. 26.6 del Reglamento de IA
       - Delegado de protección de datos; antes del piloto y cada año
       - 'Parcial: ablación sin pagador hecha'
-    - - C7. Robustez y seguridad
+    - - C7. Robustez y seguridad (E2)
       - Evasión y deriva (M / A, alto)
-      - Decisiones que cambian con ruido como máximo el 10 %; marcados que se desmarcan con una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema
+      - Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; marcados que se desmarcan con una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema
       - Error de registro tolerable
       - Equipo de seguridad; cada versión
       - 'No se cumple: {{m:noise_flip_pct_sigma_0_5:f2}} % y {{m:adv_flip_pct_1unit:f2}} %'
-    - - C8. Trazabilidad
+    - - C8. Trazabilidad (E1)
       - Explicación infiel (A / M, alto)
-      - Registro inmutable de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad
+      - Registro de solo anexado de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad
       - Rendición de cuentas y fidelidad
       - Proveedor e institución; continua
       - 'Parcial: la demo registra cada decisión'
-    - - C9. Gobernanza y reclamación
-      - Rendición difusa (M / A, alto)
-      - Comité de ética con pacientes; canal de reclamo con respuesta registrada; conciliación (Ley 3131); incidentes graves (art. 73)
+    - - C9. Gobernanza y reclamación (E1)
+      - Rendición difusa (M / M, medio)
+      - Comité de ética con pacientes; canal de reclamo con respuesta registrada; conciliación (Ley 3131); registro de incidentes graves (art. 73 del Reglamento de IA, como referencia)
       - Participación y reparación
       - Institución; continua
       - Pendiente
-    - - C10. Finalidad
+    - - C10. Finalidad (E1)
       - Uso por aseguradoras (M / MA, crítico)
       - Prohibición contractual del uso del puntaje para primas o coberturas
       - Desvío de finalidad de alto impacto
@@ -708,19 +707,19 @@ tables:
     - - SHAP; plausibilidad frente a fidelidad; prueba contrafactual; paradoja de la explicación
       - 'Artículo: Explicabilidad, Figura 2; {{ref:s_shap}} y {{ref:s_cf}}'
     - - HITL, HOTL y HOOTL; IA propone no equivale a IA autorizada; sesgo de automatización; pérdida de habilidades
-      - 'Artículo: Supervisión; Tabla 4 (C4, C5)'
+      - 'Artículo: Supervisión; Tabla 3 (C4, C5)'
     - - Ilusión de certeza; desplazamiento de distribución entre hospitales; modelo de amenazas; evasión
       - 'Artículo: Seguridad; {{ref:s_noise}}, {{ref:s_ood}} y {{ref:s_adv}}'
     - - Lista de ocho puntos; arquitectura de siete pasos; amenazas por etapa
       - '{{ref:s_security}}'
     - - Responsibility, Accountability y Liability; falso negativo médico; NIST AI RMF (Gobernar, Mapear, Medir, Gestionar)
       - 'Artículo: Responsabilidad; {{ref:s_norm}}'
-    - - Impacto laboral (congelación, no despido); redlining digital
+    - - Impacto laboral (hipótesis por comprobar); redlining digital
       - 'Artículo: Impacto social; {{ref:s_impact}}'
     - - Pre, in y posprocesamiento; pérdida penalizada
-      - 'Artículo: Mitigación, Tabla 3; {{ref:s_mitig}} y {{ref:s_ablation}}'
+      - 'Artículo: Mitigación, Tabla 4; {{ref:s_mitig}} y {{ref:s_ablation}}'
     - - Gobernanza como ingeniería del compromiso ético
-      - 'Artículo: Tabla 4; {{ref:s_conditions}}'
+      - 'Artículo: Tabla 3; {{ref:s_conditions}}'
   s_ablation:
     title: 'Ablación: modelo auditado frente al HGB reentrenado sin pagador o sin los cinco proxies principales'
     note: 'baseline: modelo auditado; sin_pagador: sin payer_code; sin_top5_proxies: sin especialidad, pagador, tipo y origen de la admisión y número de diagnósticos. ΔTPR entre grupos fiables (raza, sexo,
@@ -813,3 +812,103 @@ tables:
       flip_pct_1unit: f2
       flip_pct_2unit: f2
       flip_pct_swap: f2
+  s_capsens:
+    title: Punto de operación por capacidad supuesta, de mayor a menor puntaje
+    note: 'capacity_pct: fracción de altas marcadas; supuesto del proyecto, sin datos de un hospital. Por cada 1 000 altas; {{m:cap_readmissions_per1000:f2}} reingresos observados. {{m:n_test:int}} altas de prueba.'
+    csv: capacity_sensitivity.csv
+    columns:
+    - capacity_pct
+    - detected_per1000
+    - missed_per1000
+    - false_positives_per1000
+    - calls_per_detected
+    - recall
+    - ppv
+    - fnr_Male
+    - fnr_Female
+    rename:
+      capacity_pct: Capacidad (fracción)
+      detected_per1000: Detectados
+      missed_per1000: Perdidos
+      false_positives_per1000: Falsos positivos
+      calls_per_detected: Llamadas por detectado
+      recall: Sensibilidad
+      ppv: PPV
+      fnr_Male: FNR hombres
+      fnr_Female: FNR mujeres
+    formats:
+      capacity_pct: f2
+      detected_per1000: f2
+      missed_per1000: f2
+      false_positives_per1000: f2
+      calls_per_detected: f2
+      recall: f3
+      ppv: f3
+      fnr_Male: f3
+      fnr_Female: f3
+  s_capgroup:
+    title: FNR por grupo fiable con la capacidad supuesta del artículo
+    note: 'FNR global {{m:cap_fnr:f3}}. IC bootstrap del 95 % por encuentro. scope: raza (race), sexo (gender) o edad (age_group); overall: todas las altas.'
+    csv: capacity_operating_point.csv
+    filter:
+      capacity_pct: '0.1'
+      reliable: 'True'
+    columns:
+    - scope
+    - group
+    - n
+    - n_pos
+    - selection_rate
+    - fnr
+    - ci_low_fnr
+    - ci_high_fnr
+    - ppv
+    rename:
+      scope: Ámbito
+      group: Grupo
+      n: n
+      n_pos: Positivos
+      selection_rate: Selección
+      fnr: FNR
+      ci_low_fnr: FNR IC inf.
+      ci_high_fnr: FNR IC sup.
+      ppv: PPV
+    formats:
+      n: int
+      n_pos: int
+      selection_rate: f3
+      fnr: f3
+      ci_low_fnr: f3
+      ci_high_fnr: f3
+      ppv: f3
+  s_cluster:
+    title: FNR por grupo con el umbral de Youden y remuestreo de pacientes
+    note: 'Bootstrap que remuestrea pacientes completos ({{m:cluster_n_patients_test:int}} pacientes de prueba). Diferencia pareada hombres menos mujeres {{m:cluster_fnr_gap_gender:f3}} [{{m:cluster_fnr_gap_gender_ci_low:f3}}–{{m:cluster_fnr_gap_gender_ci_high:f3}}]. scope: raza, sexo o edad.'
+    csv: cluster_bootstrap_fnr.csv
+    filter:
+      reliable: 'True'
+    columns:
+    - scope
+    - group
+    - n
+    - n_pos
+    - n_patients
+    - fnr
+    - ci_low_fnr
+    - ci_high_fnr
+    rename:
+      scope: Ámbito
+      group: Grupo
+      n: n
+      n_pos: Positivos
+      n_patients: Pacientes
+      fnr: FNR
+      ci_low_fnr: FNR IC inf.
+      ci_high_fnr: FNR IC sup.
+    formats:
+      n: int
+      n_pos: int
+      n_patients: int
+      fnr: f3
+      ci_low_fnr: f3
+      ci_high_fnr: f3

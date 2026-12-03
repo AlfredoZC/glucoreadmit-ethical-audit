@@ -85,3 +85,26 @@ https?://\S+
 \<40\b|\b40-69\b|\>=70\b
 # UCI admission_source_id category codes shown in the counterfactual table (codes, not results)
 admission\\_source\\_id \| \d{1,2} \|
+# --- writer (task 4, revision 5) ---
+# Cited figures of Al-Zanbouri et al. (2024), arXiv 2403.19057v1, Tables III and V (GBM false negative rates)
+\bnegativos de 0\.93 en menores de 40 años\b
+\bnegativos de 0\.32 en mujeres y 0\.30 en hombres\b
+# Capacity sensitivity range (constants in src/readmit_audit/capacity_audit.py) and the single capacities of that range
+\bsensibilidad de 5 a 40\s%
+\bcon 5\s% a\b
+\bcon 40\s%
+# Noise level tested (NOISE_SIGMAS in src/readmit_audit/robustness.py)
+\bσ = 0\.5\b
+# Author-proposed thresholds and risk scale points (Tabla 3 / Tablas S2 and S17)
+\bal menos el 90\s% de las llamadas\b
+\bruido σ = 0\.5 como máximo el 10\s%
+\bB = 1, M = 2, A = 3 y MA = 4\b
+\bcrítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2\b
+# UNESCO (2021) paragraph numbers and course-style condition phases
+\bpárr\.\s\d+
+\bentrada [12]\b
+\bruido σ = 0\.5 por encima del 10\s%
+\baceptación supera el 95\s% en un mes
+\bAceptación por encima del 95\s% en un mes
+\bmenores de 0\.05 o mayores de 0\.95\b
+\bcapacidad del 5 al 40\s%

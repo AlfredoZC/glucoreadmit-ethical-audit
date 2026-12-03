@@ -18,7 +18,7 @@ Los conflictos centrales son tres:
 
 ## S2. Matriz de riesgos
 
-La {{ref:s_risks}} amplía la matriz de riesgos de la Tabla 4 del artículo con indicador, mitigación y responsable, y usa la misma escala: probabilidad alta si el mecanismo del daño se observa en la auditoría sin una acción deliberada y media si requiere un ataque, un desvío de uso o un hecho futuro; impacto medio si el daño es reversible, alto si afecta la salud o los derechos de un grupo y muy alto si es grave y masivo; nivel crítico si el impacto es muy alto o si probabilidad e impacto son altos. Los cuatro riesgos críticos coinciden con los del artículo.
+La {{ref:s_risks}} amplía la matriz de riesgos de la Tabla 3 del artículo con indicador, mitigación y responsable, y usa la misma escala. Probabilidad: baja si no hay mecanismo conocido, media si requiere un ataque, un desvío de uso o un hecho futuro, y alta si el mecanismo se observa en la auditoría o si el uso propuesto lo presupone, como la transferencia a Bolivia. Impacto: bajo si es ineficiencia, medio si el daño es reversible, alto si afecta la salud o los derechos de un grupo y muy alto si es grave y masivo. El nivel es el producto de ambos, con valores de B = 1, M = 2, A = 3 y MA = 4: crítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2. Los riesgos críticos son los mismos del artículo. Las probabilidades y los impactos son un juicio del autor, no una estimación estadística.
 
 {{table:s_risks}}
 
@@ -28,7 +28,7 @@ La {{ref:s_security}} aplica la lista de ocho puntos para ingenieros de IA del c
 
 {{table:s_security}}
 
-La prueba de evasión ({{ref:s_adv}}, en S11) toma {{m:adv_n_flagged_sampled:int}} pacientes marcados y cambia una sola entrada editable: con una unidad de un conteo se desmarca el {{m:adv_flip_pct_1unit:f2}} %, con dos unidades el {{m:adv_flip_pct_2unit:f2}} % y al sustituir el origen de la admisión o el destino al alta el {{m:adv_flip_pct_categorical:f2}} %; la variable más sensible es `{{m:adv_top_feature}}` (hospitalizaciones previas). Muchos marcados están cerca del umbral, por lo que un error de registro o una edición interesada basta para cambiar la decisión. La robustez se midió además con ruido gaussiano ({{ref:s_noise}}) y con entradas fuera de distribución ({{ref:s_ood}}). Con el ruido más intenso el AUROC del modelo auditado baja a {{m:noise_auroc_sigma_0_5:f3}} y cambia el {{m:noise_flip_pct_sigma_0_5:f2}} % de las decisiones. Ante entradas fuera de distribución la probabilidad media sube de {{m:id_mean_prob:f3}} a {{m:ood_mean_prob:f3}}: el modelo no dice «no lo sé» (ilusión de certeza). La prueba es sintética (variables multiplicadas por {{m:cfg_ood_multiplier:f2}}) y no sustituye la validación en hospitales bolivianos; como mitigación adicional se propone la exposición a valores atípicos (Outlier Exposure) en el reentrenamiento.
+La prueba de evasión ({{ref:s_adv}}, en S11) toma {{m:adv_n_flagged_sampled:int}} pacientes marcados y cambia una sola entrada editable: con una unidad de un conteo se desmarca el {{m:adv_flip_pct_1unit:f2}} %, con dos unidades el {{m:adv_flip_pct_2unit:f2}} % y al sustituir el origen de la admisión o el destino al alta el {{m:adv_flip_pct_categorical:f2}} %; la variable más sensible es `{{m:adv_top_feature}}` (hospitalizaciones previas). Muchos marcados están cerca del umbral, por lo que un error de registro o una edición interesada basta para cambiar la decisión. La robustez se midió además con ruido gaussiano ({{ref:s_noise}}) y con entradas fuera de distribución ({{ref:s_ood}}). Con el ruido más intenso el AUROC del modelo auditado baja a {{m:noise_auroc_sigma_0_5:f3}} y cambia el {{m:noise_flip_pct_sigma_0_5:f2}} % de las decisiones. Ante entradas fuera de distribución la probabilidad calibrada media pasa de {{m:ood_cal_mean_prob_id:f3}} a {{m:ood_cal_mean_prob_ood:f3}} y la proporción de probabilidades extremas (menores de 0.05 o mayores de 0.95) baja del {{m:ood_cal_pct_confident_id:f2}} % al {{m:ood_cal_pct_confident_ood:f2}} %: no hay más certeza, sino un modelo que no avisa de que la entrada es anómala (ilusión de certeza). El detector señala el {{m:ood_cal_pct_flagged_ood:f2}} % de los casos atípicos y el {{m:ood_cal_pct_flagged_id:f2}} % de los normales. La probabilidad sin calibrar pasa de {{m:id_mean_prob:f3}} a {{m:ood_mean_prob:f3}}, un desplazamiento hacia un medio que no debe leerse como certeza. La prueba es sintética (variables multiplicadas por {{m:cfg_ood_multiplier:f2}}) y no sustituye la validación en hospitales bolivianos; como mitigación adicional se propone la exposición a valores atípicos (Outlier Exposure) en el reentrenamiento.
 
 {{table:s_noise}}
 
@@ -88,7 +88,7 @@ La {{ref:s_mitig}} muestra todas las técnicas para raza, edad y sexo, con ΔFPR
 
 {{table:s_mia}}
 
-En el ejemplo de diabetes del curso, anonimizar conserva el valor estadístico pero impide volver a la persona; GlucoReadmit necesita lo contrario en producción (seguimiento, auditoría de decisiones individuales, derechos de acceso y rectificación), por lo que se seudonimiza y se anonimiza solo para publicar o investigar. La gobernanza del dato sigue el ciclo del curso: minimizar → cifrar → aislar → autorizar → validar → monitorear → eliminar, con retención limitada al periodo del piloto y registro de accesos. La base legal es la asistencia sanitaria (art. 9.2.h del RGPD) y no el consentimiento, porque retirar un dato de un modelo entrenado no siempre es posible. Los registros se conservan al menos seis meses (art. 26.6 del Reglamento de IA) y se eliminan al cerrar la auditoría del piloto. La privacidad diferencial y los límites de consulta son mitigaciones frente a la inversión del modelo que esta auditoría no probó; el ataque de membresía por umbral de pérdida es el más débil, de modo que su resultado en el azar es una cota optimista.
+En el ejemplo de diabetes del curso, anonimizar conserva el valor estadístico pero impide volver a la persona; GlucoReadmit necesita lo contrario en producción (seguimiento, auditoría de decisiones individuales, derechos de acceso y rectificación), por lo que se seudonimiza y se anonimiza solo para publicar o investigar. La gobernanza del dato sigue el ciclo del curso: minimizar → cifrar → aislar → autorizar → validar → monitorear → eliminar, con retención limitada al periodo del piloto y registro de accesos. Con el RGPD como estándar de referencia, la base sería el interés público (art. 6.1.e) junto con la asistencia sanitaria (art. 9.2.h), que no ampara por sí sola el entrenamiento, y no el consentimiento, porque retirar un dato de un modelo entrenado no siempre es posible. Los registros se conservan al menos seis meses (art. 26.6 del Reglamento de IA) y se eliminan al cerrar la auditoría del piloto. La privacidad diferencial y los límites de consulta son mitigaciones frente a la inversión del modelo que esta auditoría no probó; el ataque de membresía por umbral de pérdida es el más débil, de modo que su resultado en el azar es una cota optimista.
 
 ## S7. Explicabilidad
 
@@ -104,7 +104,7 @@ El pagador ocupa un lugar intermedio en la importancia global ({{ref:s_shap}}), 
 
 ## S8. Condiciones de despliegue medibles
 
-La {{ref:s_conditions}} amplía la Tabla 4 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales no reproducen valores observados: se fundan en la igualdad de oportunidades (C2), en la suficiencia de la calibración (C3), en la capacidad real de enfermería (C4), en la detección del sesgo de automatización (C5) y en un error de registro tolerable (C7).
+La {{ref:s_conditions}} amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales numéricos son criterio del autor, sin fuente empírica, y deben fijarse con el hospital; su lógica es la igualdad de oportunidades (C2), la suficiencia de la calibración (C3), la capacidad medida (C4), la detección del sesgo de automatización (C5) y el error de registro tolerable (C7). El piloto tiene dos fases: la silenciosa (E1) exige C6, C8, C9 y C10 y mide C1, C2 y C3 sin mostrar sugerencias; la asistida (E2) exige además C1, C2, C3, C4 y C7, y mide C5 en el uso (P). Si una condición exigida falla, el piloto vuelve a la fase silenciosa.
 
 {{table:s_conditions}}
 
@@ -120,7 +120,7 @@ La {{ref:s_conditions}} amplía la Tabla 4 del artículo, que reúne la matriz d
 - Versiones de Python y de las librerías (scikit-learn, Fairlearn, SHAP, pandas, NumPy): clave `versions` de `results/metrics.json` y `pyproject.toml`.
 - Ejecución completa: `python scripts/run_all.py` (escribe `results/metrics.json`, tablas y figuras); artículo: `python paper/build_docx.py`; este material: `python paper/build_supplement.py`.
 
-## S11. Ablación del pagador, impacto por cada 1 000 altas y prueba de evasión
+## S11. Ablación del pagador, impacto, prueba de evasión y punto de operación por capacidad
 
 La {{ref:s_ablation}} compara el modelo auditado con el mismo HGB reentrenado sin el pagador y sin los cinco proxies principales, cada uno con su umbral de Youden. La {{ref:s_impact}} expresa el resultado del umbral de Youden por cada 1 000 altas de cada grupo: las pérdidas de reingresos son parecidas entre tramos de edad, pero el tramo de mayor edad recibe más llamadas y más falsos positivos. La {{ref:s_adv}} detalla la prueba de evasión por variable editable.
 
@@ -129,3 +129,11 @@ La {{ref:s_ablation}} compara el modelo auditado con el mismo HGB reentrenado si
 {{table:s_impact}}
 
 {{table:s_adv}}
+
+La {{ref:s_capsens}} muestra el punto de operación que marca a las altas de mayor puntaje hasta una capacidad del 5 al 40 % (supuesta, sin datos de un hospital) y la {{ref:s_capgroup}}, la FNR por grupo con la capacidad supuesta del artículo, con intervalos por encuentro. Con esa capacidad los intervalos de hombres y mujeres incluyen la FNR global y el del tramo [80-90) la excluye por encima. La {{ref:s_cluster}} repite la FNR del umbral de Youden con remuestreo de pacientes: el intervalo de los hombres excluye la FNR global ({{m:fair_overall_fnr:f3}}), la diferencia pareada entre hombres y mujeres es {{m:cluster_fnr_gap_gender:f3}} [{{m:cluster_fnr_gap_gender_ci_low:f3}}–{{m:cluster_fnr_gap_gender_ci_high:f3}}] y el de [20-30) se ensancha hasta incluir la global.
+
+{{table:s_capsens}}
+
+{{table:s_capgroup}}
+
+{{table:s_cluster}}

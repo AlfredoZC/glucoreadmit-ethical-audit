@@ -169,6 +169,48 @@
  },
  {
   "source": "metrics",
+  "key": "ood_cal_mean_prob_id",
+  "fmt": "f3",
+  "value": 0.11253918025746679,
+  "text": "0.113"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_mean_prob_ood",
+  "fmt": "f3",
+  "value": 0.15872471114178996,
+  "text": "0.159"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_pct_confident_id",
+  "fmt": "f2",
+  "value": 14.6,
+  "text": "14.60"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_pct_confident_ood",
+  "fmt": "f2",
+  "value": 4.95,
+  "text": "4.95"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_pct_flagged_ood",
+  "fmt": "f2",
+  "value": 21.8,
+  "text": "21.80"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_pct_flagged_id",
+  "fmt": "f2",
+  "value": 4.9,
+  "text": "4.90"
+ },
+ {
+  "source": "metrics",
   "key": "id_mean_prob",
   "fmt": "f3",
   "value": 0.4490986571110586,
@@ -6961,5 +7003,1850 @@
   "fmt": "int",
   "value": 2000,
   "text": "2 000"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_overall_fnr",
+  "fmt": "f3",
+  "value": 0.36572438162544174,
+  "text": "0.366"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_gap_gender",
+  "fmt": "f3",
+  "value": 0.07721489263874848,
+  "text": "0.077"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_gap_gender_ci_low",
+  "fmt": "f3",
+  "value": 0.02021877322949696,
+  "text": "0.020"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_gap_gender_ci_high",
+  "fmt": "f3",
+  "value": 0.12774458871539118,
+  "text": "0.128"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "capacity_pct",
+  "fmt": "f2",
+  "value": 0.05,
+  "text": "0.05"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "detected_per1000",
+  "fmt": "f2",
+  "value": 17.38138379974498,
+  "text": "17.38"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "missed_per1000",
+  "fmt": "f2",
+  "value": 96.57069995302328,
+  "text": "96.57"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "false_positives_per1000",
+  "fmt": "f2",
+  "value": 32.61526072075699,
+  "text": "32.62"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 2.8764478764478763,
+  "text": "2.88"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.1525323910482921,
+  "text": "0.153"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.3476510067114094,
+  "text": "0.348"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "fnr_Male",
+  "fmt": "f3",
+  "value": 0.8575233022636485,
+  "text": "0.858"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "fnr_Female",
+  "fmt": "f3",
+  "value": 0.839493136219641,
+  "text": "0.839"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "capacity_pct",
+  "fmt": "f2",
+  "value": 0.1,
+  "text": "0.10"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "detected_per1000",
+  "fmt": "f2",
+  "value": 27.984699013489024,
+  "text": "27.98"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "missed_per1000",
+  "fmt": "f2",
+  "value": 85.96738473927924,
+  "text": "85.97"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "false_positives_per1000",
+  "fmt": "f2",
+  "value": 72.00859002751493,
+  "text": "72.01"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 3.5731414868105515,
+  "text": "3.57"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.24558303886925795,
+  "text": "0.246"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.27986577181208055,
+  "text": "0.280"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "fnr_Male",
+  "fmt": "f3",
+  "value": 0.7709720372836218,
+  "text": "0.771"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "fnr_Female",
+  "fmt": "f3",
+  "value": 0.7412882787750792,
+  "text": "0.741"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "capacity_pct",
+  "fmt": "f2",
+  "value": 0.2,
+  "text": "0.20"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "detected_per1000",
+  "fmt": "f2",
+  "value": 44.829206093550766,
+  "text": "44.83"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "missed_per1000",
+  "fmt": "f2",
+  "value": 69.1228776592175,
+  "text": "69.12"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "false_positives_per1000",
+  "fmt": "f2",
+  "value": 155.15737198845713,
+  "text": "155.16"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 4.461077844311378,
+  "text": "4.46"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.3934040047114252,
+  "text": "0.393"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.22416107382550335,
+  "text": "0.224"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "fnr_Male",
+  "fmt": "f3",
+  "value": 0.6338215712383488,
+  "text": "0.634"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "fnr_Female",
+  "fmt": "f3",
+  "value": 0.5850052798310454,
+  "text": "0.585"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "capacity_pct",
+  "fmt": "f2",
+  "value": 0.3,
+  "text": "0.30"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "detected_per1000",
+  "fmt": "f2",
+  "value": 60.398630964364806,
+  "text": "60.40"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "missed_per1000",
+  "fmt": "f2",
+  "value": 53.553452788403455,
+  "text": "53.55"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "false_positives_per1000",
+  "fmt": "f2",
+  "value": 239.58123615864704,
+  "text": "239.58"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 4.966666666666667,
+  "text": "4.97"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.5300353356890459,
+  "text": "0.530"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.20134228187919462,
+  "text": "0.201"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "fnr_Male",
+  "fmt": "f3",
+  "value": 0.5046604527296937,
+  "text": "0.505"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "fnr_Female",
+  "fmt": "f3",
+  "value": 0.4424498416050686,
+  "text": "0.442"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "capacity_pct",
+  "fmt": "f2",
+  "value": 0.4,
+  "text": "0.40"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "detected_per1000",
+  "fmt": "f2",
+  "value": 70.86772699818803,
+  "text": "70.87"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "missed_per1000",
+  "fmt": "f2",
+  "value": 43.08435675458023,
+  "text": "43.08"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "false_positives_per1000",
+  "fmt": "f2",
+  "value": 329.1054291658278,
+  "text": "329.11"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 5.643939393939394,
+  "text": "5.64"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "recall",
+  "fmt": "f3",
+  "value": 0.6219081272084805,
+  "text": "0.622"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.17718120805369128,
+  "text": "0.177"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "fnr_Male",
+  "fmt": "f3",
+  "value": 0.4194407456724367,
+  "text": "0.419"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_sensitivity.csv",
+  "column": "fnr_Female",
+  "fmt": "f3",
+  "value": 0.3453009503695882,
+  "text": "0.345"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_readmissions_per1000",
+  "fmt": "f2",
+  "value": 113.95208375276826,
+  "text": "113.95"
+ },
+ {
+  "source": "metrics",
+  "key": "n_test",
+  "fmt": "int",
+  "value": 14901,
+  "text": "14 901"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 14901.0,
+  "text": "14 901"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1698.0,
+  "text": "1 698"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.09999328904100396,
+  "text": "0.100"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7544169611307421,
+  "text": "0.754"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7337286961056069,
+  "text": "0.734"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7732602976390522,
+  "text": "0.773"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.27986577181208055,
+  "text": "0.280"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2900.0,
+  "text": "2 900"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 304.0,
+  "text": "304"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.12379310344827586,
+  "text": "0.124"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7269736842105263,
+  "text": "0.727"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.676664191419142,
+  "text": "0.677"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7785308076689874,
+  "text": "0.779"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.23119777158774374,
+  "text": "0.231"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 11016.0,
+  "text": "11 016"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1279.0,
+  "text": "1 279"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.0944081336238199,
+  "text": "0.094"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7654417513682564,
+  "text": "0.765"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7432846373490469,
+  "text": "0.743"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7892032472713075,
+  "text": "0.789"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.28846153846153844,
+  "text": "0.288"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 360.0,
+  "text": "360"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 60.0,
+  "text": "60"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.15833333333333333,
+  "text": "0.158"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.5833333333333333,
+  "text": "0.583"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.4594136509390747,
+  "text": "0.459"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7000438596491227,
+  "text": "0.700"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.43859649122807015,
+  "text": "0.439"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 8093.0,
+  "text": "8 093"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 947.0,
+  "text": "947"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.10577041888051403,
+  "text": "0.106"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7412882787750792,
+  "text": "0.741"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7122381477398015,
+  "text": "0.712"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7671261234886593,
+  "text": "0.767"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.286214953271028,
+  "text": "0.286"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 6808.0,
+  "text": "6 808"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 751.0,
+  "text": "751"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.09312573443008225,
+  "text": "0.093"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7709720372836218,
+  "text": "0.771"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7421686191492514,
+  "text": "0.742"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7981689923675892,
+  "text": "0.798"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.27129337539432175,
+  "text": "0.271"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 258.0,
+  "text": "258"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 53.0,
+  "text": "53"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.23255813953488372,
+  "text": "0.233"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.41509433962264153,
+  "text": "0.415"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.2790697674418605,
+  "text": "0.279"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5532505910165485,
+  "text": "0.553"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.5166666666666667,
+  "text": "0.517"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 562.0,
+  "text": "562"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 60.0,
+  "text": "60"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.11387900355871886,
+  "text": "0.114"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7,
+  "text": "0.700"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.578125,
+  "text": "0.578"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8103448275862069,
+  "text": "0.810"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.28125,
+  "text": "0.281"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 1455.0,
+  "text": "1 455"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 149.0,
+  "text": "149"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.1140893470790378,
+  "text": "0.114"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.6845637583892618,
+  "text": "0.685"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.6137543983110486,
+  "text": "0.614"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7586257606490872,
+  "text": "0.759"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.28313253012048195,
+  "text": "0.283"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2595.0,
+  "text": "2 595"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 238.0,
+  "text": "238"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.09210019267822736,
+  "text": "0.092"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7352941176470589,
+  "text": "0.735"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.6760607465801067,
+  "text": "0.676"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.792,
+  "text": "0.792"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.26359832635983266,
+  "text": "0.264"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 3235.0,
+  "text": "3 235"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 380.0,
+  "text": "380"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.09582689335394126,
+  "text": "0.096"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7973684210526316,
+  "text": "0.797"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7525681963324514,
+  "text": "0.753"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8364168122189601,
+  "text": "0.836"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.24838709677419354,
+  "text": "0.248"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 3782.0,
+  "text": "3 782"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 454.0,
+  "text": "454"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.09915388683236383,
+  "text": "0.099"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.748898678414097,
+  "text": "0.749"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7073075244175261,
+  "text": "0.707"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7863571531739727,
+  "text": "0.786"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.304,
+  "text": "0.304"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2473.0,
+  "text": "2 473"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 311.0,
+  "text": "311"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.09664375252729479,
+  "text": "0.097"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.8231511254019293,
+  "text": "0.823"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7795888157894737,
+  "text": "0.780"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8621885738831615,
+  "text": "0.862"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.2301255230125523,
+  "text": "0.230"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 390.0,
+  "text": "390"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 46.0,
+  "text": "46"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "selection_rate",
+  "fmt": "f3",
+  "value": 0.07435897435897436,
+  "text": "0.074"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7608695652173914,
+  "text": "0.761"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.6341090094574415,
+  "text": "0.634"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.875,
+  "text": "0.875"
+ },
+ {
+  "source": "csv",
+  "file": "capacity_operating_point.csv",
+  "column": "ppv",
+  "fmt": "f3",
+  "value": 0.3793103448275862,
+  "text": "0.379"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_fnr",
+  "fmt": "f3",
+  "value": 0.7544169611307421,
+  "text": "0.754"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2900.0,
+  "text": "2 900"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 304.0,
+  "text": "304"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 1946.0,
+  "text": "1 946"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.368421052631579,
+  "text": "0.368"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.308681753602598,
+  "text": "0.309"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.43243243243243246,
+  "text": "0.432"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 11016.0,
+  "text": "11 016"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1279.0,
+  "text": "1 279"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 7786.0,
+  "text": "7 786"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.37138389366692726,
+  "text": "0.371"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.33974717468429394,
+  "text": "0.340"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4036376168690636,
+  "text": "0.404"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 360.0,
+  "text": "360"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 60.0,
+  "text": "60"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 238.0,
+  "text": "238"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.25,
+  "text": "0.250"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.13636363636363635,
+  "text": "0.136"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.3898408433236874,
+  "text": "0.390"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 8093.0,
+  "text": "8 093"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 947.0,
+  "text": "947"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 5584.0,
+  "text": "5 584"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.33157338965153116,
+  "text": "0.332"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.29948172964761416,
+  "text": "0.299"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.3691756493506493,
+  "text": "0.369"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 6808.0,
+  "text": "6 808"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 751.0,
+  "text": "751"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 4892.0,
+  "text": "4 892"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.40878828229027964,
+  "text": "0.409"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.37023931419110273,
+  "text": "0.370"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4497316668139507,
+  "text": "0.450"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 258.0,
+  "text": "258"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 53.0,
+  "text": "53"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 157.0,
+  "text": "157"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.15094339622641506,
+  "text": "0.151"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.05555555555555558,
+  "text": "0.056"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.46434523809523803,
+  "text": "0.464"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 562.0,
+  "text": "562"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 60.0,
+  "text": "60"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 411.0,
+  "text": "411"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.43333333333333335,
+  "text": "0.433"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.3090909090909091,
+  "text": "0.309"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5778070175438595,
+  "text": "0.578"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 1455.0,
+  "text": "1 455"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 149.0,
+  "text": "149"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 1029.0,
+  "text": "1 029"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.36241610738255037,
+  "text": "0.362"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.27535326086956524,
+  "text": "0.275"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4782701597918989,
+  "text": "0.478"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2595.0,
+  "text": "2 595"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 238.0,
+  "text": "238"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 1927.0,
+  "text": "1 927"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.39075630252100846,
+  "text": "0.391"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.32510030864197526,
+  "text": "0.325"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4593587446537972,
+  "text": "0.459"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 3235.0,
+  "text": "3 235"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 380.0,
+  "text": "380"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 2379.0,
+  "text": "2 379"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.3973684210526316,
+  "text": "0.397"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.34570370865271316,
+  "text": "0.346"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4590724908718496,
+  "text": "0.459"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 3782.0,
+  "text": "3 782"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 454.0,
+  "text": "454"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 2689.0,
+  "text": "2 689"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.35242290748898675,
+  "text": "0.352"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.30334424348765016,
+  "text": "0.303"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.4004580725975252,
+  "text": "0.400"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2473.0,
+  "text": "2 473"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 311.0,
+  "text": "311"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 1729.0,
+  "text": "1 729"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.33440514469453375,
+  "text": "0.334"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.28133855382443956,
+  "text": "0.281"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.39300038505166973,
+  "text": "0.393"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 390.0,
+  "text": "390"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 46.0,
+  "text": "46"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 281.0,
+  "text": "281"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.4347826086956522,
+  "text": "0.435"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.29268292682926833,
+  "text": "0.293"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.5897435897435898,
+  "text": "0.590"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_n_patients_test",
+  "fmt": "int",
+  "value": 10476,
+  "text": "10 476"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_gap_gender",
+  "fmt": "f3",
+  "value": 0.07721489263874848,
+  "text": "0.077"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_gap_gender_ci_low",
+  "fmt": "f3",
+  "value": 0.02021877322949696,
+  "text": "0.020"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_gap_gender_ci_high",
+  "fmt": "f3",
+  "value": 0.12774458871539118,
+  "text": "0.128"
  }
 ]

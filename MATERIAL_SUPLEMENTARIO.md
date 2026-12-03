@@ -19,7 +19,7 @@ El ecosistema de decisión distingue nueve actores en tres capas: origen (provee
 | Fabricante o integrador del software clínico | Integración | Encaje en el flujo de alta | Contratos | Fallos de interfaz | Medio | Usabilidad frente a supervisión |
 | Empresa comercializadora | Integración | Mercado | Ingresos | Responsabilidad contractual | Alto económico | Venta a aseguradoras |
 | Institución que despliega (hospital, SUS o caja de salud) | Integración | Menos reingresos y costos | Ahorro y calidad | Obligaciones del art. 26 del Reglamento de IA | Muy alto | Eficiencia frente a equidad |
-| Comité de ética asistencial | Integración | Proteger derechos | Legitimidad | Carga de revisión | Veto si se le asigna | Rapidez frente a deliberación |
+| Comité de ética asistencial | Externo | Proteger derechos | Legitimidad | Carga de revisión | Veto si se le asigna | Rapidez frente a deliberación |
 | Profesional clínico y enfermería de alta | Aplicación | Apoyo sin perder criterio | Mejor priorización | Más llamadas, sesgo de automatización, pérdida de habilidades | Medio: decide caso a caso | Confiar en la máquina frente a su juicio |
 | Paciente | Aplicación | Atención oportuna, privacidad y trato igual | Seguimiento que evita un reingreso | Falso negativo, reidentificación, estigma | Bajo: sin voz en el diseño | Beneficio individual frente a uso de sus datos |
 | Familia y cuidadores | Aplicación | Información y apoyo al alta | Menos crisis | Carga del cuidado | Bajo | Llamadas frente a privacidad del paciente |
@@ -36,7 +36,7 @@ Los conflictos centrales son tres:
 
 ## S2. Matriz de riesgos
 
-La Tabla S2 amplía la matriz de riesgos de la Tabla 4 del artículo con indicador, mitigación y responsable, y usa la misma escala: probabilidad alta si el mecanismo del daño se observa en la auditoría sin una acción deliberada y media si requiere un ataque, un desvío de uso o un hecho futuro; impacto medio si el daño es reversible, alto si afecta la salud o los derechos de un grupo y muy alto si es grave y masivo; nivel crítico si el impacto es muy alto o si probabilidad e impacto son altos. Los cuatro riesgos críticos coinciden con los del artículo.
+La Tabla S2 amplía la matriz de riesgos de la Tabla 3 del artículo con indicador, mitigación y responsable, y usa la misma escala. Probabilidad: baja si no hay mecanismo conocido, media si requiere un ataque, un desvío de uso o un hecho futuro, y alta si el mecanismo se observa en la auditoría o si el uso propuesto lo presupone, como la transferencia a Bolivia. Impacto: bajo si es ineficiencia, medio si el daño es reversible, alto si afecta la salud o los derechos de un grupo y muy alto si es grave y masivo. El nivel es el producto de ambos, con valores de B = 1, M = 2, A = 3 y MA = 4: crítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2. Los riesgos críticos son los mismos del artículo. Las probabilidades y los impactos son un juicio del autor, no una estimación estadística.
 
 **Tabla S2.** *Registro de riesgos (probabilidad × impacto) con responsable e indicador*
 
@@ -46,14 +46,14 @@ La Tabla S2 amplía la matriz de riesgos de la Tabla 4 del artículo con indicad
 | Discriminación indirecta (proxies de raza; FNR de hombres 0.409 frente a 0.366 global) | Alta | Alta | Crítico | Algún grupo fiable con IC 95 % de la FNR por encima de la global | Reponderación, retiro del pagador, monitoreo trimestral (C2, C3) | Comité de equidad |
 | Supervisión humana inviable | Alta | Alta | Crítico | Marcados por encima de la capacidad (413 frente a 100 por cada 1 000 altas) | Regla de capacidad y prioridad por probabilidad calibrada (C4) | Jefatura clínica |
 | Uso del puntaje por aseguradoras | Media | Muy alta | Crítico | Cualquier solicitud de acceso por pagadores | Prohibición contractual y control de acceso (C10) | Dirección jurídica |
-| Sesgo de automatización y pérdida de habilidades | Media | Alta | Alto | Aceptación por encima del 95 % o anulaciones por debajo del 2 % | Formación, casos de control, auditoría de anulaciones (C5) | Jefatura clínica |
+| Sesgo de automatización y pérdida de habilidades | Media | Alta | Alto | Aceptación por encima del 95 % en un mes | Formación, casos de control, auditoría de anulaciones (C5) | Jefatura clínica |
 | Reidentificación | Media | Alta | Alto | Pacientes únicos con cuasi-identificadores clínicos (56.81 % en la auditoría) | Seudonimización, generalización, control de acceso y evaluación de impacto (C6) | Delegado de protección de datos |
-| Evasión o manipulación de entradas, ruido y deriva | Media | Alta | Alto | Desmarcados por una unidad por encima del 5 % (32.85 % en la auditoría) o decisiones que cambian con ruido por encima del 10 % (15.12 %) | Contraste con la historia clínica, validación de esquema, detector fuera de distribución (C7) | Equipo de seguridad |
+| Evasión o manipulación de entradas, ruido y deriva | Media | Alta | Alto | Desmarcados por una unidad por encima del 5 % (32.85 % en la auditoría) o decisiones que cambian con ruido σ = 0.5 por encima del 10 % (15.12 %) | Contraste con la historia clínica, validación de esquema, detector fuera de distribución (C7) | Equipo de seguridad |
 | Descalibración en grupos pequeños | Alta | Media | Alto | Brecha calibrada por grupo mayor que 0.02 | Recalibración trimestral (C3) | Equipo de datos |
 | Explicación infiel (plausible pero no fiel) | Alta | Media | Alto | Decisiones que cambian al fijar variables no clínicas (6.48 % con el pagador) | Pruebas de fidelidad en cada versión y ficha de modelo (C8) | Proveedor |
-| Rendición de cuentas difusa | Media | Alta | Alto | Sugerencias sin registro completo o reclamos sin respuesta | Registro inmutable, responsable designado y canal de reclamo (C8, C9) | Institución y proveedor |
+| Rendición de cuentas difusa | Media | Media | Medio | Sugerencias sin registro completo o reclamos sin respuesta | Registro de solo anexado, responsable designado y canal de reclamo (C8, C9) | Institución y proveedor |
 
-*Nota.* Escala igual a la de la Tabla 4 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
+*Nota.* Escala igual a la de la Tabla 3 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
 
 ## S3. Seguridad: modelo de amenazas, lista de verificación y robustez
 
@@ -75,11 +75,11 @@ La Tabla S3 aplica la lista de ocho puntos para ingenieros de IA del curso y las
 | Evasión o manipulación de entradas | Codificar el alta para cambiar el puntaje | Ruido máximo: AUROC 0.666 y 15.12 % de decisiones cambiadas |
 | Extracción o inversión del modelo | Consultas masivas por la interfaz | Límite de consultas, autenticación, privacidad diferencial opcional |
 | Inferencia de membresía | Saber si un paciente estuvo en el entrenamiento | AUC del ataque 0.506 (azar) |
-| Alteración del registro de auditoría | Borrar anulaciones o motivos | Registro inmutable y control de acceso por roles |
+| Alteración del registro de auditoría | Borrar anulaciones o motivos | Registro de solo anexado y control de acceso por roles (propuesto) |
 
 *Nota.* Los ocho puntos siguen la lista para ingenieros de IA del curso; las amenazas, la matriz por etapa del ciclo de vida. Elaboración propia.
 
-La prueba de evasión (Tabla S21, en S11) toma 2 000 pacientes marcados y cambia una sola entrada editable: con una unidad de un conteo se desmarca el 32.85 %, con dos unidades el 45.95 % y al sustituir el origen de la admisión o el destino al alta el 33.65 %; la variable más sensible es `number_inpatient` (hospitalizaciones previas). Muchos marcados están cerca del umbral, por lo que un error de registro o una edición interesada basta para cambiar la decisión. La robustez se midió además con ruido gaussiano (Tabla S4) y con entradas fuera de distribución (Tabla S5). Con el ruido más intenso el AUROC del modelo auditado baja a 0.666 y cambia el 15.12 % de las decisiones. Ante entradas fuera de distribución la probabilidad media sube de 0.449 a 0.519: el modelo no dice «no lo sé» (ilusión de certeza). La prueba es sintética (variables multiplicadas por 3.00) y no sustituye la validación en hospitales bolivianos; como mitigación adicional se propone la exposición a valores atípicos (Outlier Exposure) en el reentrenamiento.
+La prueba de evasión (Tabla S21, en S11) toma 2 000 pacientes marcados y cambia una sola entrada editable: con una unidad de un conteo se desmarca el 32.85 %, con dos unidades el 45.95 % y al sustituir el origen de la admisión o el destino al alta el 33.65 %; la variable más sensible es `number_inpatient` (hospitalizaciones previas). Muchos marcados están cerca del umbral, por lo que un error de registro o una edición interesada basta para cambiar la decisión. La robustez se midió además con ruido gaussiano (Tabla S4) y con entradas fuera de distribución (Tabla S5). Con el ruido más intenso el AUROC del modelo auditado baja a 0.666 y cambia el 15.12 % de las decisiones. Ante entradas fuera de distribución la probabilidad calibrada media pasa de 0.113 a 0.159 y la proporción de probabilidades extremas (menores de 0.05 o mayores de 0.95) baja del 14.60 % al 4.95 %: no hay más certeza, sino un modelo que no avisa de que la entrada es anómala (ilusión de certeza). El detector señala el 21.80 % de los casos atípicos y el 4.90 % de los normales. La probabilidad sin calibrar pasa de 0.449 a 0.519, un desplazamiento hacia un medio que no debe leerse como certeza. La prueba es sintética (variables multiplicadas por 3.00) y no sustituye la validación en hospitales bolivianos; como mitigación adicional se propone la exposición a valores atípicos (Outlier Exposure) en el reentrenamiento.
 
 **Tabla S4.** *Robustez frente a ruido gaussiano en las variables numéricas*
 
@@ -146,11 +146,11 @@ El Blueprint del ingeniero de IA ético del curso se aplica así:
 | --- | :---: | :---: |
 | Reglamento (UE) 2024/1689 | Art. 9, sistema de gestión de riesgos; art. 10, datos y gobernanza de datos | Registro de riesgos (Tabla S2) y auditoría de sesgos |
 | Reglamento (UE) 2024/1689 | Art. 13, transparencia; art. 14, supervisión humana | Ficha de modelo; HITL con anulación |
-| Reglamento (UE) 2024/1689 | Art. 16, obligaciones de los proveedores; art. 26, obligaciones de los responsables del despliegue | Reparto de Responsibility, Accountability y Liability |
+| Reglamento (UE) 2024/1689 | Art. 16, obligaciones de los proveedores; art. 26, obligaciones de los responsables del despliegue | Reparto de Responsibility y Accountability como referencia; la Liability se rige por el derecho de daños |
 | Reglamento (UE) 2024/1689 | Art. 27, evaluación de impacto en derechos fundamentales (solo organismos públicos o prestadores de servicios públicos); arts. 72 y 73, vigilancia poscomercialización e incidentes graves | Condiciones del piloto (Tabla S17) |
 | Reglamento (UE) 2024/1689 | Art. 86, derecho a explicación de decisiones individuales; Anexo III, apartado 5, letra a | Solo si el sistema figura en el Anexo III; alto riesgo por el Anexo III solo si decide el acceso a prestaciones públicas |
-| Reglamento (UE) 2026/1744 | Aplaza las obligaciones de alto riesgo (Anexo III a diciembre de 2027; Anexo I a agosto de 2028) y regula el tratamiento de categorías especiales para detectar sesgos | Calendario de cumplimiento; base para auditar con atributos sensibles |
-| Reglamento (UE) 2016/679 (RGPD) | Art. 9.2.h, asistencia sanitaria; art. 22, decisiones automatizadas; art. 35, evaluación de impacto relativa a la protección de datos | Base legal; revisión humana significativa |
+| Reglamento (UE) 2026/1744 | Aplaza las obligaciones de alto riesgo (Anexo III a diciembre de 2027; Anexo I a agosto de 2028) e introduce el art. 4 bis del Reglamento (UE) 2024/1689, que permite de forma excepcional tratar categorías especiales para corregir sesgos con estricta necesidad, seudonimización, control de acceso, sin cesión a terceros y con eliminación posterior | Calendario de cumplimiento; base para auditar con atributos sensibles |
+| Reglamento (UE) 2016/679 (RGPD) | Art. 6.1.e, interés público; art. 9.2.h, asistencia sanitaria; art. 22, decisiones automatizadas; art. 35, evaluación de impacto relativa a la protección de datos | Estándar de referencia en Bolivia, no norma vigente para un hospital público; revisión humana significativa |
 | Directrices del Grupo del Artículo 29 (WP251rev.01) | Intervención humana significativa, no aprobación automática | Diseño de la revisión |
 | Constitución Política del Estado (Bolivia) | Art. 21, intimidad; art. 130, Acción de Protección de Privacidad | Vía de reclamo del paciente boliviano |
 | Ley 045 (Bolivia) | Contra el racismo y toda forma de discriminación | Grupos protegidos locales en la validación |
@@ -298,7 +298,7 @@ La Tabla S12 muestra todas las técnicas para raza, edad y sexo, con ΔFPR y tas
 
 *Nota.* Ataque por umbral de pérdida con 5 000 miembros y 5 000 no miembros; un AUC cercano a la mitad equivale al azar. logreg: regresión logística; hgb: modelo auditado.
 
-En el ejemplo de diabetes del curso, anonimizar conserva el valor estadístico pero impide volver a la persona; GlucoReadmit necesita lo contrario en producción (seguimiento, auditoría de decisiones individuales, derechos de acceso y rectificación), por lo que se seudonimiza y se anonimiza solo para publicar o investigar. La gobernanza del dato sigue el ciclo del curso: minimizar → cifrar → aislar → autorizar → validar → monitorear → eliminar, con retención limitada al periodo del piloto y registro de accesos. La base legal es la asistencia sanitaria (art. 9.2.h del RGPD) y no el consentimiento, porque retirar un dato de un modelo entrenado no siempre es posible. Los registros se conservan al menos seis meses (art. 26.6 del Reglamento de IA) y se eliminan al cerrar la auditoría del piloto. La privacidad diferencial y los límites de consulta son mitigaciones frente a la inversión del modelo que esta auditoría no probó; el ataque de membresía por umbral de pérdida es el más débil, de modo que su resultado en el azar es una cota optimista.
+En el ejemplo de diabetes del curso, anonimizar conserva el valor estadístico pero impide volver a la persona; GlucoReadmit necesita lo contrario en producción (seguimiento, auditoría de decisiones individuales, derechos de acceso y rectificación), por lo que se seudonimiza y se anonimiza solo para publicar o investigar. La gobernanza del dato sigue el ciclo del curso: minimizar → cifrar → aislar → autorizar → validar → monitorear → eliminar, con retención limitada al periodo del piloto y registro de accesos. Con el RGPD como estándar de referencia, la base sería el interés público (art. 6.1.e) junto con la asistencia sanitaria (art. 9.2.h), que no ampara por sí sola el entrenamiento, y no el consentimiento, porque retirar un dato de un modelo entrenado no siempre es posible. Los registros se conservan al menos seis meses (art. 26.6 del Reglamento de IA) y se eliminan al cerrar la auditoría del piloto. La privacidad diferencial y los límites de consulta son mitigaciones frente a la inversión del modelo que esta auditoría no probó; el ataque de membresía por umbral de pérdida es el más débil, de modo que su resultado en el azar es una cota optimista.
 
 ## S7. Explicabilidad
 
@@ -373,24 +373,24 @@ El pagador ocupa un lugar intermedio en la importancia global (Tabla S15), pero 
 
 ## S8. Condiciones de despliegue medibles
 
-La Tabla S17 amplía la Tabla 4 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales no reproducen valores observados: se fundan en la igualdad de oportunidades (C2), en la suficiencia de la calibración (C3), en la capacidad real de enfermería (C4), en la detección del sesgo de automatización (C5) y en un error de registro tolerable (C7).
+La Tabla S17 amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales numéricos son criterio del autor, sin fuente empírica, y deben fijarse con el hospital; su lógica es la igualdad de oportunidades (C2), la suficiencia de la calibración (C3), la capacidad medida (C4), la detección del sesgo de automatización (C5) y el error de registro tolerable (C7). El piloto tiene dos fases: la silenciosa (E1) exige C6, C8, C9 y C10 y mide C1, C2 y C3 sin mostrar sugerencias; la asistida (E2) exige además C1, C2, C3, C4 y C7, y mide C5 en el uso (P). Si una condición exigida falla, el piloto vuelve a la fase silenciosa.
 
-**Tabla S17.** *Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 4 del artículo)*
+**Tabla S17.** *Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 3 del artículo)*
 
 | Condición | Riesgo controlado (P / I, nivel) | Métrica y umbral | Fundamento del umbral | Responsable y frecuencia | Hoy |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| C1. Validación local prospectiva | Transferencia sin validar (A / A, crítico) | AUROC local con IC no menor que el de la RL; si el HGB no la supera, se despliega la RL | Interpretabilidad: la caja negra solo se justifica si gana | Equipo de datos; antes del piloto y cada semestre | Por verificar (sin datos bolivianos) |
-| C2. Equidad con atributos locales | Discriminación indirecta (A / A, crítico) | Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % de la FNR por encima de la FNR global | Igualdad de oportunidades: ningún grupo con menos detección que el promedio | Comité de equidad; trimestral | No se cumple: hombres, FNR 0.409 |
-| C3. Calibración por grupo | Descalibración (A / M, alto) | Brecha calibrada por grupo de hasta 0.02 en valor absoluto (Tabla S6) | Suficiencia: menos de la quinta parte de la tasa base (0.114) | Equipo de datos; trimestral | No se cumple en grupos pequeños |
-| C4. Capacidad y punto de operación | Supervisión inviable (A / A, crítico) | Marcados no mayores que la capacidad medida de enfermería; si la superan, prioridad por probabilidad calibrada y el resto a atención habitual con registro | Capacidad real del servicio | Jefatura clínica; mensual | No se cumple: 413 frente a 100 por cada 1 000 altas |
-| C5. Supervisión significativa | Sesgo de automatización (M / A, alto) | Toda anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % o las anulaciones son menos del 2 %; formación previa | Una aceptación casi total indica aprobación automática | Jefatura clínica; mensual | Por verificar en el piloto |
-| C6. Minimización y privacidad | Reidentificación (M / A, alto) | Pagador retirado; seudonimización; acceso por roles; evaluación de impacto (art. 35 del RGPD y, si aplica, art. 27 del Reglamento de IA); registros por al menos seis meses | Minimización y art. 26.6 del Reglamento de IA | Delegado de protección de datos; antes del piloto y cada año | Parcial: ablación sin pagador hecha |
-| C7. Robustez y seguridad | Evasión y deriva (M / A, alto) | Decisiones que cambian con ruido como máximo el 10 %; marcados que se desmarcan con una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema | Error de registro tolerable | Equipo de seguridad; cada versión | No se cumple: 15.12 % y 32.85 % |
-| C8. Trazabilidad | Explicación infiel (A / M, alto) | Registro inmutable de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad | Rendición de cuentas y fidelidad | Proveedor e institución; continua | Parcial: la demo registra cada decisión |
-| C9. Gobernanza y reclamación | Rendición difusa (M / A, alto) | Comité de ética con pacientes; canal de reclamo con respuesta registrada; conciliación (Ley 3131); incidentes graves (art. 73) | Participación y reparación | Institución; continua | Pendiente |
-| C10. Finalidad | Uso por aseguradoras (M / MA, crítico) | Prohibición contractual del uso del puntaje para primas o coberturas | Desvío de finalidad de alto impacto | Dirección jurídica; cada contrato | Pendiente |
+| C1. Validación local prospectiva (E2) | Transferencia sin validar (A / A, crítico) | AUROC local con IC no menor que el de la RL; si el HGB no la supera, se despliega la RL | Interpretabilidad: la caja negra solo se justifica si gana | Equipo de datos; antes del piloto y cada semestre | Por verificar (sin datos bolivianos) |
+| C2. Equidad con atributos locales (E2) | Discriminación indirecta (A / A, crítico) | Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % de la FNR por encima de la FNR global | Igualdad de oportunidades: ningún grupo con menos detección que el promedio | Comité de equidad; trimestral | No se cumple: hombres, FNR 0.409 |
+| C3. Calibración por grupo (E2) | Descalibración (A / M, alto) | Brecha calibrada por grupo de hasta 0.02 en valor absoluto (Tabla S6) | Suficiencia: menos de la quinta parte de la tasa base (0.114) | Equipo de datos; trimestral | No se cumple en grupos pequeños |
+| C4. Capacidad y punto de operación (E2) | Supervisión inviable (A / A, crítico) | Marcados por mes no mayores que las llamadas que el hospital mida, y al menos el 90 % de las llamadas sugeridas hechas en plazo | Capacidad real del servicio | Jefatura clínica; mensual | No se cumple: 413 frente a 100 por cada 1 000 altas |
+| C5. Supervisión significativa (P) | Sesgo de automatización (M / A, alto) | Toda anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % en un mes; formación previa | Una aceptación casi total indica aprobación automática | Jefatura clínica; mensual | Por verificar en el piloto |
+| C6. Minimización y privacidad (E1) | Reidentificación (M / A, alto) | Pagador retirado; seudonimización; acceso por roles; evaluación de impacto (art. 35 del RGPD y, si aplica, art. 27 del Reglamento de IA); registros por al menos seis meses | Minimización y art. 26.6 del Reglamento de IA | Delegado de protección de datos; antes del piloto y cada año | Parcial: ablación sin pagador hecha |
+| C7. Robustez y seguridad (E2) | Evasión y deriva (M / A, alto) | Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; marcados que se desmarcan con una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema | Error de registro tolerable | Equipo de seguridad; cada versión | No se cumple: 15.12 % y 32.85 % |
+| C8. Trazabilidad (E1) | Explicación infiel (A / M, alto) | Registro de solo anexado de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad | Rendición de cuentas y fidelidad | Proveedor e institución; continua | Parcial: la demo registra cada decisión |
+| C9. Gobernanza y reclamación (E1) | Rendición difusa (M / M, medio) | Comité de ética con pacientes; canal de reclamo con respuesta registrada; conciliación (Ley 3131); registro de incidentes graves (art. 73 del Reglamento de IA, como referencia) | Participación y reparación | Institución; continua | Pendiente |
+| C10. Finalidad (E1) | Uso por aseguradoras (M / MA, crítico) | Prohibición contractual del uso del puntaje para primas o coberturas | Desvío de finalidad de alto impacto | Dirección jurídica; cada contrato | Pendiente |
 
-*Nota.* Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 4 del artículo. Si una condición no se cumple durante el piloto, este se detiene hasta corregirla. Elaboración propia.
+*Nota.* Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 3 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si una condición exigida falla, el piloto vuelve a la fase silenciosa. Elaboración propia.
 
 ## S9. Trazabilidad de conceptos del curso
 
@@ -407,13 +407,13 @@ La Tabla S17 amplía la Tabla 4 del artículo, que reúne la matriz de riesgos y
 | Asimetría del error; Giustizia frente a Equità | Artículo: Sesgos |
 | Minimización; anonimización frente a seudonimización; inferencia de membresía; regularización | Artículo: Privacidad; Tabla S13 y Tabla S14 |
 | SHAP; plausibilidad frente a fidelidad; prueba contrafactual; paradoja de la explicación | Artículo: Explicabilidad, Figura 2; Tabla S15 y Tabla S16 |
-| HITL, HOTL y HOOTL; IA propone no equivale a IA autorizada; sesgo de automatización; pérdida de habilidades | Artículo: Supervisión; Tabla 4 (C4, C5) |
+| HITL, HOTL y HOOTL; IA propone no equivale a IA autorizada; sesgo de automatización; pérdida de habilidades | Artículo: Supervisión; Tabla 3 (C4, C5) |
 | Ilusión de certeza; desplazamiento de distribución entre hospitales; modelo de amenazas; evasión | Artículo: Seguridad; Tabla S4, Tabla S5 y Tabla S21 |
 | Lista de ocho puntos; arquitectura de siete pasos; amenazas por etapa | Tabla S3 |
 | Responsibility, Accountability y Liability; falso negativo médico; NIST AI RMF (Gobernar, Mapear, Medir, Gestionar) | Artículo: Responsabilidad; Tabla S7 |
-| Impacto laboral (congelación, no despido); redlining digital | Artículo: Impacto social; Tabla S20 |
-| Pre, in y posprocesamiento; pérdida penalizada | Artículo: Mitigación, Tabla 3; Tabla S12 y Tabla S19 |
-| Gobernanza como ingeniería del compromiso ético | Artículo: Tabla 4; Tabla S17 |
+| Impacto laboral (hipótesis por comprobar); redlining digital | Artículo: Impacto social; Tabla S20 |
+| Pre, in y posprocesamiento; pérdida penalizada | Artículo: Mitigación, Tabla 4; Tabla S12 y Tabla S19 |
+| Gobernanza como ingeniería del compromiso ético | Artículo: Tabla 3; Tabla S17 |
 
 *Nota.* Elaboración propia.
 
@@ -425,7 +425,7 @@ La Tabla S17 amplía la Tabla 4 del artículo, que reúne la matriz de riesgos y
 - Versiones de Python y de las librerías (scikit-learn, Fairlearn, SHAP, pandas, NumPy): clave `versions` de `results/metrics.json` y `pyproject.toml`.
 - Ejecución completa: `python scripts/run_all.py` (escribe `results/metrics.json`, tablas y figuras); artículo: `python paper/build_docx.py`; este material: `python paper/build_supplement.py`.
 
-## S11. Ablación del pagador, impacto por cada 1 000 altas y prueba de evasión
+## S11. Ablación del pagador, impacto, prueba de evasión y punto de operación por capacidad
 
 La Tabla S19 compara el modelo auditado con el mismo HGB reentrenado sin el pagador y sin los cinco proxies principales, cada uno con su umbral de Youden. La Tabla S20 expresa el resultado del umbral de Youden por cada 1 000 altas de cada grupo: las pérdidas de reingresos son parecidas entre tramos de edad, pero el tramo de mayor edad recibe más llamadas y más falsos positivos. La Tabla S21 detalla la prueba de evasión por variable editable.
 
@@ -467,6 +467,61 @@ La Tabla S19 compara el modelo auditado con el mismo HGB reentrenado sin el paga
 | discharge\_disposition\_id | categorical |  |  | 32.00 |
 
 *Nota.* 2 000 pacientes marcados del conjunto de prueba. numeric: conteo editado en una o dos unidades (sin bajar de cero); categorical: sustitución por el valor más frecuente. number\_inpatient: hospitalizaciones previas; number\_emergency: urgencias; number\_outpatient: consultas ambulatorias; num\_medications: medicamentos; num\_lab\_procedures: pruebas de laboratorio; time\_in\_hospital: días de estancia; admission\_source\_id: origen de la admisión; discharge\_disposition\_id: destino al alta.
+
+La Tabla S22 muestra el punto de operación que marca a las altas de mayor puntaje hasta una capacidad del 5 al 40 % (supuesta, sin datos de un hospital) y la Tabla S23, la FNR por grupo con la capacidad supuesta del artículo, con intervalos por encuentro. Con esa capacidad los intervalos de hombres y mujeres incluyen la FNR global y el del tramo [80-90) la excluye por encima. La Tabla S24 repite la FNR del umbral de Youden con remuestreo de pacientes: el intervalo de los hombres excluye la FNR global (0.366), la diferencia pareada entre hombres y mujeres es 0.077 [0.020–0.128] y el de [20-30) se ensancha hasta incluir la global.
+
+**Tabla S22.** *Punto de operación por capacidad supuesta, de mayor a menor puntaje*
+
+| Capacidad (fracción) | Detectados | Perdidos | Falsos positivos | Llamadas por detectado | Sensibilidad | PPV | FNR hombres | FNR mujeres |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0.05 | 17.38 | 96.57 | 32.62 | 2.88 | 0.153 | 0.348 | 0.858 | 0.839 |
+| 0.10 | 27.98 | 85.97 | 72.01 | 3.57 | 0.246 | 0.280 | 0.771 | 0.741 |
+| 0.20 | 44.83 | 69.12 | 155.16 | 4.46 | 0.393 | 0.224 | 0.634 | 0.585 |
+| 0.30 | 60.40 | 53.55 | 239.58 | 4.97 | 0.530 | 0.201 | 0.505 | 0.442 |
+| 0.40 | 70.87 | 43.08 | 329.11 | 5.64 | 0.622 | 0.177 | 0.419 | 0.345 |
+
+*Nota.* capacity\_pct: fracción de altas marcadas; supuesto del proyecto, sin datos de un hospital. Por cada 1 000 altas; 113.95 reingresos observados. 14 901 altas de prueba.
+
+**Tabla S23.** *FNR por grupo fiable con la capacidad supuesta del artículo*
+
+| Ámbito | Grupo | n | Positivos | Selección | FNR | FNR IC inf. | FNR IC sup. | PPV |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| overall | all | 14 901 | 1 698 | 0.100 | 0.754 | 0.734 | 0.773 | 0.280 |
+| race | AfricanAmerican | 2 900 | 304 | 0.124 | 0.727 | 0.677 | 0.779 | 0.231 |
+| race | Caucasian | 11 016 | 1 279 | 0.094 | 0.765 | 0.743 | 0.789 | 0.288 |
+| race | Hispanic | 360 | 60 | 0.158 | 0.583 | 0.459 | 0.700 | 0.439 |
+| gender | Female | 8 093 | 947 | 0.106 | 0.741 | 0.712 | 0.767 | 0.286 |
+| gender | Male | 6 808 | 751 | 0.093 | 0.771 | 0.742 | 0.798 | 0.271 |
+| age\_group | \[20-30) | 258 | 53 | 0.233 | 0.415 | 0.279 | 0.553 | 0.517 |
+| age\_group | \[30-40) | 562 | 60 | 0.114 | 0.700 | 0.578 | 0.810 | 0.281 |
+| age\_group | \[40-50) | 1 455 | 149 | 0.114 | 0.685 | 0.614 | 0.759 | 0.283 |
+| age\_group | \[50-60) | 2 595 | 238 | 0.092 | 0.735 | 0.676 | 0.792 | 0.264 |
+| age\_group | \[60-70) | 3 235 | 380 | 0.096 | 0.797 | 0.753 | 0.836 | 0.248 |
+| age\_group | \[70-80) | 3 782 | 454 | 0.099 | 0.749 | 0.707 | 0.786 | 0.304 |
+| age\_group | \[80-90) | 2 473 | 311 | 0.097 | 0.823 | 0.780 | 0.862 | 0.230 |
+| age\_group | \[90-100) | 390 | 46 | 0.074 | 0.761 | 0.634 | 0.875 | 0.379 |
+
+*Nota.* FNR global 0.754. IC bootstrap del 95 % por encuentro. scope: raza (race), sexo (gender) o edad (age\_group); overall: todas las altas.
+
+**Tabla S24.** *FNR por grupo con el umbral de Youden y remuestreo de pacientes*
+
+| Ámbito | Grupo | n | Positivos | Pacientes | FNR | FNR IC inf. | FNR IC sup. |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| race | AfricanAmerican | 2 900 | 304 | 1 946 | 0.368 | 0.309 | 0.432 |
+| race | Caucasian | 11 016 | 1 279 | 7 786 | 0.371 | 0.340 | 0.404 |
+| race | Hispanic | 360 | 60 | 238 | 0.250 | 0.136 | 0.390 |
+| gender | Female | 8 093 | 947 | 5 584 | 0.332 | 0.299 | 0.369 |
+| gender | Male | 6 808 | 751 | 4 892 | 0.409 | 0.370 | 0.450 |
+| age\_group | \[20-30) | 258 | 53 | 157 | 0.151 | 0.056 | 0.464 |
+| age\_group | \[30-40) | 562 | 60 | 411 | 0.433 | 0.309 | 0.578 |
+| age\_group | \[40-50) | 1 455 | 149 | 1 029 | 0.362 | 0.275 | 0.478 |
+| age\_group | \[50-60) | 2 595 | 238 | 1 927 | 0.391 | 0.325 | 0.459 |
+| age\_group | \[60-70) | 3 235 | 380 | 2 379 | 0.397 | 0.346 | 0.459 |
+| age\_group | \[70-80) | 3 782 | 454 | 2 689 | 0.352 | 0.303 | 0.400 |
+| age\_group | \[80-90) | 2 473 | 311 | 1 729 | 0.334 | 0.281 | 0.393 |
+| age\_group | \[90-100) | 390 | 46 | 281 | 0.435 | 0.293 | 0.590 |
+
+*Nota.* Bootstrap que remuestrea pacientes completos (10 476 pacientes de prueba). Diferencia pareada hombres menos mujeres 0.077 \[0.020–0.128\]. scope: raza, sexo o edad.
 
 ## Referencias
 
