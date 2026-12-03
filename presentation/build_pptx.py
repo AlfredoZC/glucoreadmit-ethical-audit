@@ -669,18 +669,20 @@ def s11(prs):
     rw = W - MX - x2
     text(s, x2, 1.5, rw, 0.4, "Referencias clave", size=20, bold=True, color=INK)
     refs = [
-        ("Obermeyer, Z., Powers, B., Vogeli, C., y Mullainathan, S. (2019).",
+        ("Obermeyer, Z., Powers, B., Vogeli, C. y Mullainathan, S. (2019a).",
          " Dissecting racial bias in an algorithm used to manage the health of populations. Science."),
-        ("Kleinberg, J., Mullainathan, S., y Raghavan, M. (2017).",
+        ("Obermeyer, Z., Powers, B., Vogeli, C. y Mullainathan, S. (2019b).",
+         " Dissecting racial bias in an algorithm used to manage the health of populations: Public release synthetic data and code [Conjunto de datos]. GitLab."),
+        ("Kleinberg, J., Mullainathan, S. y Raghavan, M. (2017).",
          " Inherent trade-offs in the fair determination of risk scores. ITCS."),
         ("Chouldechova, A. (2017).",
          " Fair prediction with disparate impact: A study of bias in recidivism prediction instruments. Big Data."),
-        ("Clore, J., Cios, K., DeShazo, J., y Strack, B. (2014).",
+        ("Clore, J., Cios, K., DeShazo, J. y Strack, B. (2014).",
          " Diabetes 130-US hospitals for years 1999–2008 [Conjunto de datos]. UCI Machine Learning Repository."),
-        ("Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial),",
+        ("Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial (Reglamento de Inteligencia Artificial),",
          " Diario Oficial de la Unión Europea, L 2024/1689 (2024). https://data.europa.eu/eli/reg/2024/1689/oj"),
     ]
-    text(s, x2, 2.05, rw, 4.8, [[(a, {"bold": True}), (b, {})] for a, b in refs], size=16, space_after=9)
+    text(s, x2, 2.05, rw, 4.8, [[(a, {"bold": True}), (b, {})] for a, b in refs], size=14, space_after=6)
     return s
 
 
