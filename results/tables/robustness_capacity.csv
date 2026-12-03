@@ -1,0 +1,19 @@
+operating_point,cutoff,test,variant,measure,count,denominator,pct,assumption
+assumed_capacity,0.6433797935901479,noise,sigma_0.25,decision_changed,313,14901,2.1005301657606874,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+assumed_capacity,0.6433797935901479,noise,sigma_0.25,flagged_lost,138,1490,9.261744966442953,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+assumed_capacity,0.6433797935901479,noise,sigma_0.25,unflagged_entered,175,13411,1.3048989635373947,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+assumed_capacity,0.6433797935901479,noise,sigma_0.5,decision_changed,684,14901,4.590295953291726,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+assumed_capacity,0.6433797935901479,noise,sigma_0.5,flagged_lost,285,1490,19.12751677852349,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+assumed_capacity,0.6433797935901479,noise,sigma_0.5,unflagged_entered,399,13411,2.97516963686526,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+assumed_capacity,0.6433797935901479,evasion,1unit,flagged_evaded,672,1490,45.100671140939596,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+assumed_capacity,0.6433797935901479,evasion,2unit,flagged_evaded,952,1490,63.89261744966443,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+assumed_capacity,0.6433797935901479,evasion,categorical,flagged_evaded,448,1490,30.06711409395973,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+audited_threshold,0.47546406977541855,noise,sigma_0.25,decision_changed,1089,14901,7.308234346688142,
+audited_threshold,0.47546406977541855,noise,sigma_0.25,flagged_lost,329,6148,5.351333767078724,
+audited_threshold,0.47546406977541855,noise,sigma_0.25,unflagged_entered,760,8753,8.682737347195248,
+audited_threshold,0.47546406977541855,noise,sigma_0.5,decision_changed,2253,14901,15.119790618079323,
+audited_threshold,0.47546406977541855,noise,sigma_0.5,flagged_lost,704,6148,11.450878334417697,
+audited_threshold,0.47546406977541855,noise,sigma_0.5,unflagged_entered,1549,8753,17.69678967211242,
+audited_threshold,0.47546406977541855,evasion,1unit,flagged_evaded,657,2000,32.85,
+audited_threshold,0.47546406977541855,evasion,2unit,flagged_evaded,919,2000,45.95,
+audited_threshold,0.47546406977541855,evasion,categorical,flagged_evaded,673,2000,33.65,

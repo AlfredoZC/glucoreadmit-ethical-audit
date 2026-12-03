@@ -23,22 +23,26 @@ def numeric_raw_cols(X: pd.DataFrame) -> list[str]:
     return [c for c in X.select_dtypes("number").columns if c not in NOMINAL_IDS]
 
 
+def noisy_copy(X: pd.DataFrame, sigma: float, seed: int = SEED) -> pd.DataFrame:
+    """X with Gaussian noise (sigma x column std) on the numeric raw columns, clipped at the column minimum."""
+    rng = np.random.default_rng(seed)  # same draws per sigma => monotone comparison
+    Xn = X.copy()
+    for c in numeric_raw_cols(X):
+        v = X[c].to_numpy(dtype=float)
+        Xn[c] = np.maximum(v + rng.normal(0.0, sigma * v.std(), len(v)), v.min())
+    return Xn
+
+
 def noise_robustness(model, X, y, sigmas, thr: float, seed: int = SEED) -> pd.DataFrame:
     """Gaussian noise (sigma x column std) on numeric raw columns, clipped at the column minimum.
 
     Reports AUROC and the % of decisions (p >= thr) that flip relative to the clean data.
     """
-    cols = numeric_raw_cols(X)
     p0 = model.predict_proba(X)[:, 1]
     d0 = p0 >= thr
     rows = []
     for s in sigmas:
-        rng = np.random.default_rng(seed)  # same draws per sigma => monotone comparison
-        Xn = X.copy()
-        for c in cols:
-            v = X[c].to_numpy(dtype=float)
-            Xn[c] = np.maximum(v + rng.normal(0.0, s * v.std(), len(v)), v.min())
-        p = model.predict_proba(Xn)[:, 1]
+        p = model.predict_proba(noisy_copy(X, s, seed))[:, 1]
         rows.append({"sigma": s, "auroc": float(roc_auc_score(y, p)),
                      "flip_pct": float(((p >= thr) != d0).mean() * 100)})
     return pd.DataFrame(rows)

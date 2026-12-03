@@ -106,10 +106,11 @@ def _thr_pred(model, Zv, yv, Zt):
 
 
 def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, attribute: str = "attr", groups: str = "",
-                    fast: bool = False) -> pd.DataFrame:
+                    fast: bool = False, preds: dict | None = None) -> pd.DataFrame:
     """Fit the five methods for one (already grouped) sensitive attribute; one row per method.
 
     A_* are Series of group labels. fast=True shrinks the exponentiated-gradient budget (tests).
+    preds, when given, is filled with the test decisions (0/1) of each method, in METHODS order.
     """
     from fairlearn.postprocessing import ThresholdOptimizer
     from fairlearn.preprocessing import CorrelationRemover
@@ -123,6 +124,8 @@ def run_mitigations(X_tr, y_tr, A_tr, X_va, y_va, A_va, X_te, y_te, A_te, pre, a
     rows = []
 
     def add(method, yhat, p, note="", uses_sensitive=False):
+        if preds is not None:
+            preds[method] = np.asarray(yhat).astype(np.int8)
         rows.append({"attribute": attribute, "method": method, "groups": groups,
                      "uses_sensitive_at_decision": uses_sensitive,
                      **_metrics(y_te, yhat, a_te, p), "note": note})
@@ -247,6 +250,15 @@ def attribute_groups(A: pd.DataFrame) -> dict:
     return {"race": race_band(A["race"]), "age": age_band(A["age_group"]), "gender": A["gender"].astype(str)}
 
 
+def mitigate_attribute(attr: str, g: pd.Series, X: pd.DataFrame, y: pd.Series, idx: dict, pre) -> pd.DataFrame:
+    """run_mitigations for one grouped attribute; test decisions are cached for the paired contrast (paired_audit)."""
+    sp = [(X.loc[idx[k]], y.loc[idx[k]], g.loc[idx[k]]) for k in ("train", "val", "test")]
+    preds: dict = {}
+    t = run_mitigations(*sp[0], *sp[1], *sp[2], pre, attribute=attr, groups=GROUPS[attr], preds=preds)
+    joblib.dump({"index": np.asarray(idx["test"]), "preds": preds}, RESULTS / "cache" / f"mitigation_preds_{attr}.joblib")
+    return t
+
+
 def main() -> pd.DataFrame:
     from readmit_audit.data import load_raw
     from readmit_audit.preprocess import build_preprocessor, clean, split_xya
@@ -260,9 +272,8 @@ def main() -> pd.DataFrame:
     groups = attribute_groups(A)
     parts = []
     for attr, g in groups.items():
-        sp = [(X.loc[idx[k]], y.loc[idx[k]], g.loc[idx[k]]) for k in ("train", "val", "test")]
         t1 = time.time()
-        parts.append(run_mitigations(*sp[0], *sp[1], *sp[2], pre, attribute=attr, groups=GROUPS[attr]))
+        parts.append(mitigate_attribute(attr, g, X, y, idx, pre))
         print(f"{attr}: {time.time() - t1:.0f}s", flush=True)
     table = pd.concat(parts, ignore_index=True)
     (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
