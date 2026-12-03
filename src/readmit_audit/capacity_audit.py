@@ -5,7 +5,10 @@
    The 10 % capacity (cfg_capacity_pct) is an ASSUMPTION of this project, not hospital data.
 2. Disclosure metrics: trivial Brier, missing-data shares in the raw data, race leakage of the logistic regression.
 3. Absolute counts next to the percentages used for people (k-anonymity, counterfactual, noise, evasion, abstention).
-4. Patient-level (cluster) bootstrap of the FNR (resampling patient_nbr); encounter-level CIs elsewhere stay as they are.
+4. Patient-level (cluster) bootstrap of the FNR (resampling patient_nbr), at the audited Youden threshold and at the
+   assumed capacity; encounter-level CIs elsewhere stay as they are.
+4b. Cutoff FIXED on the validation split (score quantile that flags 10 % there) applied to the test split, and the
+   per-group impact per 1 000 at the assumed capacity.
 5. Out-of-distribution evidence with CALIBRATED probabilities.
 """
 from __future__ import annotations
@@ -18,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 from readmit_audit.config import CSV_NAME, DATA_RAW, RESULTS, SEED
-from readmit_audit.extra_audit import ATTRS, impact_per_1000
+from readmit_audit.extra_audit import ATTRS, impact_per_1000, impact_table
 from readmit_audit.fairness import MIN_N, MIN_POS, N_BOOT_FAIRNESS, equalized_odds_deltas, group_metrics
 
 CAPACITIES = (0.05, 0.10, 0.20, 0.30, 0.40)
@@ -140,7 +143,8 @@ def _safe(s: str) -> str:
     return re.sub(r"[^0-9A-Za-z]+", "_", str(s)).strip("_")
 
 
-def cluster_bootstrap(y, yhat, patient, A: pd.DataFrame, n_boot: int = N_BOOT_CLUSTER, seed: int = SEED):
+def cluster_bootstrap(y, yhat, patient, A: pd.DataFrame, n_boot: int = N_BOOT_CLUSTER, seed: int = SEED,
+                      attrs=ATTRS):
     """FNR by group with a percentile bootstrap that resamples PATIENTS (all their encounters together).
 
     Also returns the paired FNR gap Male - Female (same replicate for both groups).
@@ -151,7 +155,7 @@ def cluster_bootstrap(y, yhat, patient, A: pd.DataFrame, n_boot: int = N_BOOT_CL
     P = len(uniq)
     pos, tp = y == 1, (y == 1) & (yhat == 1)
     keys, pos_cols, tp_cols, meta = [], [], [], []
-    for attr in ATTRS:
+    for attr in attrs:
         a = np.asarray(A[attr])
         for g in sorted(pd.unique(a)):
             m = a == g
@@ -182,6 +186,74 @@ def cluster_bootstrap(y, yhat, patient, A: pd.DataFrame, n_boot: int = N_BOOT_CL
         lo, hi = np.nanpercentile(d, [2.5, 97.5])
         gap.update(gap=float(pt[i] - pt[k]), ci_low=float(lo), ci_high=float(hi))
     return pd.DataFrame(rows), gap
+
+
+def cluster_bootstrap_capacity(y, p, patient, A: pd.DataFrame, capacity_pct: float, n_boot: int = N_BOOT_CLUSTER,
+                               seed: int = SEED):
+    """Same patient-level bootstrap as cluster_bootstrap, on the flags at the ASSUMED capacity.
+
+    The flags stay FIXED at the cutoff observed in the test split (top capacity_pct of the test scores); each
+    replicate resamples patients but does NOT re-rank the scores, so the cutoff uncertainty is not included.
+    Adds an 'overall' row. Returns (group DataFrame, Male - Female gap dict).
+    """
+    flag = capacity_flags(p, capacity_pct).astype(int)
+    A2 = A.assign(_overall="all")
+    groups, gap = cluster_bootstrap(y, flag, patient, A2, n_boot=n_boot, seed=seed, attrs={**ATTRS, "_overall": "overall"})
+    groups["scope"] = groups["scope"].replace("_overall", "overall")
+    groups = pd.concat([groups[groups.scope == "overall"], groups[groups.scope != "overall"]], ignore_index=True)
+    return groups, gap
+
+
+def cluster_cap_keys(groups: pd.DataFrame, gap: dict) -> dict:
+    """metrics keys cluster_cap_* : overall + reliable groups with CI, the gender gap and its CI."""
+    out = {"cluster_cap_n_patients_test": gap["n_patients"], "cluster_cap_n_boot": gap["n_boot"],
+           "cluster_cap_fnr_gap_gender": gap["gap"], "cluster_cap_fnr_gap_gender_ci_low": gap["ci_low"],
+           "cluster_cap_fnr_gap_gender_ci_high": gap["ci_high"]}
+    for _, r in groups[(groups.scope == "overall") | groups.reliable].iterrows():
+        k = "cluster_cap_fnr_overall" if r["scope"] == "overall" else f"cluster_cap_fnr_{r['scope']}_{_safe(r['group'])}"
+        out[k], out[k + "_ci_low"], out[k + "_ci_high"] = float(r["fnr"]), float(r["ci_low_fnr"]), float(r["ci_high_fnr"])
+    return out
+
+
+# ---------------------------------------------------------------- 4b. cutoff fixed on validation, group impact
+def fixed_cutoff_summary(p_val, y_te, p_te, share: float = 0.10) -> dict:
+    """Cutoff chosen ONLY on validation scores (the share-th top quantile there), applied to the test split.
+
+    Tells what share of future discharges a rule fixed in advance would flag, without ranking future patients.
+    """
+    p_val, p_te, y_te = np.asarray(p_val, float), np.asarray(p_te, float), np.asarray(y_te).astype(int)
+    k = max(1, int(round(share * len(p_val))))
+    cut = float(np.sort(p_val)[::-1][k - 1])
+    flag = p_te >= cut
+    imp = impact_per_1000(y_te, flag)
+    return {"capval_share_val": float(share), "capval_n_val": int(len(p_val)), "capval_cutoff": cut,
+            "capval_flagged_share_val": float((p_val >= cut).mean()), "capval_flagged_share_test": float(flag.mean()),
+            "capval_n_flagged_test": int(flag.sum()), "capval_detected_per1000": imp["detected"],
+            "capval_missed_per1000": imp["missed"], "capval_false_positives_per1000": imp["false_positives"],
+            "capval_flagged_per1000": imp["flagged"]}
+
+
+def impact_capacity_groups(y, p, A: pd.DataFrame, capacity_pct: float) -> pd.DataFrame:
+    """extra_audit.impact_table with the flags at the assumed capacity (per 1 000 of EACH group's own discharges)."""
+    tab = impact_table(y, capacity_flags(p, capacity_pct).astype(int), A)
+    tab.insert(0, "capacity_pct", capacity_pct)
+    tab["assumption"] = ASSUMPTION
+    return tab
+
+
+def impact_cap_keys(tab: pd.DataFrame) -> dict:
+    """metrics keys impact_cap_{missed,false_positives}_per1000_{overall|age_<band>|race_<group>}."""
+    out = {}
+    for _, r in tab.iterrows():
+        if r["scope"] == "overall":
+            suf = "overall"
+        elif r["scope"] == "age_band":
+            suf = "age_" + r["group"].replace("<", "lt").replace(">=", "ge").replace("-", "_")
+        else:
+            suf = f"race_{_safe(r['group'])}"
+        for m in ("missed", "false_positives"):
+            out[f"impact_cap_{m}_per1000_{suf}"] = float(r[m])
+    return out
 
 
 # ---------------------------------------------------------------- 5. OOD with calibrated probabilities
@@ -304,6 +376,15 @@ def main(seed: int = SEED) -> dict:
             k = f"cluster_fnr_{r['scope']}_{_safe(r['group'])}"
             out[k], out[k + "_ci_low"], out[k + "_ci_high"] = r["fnr"], r["ci_low_fnr"], r["ci_high_fnr"]
         checks.append(abs(gap["gap"] - metrics["fair_gender_delta_tpr"]))
+
+        # 4b. same bootstrap on the flags at the assumed capacity; cutoff fixed on validation; group impact ----
+        cgc, gapc = cluster_bootstrap_capacity(yte, p_te, pat_te, Ate, cap, n_boot=N_BOOT_CLUSTER, seed=seed)
+        cgc.to_csv(tables / "cluster_bootstrap_fnr_capacity.csv", index=False)
+        out.update(cluster_cap_keys(cgc, gapc))
+        out.update(fixed_cutoff_summary(model.predict_proba(Xva)[:, 1], yte, p_te, cap))
+        itab = impact_capacity_groups(yte, p_te, Ate, cap)
+        itab.to_csv(tables / "impact_capacity_groups.csv", index=False)
+        out.update(impact_cap_keys(itab))
 
         # 5. OOD with calibrated probabilities (same draw as robustness stage) ----------------
         cal = joblib.load(cache / f"{name}_calibrated.joblib")

@@ -198,3 +198,82 @@ def test_fnr_ci_keys_only_reliable_groups_with_interval():
     assert not any("Asian" in key for key in k)  # unreliable
     assert k["cap_fnr_gender_Male_ci_low"] <= k["cap_fnr_gender_Male"] <= k["cap_fnr_gender_Male_ci_high"]
     assert not any(key.startswith("cap_fnr_overall") for key in k)
+
+
+# ------------------------------------------------------------------ cluster bootstrap at the assumed capacity
+def test_cluster_bootstrap_capacity_overall_and_groups():
+    y, yhat, pat, A = _clustered()
+    p = np.random.default_rng(2).random(len(y)) + 0.3 * y
+    groups, gap = ca.cluster_bootstrap_capacity(y, p, pat, A, 0.10, n_boot=100, seed=1)
+    flag = ca.capacity_flags(p, 0.10)
+    ov = groups[groups.scope == "overall"].iloc[0]
+    assert ov["fnr"] == pytest.approx(1 - flag[y == 1].mean())
+    assert ov["ci_low_fnr"] <= ov["fnr"] <= ov["ci_high_fnr"]
+    assert set(groups.scope) == {"overall", "race", "gender", "age_group"}
+    # same flags/seed through the plain function give identical group rows (flags fixed, patients resampled)
+    g2, gap2 = ca.cluster_bootstrap(y, flag.astype(int), pat, A, n_boot=100, seed=1)
+    pd.testing.assert_frame_equal(groups[groups.scope != "overall"].reset_index(drop=True), g2)
+    assert gap == gap2
+
+
+def test_cluster_bootstrap_default_unchanged_has_no_overall():
+    y, yhat, pat, A = _clustered()
+    groups, _ = ca.cluster_bootstrap(y, yhat, pat, A, n_boot=20, seed=1)
+    assert "overall" not in set(groups.scope)
+
+
+def test_cluster_cap_metric_keys():
+    y, yhat, pat, A = _clustered()
+    p = np.random.default_rng(2).random(len(y)) + 0.3 * y
+    groups, gap = ca.cluster_bootstrap_capacity(y, p, pat, A, 0.10, n_boot=50, seed=1)
+    k = ca.cluster_cap_keys(groups, gap)
+    assert {"cluster_cap_fnr_overall", "cluster_cap_fnr_overall_ci_low", "cluster_cap_fnr_overall_ci_high",
+            "cluster_cap_fnr_gender_Male", "cluster_cap_fnr_gender_Male_ci_low",
+            "cluster_cap_fnr_gap_gender", "cluster_cap_fnr_gap_gender_ci_low",
+            "cluster_cap_fnr_gap_gender_ci_high", "cluster_cap_n_patients_test", "cluster_cap_n_boot"} <= set(k)
+
+
+# ------------------------------------------------------------------ cutoff fixed on validation
+def test_validation_cutoff_flags_share_in_val_and_reports_test_counts():
+    rng = np.random.default_rng(0)
+    p_val = rng.random(2000)
+    y_te = (rng.random(3000) < 0.2).astype(int)
+    p_te = np.clip(rng.random(3000) * 0.8 + 0.2 * y_te, 0, 1)
+    out = ca.fixed_cutoff_summary(p_val, y_te, p_te, 0.10)
+    assert (p_val >= out["capval_cutoff"]).mean() == pytest.approx(0.10, abs=1e-3)
+    flag = p_te >= out["capval_cutoff"]
+    assert out["capval_flagged_share_test"] == pytest.approx(flag.mean())
+    n = len(y_te)
+    assert out["capval_detected_per1000"] == pytest.approx(((y_te == 1) & flag).sum() * 1000 / n)
+    assert out["capval_missed_per1000"] == pytest.approx(((y_te == 1) & ~flag).sum() * 1000 / n)
+    assert out["capval_false_positives_per1000"] == pytest.approx(((y_te == 0) & flag).sum() * 1000 / n)
+    assert out["capval_flagged_per1000"] == pytest.approx(flag.mean() * 1000)
+    assert out["capval_share_val"] == 0.10 and out["capval_n_val"] == 2000
+
+
+def test_validation_cutoff_does_not_use_test_scores():
+    rng = np.random.default_rng(1)
+    p_val = rng.random(1000)
+    y_te = (rng.random(500) < 0.2).astype(int)
+    a = ca.fixed_cutoff_summary(p_val, y_te, rng.random(500), 0.10)
+    b = ca.fixed_cutoff_summary(p_val, y_te, rng.random(500) * 0.5, 0.10)
+    assert a["capval_cutoff"] == b["capval_cutoff"]
+
+
+# ------------------------------------------------------------------ per-group impact at the assumed capacity
+def test_impact_capacity_groups_per_own_1000_and_keys():
+    y, p, A = _data(seed=4)
+    A["age_group"] = np.random.default_rng(4).choice(["[20-30)", "[50-60)", "[70-80)"], len(y))
+    tab = ca.impact_capacity_groups(y, p, A, 0.10)
+    flag = ca.capacity_flags(p, 0.10)
+    band = tab[(tab.scope == "age_band") & (tab.group == "40-69")].iloc[0]
+    m = (A["age_group"] == "[50-60)").to_numpy()
+    assert band["n"] == m.sum()
+    assert band["missed"] == pytest.approx(((y == 1) & ~flag & m).sum() * 1000 / m.sum())
+    assert band["false_positives"] == pytest.approx(((y == 0) & flag & m).sum() * 1000 / m.sum())
+    assert not any(g == "Asian" for g in tab[tab.scope == "race"].group)  # unreliable
+    k = ca.impact_cap_keys(tab)
+    assert k["impact_cap_missed_per1000_age_lt40"] == pytest.approx(
+        tab[(tab.scope == "age_band") & (tab.group == "<40")].iloc[0]["missed"])
+    assert "impact_cap_false_positives_per1000_age_ge70" in k
+    assert "impact_cap_missed_per1000_race_Caucasian" in k and "impact_cap_missed_per1000_overall" in k
