@@ -40,9 +40,9 @@ _94 palabras · ≈ 39 s_
 
 ## Diapositiva 7
 
-A la izquierda, la demo; su panel de decisión no es una revisión en funcionamiento. Una banda fija enviaría a revisión del médico el 54.70 por ciento de los casos. Esa capacidad de revisión no se midió, y no se compara con la de llamadas. El paciente 12 432 se marca con el umbral auditado, 0.611, pero queda bajo el corte de la capacidad supuesta, 0.643: no recibiría llamada. Con entradas triplicadas, la probabilidad media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: un fracaso silencioso. La evasión, cambiar en una unidad alguno de seis conteos, desmarca al 32.85 por ciento de 2 000 marcados. Responsibility, del proveedor; Accountability, del profesional y la institución; Liability, en Bolivia, derecho de daños: Código Civil, artículos 984 y 992, y Constitución, artículo 113.
+A la izquierda, la demo. Una banda fija enviaría a revisión del médico el 54.70 por ciento de los casos. Esa capacidad de revisión no se midió, y no se compara con la de llamadas. El paciente 12 432 se marca con el umbral auditado, 0.611, pero queda bajo el corte de la capacidad supuesta, 0.643: no recibiría llamada. Con entradas triplicadas, la probabilidad media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: un fracaso silencioso. La evasión, cambiar en una unidad alguno de seis conteos, desmarca al 32.85 por ciento de 2 000 marcados. Responsibility, del proveedor; Accountability, del profesional y la institución; Liability, en Bolivia, derecho de daños: Código Civil, artículos 984 y 992, y Constitución, artículo 113.
 
-_136 palabras · ≈ 56 s_
+_126 palabras · ≈ 52 s_
 
 ## Diapositiva 8
 
@@ -52,15 +52,15 @@ _109 palabras · ≈ 45 s_
 
 ## Diapositiva 9
 
-¿Cuánto cuesta la equidad? Miro ΔTPR y ΔFPR, las brechas de verdaderos y falsos positivos. La reponderación baja la brecha por edad, de 0.064 a 0.041, sin perder exactitud; en raza la baja, de 0.076 a 0.055, pero marca a más de la mitad de las altas y sube la ΔFPR, de 0.094 a 0.109. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de 0.076 a 0.093. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de 0.094 a 0.181, y en edad no mejora: de 0.064 a 0.066. Ambos usan el atributo sensible y tratan distinto a pacientes idénticos. Todos los intervalos se superponen con la línea base: ninguna mitigación es concluyente.
+¿Cuánto cuesta la equidad? Miro ΔTPR y ΔFPR, las brechas de verdaderos y falsos positivos. La reponderación baja la brecha por edad, de 0.064 a 0.041, sin perder exactitud; en raza la baja, de 0.076 a 0.055, pero marca a más de la mitad de las altas y sube la ΔFPR, de 0.094 a 0.109. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de 0.076 a 0.093. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de 0.094 a 0.181, y en edad no mejora: de 0.064 a 0.066. Ambos usan el atributo sensible y tratan distinto a pacientes idénticos. Los intervalos se superponen con la línea base y no se hizo contraste pareado: no se demuestra una mejora.
 
-_115 palabras · ≈ 48 s_
+_121 palabras · ≈ 50 s_
 
 ## Diapositiva 10
 
-Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto de apoyo en dos fases, una silenciosa que calcula sin sugerir y otra asistida. Hoy no se cumplen cuatro condiciones: equidad; calibración, con límite de 0.02; capacidad, con 413 marcados frente a 100 llamadas supuestas por cada mil altas; y robustez, con 15.12 por ciento de decisiones que cambian con ruido y 32.85 por ciento con evasión. En C1, la caja negra solo se usa si su AUROC local supera al de la regresión logística, con el intervalo de la diferencia sobre cero; si no, la regresión, y en ambos casos AUROC local de al menos 0.70, criterio del autor. En C4, medir con un grupo de comparación si las llamadas reducen reingresos; en C9, aviso y opción de rechazar el seguimiento. La jefatura clínica podría detener el piloto y el comité de ética vetarlo. Si falla privacidad, trazabilidad, reclamación o finalidad, se detiene por completo; si falla otra, vuelve a la fase silenciosa.
+Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto de apoyo en dos fases, una silenciosa que calcula sin sugerir y otra asistida. Hoy no se cumplen cuatro condiciones: equidad; calibración, con límite de 0.02; capacidad, con 413 marcados con el umbral auditado y 105 con el corte fijado en validación, frente a 100 llamadas supuestas; y robustez, con 15.12 por ciento de decisiones que cambian con ruido y 32.85 por ciento con evasión. En C1, la caja negra solo se usa si su AUROC local supera al de la regresión logística, con el intervalo de la diferencia sobre cero; si no, la regresión, y en ambos casos AUROC local de al menos 0.70, criterio del autor. En C4, medir con un grupo de comparación si las llamadas reducen reingresos; en C9, aviso y opción de rechazar el seguimiento. La jefatura clínica podría detener el piloto y el comité de ética vetarlo. Si falla privacidad, trazabilidad, reclamación o finalidad, se detiene por completo; si falla otra, vuelve a la fase silenciosa.
 
-_169 palabras · ≈ 70 s_
+_177 palabras · ≈ 73 s_
 
 ## Diapositiva 11
 
@@ -68,4 +68,4 @@ Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide disti
 
 _99 palabras · ≈ 41 s_
 
-**Total: 1293 palabras · ≈ 8.9 min**
+**Total: 1297 palabras · ≈ 8.9 min**

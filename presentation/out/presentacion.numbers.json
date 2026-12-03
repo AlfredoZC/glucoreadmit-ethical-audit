@@ -553,6 +553,13 @@
  },
  {
   "source": "metrics",
+  "key": "cap_score_cutoff",
+  "fmt": "f3",
+  "value": 0.6433797935901479,
+  "text": "0.643"
+ },
+ {
+  "source": "metrics",
   "key": "abstention_pct_escalated",
   "fmt": "f2",
   "value": 54.701026776726394,
@@ -1097,6 +1104,13 @@
  },
  {
   "source": "metrics",
+  "key": "capval_flagged_per1000",
+  "fmt": "int",
+  "value": 104.75806992819273,
+  "text": "105"
+ },
+ {
+  "source": "metrics",
   "key": "impact_per1000_capacity",
   "fmt": "int",
   "value": 100.0,
@@ -1129,6 +1143,13 @@
   "fmt": "int",
   "value": 412.589759076572,
   "text": "413"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_flagged_per1000",
+  "fmt": "int",
+  "value": 104.75806992819273,
+  "text": "105"
  },
  {
   "source": "metrics",
