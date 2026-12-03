@@ -93,6 +93,15 @@ def sensitivity(y, p, A: pd.DataFrame, capacities=CAPACITIES, n_boot: int = N_BO
     return pd.DataFrame(rows), pd.concat(groups, ignore_index=True)
 
 
+def fnr_ci_keys(groups: pd.DataFrame, prefix: str) -> dict:
+    """metrics keys {prefix}_fnr_{scope}_{group}[_ci_low|_ci_high] for RELIABLE groups (overall excluded)."""
+    out = {}
+    for _, r in groups[(groups.scope != "overall") & groups.reliable].iterrows():
+        k = f"{prefix}_fnr_{r['scope']}_{_safe(r['group'])}"
+        out[k], out[k + "_ci_low"], out[k + "_ci_high"] = float(r["fnr"]), float(r["ci_low_fnr"]), float(r["ci_high_fnr"])
+    return out
+
+
 # ---------------------------------------------------------------- 2. disclosure helpers
 def brier_trivial(y) -> float:
     """Brier score of the constant predictor (the base rate of y)."""
@@ -236,8 +245,7 @@ def main(seed: int = SEED) -> dict:
             if k != "capacity_pct":
                 out[f"cap_{k}"] = v
         out["cap_capacity_pct"] = cap
-        for _, r in groups[(groups.scope != "overall") & groups.reliable].iterrows():
-            out[f"cap_fnr_{r['scope']}_{_safe(r['group'])}"] = float(r["fnr"])
+        out.update(fnr_ci_keys(groups, "cap"))
         for _, r in sens.iterrows():
             t = int(round(r["capacity_pct"] * 100))
             for k in ("detected_per1000", "missed_per1000", "false_positives_per1000", "recall", "ppv", "fnr",

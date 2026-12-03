@@ -188,3 +188,13 @@ def test_ood_scores_accepts_n_jobs():
     (a,), t = ood_scores(Z, Z, n_jobs=1)
     (b,), t2 = ood_scores(Z, Z)
     assert np.allclose(a, b) and t == t2
+
+
+def test_fnr_ci_keys_only_reliable_groups_with_interval():
+    y, p, A = _data()
+    _, groups = ca.operating_point(y, p, 0.10, A, n_boot=20)
+    k = ca.fnr_ci_keys(groups, "cap")
+    assert {"cap_fnr_gender_Male", "cap_fnr_gender_Male_ci_low", "cap_fnr_gender_Male_ci_high"} <= set(k)
+    assert not any("Asian" in key for key in k)  # unreliable
+    assert k["cap_fnr_gender_Male_ci_low"] <= k["cap_fnr_gender_Male"] <= k["cap_fnr_gender_Male_ci_high"]
+    assert not any(key.startswith("cap_fnr_overall") for key in k)

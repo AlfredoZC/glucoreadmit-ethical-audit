@@ -40,3 +40,37 @@ def test_render_states_capacity_is_an_assumption():
 def test_render_is_deterministic():
     m = _metrics()
     assert mc.render(m) == mc.render(m)
+
+
+def test_card_uses_decimal_point_and_two_decimal_percentages():
+    m = _metrics()
+    txt = mc.render(m)
+    assert f"{m['readmit_rate_clean'] * 100:.2f} %" in txt  # e.g. 11.39 %
+    assert not re.search(r"\d,\d", txt)  # no decimal comma
+
+
+def test_card_does_not_claim_a_human_review_process():
+    txt = mc.render(_metrics())
+    assert "Simulación de escalamiento" in txt
+    assert "no hay un proceso de revisión humana implementado" in txt
+    assert "Escalamiento a revisión humana" not in txt
+
+
+def test_card_expands_abbreviations_on_first_use():
+    txt = mc.render(_metrics())
+    assert txt.index("HistGradientBoosting") < txt.index("HGB")
+    assert txt.index("tasa de falsos negativos") < txt.index("FNR")
+
+
+def test_card_capacity_table_and_sensitivity_come_from_code_constants():
+    from readmit_audit.capacity_audit import CAPACITIES
+
+    txt = mc.render(_metrics())
+    for c in CAPACITIES:
+        assert f"| {int(round(c * 100))} % |" in txt
+
+
+def test_card_shows_capacity_fnr_with_intervals_by_group():
+    m = _metrics()
+    txt = mc.render(m)
+    assert f"{m['cap_fnr_gender_Male_ci_low']:.3f}" in txt and f"{m['cap_fnr_gender_Male_ci_high']:.3f}" in txt

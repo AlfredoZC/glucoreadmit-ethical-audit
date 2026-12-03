@@ -4,17 +4,23 @@
 
 Writes MODEL_CARD.md at the repository root (or inside the results dir when READMIT_RESULTS_DIR is set,
 so smoke runs never overwrite the real card). A missing metric is printed as "no disponible".
+Numbers use a decimal point and percentages two decimals, as in the article. Design constants (split,
+capacities, noise levels, quasi-identifier sets) come from metrics.json (cfg_*) or the code constants.
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
+from readmit_audit.capacity_audit import CAPACITIES
 from readmit_audit.config import RESULTS, ROOT
+from readmit_audit.fairness import ES_NAMES
 
 NA = "no disponible"
-RACE_ES = {"Caucasian": "blanca", "AfricanAmerican": "afroamericana", "Hispanic": "hispana"}
+_FNR_KEY = re.compile(r"^cap_fnr_(race|gender|age_group)_(.+)$")
+_SCOPE_ES = {"race": "Raza", "gender": "Sexo", "age_group": "Edad"}
 
 
 class _M:
@@ -29,15 +35,15 @@ class _M:
 
     def n(self, k, nd=3):
         v = self.raw(k)
-        return NA if not isinstance(v, (int, float)) else f"{v:.{nd}f}".replace(".", ",")
+        return NA if not isinstance(v, (int, float)) else f"{v:.{nd}f}"
 
     def i(self, k):
         v = self.raw(k)
         return NA if not isinstance(v, (int, float)) else f"{int(round(v)):,}".replace(",", " ")
 
-    def p(self, k, nd=1, scale=1.0):
+    def p(self, k, nd=2, scale=1.0):
         v = self.raw(k)
-        return NA if not isinstance(v, (int, float)) else f"{v * scale:.{nd}f}".replace(".", ",") + " %"
+        return NA if not isinstance(v, (int, float)) else f"{v * scale:.{nd}f} %"
 
     def s(self, k):
         v = self.raw(k)
@@ -47,7 +53,7 @@ class _M:
         lo, hi = self.raw(k + "_ci_low"), self.raw(k + "_ci_high")
         if not isinstance(lo, (int, float)) or not isinstance(hi, (int, float)):
             return NA
-        return f"[{lo:.{nd}f}; {hi:.{nd}f}]".replace(".", ",")
+        return f"[{lo:.{nd}f}; {hi:.{nd}f}]"
 
 
 def _table(header: list[str], rows: list[list[str]]) -> str:
@@ -55,17 +61,44 @@ def _table(header: list[str], rows: list[list[str]]) -> str:
     return "\n".join([line(header), line(["---"] * len(header)), *[line(r) for r in rows]])
 
 
+def _group_label(scope: str, key: str) -> str:
+    if scope == "age_group":
+        return key.replace("_", "–") + " años"
+    return ES_NAMES.get(key, key)
+
+
+def _capacity_fnr_rows(M: _M) -> list[list[str]]:
+    """FNR at the assumed capacity with its CI for every reliable group stored in the metrics."""
+    rows = []
+    for k in M.m:
+        mt = _FNR_KEY.match(k)
+        if mt and not k.endswith(("_ci_low", "_ci_high")):
+            rows.append([_SCOPE_ES[mt.group(1)], _group_label(mt.group(1), mt.group(2)), M.n(k), M.ci(k)])
+    order = {s: i for i, s in enumerate(_SCOPE_ES.values())}
+    return sorted(rows, key=lambda r: (order[r[0]], r[1]))
+
+
 def render(metrics: dict) -> str:
     M = _M(metrics)
     aud = metrics.get("audited_model", "hgb")
+    aud_name = "gradient boosting por histogramas (HistGradientBoosting, HGB)" if aud == "hgb" else str(aud)
     cap_pct = metrics.get("cfg_capacity_pct")
     cap_txt = M.p("cfg_capacity_pct", 0, 100) if cap_pct is not None else NA
+    split = "/".join(M.p(k, 0, 100).replace(" %", "") for k in ("cfg_split_train", "cfg_split_val", "cfg_split_test"))
+    sigma = str(max(metrics.get("cfg_noise_sigmas") or [0.5]))
+    sk = sigma.replace(".", "_")
+    caps = [int(round(c * 100)) for c in CAPACITIES]
+    caps_txt = ", ".join(str(c) for c in caps[:-1]) + f" y {caps[-1]} %"
+    n_qi2, n_qi3 = len(metrics.get("cfg_kanon_qi2") or []), len(metrics.get("cfg_kanon_qi3") or [])
     out: list[str] = []
     add = out.append
 
     add("# Ficha del modelo: predicción hipotética de reingreso a 30 días en pacientes con diabetes (GlucoReadmit)\n")
     add("Este documento se genera automáticamente desde results/metrics.json; ninguna cifra se escribe a mano. "
         "Describe únicamente lo que hace este repositorio.\n")
+    add("Abreviaturas: AUROC, área bajo la curva ROC; AUPRC, área bajo la curva de precisión y sensibilidad; Brier, error "
+        "cuadrático medio de la probabilidad; TPR, tasa de verdaderos positivos (sensibilidad); FPR, tasa de falsos "
+        "positivos; tasa de falsos negativos (FNR), igual a 1 menos la TPR; IC, intervalo de confianza del 95 %.\n")
 
     add("## Uso previsto\n")
     add("El modelo es un ejercicio de auditoría ética sobre un caso hipotético: ordenar a los pacientes diabéticos "
@@ -75,16 +108,16 @@ def render(metrics: dict) -> str:
 
     add("## Datos\n")
     add(f"Conjunto público UCI Diabetes 130-US hospitals (1999 a 2008). Filas originales: {M.i('n_raw')}; tras la limpieza: "
-        f"{M.i('n_clean')} encuentros de {M.i('n_patients')} pacientes. La división es 70/15/15 agrupada por paciente "
-        f"(prueba: {M.i('n_test')} encuentros). Tasa de reingreso a 30 días tras la limpieza: {M.p('readmit_rate_clean', 1, 100)}. "
+        f"{M.i('n_clean')} encuentros de {M.i('n_patients')} pacientes. La división es {split} agrupada por paciente "
+        f"(prueba: {M.i('n_test')} encuentros). Tasa de reingreso a 30 días tras la limpieza: {M.p('readmit_rate_clean', 2, 100)}. "
         "La raza, el sexo y la edad no son entradas del modelo; se usan solo para auditar.\n")
     add(_table(["Variable original", "Faltantes", "Porcentaje"], [
-        [c, M.i(f"missing_n_{c}"), M.p(f"missing_pct_{c}", 1)] for c in
+        [c, M.i(f"missing_n_{c}"), M.p(f"missing_pct_{c}")] for c in
         ("medical_specialty", "payer_code", "race", "weight")]))
     add("")
 
     add("## Modelo\n")
-    add(f"Modelo auditado: {aud} (gradient boosting con pesos de clase balanceados). Umbral de decisión de Youden fijado en "
+    add(f"Modelo auditado: {aud_name}, con pesos de clase balanceados. Umbral de decisión de Youden fijado en "
         f"validación: {M.n(f'{aud}_threshold', 4)}. Se compara con una regresión logística. Existe una versión con calibración "
         "isotónica ajustada en validación; las decisiones se toman con la probabilidad sin calibrar.\n")
 
@@ -110,8 +143,8 @@ def render(metrics: dict) -> str:
         ["Sexo", M.n("fair_gender_delta_tpr"), M.n("fair_gender_delta_fpr")],
         ["Edad", M.n("fair_age_delta_tpr"), M.n("fair_age_delta_fpr")]]))
     add("")
-    add(f"Tasa de falsos negativos global: {M.n('fair_overall_fnr')}. Por sexo, la FNR de hombres menos la de mujeres es "
-        f"{M.n('cluster_fnr_gap_gender')} con intervalo del 95 % por remuestreo de pacientes {M.ci('cluster_fnr_gap_gender')}. "
+    add(f"FNR global: {M.n('fair_overall_fnr')}. Por sexo, la FNR de hombres menos la de mujeres es "
+        f"{M.n('cluster_fnr_gap_gender')} con IC por remuestreo de pacientes {M.ci('cluster_fnr_gap_gender')}. "
         f"FNR de hombres: {M.n('cluster_fnr_gender_Male')} {M.ci('cluster_fnr_gender_Male')}; de mujeres: "
         f"{M.n('cluster_fnr_gender_Female')} {M.ci('cluster_fnr_gender_Female')}.\n")
     add(f"Las variables de entrada permiten reconstruir la raza: AUROC {M.n('race_leakage_auc')} con gradient boosting y "
@@ -131,10 +164,12 @@ def render(metrics: dict) -> str:
         "Esta capacidad es un supuesto del proyecto, no un dato hospitalario. Por cada 1 000 altas: "
         f"readmisiones {M.n('cap_readmissions_per1000', 1)}, detectadas {M.n('cap_detected_per1000', 1)}, "
         f"no detectadas {M.n('cap_missed_per1000', 1)}, falsos positivos {M.n('cap_false_positives_per1000', 1)}. "
-        f"Sensibilidad {M.n('cap_recall')}, precisión {M.n('cap_ppv')}, FNR global {M.n('cap_fnr')}; "
-        f"FNR de hombres {M.n('cap_fnr_Male')} y de mujeres {M.n('cap_fnr_Female')}.\n")
+        f"Sensibilidad {M.n('cap_recall')}, precisión {M.n('cap_ppv')}, FNR global {M.n('cap_fnr')}.\n")
+    add("FNR a esa capacidad por grupo confiable, con IC del 95 % por encuentro:\n")
+    add(_table(["Atributo", "Grupo", "FNR", "IC"], _capacity_fnr_rows(M)))
+    add("")
     rows = []
-    for t in (5, 10, 20, 30, 40):
+    for t in caps:
         rows.append([f"{t} %", M.n(f"cap_sens{t}_detected_per1000", 1), M.n(f"cap_sens{t}_missed_per1000", 1),
                      M.n(f"cap_sens{t}_false_positives_per1000", 1), M.n(f"cap_sens{t}_recall"), M.n(f"cap_sens{t}_ppv"),
                      M.n(f"cap_sens{t}_fnr_Male"), M.n(f"cap_sens{t}_fnr_Female")])
@@ -142,23 +177,27 @@ def render(metrics: dict) -> str:
                 "Precisión", "FNR hombres", "FNR mujeres"], rows))
     add("")
     add(f"En el umbral de Youden se marca a {M.n('impact_per1000_flagged', 1)} de cada 1 000 altas, frente a "
-        f"{M.n('impact_per1000_capacity', 0)} que se pueden revisar según el supuesto (exceso de {M.n('impact_per1000_capacity_excess', 1)}).\n")
+        f"{M.n('impact_per1000_capacity', 0)} de capacidad supuesta (exceso de {M.n('impact_per1000_capacity_excess', 1)}).\n")
 
     add("## Robustez, privacidad y evasión\n")
-    add(f"Con ruido gaussiano de 0,5 desviaciones estándar cambia la decisión en {M.i('noise_flip_n_sigma_0_5')} de {M.i('noise_n_test')} "
-        f"encuentros de prueba ({M.p('noise_flip_pct_sigma_0_5', 1)}). Con un cambio de una sola variable editable, la decisión se invierte en "
-        f"{M.i('adv_flip_n_1unit')} de {M.i('adv_n_flagged_sampled')} pacientes marcados de la muestra con un cambio de una unidad, en "
-        f"{M.i('adv_flip_n_2unit')} con dos unidades y en {M.i('adv_flip_n_categorical')} con un cambio categórico; la variable más sensible es "
-        f"{M.s('adv_top_feature')}. Esto mide la sensibilidad del modelo, no el comportamiento real de nadie.\n")
-    add(f"Ante datos fuera de distribución (variables numéricas multiplicadas por {M.n('cfg_ood_multiplier', 0)}), la probabilidad calibrada media pasa de "
-        f"{M.n('ood_cal_mean_prob_id')} a {M.n('ood_cal_mean_prob_ood')}; el IsolationForest marca {M.p('ood_cal_pct_flagged_ood', 1)} de esos casos "
-        f"y {M.p('ood_cal_pct_flagged_id', 1)} de los casos normales. La probabilidad sin calibrar pasa de {M.n('id_mean_prob')} a {M.n('ood_mean_prob')}, "
-        "un desplazamiento hacia 0,5 que no debe leerse como mayor certeza.\n")
-    add(f"Reidentificación (un registro por paciente, {M.i('kanon_n_patients')} pacientes): con edad, sexo y raza hay {M.i('kanon_qi1_n_unique')} "
-        f"pacientes únicos; con cinco cuasi-identificadores, {M.i('kanon_qi2_n_unique')}; con nueve, {M.i('kanon_qi3_n_unique')} "
-        f"({M.p('kanon_qi3_pct_unique', 1)}). AUROC del ataque de inferencia de pertenencia: {M.n('mia_auc_hgb')} para el modelo auditado.\n")
-    add(f"Escalamiento a revisión humana: la banda de incertidumbre escala {M.i('abstention_n_escalated')} de {M.i('abstention_n_total')} "
-        f"casos de prueba ({M.p('abstention_pct_escalated', 1)}); la regla por capacidad escala {M.i('abstention_cap10_n_escalated')}.\n")
+    add(f"Con ruido gaussiano de {sigma} desviaciones estándar cambia la decisión en {M.i('noise_flip_n_sigma_' + sk)} de "
+        f"{M.i('noise_n_test')} encuentros de prueba ({M.p('noise_flip_pct_sigma_' + sk)}). Con un cambio de una sola variable "
+        f"editable, la decisión se invierte en {M.i('adv_flip_n_1unit')} de {M.i('adv_n_flagged_sampled')} pacientes marcados de la "
+        f"muestra con un cambio de una unidad, en {M.i('adv_flip_n_2unit')} con dos unidades y en {M.i('adv_flip_n_categorical')} "
+        f"con un cambio categórico; la variable más sensible es {M.s('adv_top_feature')}. Esto mide la sensibilidad del modelo, "
+        "no el comportamiento real de nadie.\n")
+    add(f"Ante datos fuera de distribución (variables numéricas multiplicadas por {M.n('cfg_ood_multiplier', 0)}), la probabilidad "
+        f"calibrada media pasa de {M.n('ood_cal_mean_prob_id')} a {M.n('ood_cal_mean_prob_ood')}; el detector de anomalías "
+        f"IsolationForest marca {M.p('ood_cal_pct_flagged_ood')} de esos casos y {M.p('ood_cal_pct_flagged_id')} de los casos "
+        f"normales. La probabilidad sin calibrar pasa de {M.n('id_mean_prob')} a {M.n('ood_mean_prob')}, un desplazamiento hacia "
+        "0.5 que no debe leerse como mayor certeza.\n")
+    add(f"Reidentificación (un registro por paciente, {M.i('kanon_n_patients')} pacientes): con edad, sexo y raza hay "
+        f"{M.i('kanon_qi1_n_unique')} pacientes únicos; con {n_qi2} cuasi-identificadores, {M.i('kanon_qi2_n_unique')}; con {n_qi3}, "
+        f"{M.i('kanon_qi3_n_unique')} ({M.p('kanon_qi3_pct_unique')}). AUROC del ataque de inferencia de pertenencia: "
+        f"{M.n('mia_auc_hgb')} para el modelo auditado.\n")
+    add(f"Simulación de escalamiento: la banda de incertidumbre marcaría {M.i('abstention_n_escalated')} de {M.i('abstention_n_total')} "
+        f"casos de prueba ({M.p('abstention_pct_escalated')}) y la regla por capacidad marcaría {M.i('abstention_cap10_n_escalated')}; "
+        "no hay un proceso de revisión humana implementado en este repositorio.\n")
 
     add("## Límites\n")
     add("- Los datos son de hospitales de Estados Unidos entre 1999 y 2008; no hay validación externa ni temporal.\n"
@@ -170,7 +209,7 @@ def render(metrics: dict) -> str:
 
     add("## Supuestos\n")
     add(f"- Capacidad de revisión del {cap_txt} de las altas: supuesto del proyecto, no son datos de un hospital; la tabla de sensibilidad "
-        "muestra 5, 10, 20, 30 y 40 %.\n"
+        f"muestra {caps_txt}.\n"
         f"- Semilla {M.s('cfg_seed')}; réplicas bootstrap: {M.i('cfg_n_boot_fairness')} por encuentro y {M.i('cluster_n_boot')} por paciente.\n"
         "- El umbral de decisión se fija en validación y no se modifica en la prueba.\n")
     return "\n".join(out).rstrip() + "\n"
