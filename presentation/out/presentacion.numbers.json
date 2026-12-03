@@ -22,6 +22,13 @@
  },
  {
   "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_p_holm",
+  "fmt": "f3",
+  "value": 0.052000000000000005,
+  "text": "0.052"
+ },
+ {
+  "source": "metrics",
   "key": "impact_per1000_capacity",
   "fmt": "int",
   "value": 100.0,
@@ -29,6 +36,13 @@
  },
  {
   "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_p_holm",
+  "fmt": "f3",
+  "value": 0.052000000000000005,
+  "text": "0.052"
+ },
+ {
+  "source": "metrics",
   "key": "n_clean",
   "fmt": "int",
   "value": 99340.0,
@@ -106,6 +120,13 @@
  },
  {
   "source": "metrics",
+  "key": "gvr_youden_gender_Male_p_holm",
+  "fmt": "f3",
+  "value": 0.13,
+  "text": "0.130"
+ },
+ {
+  "source": "metrics",
   "key": "cluster_cap_fnr_gap_gender",
   "fmt": "f3",
   "value": 0.029683758508542657,
@@ -152,6 +173,27 @@
   "fmt": "f3",
   "value": 0.7544169611307421,
   "text": "0.754"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_diff",
+  "fmt": "f3",
+  "value": 0.08414607853819456,
+  "text": "0.084"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_n_groups",
+  "fmt": "int",
+  "value": 13.0,
+  "text": "13"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_p_holm",
+  "fmt": "f3",
+  "value": 0.052000000000000005,
+  "text": "0.052"
  },
  {
   "source": "metrics",
@@ -190,6 +232,13 @@
  },
  {
   "source": "metrics",
+  "key": "gvr_youden_gender_Male_p_holm",
+  "fmt": "f3",
+  "value": 0.13,
+  "text": "0.130"
+ },
+ {
+  "source": "metrics",
   "key": "cluster_cap_fnr_gap_gender",
   "fmt": "f3",
   "value": 0.029683758508542657,
@@ -236,6 +285,41 @@
   "fmt": "f3",
   "value": 0.7544169611307421,
   "text": "0.754"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_diff",
+  "fmt": "f3",
+  "value": 0.08414607853819456,
+  "text": "0.084"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_ci_low",
+  "fmt": "f3",
+  "value": 0.028741011451932183,
+  "text": "0.029"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_ci_high",
+  "fmt": "f3",
+  "value": 0.14486128860061206,
+  "text": "0.145"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_n_groups",
+  "fmt": "int",
+  "value": 13.0,
+  "text": "13"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_p_holm",
+  "fmt": "f3",
+  "value": 0.052000000000000005,
+  "text": "0.052"
  },
  {
   "source": "metrics",
@@ -267,38 +351,10 @@
  },
  {
   "source": "metrics",
-  "key": "abl_nopayer_auroc",
-  "fmt": "f3",
-  "value": 0.675235876808881,
-  "text": "0.675"
- },
- {
-  "source": "metrics",
-  "key": "hgb_test_auroc",
-  "fmt": "f3",
-  "value": 0.6792376041173496,
-  "text": "0.679"
- },
- {
-  "source": "metrics",
   "key": "abl_nopayer_race_leakage_auc",
   "fmt": "f3",
   "value": 0.7168991692645788,
   "text": "0.717"
- },
- {
-  "source": "metrics",
-  "key": "abl_baseline_race_delta_fpr",
-  "fmt": "f3",
-  "value": 0.011892590223019528,
-  "text": "0.012"
- },
- {
-  "source": "metrics",
-  "key": "abl_nopayer_race_delta_fpr",
-  "fmt": "f3",
-  "value": 0.04901900359527478,
-  "text": "0.049"
  },
  {
   "source": "metrics",
@@ -383,14 +439,6 @@
   "fmt": "pct2",
   "value": 0.25,
   "text": "25.00 %"
- },
- {
-  "source": "csv",
-  "file": "shap_global_importance.csv",
-  "column": "mean_abs_shap",
-  "fmt": "f3",
-  "value": 0.26417285183072897,
-  "text": "0.264"
  },
  {
   "source": "metrics",

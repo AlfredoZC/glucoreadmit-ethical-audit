@@ -10,9 +10,9 @@ _78 palabras · ≈ 32 s_
 
 ## Diapositiva 2
 
-GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y él confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: con una capacidad supuesta de 100 llamadas por cada mil altas, priorizar a quienes tienen mayor riesgo estimado de reingreso, que no equivale a mayor necesidad, sin que ningún grupo fiable tenga un intervalo por paciente de la tasa de falsos negativos sobre la global. Con la capacidad supuesta, ese objetivo no se cumple. El Reglamento europeo no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones; no rige en Bolivia y lo uso como referencia. Del marco del curso, supervisión humana y explicabilidad, lo aplico por analogía.
+GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y él confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: con una capacidad supuesta de 100 llamadas por cada mil altas, priorizar a quienes tienen mayor riesgo estimado de reingreso, que no equivale a mayor necesidad, sin que ningún grupo fiable tenga un intervalo por paciente de la tasa de falsos negativos sobre la global. Con la capacidad supuesta, no se cumple, por el tramo de ochenta a noventa; con el contraste frente al resto y Holm queda al borde, p de 0.052. El Reglamento europeo no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones; no rige en Bolivia y lo uso como referencia. Del marco del curso, supervisión humana y explicabilidad, lo aplico por analogía.
 
-_131 palabras · ≈ 54 s_
+_150 palabras · ≈ 62 s_
 
 ## Diapositiva 3
 
@@ -22,21 +22,21 @@ _98 palabras · ≈ 41 s_
 
 ## Diapositiva 4
 
-Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global. Con el umbral auditado, la diferencia más clara es por sexo: 0.409 en hombres y 0.332 en mujeres, diferencia de 0.077, intervalo de 0.020 a 0.128. Con la capacidad supuesta la diferencia es 0.030, con intervalo de -0.037 a 0.090: incluye el cero. Por edad, el tramo de ochenta a noventa años tiene 0.823, intervalo de 0.779 a 0.868: es el único grupo fiable con todo el intervalo sobre la global, 0.754. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases.
+Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global. Con el umbral auditado, por sexo hay un indicio: 0.409 en hombres y 0.332 en mujeres, diferencia de 0.077, intervalo de 0.020 a 0.128, que no sobrevive a Holm, 0.130. Con la capacidad supuesta la diferencia es 0.030, con intervalo de -0.037 a 0.090: incluye el cero. Por edad, el tramo de ochenta a noventa años tiene 0.823, intervalo de 0.779 a 0.868: es el único con todo el intervalo sobre la global, 0.754. Frente al resto, la diferencia es 0.084; tras Holm sobre 13 grupos, p de 0.052: indicio, no demostración. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases.
 
-_120 palabras · ≈ 50 s_
+_140 palabras · ≈ 58 s_
 
 ## Diapositiva 5
 
-El sistema nunca recibe la raza: es fairness through unawareness. Pero sus entradas distinguen la raza blanca de la afroamericana con un AUROC de 0.743. Sin los cinco proxies principales, solo baja a 0.665. Retirar solo el pagador deja el AUROC en 0.675 frente a 0.679, pero la fuga solo baja a 0.717 y la brecha de falsos positivos por raza sube de 0.012 a 0.049: la ceguera no basta. Es una vía de discriminación indirecta, sin perjuicio racial demostrado: la FNR es 0.368 en afroamericanos y 0.371 en blancos. A la derecha, el caso de Obermeyer, con datos sintéticos: con el costo como etiqueta, los pacientes negros son el 17.14 % del tres por ciento de mayor riesgo; con la necesidad, el 25.00 %.
+El sistema nunca recibe la raza: es fairness through unawareness. Pero sus entradas distinguen la raza blanca de la afroamericana con un AUROC de 0.743. Sin los cinco proxies principales, solo baja a 0.665. Sin solo el pagador, la fuga baja a 0.717: la ceguera no basta. Es una vía de discriminación indirecta, sin perjuicio racial demostrado: la FNR es 0.368 en afroamericanos y 0.371 en blancos. A la derecha, el caso de Obermeyer, con datos sintéticos: con el costo como etiqueta, los pacientes negros son el 17.14 % del tres por ciento de mayor riesgo; con la necesidad, el 25.00 %.
 
-_125 palabras · ≈ 52 s_
+_102 palabras · ≈ 42 s_
 
 ## Diapositiva 6
 
-En explicabilidad, SHAP muestra que lo que más pesa es plausible: hospitalizaciones previas, destino al alta y diagnóstico principal, con una importancia de 0.264 para la primera. Pero plausibilidad no es fidelidad: en la prueba contrafactual cambiamos solo el seguro del paciente, y hasta un 6.48 por ciento de las decisiones cambia. En privacidad, con nueve cuasi-identificadores, el conjunto que llamo QI3, el 56.81 por ciento de los pacientes es único en la muestra: no mide la reidentificación, pero desidentificar no la impide. El ataque de inferencia de membresía queda en 0.506, el azar.
+En explicabilidad, SHAP muestra que lo que más pesa es plausible: hospitalizaciones previas, destino al alta y diagnóstico principal. Pero plausibilidad no es fidelidad: en la prueba contrafactual cambiamos solo el seguro del paciente, y hasta un 6.48 por ciento de las decisiones cambia. En privacidad, con nueve cuasi-identificadores, el conjunto que llamo QI3, el 56.81 por ciento de los pacientes es único en la muestra: no mide la reidentificación, pero desidentificar no la impide. El ataque de inferencia de membresía queda en 0.506, el azar.
 
-_94 palabras · ≈ 39 s_
+_86 palabras · ≈ 36 s_
 
 ## Diapositiva 7
 
@@ -52,20 +52,20 @@ _109 palabras · ≈ 45 s_
 
 ## Diapositiva 9
 
-¿Cuánto cuesta la equidad? La reponderación baja la brecha por edad, de 0.064 a 0.041, sin perder exactitud; en raza la baja, de 0.076 a 0.055, pero marca a más de la mitad de las altas; su ΔFPR, de 0.094 a 0.109, no es una diferencia demostrada: el intervalo pareado incluye el cero. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de 0.076 a 0.093. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de 0.094 a 0.181, y en edad no mejora: de 0.064 a 0.066. Ambos usan el atributo sensible y tratan distinto a pacientes idénticos. Remuestreé pacientes sobre las mismas predicciones, con 24 comparaciones sin corrección. En ΔTPR, ninguno de doce intervalos excluye el cero: no se demuestra reducción, aunque eso no prueba que no haya efecto. En ΔFPR, 10 de doce lo excluyen: ocho la reducen y dos la aumentan, en raza CorrelationRemover y los umbrales por grupo.
+¿Cuánto cuesta la equidad? La reponderación baja la brecha por edad, de 0.064 a 0.041, sin perder exactitud; en raza la baja, de 0.076 a 0.055, pero marca a más de la mitad de las altas; su ΔFPR, de 0.094 a 0.109, no es una diferencia demostrada: el intervalo pareado incluye el cero. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de 0.076 a 0.093. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de 0.094 a 0.181, y en edad no mejora: de 0.064 a 0.066. Ambos usan el atributo sensible y tratan distinto a pacientes idénticos. Remuestreé pacientes sobre las mismas predicciones, con 24 comparaciones sin corrección. En ΔTPR, ninguno de doce intervalos excluye el cero: no se demuestra reducción. En ΔFPR, 10 de doce lo excluyen: ocho la reducen y dos la aumentan, en raza CorrelationRemover y los umbrales por grupo.
 
-_154 palabras · ≈ 64 s_
+_146 palabras · ≈ 60 s_
 
 ## Diapositiva 10
 
-Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto de apoyo en dos fases, una silenciosa que calcula sin sugerir y otra asistida. Hoy fallan equidad, calibración, capacidad, con 413 marcados con el umbral auditado y 105 con el corte fijado en validación, frente a 100 llamadas supuestas, y robustez. En C1, la caja negra solo se usa si su AUROC local supera al de la regresión logística, con el intervalo de la diferencia sobre cero; si no, la regresión, y en ambos casos AUROC local de al menos 0.70, criterio del autor. En C4, medir con un grupo de comparación si las llamadas reducen reingresos; en C9, aviso y opción de rechazar el seguimiento. La jefatura clínica podría detener el piloto y el comité de ética vetarlo. Si falla privacidad, trazabilidad, reclamación o finalidad, se detiene por completo; si falla otra, vuelve a la fase silenciosa.
+Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto de apoyo en dos fases, una silenciosa que calcula sin sugerir y otra asistida. Hoy fallan equidad, calibración, capacidad, con 413 marcados con el umbral auditado y 105 con el corte fijado en validación, frente a 100 llamadas supuestas, y robustez. En C1, la caja negra solo se usa si su AUROC local supera al de la regresión logística, con el intervalo de la diferencia sobre cero; si no, la regresión, y en ambos casos AUROC local de al menos 0.70, criterio del autor. En C2 propongo contrastar cada grupo con el resto, con Holm. En C4, medir con un grupo de comparación si las llamadas reducen reingresos; en C9, aviso y opción de rechazar el seguimiento. La jefatura clínica podría detener el piloto y el comité de ética vetarlo. Si falla privacidad, trazabilidad, reclamación o finalidad, se detiene por completo; si falla otra, vuelve a la fase silenciosa.
 
-_153 palabras · ≈ 63 s_
+_164 palabras · ≈ 68 s_
 
 ## Diapositiva 11
 
-Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide distinguir la raza blanca de la afroamericana, sin perjuicio racial demostrado; que los falsos negativos afectan más a los hombres con el umbral auditado y al tramo de ochenta a noventa años con la capacidad supuesta; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. El código y los resultados son públicos, y el material suplementario está enlazado en pantalla. Abajo dejo las referencias clave. Muchas gracias; con gusto respondo sus preguntas.
+Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide distinguir la raza blanca de la afroamericana, sin perjuicio racial demostrado; que los falsos negativos afectan más a los hombres con el umbral auditado y al tramo de ochenta a noventa años con la capacidad supuesta; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. Código y suplemento, en pantalla. Abajo dejo las referencias clave. Muchas gracias; con gusto respondo sus preguntas.
 
-_99 palabras · ≈ 41 s_
+_89 palabras · ≈ 37 s_
 
-**Total: 1297 palabras · ≈ 8.9 min**
+**Total: 1298 palabras · ≈ 9.0 min**
