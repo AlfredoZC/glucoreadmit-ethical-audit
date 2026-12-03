@@ -113,7 +113,7 @@ La calibración baja el Brier de {{m:brier_test_raw:f3}} a {{m:brier_test_calibr
 
 Ante un falso negativo, la *Responsibility* (ejecución técnica) sería del proveedor (art. 16 del Reglamento de IA, como referencia) y la *Accountability* (rendición de cuentas), del profesional y de la institución que despliega (art. 26). La *Liability* (responsabilidad legal) se regiría por el derecho de daños aplicable: en Bolivia, el art. 984 del @codigo_civil_bo obliga a resarcir el daño culposo y su art. 992 hace responder a la institución por sus dependientes, y la @ley3131_2005 define el acto médico respaldado por protocolos (art. 4), obliga a informar los riesgos (art. 12) y prevé auditoría médica (art. 15) y conciliación (art. 18), sin régimen de responsabilidad propio.
 
-Gobernar, Mapear, Medir y Gestionar, del NIST AI RMF [@nist2023airmf], se cubren con responsables, auditoría, condiciones y detención. La institución podría ordenarlas con un sistema de gestión de IA como el de ISO/IEC 42001 [@iso42001], que no se consultó completa, con las metas de la {{ref:tab_conditions}}.
+Gobernar, Mapear, Medir y Gestionar, del NIST AI RMF [@nist2023airmf], se cubren con responsables, auditoría, condiciones y detención. La institución podría ordenarlas con un sistema de gestión de IA como el de ISO/IEC 42001 [@iso42001], cuyo texto no se consultó, con las metas de la {{ref:tab_conditions}}.
 
 ## Impacto social y riesgos
 
