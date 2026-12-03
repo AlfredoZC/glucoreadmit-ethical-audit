@@ -47,7 +47,7 @@ Dependencies (already in `.venv`; otherwise `uv pip install --python .venv/Scrip
 .venv/Scripts/python paper/checks/check_links.py MATERIAL_SUPLEMENTARIO.md
 .venv/Scripts/python -m pytest tests/test_check_links.py tests/test_build_docx.py tests/test_checks.py
 ```
-Page limit: la guía de la revista indica 6 a 12 páginas; según el autor, el docente no fijó un tope. Límite interno: 18 páginas (`check_format.py --max-pages 18`; el valor por defecto del script es 16).
+Page limit: la guía de la revista indica 6 a 12 páginas; según el autor, el docente aceptó una extensión mayor. Límite interno: 18 páginas (`check_format.py --max-pages 18`; el valor por defecto del script es 16).
 Tables accept an optional `widths_cm: [..]` in `tables.yaml` (otherwise columns are sized by content; ignored in the Markdown supplement).
 
 References print the DOI link (`--link-policy doi`, default); `open_url` stored in `paper/references.json` is an alternative landing page that is not printed.
