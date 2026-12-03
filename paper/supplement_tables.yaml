@@ -66,7 +66,7 @@ tables:
       - Proteger derechos
       - Legitimidad
       - Carga de revisión
-      - Veto si se le asigna
+      - Veto propuesto; hoy no existe
       - Rapidez frente a deliberación
     - - Profesional clínico y enfermería de alta
       - Aplicación
@@ -119,7 +119,7 @@ tables:
       - Alta
       - Alta
       - Crítico
-      - AUROC local menor que el de la RL ({{m:logreg_test_auroc:f3}} en la auditoría) o un grupo local con FNR sobre la global
+      - HGB sin ventaja sobre la RL o modelo elegido con AUROC local por debajo de 0.70 (en la auditoría, {{m:hgb_test_auroc:f3}} y {{m:logreg_test_auroc:f3}}), o un grupo local con FNR sobre la global
       - Validación local prospectiva antes del piloto (C1, C2)
       - Equipo de datos y comité de ética
     - - Discriminación indirecta (proxies de raza; FNR de hombres {{m:fair_gender_fnr_max:f3}} frente a {{m:fair_overall_fnr:f3}} global)
@@ -134,7 +134,7 @@ tables:
       - Alta
       - Crítico
       - Marcados por encima de la capacidad ({{m:impact_per1000_flagged:int}} frente a {{m:impact_per1000_capacity:int}} por cada 1 000 altas)
-      - Regla de capacidad y prioridad por probabilidad calibrada (C4)
+      - Corte fijado antes sobre la probabilidad sin calibrar, que es la que ordena las altas en la auditoría (C4)
       - Jefatura clínica
     - - Uso del puntaje por aseguradoras
       - Media
@@ -623,16 +623,16 @@ tables:
     rows:
     - - C1. Validación local prospectiva (E2)
       - Transferencia sin validar (A / A, crítico)
-      - AUROC local con IC no menor que el de la RL; si el HGB no la supera, se despliega la RL
+      - HGB solo si su AUROC local supera al de la RL (IC 95 % de la diferencia sobre cero); si no, RL. En ambos casos, AUROC local de al menos 0.70
       - 'Interpretabilidad: la caja negra solo se justifica si gana'
       - Equipo de datos; antes del piloto y cada semestre
-      - Por verificar (sin datos bolivianos)
+      - Por verificar (sin datos bolivianos); en los datos auditados ninguno llega al mínimo (HGB, {{m:hgb_test_auroc:f3}}; RL, {{m:logreg_test_auroc:f3}})
     - - C2. Equidad con atributos locales (E2)
       - Discriminación indirecta (A / A, crítico)
       - Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % por paciente de la FNR por encima de la FNR global
       - 'Igualdad de oportunidades: ningún grupo con menos detección que el promedio'
       - Comité de equidad; trimestral
-      - 'No se cumple: hombres, FNR {{m:fair_gender_fnr_max:f3}}, IC por paciente sobre la global ({{ref:s_cluster}})'
+      - 'No se cumple: hombres, FNR {{m:fair_gender_fnr_max:f3}}, IC por paciente sobre la global ({{ref:s_cluster}}); con la capacidad supuesta, [80-90), FNR {{m:cluster_cap_fnr_age_group_80_90:f3}} ({{ref:s_clustercap}})'
     - - C3. Calibración por grupo (E2)
       - Descalibración (A / M, alto)
       - Brecha calibrada por grupo de hasta {{m:cfg_eo_difference_bound:f2}} en valor absoluto ({{ref:s_calib}})
@@ -641,7 +641,7 @@ tables:
       - No se cumple en grupos pequeños
     - - C4. Capacidad y punto de operación (E2 y P)
       - Supervisión inviable (A / A, crítico)
-      - 'E2: marcados por mes no mayores que las llamadas que el hospital mida. P: al menos el 90 % de las llamadas sugeridas hechas en plazo, medible solo con llamadas reales'
+      - 'E2: marcados por mes no mayores que las llamadas que el hospital mida. P: al menos el 90 % de las llamadas sugeridas hechas en plazo, y medir con un grupo de comparación si la llamada reduce reingresos (propuesta); solo con llamadas reales'
       - Capacidad real del servicio
       - Jefatura clínica; mensual
       - 'No se cumple: {{m:impact_per1000_flagged:int}} frente a {{m:impact_per1000_capacity:int}} por cada 1 000 altas'
@@ -671,7 +671,7 @@ tables:
       - 'Parcial: la demo registra cada decisión'
     - - C9. Gobernanza y reclamación (E1)
       - Rendición difusa (M / M, medio)
-      - Comité de ética con pacientes; canal de reclamo con respuesta registrada; conciliación (Ley 3131); registro de incidentes graves (art. 73 del Reglamento de IA, como referencia)
+      - Comité de ética con pacientes y veto; aviso al paciente y opción de no recibir el seguimiento (propuesta); respaldo legal de la confirmación por enfermería; canal de reclamo con respuesta registrada; conciliación (Ley 3131); registro de incidentes graves (art. 73 del Reglamento de IA, como referencia)
       - Participación y reparación
       - Institución; continua
       - Pendiente
@@ -916,3 +916,69 @@ tables:
       fnr: f3
       ci_low_fnr: f3
       ci_high_fnr: f3
+  s_clustercap:
+    title: FNR por grupo con la capacidad supuesta y remuestreo de pacientes
+    note: 'Bootstrap que remuestrea pacientes completos ({{m:cluster_cap_n_patients_test:int}} pacientes de prueba), con las marcas fijas. FNR global {{m:cluster_cap_fnr_overall:f3}}. scope: todas las altas (overall), raza, sexo o edad.'
+    csv: cluster_bootstrap_fnr_capacity.csv
+    filter:
+      reliable: 'True'
+    columns:
+    - scope
+    - group
+    - n
+    - n_pos
+    - n_patients
+    - fnr
+    - ci_low_fnr
+    - ci_high_fnr
+    rename:
+      scope: Ámbito
+      group: Grupo
+      n: n
+      n_pos: Positivos
+      n_patients: Pacientes
+      fnr: FNR
+      ci_low_fnr: FNR IC inf.
+      ci_high_fnr: FNR IC sup.
+    formats:
+      n: int
+      n_pos: int
+      n_patients: int
+      fnr: f3
+      ci_low_fnr: f3
+      ci_high_fnr: f3
+  s_impactcap:
+    title: Impacto con la capacidad supuesta por cada 1 000 altas de cada grupo
+    note: 'Mismas columnas que la {{ref:s_impact}}, con las marcas de la capacidad supuesta; sin intervalos.'
+    csv: impact_capacity_groups.csv
+    columns:
+    - scope
+    - group
+    - n
+    - n_pos
+    - readmissions
+    - detected
+    - missed
+    - flagged
+    - false_positives
+    - calls_per_detected
+    rename:
+      scope: Ámbito
+      group: Grupo
+      n: n
+      n_pos: Positivos
+      readmissions: Reingresos
+      detected: Detectados
+      missed: Perdidos
+      flagged: Marcados
+      false_positives: Falsos positivos
+      calls_per_detected: Llamadas por detectado
+    formats:
+      n: int
+      n_pos: int
+      readmissions: f2
+      detected: f2
+      missed: f2
+      flagged: f2
+      false_positives: f2
+      calls_per_detected: f2

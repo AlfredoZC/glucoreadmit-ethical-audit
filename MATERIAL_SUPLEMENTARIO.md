@@ -2,7 +2,7 @@
 
 <!-- Generado por paper/build_supplement.py desde paper/supplement.md; no editar a mano. -->
 
-Este material acompaña al artículo y contiene el detalle que no cabe en él. Todas las cifras se generan desde `results/metrics.json` y `results/tables/*.csv` del repositorio https://github.com/AlfredoZC/glucoreadmit-ethical-audit, por lo que coinciden con el artículo. Las figuras están en `results/figures/`.
+Este material acompaña al artículo y contiene el detalle que no cabe en él. Todas las cifras se generan desde `results/metrics.json` y los CSV de `results/tables/` del repositorio https://github.com/AlfredoZC/glucoreadmit-ethical-audit, por lo que coinciden con el artículo. Las figuras están en `results/figures/`.
 
 ## S1. Stakeholders
 
@@ -19,7 +19,7 @@ El ecosistema de decisión distingue nueve actores en tres capas: origen (provee
 | Fabricante o integrador del software clínico | Integración | Encaje en el flujo de alta | Contratos | Fallos de interfaz | Medio | Usabilidad frente a supervisión |
 | Empresa comercializadora | Integración | Mercado | Ingresos | Responsabilidad contractual | Alto económico | Venta a aseguradoras |
 | Institución que despliega (hospital, SUS o caja de salud) | Integración | Menos reingresos y costos | Ahorro y calidad | Obligaciones del art. 26 del Reglamento de IA | Muy alto | Eficiencia frente a equidad |
-| Comité de ética asistencial | Externo | Proteger derechos | Legitimidad | Carga de revisión | Veto si se le asigna | Rapidez frente a deliberación |
+| Comité de ética asistencial | Externo | Proteger derechos | Legitimidad | Carga de revisión | Veto propuesto; hoy no existe | Rapidez frente a deliberación |
 | Profesional clínico y enfermería de alta | Aplicación | Apoyo sin perder criterio | Mejor priorización | Más llamadas, sesgo de automatización, pérdida de habilidades | Medio: decide caso a caso | Confiar en la máquina frente a su juicio |
 | Paciente | Aplicación | Atención oportuna, privacidad y trato igual | Seguimiento que evita un reingreso | Falso negativo, reidentificación, estigma | Bajo: sin voz en el diseño | Beneficio individual frente a uso de sus datos |
 | Familia y cuidadores | Aplicación | Información y apoyo al alta | Menos crisis | Carga del cuidado | Bajo | Llamadas frente a privacidad del paciente |
@@ -42,9 +42,9 @@ La Tabla S2 amplía la matriz de riesgos de la Tabla 3 del artículo con indicad
 
 | Riesgo | Probabilidad | Impacto | Nivel | Indicador y disparador | Mitigación | Responsable |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Transferencia a Bolivia sin validar (población, época, categorías) | Alta | Alta | Crítico | AUROC local menor que el de la RL (0.672 en la auditoría) o un grupo local con FNR sobre la global | Validación local prospectiva antes del piloto (C1, C2) | Equipo de datos y comité de ética |
+| Transferencia a Bolivia sin validar (población, época, categorías) | Alta | Alta | Crítico | HGB sin ventaja sobre la RL o modelo elegido con AUROC local por debajo de 0.70 (en la auditoría, 0.679 y 0.672), o un grupo local con FNR sobre la global | Validación local prospectiva antes del piloto (C1, C2) | Equipo de datos y comité de ética |
 | Discriminación indirecta (proxies de raza; FNR de hombres 0.409 frente a 0.366 global) | Alta | Alta | Crítico | Algún grupo fiable con IC 95 % por paciente de la FNR por encima de la global | Reponderación, retiro del pagador, monitoreo trimestral (C2, C3) | Comité de equidad |
-| Supervisión humana inviable | Alta | Alta | Crítico | Marcados por encima de la capacidad (413 frente a 100 por cada 1 000 altas) | Regla de capacidad y prioridad por probabilidad calibrada (C4) | Jefatura clínica |
+| Supervisión humana inviable | Alta | Alta | Crítico | Marcados por encima de la capacidad (413 frente a 100 por cada 1 000 altas) | Corte fijado antes sobre la probabilidad sin calibrar, que es la que ordena las altas en la auditoría (C4) | Jefatura clínica |
 | Uso del puntaje por aseguradoras | Media | Muy alta | Crítico | Cualquier solicitud de acceso por pagadores | Prohibición contractual y control de acceso (C10) | Dirección jurídica |
 | Sesgo de automatización y pérdida de habilidades | Media | Alta | Alto | Aceptación por encima del 95 % en un mes | Formación, casos de control, auditoría de anulaciones (C5) | Jefatura clínica |
 | Reidentificación | Media | Alta | Alto | Pacientes únicos con cuasi-identificadores clínicos (56.81 % en la auditoría) | Seudonimización, generalización, control de acceso y evaluación de impacto (C6) | Delegado de protección de datos |
@@ -162,7 +162,7 @@ El Blueprint del ingeniero de IA ético del curso se aplica así:
 
 *Nota.* Títulos de artículos según el texto en español del Diario Oficial de la Unión Europea. En Bolivia no existe una ley integral de protección de datos personales. Elaboración propia.
 
-Sobre la clasificación de riesgo: el Anexo III, apartado 5, letra a, del Reglamento (UE) 2024/1689 cubre los sistemas usados por autoridades públicas, o en su nombre, para evaluar el derecho a prestaciones y servicios públicos esenciales, incluidos los servicios de asistencia sanitaria. Un predictor de reingreso no figura literalmente; sería de alto riesgo por esa vía solo si condiciona el acceso a prestaciones públicas, y por el Anexo I si se certifica como software de un producto sanitario. Según la modificación de 2026 (Reglamento (UE) 2026/1744), las obligaciones del capítulo III se aplican desde el 02-12-2027 (Anexo III) y el 02-08-2028 (Anexo I). En Bolivia no existe una ley integral de protección de datos personales (DLA Piper, 2026; Fundación InternetBolivia.org, 2024); la protección se apoya en la Constitución (Constitución Política, 2009), cuya Acción de Protección de Privacidad analiza Bohórquez Cruz (2024), y en normas sectoriales como la Ley N.º 164 (2011). La responsabilidad por daños se rige por el art. 984 del Código Civil (1975) (resarcimiento del daño causado con dolo o culpa) y su art. 992 (responsabilidad de patronos y comitentes por sus dependientes); el art. 113 de la Constitución reconoce a las víctimas de vulneración de derechos la indemnización, reparación y resarcimiento, y obliga al Estado condenado a interponer la acción de repetición contra la autoridad o servidor público responsable; la Ley N.º 3131 (2005) regula el acto médico (art. 4), el deber de informar los riesgos (art. 12), la auditoría médica (arts. 15 y 16) y la conciliación y el arbitraje (art. 18), pero no contiene un régimen de responsabilidad propio.
+Sobre la clasificación de riesgo: el Anexo III, apartado 5, letra a, del Reglamento (UE) 2024/1689 cubre los sistemas usados por autoridades públicas, o en su nombre, para evaluar el derecho a prestaciones y servicios públicos esenciales, incluidos los servicios de asistencia sanitaria. Un predictor de reingreso no figura literalmente; sería de alto riesgo por esa vía solo si condiciona el acceso a prestaciones públicas, y por el Anexo I si se certifica como software de un producto sanitario. Según la modificación de 2026 (Reglamento (UE) 2026/1744), las obligaciones del capítulo III se aplican desde el 02-12-2027 (Anexo III) y el 02-08-2028 (Anexo I). En Bolivia no existe una ley integral de protección de datos personales (DLA Piper, 2026; Fundación InternetBolivia.org, 2024); la protección se apoya en la Constitución (Constitución Política, 2009), cuya Acción de Protección de Privacidad analiza Bohórquez Cruz (2024), y en normas sectoriales como la Ley N.º 164 (2011). La responsabilidad por daños se rige por el art. 984 del Código Civil (1975) (resarcimiento del daño causado con dolo o culpa) y su art. 992 (responsabilidad de patronos y comitentes por sus dependientes); el art. 113 de la Constitución reconoce a las víctimas de vulneración de derechos la indemnización, reparación y resarcimiento, y obliga al Estado condenado a interponer la acción de repetición contra la autoridad o servidor público responsable; la Ley N.º 3131 (2005) regula el acto médico (art. 4), el deber de informar los riesgos (art. 12), la auditoría médica (arts. 15 y 16) y la conciliación y el arbitraje (art. 18), pero no contiene un régimen de responsabilidad propio. Regula a médicos: el respaldo legal de la confirmación por enfermería no se revisó y sería necesario antes del piloto.
 
 Sobre el art. 22 del RGPD: si la revisión humana es real, competente y capaz de cambiar la decisión, la sugerencia no es una decisión «basada únicamente» en el tratamiento automatizado y el art. 22 no se activa (Article 29 Data Protection Working Party, 2018). Si el profesional solo firma la sugerencia, la decisión se vuelve automatizada y el paciente tiene derecho a intervención humana, a expresar su punto de vista y a impugnar (art. 22.3). El art. 86 del Reglamento de IA da derecho a una explicación clara del papel del sistema solo cuando la decisión se basa en un sistema de alto riesgo del Anexo III; si GlucoReadmit fuera de alto riesgo únicamente por el Anexo I, ese artículo no se aplicaría. La evaluación de impacto en derechos fundamentales del art. 27 obliga solo a responsables del despliegue que sean organismos públicos o entidades privadas que prestan servicios públicos, mientras que la evaluación de impacto relativa a la protección de datos del art. 35 del RGPD sí se exige por tratar datos de salud a gran escala.
 
@@ -244,7 +244,7 @@ Las tablas siguientes (Tabla S8 a Tabla S11) muestran todas las métricas por gr
 
 *Nota.* Solo celdas con al menos 100 encuentros. IC bootstrap del 95 % de la FNR.
 
-El sesgo por usar el gasto como etiqueta, descrito por Obermeyer et al. (2019) y clasificado en el curso como sesgo de medición, se ilustró con sus datos sintéticos públicos (Obermeyer et al., 2019) (deciles en results/tables/obermeyer_label_bias.csv): con el mismo tamaño de selección (1 464 pacientes), la proporción de pacientes negros es 0.171 al ordenar por costo y 0.250 al ordenar por necesidad. La fuga de raza se midió solo entre las categorías blanca y afroamericana (92 992 encuentros); los cinco proxies principales por V de Cramér son `medical_specialty`, `payer_code`, `admission_type_id`, `admission_source_id` y `number_diagnoses`.
+El sesgo por usar el gasto como etiqueta, descrito por Obermeyer et al. (2019a) y clasificado en el curso como sesgo de medición, se ilustró con sus datos sintéticos públicos (Obermeyer et al., 2019b) (deciles en results/tables/obermeyer_label_bias.csv): con el mismo tamaño de selección (1 464 pacientes), la proporción de pacientes negros es 0.171 al ordenar por costo y 0.250 al ordenar por necesidad. El Teorema de Imposibilidad tiene excepciones: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases positiva y negativa (Kleinberg et al., 2017), y con prevalencias distintas un clasificador con igual PPV no puede igualar FPR y FNR (Chouldechova, 2017). La fuga de raza se midió solo entre las categorías blanca y afroamericana (92 992 encuentros); los cinco proxies principales por V de Cramér son `medical_specialty`, `payer_code`, `admission_type_id`, `admission_source_id` y `number_diagnoses`.
 ![Figura S2. Variables de entrada más asociadas con la raza](results/figures/proxies_top10.png)
 
 **Figura S2.** V de Cramér entre cada variable de entrada y la raza (blanca o afroamericana).
@@ -298,7 +298,7 @@ La Tabla S12 muestra todas las técnicas para raza, edad y sexo, con ΔFPR y tas
 
 *Nota.* Ataque por umbral de pérdida con 5 000 miembros y 5 000 no miembros; un AUC cercano a la mitad equivale al azar. logreg: regresión logística; hgb: modelo auditado.
 
-En el ejemplo de diabetes del curso, anonimizar conserva el valor estadístico pero impide volver a la persona; GlucoReadmit necesita lo contrario en producción (seguimiento, auditoría de decisiones individuales, derechos de acceso y rectificación), por lo que se seudonimiza y se anonimiza solo para publicar o investigar. La gobernanza del dato sigue el ciclo del curso: minimizar → cifrar → aislar → autorizar → validar → monitorear → eliminar, con retención limitada al periodo del piloto y registro de accesos. Con el RGPD como estándar de referencia, la base sería el interés público (art. 6.1.e) junto con la asistencia sanitaria (art. 9.2.h), que no ampara por sí sola el entrenamiento, y no el consentimiento, porque retirar un dato de un modelo entrenado no siempre es posible. Los registros se conservan al menos seis meses (art. 26.6 del Reglamento de IA) y se eliminan al cerrar la auditoría del piloto. La privacidad diferencial y los límites de consulta son mitigaciones frente a la inversión del modelo que esta auditoría no probó; el ataque de membresía por umbral de pérdida es el único que se probó, de modo que su resultado en el azar no descarta que otro ataque logre más.
+En el ejemplo de diabetes del curso, anonimizar conserva el valor estadístico pero impide volver a la persona; GlucoReadmit necesita lo contrario en producción (seguimiento, auditoría de decisiones individuales, derechos de acceso y rectificación), por lo que se seudonimiza y se anonimiza solo para publicar o investigar. La gobernanza del dato sigue el ciclo del curso: minimizar → cifrar → aislar → autorizar → validar → monitorear → eliminar, con retención limitada al periodo del piloto y registro de accesos. Como propuesta (C9), el paciente recibiría un aviso del uso del sistema y podría no recibir el seguimiento sin perder la atención habitual, como pide la UNESCO (2021) (párr. 123). Con el RGPD como estándar de referencia, la base sería el interés público (art. 6.1.e) junto con la asistencia sanitaria (art. 9.2.h), que no ampara por sí sola el entrenamiento, y no el consentimiento, porque retirar un dato de un modelo entrenado no siempre es posible. Los registros se conservan al menos seis meses (art. 26.6 del Reglamento de IA) y se eliminan al cerrar la auditoría del piloto. La privacidad diferencial y los límites de consulta son mitigaciones frente a la inversión del modelo que esta auditoría no probó; el ataque de membresía por umbral de pérdida es el único que se probó, de modo que su resultado en el azar no descarta que otro ataque logre más.
 
 ## S7. Explicabilidad
 
@@ -354,7 +354,7 @@ En el ejemplo de diabetes del curso, anonimizar conserva el valor estadístico p
 
 ![Figura S4. Explicación local SHAP de un paciente de ejemplo](results/figures/shap_local_example.png)
 
-**Figura S4.** Explicación local para el paciente de prueba número 12 432, con probabilidad sin calibrar 0.611 y calibrada 0.178 (la que ve el clínico); la Figura 2 del artículo muestra las seis variables principales con sus códigos traducidos. Como sus factores principales (destino al alta y hospitalizaciones previas) no son accionables, el paciente recibe el motivo en lenguaje llano y un plan de seguimiento, no un contrafactual sobre esas variables.
+**Figura S4.** Explicación local para el paciente de prueba número 12 432, con probabilidad sin calibrar 0.611 y calibrada 0.178 (la que ve el clínico); la Figura 2 del artículo muestra las seis variables principales con sus códigos traducidos. Lo marca el umbral auditado, pero su puntaje sin calibrar no alcanza el corte de la capacidad supuesta (0.643), de modo que con ella no recibiría llamada. Como sus factores principales (destino al alta, que es el traslado a otro centro de internación, y hospitalizaciones previas) no son accionables, si quedara marcado recibiría el motivo principal en lenguaje llano y un seguimiento coordinado con ese centro, no un contrafactual sobre esas variables.
 
 **Tabla S16.** *Prueba contrafactual de fidelidad: fijar pagador u origen de la admisión*
 
@@ -373,21 +373,21 @@ El pagador ocupa un lugar intermedio en la importancia global (Tabla S15), pero 
 
 ## S8. Condiciones de despliegue medibles
 
-La Tabla S17 amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales numéricos son criterio del autor, sin fuente empírica, y deben fijarse con el hospital; su lógica es la igualdad de oportunidades (C2), la suficiencia de la calibración (C3), la capacidad medida (C4), la detección del sesgo de automatización (C5) y el error de registro tolerable (C7). El piloto tiene dos fases: la silenciosa (E1) exige C6, C8, C9 y C10 y mide C1, C2 y C3 sin mostrar sugerencias, junto con un indicador social propuesto: la proporción de marcados sin medio de contacto, por área rural e idioma; la asistida (E2) exige además C1, C2, C3, C4 (marcados frente a llamadas) y C7, y mide en el uso (P) C5 y la parte de C4 que necesita llamadas reales, su plazo. Si falla una condición de la fase silenciosa (C6, C8, C9 o C10), el piloto se detiene por completo; si falla otra, vuelve a la fase silenciosa. Como propuesta, la jefatura clínica lo detendría, también a petición del comité de ética; ante un incidente se volvería al alta habitual, se conservaría el registro, se avisaría al paciente y al proveedor, y se corregiría la causa antes de reanudar.
+La Tabla S17 amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales numéricos son criterio del autor, sin fuente empírica, y deben fijarse con el hospital; su lógica es la igualdad de oportunidades (C2), la suficiencia de la calibración (C3), el corte de 0.70 sobre el que Huang et al. (2021) resumen los estudios de reingreso (C1; en los datos auditados no lo alcanzan ni el HGB, 0.679, ni la RL, 0.672), la capacidad medida (C4), la detección del sesgo de automatización (C5) y el error de registro tolerable (C7). El piloto tiene dos fases: la silenciosa (E1) exige C6, C8, C9 y C10 y mide C1, C2 y C3 sin mostrar sugerencias, junto con un indicador social propuesto: la proporción de marcados sin medio de contacto, por área rural e idioma; la asistida (E2) exige además C1, C2, C3, C4 (marcados frente a llamadas) y C7, y mide en el uso (P) C5 y la parte de C4 que necesita llamadas reales, su plazo. Si falla una condición de la fase silenciosa (C6, C8, C9 o C10), el piloto se detiene por completo; si falla otra, vuelve a la fase silenciosa. Como propuesta, la jefatura clínica lo detendría y el comité de ética podría vetarlo; ante un incidente se volvería al alta habitual, se conservaría el registro, se avisaría al paciente y al proveedor, y se corregiría la causa antes de reanudar.
 
 **Tabla S17.** *Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 3 del artículo)*
 
 | Condición | Riesgo controlado (P / I, nivel) | Métrica y umbral | Fundamento del umbral | Responsable y frecuencia | Hoy |
 | --- | :---: | :---: | :---: | :---: | :---: |
-| C1. Validación local prospectiva (E2) | Transferencia sin validar (A / A, crítico) | AUROC local con IC no menor que el de la RL; si el HGB no la supera, se despliega la RL | Interpretabilidad: la caja negra solo se justifica si gana | Equipo de datos; antes del piloto y cada semestre | Por verificar (sin datos bolivianos) |
-| C2. Equidad con atributos locales (E2) | Discriminación indirecta (A / A, crítico) | Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % por paciente de la FNR por encima de la FNR global | Igualdad de oportunidades: ningún grupo con menos detección que el promedio | Comité de equidad; trimestral | No se cumple: hombres, FNR 0.409, IC por paciente sobre la global (Tabla S24) |
+| C1. Validación local prospectiva (E2) | Transferencia sin validar (A / A, crítico) | HGB solo si su AUROC local supera al de la RL (IC 95 % de la diferencia sobre cero); si no, RL. En ambos casos, AUROC local de al menos 0.70 | Interpretabilidad: la caja negra solo se justifica si gana | Equipo de datos; antes del piloto y cada semestre | Por verificar (sin datos bolivianos); en los datos auditados ninguno llega al mínimo (HGB, 0.679; RL, 0.672) |
+| C2. Equidad con atributos locales (E2) | Discriminación indirecta (A / A, crítico) | Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % por paciente de la FNR por encima de la FNR global | Igualdad de oportunidades: ningún grupo con menos detección que el promedio | Comité de equidad; trimestral | No se cumple: hombres, FNR 0.409, IC por paciente sobre la global (Tabla S24); con la capacidad supuesta, \[80-90), FNR 0.823 (Tabla S25) |
 | C3. Calibración por grupo (E2) | Descalibración (A / M, alto) | Brecha calibrada por grupo de hasta 0.02 en valor absoluto (Tabla S6) | Suficiencia: menos de la quinta parte de la tasa base (0.114) | Equipo de datos; trimestral | No se cumple en grupos pequeños |
-| C4. Capacidad y punto de operación (E2 y P) | Supervisión inviable (A / A, crítico) | E2: marcados por mes no mayores que las llamadas que el hospital mida. P: al menos el 90 % de las llamadas sugeridas hechas en plazo, medible solo con llamadas reales | Capacidad real del servicio | Jefatura clínica; mensual | No se cumple: 413 frente a 100 por cada 1 000 altas |
+| C4. Capacidad y punto de operación (E2 y P) | Supervisión inviable (A / A, crítico) | E2: marcados por mes no mayores que las llamadas que el hospital mida. P: al menos el 90 % de las llamadas sugeridas hechas en plazo, y medir con un grupo de comparación si la llamada reduce reingresos (propuesta); solo con llamadas reales | Capacidad real del servicio | Jefatura clínica; mensual | No se cumple: 413 frente a 100 por cada 1 000 altas |
 | C5. Supervisión significativa (P) | Sesgo de automatización (M / A, alto) | Toda anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % en un mes; formación previa | Una aceptación casi total indica aprobación automática | Jefatura clínica; mensual | Por verificar en el piloto |
 | C6. Minimización y privacidad (E1) | Reidentificación (M / A, alto) | Pagador retirado; seudonimización; k de al menos cinco en lo que se publique (propuesta); acceso por roles; evaluación de impacto (art. 35 del RGPD y, si aplica, art. 27 del Reglamento de IA); registros por al menos seis meses | Minimización, k-anonimato (Tabla S13) y art. 26.6 del Reglamento de IA | Delegado de protección de datos; antes del piloto y cada año | Parcial: ablación sin pagador hecha |
 | C7. Robustez y seguridad (E2) | Evasión y deriva (M / A, alto) | Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; marcados que se desmarcan al cambiar algún conteo en una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema | Error de registro tolerable | Equipo de seguridad; cada versión | No se cumple: 15.12 % y 32.85 % |
 | C8. Trazabilidad (E1) | Explicación incompleta (A / M, alto) | Registro de solo anexado de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad | Rendición de cuentas y fidelidad | Proveedor e institución; continua | Parcial: la demo registra cada decisión |
-| C9. Gobernanza y reclamación (E1) | Rendición difusa (M / M, medio) | Comité de ética con pacientes; canal de reclamo con respuesta registrada; conciliación (Ley 3131); registro de incidentes graves (art. 73 del Reglamento de IA, como referencia) | Participación y reparación | Institución; continua | Pendiente |
+| C9. Gobernanza y reclamación (E1) | Rendición difusa (M / M, medio) | Comité de ética con pacientes y veto; aviso al paciente y opción de no recibir el seguimiento (propuesta); respaldo legal de la confirmación por enfermería; canal de reclamo con respuesta registrada; conciliación (Ley 3131); registro de incidentes graves (art. 73 del Reglamento de IA, como referencia) | Participación y reparación | Institución; continua | Pendiente |
 | C10. Finalidad (E1) | Uso por aseguradoras (M / MA, crítico) | Prohibición contractual del uso del puntaje para primas o coberturas | Desvío de finalidad de alto impacto | Dirección jurídica; cada contrato | Pendiente |
 
 *Nota.* Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 3 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si falla C6, C8, C9 o C10, el piloto se detiene por completo; si falla otra, vuelve a la fase silenciosa. Elaboración propia.
@@ -422,7 +422,7 @@ La Tabla S17 amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y
 ## S10. Reproducibilidad
 
 - Código, resultados y este material: https://github.com/AlfredoZC/glucoreadmit-ethical-audit
-- Datos: conjunto público UCI Diabetes 130-US hospitals (Clore et al., 2014); los datos sintéticos de Obermeyer se descargan de su repositorio público (Obermeyer et al., 2019) y no se redistribuyen.
+- Datos: conjunto público UCI Diabetes 130-US hospitals (Clore et al., 2014); los datos sintéticos de Obermeyer se descargan de su repositorio público (Obermeyer et al., 2019b) y no se redistribuyen.
 - Semilla aleatoria: 42; réplicas bootstrap: 1 000 (equidad) y 500 (mitigación).
 - Versiones de Python y de las librerías (scikit-learn, Fairlearn, SHAP, pandas, NumPy): clave `versions` de `results/metrics.json` y `pyproject.toml`.
 - Ejecución completa: `python scripts/run_all.py` (escribe `results/metrics.json`, tablas y figuras); artículo: `python paper/build_docx.py`; este material: `python paper/build_supplement.py`.
@@ -470,7 +470,9 @@ La Tabla S19 compara el modelo auditado con el mismo HGB reentrenado sin el paga
 
 *Nota.* 2 000 pacientes marcados del conjunto de prueba. Cada fila es una variable; el 32.85 % del artículo cuenta a los desmarcados por alguno de los seis conteos en una unidad. numeric: conteo editado en una o dos unidades (sin bajar de cero); categorical: sustitución por el valor más frecuente. number\_inpatient: hospitalizaciones previas; number\_emergency: urgencias; number\_outpatient: consultas ambulatorias; num\_medications: medicamentos; num\_lab\_procedures: pruebas de laboratorio; time\_in\_hospital: días de estancia; admission\_source\_id: origen de la admisión; discharge\_disposition\_id: destino al alta.
 
-La Tabla S22 muestra el punto de operación que marca a las altas de mayor puntaje hasta una capacidad del 5 al 40 % (supuesta, sin datos de un hospital) y la Tabla S23, la FNR por grupo con la capacidad supuesta del artículo, con intervalos por encuentro. Con esa capacidad los intervalos de hombres y mujeres incluyen la FNR global y el del tramo [80-90) la excluye por encima. La Tabla S24 repite la FNR del umbral de Youden con remuestreo de pacientes: el intervalo de los hombres excluye la FNR global (0.366), la diferencia entre hombres y mujeres, con remuestreo conjunto de pacientes, es 0.077 [0.020–0.128] y el de [20-30) se ensancha hasta incluir la global, a diferencia del intervalo por encuentro de S5.
+La Tabla S22 muestra el punto de operación que marca a las altas de mayor puntaje hasta una capacidad del 5 al 40 % (supuesta, sin datos de un hospital) y la Tabla S23, la FNR por grupo con la capacidad supuesta del artículo, con intervalos por encuentro. Con esa capacidad los intervalos de hombres y mujeres incluyen la FNR global y el del tramo [80-90) la excluye por encima. La Tabla S25 repite esa FNR con remuestreo de pacientes: [80-90), con 0.823 [0.779–0.868], es el único grupo fiable cuyo intervalo queda por encima de la global (0.754), de modo que el objetivo de equidad no se cumple, y la diferencia entre hombres y mujeres es 0.030, con un intervalo de -0.037 a 0.090 que incluye el cero. Las marcas quedan fijas en cada réplica, por lo que estos intervalos no incluyen la incertidumbre del corte. La Tabla S24 repite la FNR del umbral de Youden con remuestreo de pacientes: el intervalo de los hombres excluye la FNR global (0.366), la diferencia entre hombres y mujeres, con remuestreo conjunto de pacientes, es 0.077 [0.020–0.128] y el de [20-30) se ensancha hasta incluir la global, a diferencia del intervalo por encuentro de S5.
+
+Marcar la fracción de mayor puntaje de la prueba exige conocer todas las altas, y en el hospital el corte debe fijarse antes. El puntaje que ordena es la probabilidad sin calibrar. Con el corte que marca la fracción 0.10 en validación (0.639; en la prueba, 0.643), la prueba marca una fracción 0.105: por cada 1 000 altas, 105 marcados, 29 reingresos detectados, 85 perdidos y 76 falsos positivos. La Tabla S26 da el impacto por grupo con la capacidad supuesta: a diferencia de Youden (Tabla S20), las pérdidas crecen con la edad y los falsos positivos disminuyen; por raza, los afroamericanos tienen menos pérdidas y más falsos positivos que los blancos.
 
 **Tabla S22.** *Punto de operación por capacidad supuesta, de mayor a menor puntaje*
 
@@ -525,6 +527,41 @@ La Tabla S22 muestra el punto de operación que marca a las altas de mayor punta
 
 *Nota.* Bootstrap que remuestrea pacientes completos (10 476 pacientes de prueba). Diferencia hombres menos mujeres, con remuestreo conjunto de pacientes, 0.077 \[0.020–0.128\]. scope: raza, sexo o edad.
 
+**Tabla S25.** *FNR por grupo con la capacidad supuesta y remuestreo de pacientes*
+
+| Ámbito | Grupo | n | Positivos | Pacientes | FNR | FNR IC inf. | FNR IC sup. |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| overall | all | 14 901 | 1 698 | 10 476 | 0.754 | 0.727 | 0.785 |
+| race | AfricanAmerican | 2 900 | 304 | 1 946 | 0.727 | 0.649 | 0.799 |
+| race | Caucasian | 11 016 | 1 279 | 7 786 | 0.765 | 0.732 | 0.799 |
+| race | Hispanic | 360 | 60 | 238 | 0.583 | 0.418 | 0.764 |
+| gender | Female | 8 093 | 947 | 5 584 | 0.741 | 0.701 | 0.785 |
+| gender | Male | 6 808 | 751 | 4 892 | 0.771 | 0.727 | 0.814 |
+| age\_group | \[20-30) | 258 | 53 | 157 | 0.415 | 0.247 | 0.895 |
+| age\_group | \[30-40) | 562 | 60 | 411 | 0.700 | 0.553 | 0.855 |
+| age\_group | \[40-50) | 1 455 | 149 | 1 029 | 0.685 | 0.550 | 0.836 |
+| age\_group | \[50-60) | 2 595 | 238 | 1 927 | 0.735 | 0.680 | 0.793 |
+| age\_group | \[60-70) | 3 235 | 380 | 2 379 | 0.797 | 0.746 | 0.847 |
+| age\_group | \[70-80) | 3 782 | 454 | 2 689 | 0.749 | 0.692 | 0.801 |
+| age\_group | \[80-90) | 2 473 | 311 | 1 729 | 0.823 | 0.779 | 0.868 |
+| age\_group | \[90-100) | 390 | 46 | 281 | 0.761 | 0.611 | 0.898 |
+
+*Nota.* Bootstrap que remuestrea pacientes completos (10 476 pacientes de prueba), con las marcas fijas. FNR global 0.754. scope: todas las altas (overall), raza, sexo o edad.
+
+**Tabla S26.** *Impacto con la capacidad supuesta por cada 1 000 altas de cada grupo*
+
+| Ámbito | Grupo | n | Positivos | Reingresos | Detectados | Perdidos | Marcados | Falsos positivos | Llamadas por detectado |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| overall | all | 14 901 | 1 698 | 113.95 | 27.98 | 85.97 | 99.99 | 72.01 | 3.57 |
+| age\_band | \<40 | 971 | 120 | 123.58 | 51.49 | 72.09 | 135.94 | 84.45 | 2.64 |
+| age\_band | 40-69 | 7 285 | 767 | 105.28 | 25.67 | 79.62 | 98.15 | 72.48 | 3.82 |
+| age\_band | \>=70 | 6 645 | 811 | 122.05 | 27.09 | 94.96 | 96.76 | 69.68 | 3.57 |
+| race | AfricanAmerican | 2 900 | 304 | 104.83 | 28.62 | 76.21 | 123.79 | 95.17 | 4.33 |
+| race | Caucasian | 11 016 | 1 279 | 116.10 | 27.23 | 88.87 | 94.41 | 67.18 | 3.47 |
+| race | Hispanic | 360 | 60 | 166.67 | 69.44 | 97.22 | 158.33 | 88.89 | 2.28 |
+
+*Nota.* Mismas columnas que la Tabla S20, con las marcas de la capacidad supuesta; sin intervalos.
+
 ## Referencias
 
 Agarwal, A., Beygelzimer, A., Dudík, M., Langford, J. y Wallach, H. (2018). A reductions approach to fair classification. *Proceedings of the 35th International Conference on Machine Learning*, *80*, 60–69. [https://proceedings.mlr.press/v80/agarwal18a.html](https://proceedings.mlr.press/v80/agarwal18a.html)
@@ -532,6 +569,8 @@ Agarwal, A., Beygelzimer, A., Dudík, M., Langford, J. y Wallach, H. (2018). A r
 Article 29 Data Protection Working Party. (2018). *Guidelines on automated individual decision-making and profiling for the purposes of Regulation 2016/679 (WP251rev.01)*. [https://ec.europa.eu/newsroom/article29/items/612053](https://ec.europa.eu/newsroom/article29/items/612053)
 
 Bohórquez Cruz, L. C. (2024). Aplicabilidad de la Acción de Protección de Privacidad en el actual contexto tecnológico. *Omnia. Derecho y sociedad*, *7*(1), 73–91. [https://doi.org/10.53794/ro.v7i1.564](https://doi.org/10.53794/ro.v7i1.564)
+
+Chouldechova, A. (2017). Fair prediction with disparate impact: A study of bias in recidivism prediction instruments. *Big Data*, *5*(2), 153–163. [https://doi.org/10.1089/big.2016.0047](https://doi.org/10.1089/big.2016.0047)
 
 Clore, J., Cios, K., DeShazo, J. y Strack, B. (2014). *Diabetes 130-US hospitals for years 1999–2008* \[Conjunto de datos\]. UCI Machine Learning Repository. [https://doi.org/10.24432/C5230J](https://doi.org/10.24432/C5230J)
 
@@ -543,14 +582,20 @@ DLA Piper. (2026). *Data protection laws of the world: Bolivia*. DLA Piper Intel
 
 Fundación InternetBolivia.org. (2024). *Documento de análisis: privacidad y protección de datos, propuestas pre-electorales 2024-2025 (Proyecto Caminos posibles para los derechos digitales en Bolivia)*. Fundación InternetBolivia.org. [https://internetbolivia.org/file/2024/11/fdd_03.pdf](https://internetbolivia.org/file/2024/11/fdd_03.pdf)
 
+Huang, Y., Talwar, A., Chatterjee, S. y Aparasu, R. R. (2021). Application of machine learning in predicting hospital readmissions: A scoping review of the literature. *BMC Medical Research Methodology*, *21*, 96. [https://doi.org/10.1186/s12874-021-01284-z](https://doi.org/10.1186/s12874-021-01284-z)
+
+Kleinberg, J., Mullainathan, S. y Raghavan, M. (2017). Inherent trade-offs in the fair determination of risk scores. En C. H. Papadimitriou (ed.), *8th Innovations in Theoretical Computer Science Conference (ITCS 2017)* (Vol. 67, pp. 43:1–43:23). Schloss Dagstuhl – Leibniz-Zentrum für Informatik. [https://doi.org/10.4230/LIPIcs.ITCS.2017.43](https://doi.org/10.4230/LIPIcs.ITCS.2017.43)
+
 Ley N.º 164, de 8 de agosto de 2011, General de Telecomunicaciones, Tecnologías de Información y Comunicación, Gaceta Oficial del Estado Plurinacional de Bolivia, Edición 287NEC (2011). [https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/139394](https://gacetaoficialdebolivia.gob.bo/normas/verGratis_gob/139394)
 
 Ley N.º 3131, de 8 de agosto de 2005, del Ejercicio Profesional Médico, Gaceta Oficial del Estado Plurinacional de Bolivia (2005). [https://www.minsalud.gob.bo/images/Documentacion/normativa/Ley%203131%20Ejercicio%20Mdico.pdf](https://www.minsalud.gob.bo/images/Documentacion/normativa/Ley%203131%20Ejercicio%20Mdico.pdf)
 
 Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B., Katz, R., Himmelfarb, J., Bansal, N. y Lee, S.-I. (2020). From local explanations to global understanding with explainable AI for trees. *Nature Machine Intelligence*, *2*(1), 56–67. [https://doi.org/10.1038/s42256-019-0138-9](https://doi.org/10.1038/s42256-019-0138-9)
 
-Obermeyer, Z., Powers, B., Vogeli, C. y Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. *Science*, *366*(6464), 447–453. [https://doi.org/10.1126/science.aax2342](https://doi.org/10.1126/science.aax2342)
+Obermeyer, Z., Powers, B., Vogeli, C. y Mullainathan, S. (2019a). Dissecting racial bias in an algorithm used to manage the health of populations. *Science*, *366*(6464), 447–453. [https://doi.org/10.1126/science.aax2342](https://doi.org/10.1126/science.aax2342)
 
-Obermeyer, Z., Powers, B., Vogeli, C. y Mullainathan, S. (2019). *Dissecting racial bias in an algorithm used to manage the health of populations: Public release synthetic data and code* \[Conjunto de datos\]. GitLab. [https://gitlab.com/labsysmed/dissecting-bias](https://gitlab.com/labsysmed/dissecting-bias)
+Obermeyer, Z., Powers, B., Vogeli, C. y Mullainathan, S. (2019b). *Dissecting racial bias in an algorithm used to manage the health of populations: Public release synthetic data and code* \[Conjunto de datos\]. GitLab. [https://gitlab.com/labsysmed/dissecting-bias](https://gitlab.com/labsysmed/dissecting-bias)
+
+UNESCO. (2021). *Recomendación sobre la ética de la inteligencia artificial*. UNESCO. [https://unesdoc.unesco.org/ark:/48223/pf0000381137_spa](https://unesdoc.unesco.org/ark:/48223/pf0000381137_spa)
 
 Weerts, H., Dudík, M., Edgar, R., Jalali, A., Lutz, R. y Madaio, M. (2023). Fairlearn: Assessing and improving fairness of AI systems. *Journal of Machine Learning Research*, *24*(257), 1–8. [https://jmlr.org/papers/v24/23-0389.html](https://jmlr.org/papers/v24/23-0389.html)

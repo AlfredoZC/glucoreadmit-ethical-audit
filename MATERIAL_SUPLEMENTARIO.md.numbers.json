@@ -8,6 +8,13 @@
  },
  {
   "source": "metrics",
+  "key": "hgb_test_auroc",
+  "fmt": "f3",
+  "value": 0.6792376041173496,
+  "text": "0.679"
+ },
+ {
+  "source": "metrics",
   "key": "logreg_test_auroc",
   "fmt": "f3",
   "value": 0.6718485474666811,
@@ -6004,6 +6011,13 @@
   "text": "0.178"
  },
  {
+  "source": "metrics",
+  "key": "cap_score_cutoff",
+  "fmt": "f3",
+  "value": 0.6433797935901479,
+  "text": "0.643"
+ },
+ {
   "source": "csv",
   "file": "counterfactual_payer_admission.csv",
   "column": "mean_abs_delta",
@@ -6198,10 +6212,45 @@
  },
  {
   "source": "metrics",
+  "key": "hgb_test_auroc",
+  "fmt": "f3",
+  "value": 0.6792376041173496,
+  "text": "0.679"
+ },
+ {
+  "source": "metrics",
+  "key": "logreg_test_auroc",
+  "fmt": "f3",
+  "value": 0.6718485474666811,
+  "text": "0.672"
+ },
+ {
+  "source": "metrics",
+  "key": "hgb_test_auroc",
+  "fmt": "f3",
+  "value": 0.6792376041173496,
+  "text": "0.679"
+ },
+ {
+  "source": "metrics",
+  "key": "logreg_test_auroc",
+  "fmt": "f3",
+  "value": 0.6718485474666811,
+  "text": "0.672"
+ },
+ {
+  "source": "metrics",
   "key": "fair_gender_fnr_max",
   "fmt": "f3",
   "value": 0.40878828229027964,
   "text": "0.409"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_age_group_80_90",
+  "fmt": "f3",
+  "value": 0.8231511254019293,
+  "text": "0.823"
  },
  {
   "source": "metrics",
@@ -7041,6 +7090,55 @@
  },
  {
   "source": "metrics",
+  "key": "cluster_cap_fnr_age_group_80_90",
+  "fmt": "f3",
+  "value": 0.8231511254019293,
+  "text": "0.823"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_age_group_80_90_ci_low",
+  "fmt": "f3",
+  "value": 0.7793901384083045,
+  "text": "0.779"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_age_group_80_90_ci_high",
+  "fmt": "f3",
+  "value": 0.8681843339834484,
+  "text": "0.868"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_overall",
+  "fmt": "f3",
+  "value": 0.7544169611307421,
+  "text": "0.754"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_gap_gender",
+  "fmt": "f3",
+  "value": 0.029683758508542657,
+  "text": "0.030"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_gap_gender_ci_low",
+  "fmt": "f3",
+  "value": -0.03679668517517981,
+  "text": "-0.037"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_gap_gender_ci_high",
+  "fmt": "f3",
+  "value": 0.09043566768518431,
+  "text": "0.090"
+ },
+ {
+  "source": "metrics",
   "key": "fair_overall_fnr",
   "fmt": "f3",
   "value": 0.36572438162544174,
@@ -7066,6 +7164,62 @@
   "fmt": "f3",
   "value": 0.12774458871539118,
   "text": "0.128"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_share_val",
+  "fmt": "f2",
+  "value": 0.1,
+  "text": "0.10"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_cutoff",
+  "fmt": "f3",
+  "value": 0.6394466776862253,
+  "text": "0.639"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_score_cutoff",
+  "fmt": "f3",
+  "value": 0.6433797935901479,
+  "text": "0.643"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_flagged_share_test",
+  "fmt": "f3",
+  "value": 0.10475806992819274,
+  "text": "0.105"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_flagged_per1000",
+  "fmt": "int",
+  "value": 104.75806992819273,
+  "text": "105"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_detected_per1000",
+  "fmt": "int",
+  "value": 28.857123682974294,
+  "text": "29"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_missed_per1000",
+  "fmt": "int",
+  "value": 85.09496006979397,
+  "text": "85"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_false_positives_per1000",
+  "fmt": "int",
+  "value": 75.90094624521844,
+  "text": "76"
  },
  {
   "source": "csv",
@@ -8883,5 +9037,1139 @@
   "fmt": "f3",
   "value": 0.12774458871539118,
   "text": "0.128"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 14901.0,
+  "text": "14 901"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1698.0,
+  "text": "1 698"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 10476.0,
+  "text": "10 476"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7544169611307421,
+  "text": "0.754"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7270487468133027,
+  "text": "0.727"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7851317157904053,
+  "text": "0.785"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2900.0,
+  "text": "2 900"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 304.0,
+  "text": "304"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 1946.0,
+  "text": "1 946"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7269736842105263,
+  "text": "0.727"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.6487139787046987,
+  "text": "0.649"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7992854012876259,
+  "text": "0.799"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 11016.0,
+  "text": "11 016"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1279.0,
+  "text": "1 279"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 7786.0,
+  "text": "7 786"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7654417513682564,
+  "text": "0.765"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7322034466123499,
+  "text": "0.732"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7990040255320293,
+  "text": "0.799"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 360.0,
+  "text": "360"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 60.0,
+  "text": "60"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 238.0,
+  "text": "238"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.5833333333333333,
+  "text": "0.583"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.417910447761194,
+  "text": "0.418"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7637315010570824,
+  "text": "0.764"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 8093.0,
+  "text": "8 093"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 947.0,
+  "text": "947"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 5584.0,
+  "text": "5 584"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7412882787750792,
+  "text": "0.741"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7013645872319949,
+  "text": "0.701"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7852297541709292,
+  "text": "0.785"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 6808.0,
+  "text": "6 808"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 751.0,
+  "text": "751"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 4892.0,
+  "text": "4 892"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7709720372836218,
+  "text": "0.771"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7273767627194406,
+  "text": "0.727"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8144580238879106,
+  "text": "0.814"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 258.0,
+  "text": "258"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 53.0,
+  "text": "53"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 157.0,
+  "text": "157"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.41509433962264153,
+  "text": "0.415"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.24686318972033258,
+  "text": "0.247"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8947368421052632,
+  "text": "0.895"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 562.0,
+  "text": "562"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 60.0,
+  "text": "60"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 411.0,
+  "text": "411"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7,
+  "text": "0.700"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.55260889292196,
+  "text": "0.553"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8546103896103895,
+  "text": "0.855"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 1455.0,
+  "text": "1 455"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 149.0,
+  "text": "149"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 1029.0,
+  "text": "1 029"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.6845637583892618,
+  "text": "0.685"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.5499728260869565,
+  "text": "0.550"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8359525240384615,
+  "text": "0.836"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2595.0,
+  "text": "2 595"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 238.0,
+  "text": "238"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 1927.0,
+  "text": "1 927"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7352941176470589,
+  "text": "0.735"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.679683729488417,
+  "text": "0.680"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.7925335105264164,
+  "text": "0.793"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 3235.0,
+  "text": "3 235"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 380.0,
+  "text": "380"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 2379.0,
+  "text": "2 379"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7973684210526316,
+  "text": "0.797"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7463644501278772,
+  "text": "0.746"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8473767392619479,
+  "text": "0.847"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 3782.0,
+  "text": "3 782"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 454.0,
+  "text": "454"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 2689.0,
+  "text": "2 689"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.748898678414097,
+  "text": "0.749"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.6924604417985274,
+  "text": "0.692"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8013677115720431,
+  "text": "0.801"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2473.0,
+  "text": "2 473"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 311.0,
+  "text": "311"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 1729.0,
+  "text": "1 729"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.8231511254019293,
+  "text": "0.823"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.7793901384083045,
+  "text": "0.779"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8681843339834484,
+  "text": "0.868"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 390.0,
+  "text": "390"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 46.0,
+  "text": "46"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "n_patients",
+  "fmt": "int",
+  "value": 281.0,
+  "text": "281"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "fnr",
+  "fmt": "f3",
+  "value": 0.7608695652173914,
+  "text": "0.761"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_low_fnr",
+  "fmt": "f3",
+  "value": 0.6110772357723577,
+  "text": "0.611"
+ },
+ {
+  "source": "csv",
+  "file": "cluster_bootstrap_fnr_capacity.csv",
+  "column": "ci_high_fnr",
+  "fmt": "f3",
+  "value": 0.8980711796913886,
+  "text": "0.898"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_n_patients_test",
+  "fmt": "int",
+  "value": 10476,
+  "text": "10 476"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_overall",
+  "fmt": "f3",
+  "value": 0.7544169611307421,
+  "text": "0.754"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 14901.0,
+  "text": "14 901"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1698.0,
+  "text": "1 698"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 113.95208375276826,
+  "text": "113.95"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 27.984699013489024,
+  "text": "27.98"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 85.96738473927924,
+  "text": "85.97"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 99.99328904100395,
+  "text": "99.99"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 72.00859002751493,
+  "text": "72.01"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 3.5731414868105515,
+  "text": "3.57"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 971.0,
+  "text": "971"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 120.0,
+  "text": "120"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 123.5839340885685,
+  "text": "123.58"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 51.493305870236874,
+  "text": "51.49"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 72.09062821833162,
+  "text": "72.09"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 135.94232749742534,
+  "text": "135.94"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 84.44902162718847,
+  "text": "84.45"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 2.64,
+  "text": "2.64"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 7285.0,
+  "text": "7 285"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 767.0,
+  "text": "767"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 105.28483184625944,
+  "text": "105.28"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 25.669183253260126,
+  "text": "25.67"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 79.61564859299932,
+  "text": "79.62"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 98.14687714481812,
+  "text": "98.15"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 72.477693891558,
+  "text": "72.48"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 3.823529411764706,
+  "text": "3.82"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 6645.0,
+  "text": "6 645"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 811.0,
+  "text": "811"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 122.04665161775772,
+  "text": "122.05"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 27.088036117381492,
+  "text": "27.09"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 94.95861550037623,
+  "text": "94.96"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 96.76448457486833,
+  "text": "96.76"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 69.67644845748684,
+  "text": "69.68"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 3.5722222222222224,
+  "text": "3.57"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 2900.0,
+  "text": "2 900"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 304.0,
+  "text": "304"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 104.82758620689656,
+  "text": "104.83"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 28.620689655172416,
+  "text": "28.62"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 76.20689655172414,
+  "text": "76.21"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 123.79310344827587,
+  "text": "123.79"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 95.17241379310346,
+  "text": "95.17"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 4.325301204819277,
+  "text": "4.33"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 11016.0,
+  "text": "11 016"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 1279.0,
+  "text": "1 279"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 116.1038489469862,
+  "text": "116.10"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 27.233115468409586,
+  "text": "27.23"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 88.87073347857661,
+  "text": "88.87"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 94.4081336238199,
+  "text": "94.41"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 67.17501815541031,
+  "text": "67.18"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 3.466666666666667,
+  "text": "3.47"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n",
+  "fmt": "int",
+  "value": 360.0,
+  "text": "360"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "n_pos",
+  "fmt": "int",
+  "value": 60.0,
+  "text": "60"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "readmissions",
+  "fmt": "f2",
+  "value": 166.66666666666666,
+  "text": "166.67"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "detected",
+  "fmt": "f2",
+  "value": 69.44444444444444,
+  "text": "69.44"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "missed",
+  "fmt": "f2",
+  "value": 97.22222222222221,
+  "text": "97.22"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "flagged",
+  "fmt": "f2",
+  "value": 158.33333333333331,
+  "text": "158.33"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "false_positives",
+  "fmt": "f2",
+  "value": 88.88888888888889,
+  "text": "88.89"
+ },
+ {
+  "source": "csv",
+  "file": "impact_capacity_groups.csv",
+  "column": "calls_per_detected",
+  "fmt": "f2",
+  "value": 2.28,
+  "text": "2.28"
  }
 ]
