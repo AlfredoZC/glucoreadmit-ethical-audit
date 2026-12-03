@@ -4,7 +4,7 @@ title_en: "Artificial intelligence ethics audit: discrimination in readmissions 
 title_pt: "Auditoria ética de inteligência artificial: discriminação em readmissões de pacientes com diabetes"
 received: "03-12-2026"
 author:
-  name: "Jose Alfredo Zambrana Cruz"
+  name: "José Alfredo Zambrana Cruz"
   career: "Ingeniería en Inteligencia Artificial"
   faculty: "Facultad de Ingeniería"
   university: "Universidad Católica Boliviana \"San Pablo\""
@@ -17,11 +17,11 @@ abstract_pt: "Realizou-se uma auditoria ética do GlucoReadmit, sistema hipotét
 keywords_es: [inteligencia artificial, ética, discriminación]
 keywords_en: [artificial intelligence, ethics, discrimination]
 keywords_pt: [inteligência artificial, ética, discriminação]
-about_author: "Jose Alfredo Zambrana Cruz es estudiante de la licenciatura en Ingeniería en Inteligencia Artificial de la Universidad Católica Boliviana \"San Pablo\", sede Santa Cruz de la Sierra."
+about_author: "José Alfredo Zambrana Cruz es estudiante de la licenciatura en Ingeniería en Inteligencia Artificial de la Universidad Católica Boliviana \"San Pablo\", sede Santa Cruz de la Sierra. Sus intereses son los proyectos de computación cuántica, la mejora de arquitecturas de modelos de lenguaje de gran tamaño y la visión por computadora."
 funding: "Con recursos propios."
 interests: "Declara no tener ningún conflicto de intereses, que puedan haber influido en los resultados obtenidos o las interpretaciones propuestas."
 consent: "El estudio se realizó respetando el Código de ética y buenas prácticas editoriales de publicación; solo se usaron datos públicos desidentificados."
-rights: "Copyright © 2026 por Jose Alfredo Zambrana Cruz. Este texto está protegido por la Licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0). Usted es libre para compartir, copiar y redistribuir el material en cualquier medio o formato y adaptar el documento, remezclar, transformar y crear a partir del material para cualquier propósito, incluso comercialmente, siempre que cumpla la condición de atribución: usted debe reconocer el crédito de una obra de manera adecuada, proporcionar un enlace a la licencia, e indicar si se han realizado cambios. Puede hacerlo en cualquier forma razonable, pero no de forma tal que sugiera que tiene el apoyo del licenciante o lo recibe por el uso que hace."
+rights: "Copyright © 2026 por José Alfredo Zambrana Cruz. Este texto está protegido por la Licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0). Usted es libre para compartir, copiar y redistribuir el material en cualquier medio o formato y adaptar el documento, remezclar, transformar y crear a partir del material para cualquier propósito, incluso comercialmente, siempre que cumpla la condición de atribución: usted debe reconocer el crédito de una obra de manera adecuada, proporcionar un enlace a la licencia, e indicar si se han realizado cambios. Puede hacerlo en cualquier forma razonable, pero no de forma tal que sugiera que tiene el apoyo del licenciante o lo recibe por el uso que hace."
 ---
 
 # Introducción

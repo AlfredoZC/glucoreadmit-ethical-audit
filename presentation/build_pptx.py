@@ -303,7 +303,7 @@ def s01(prs):
          "Predicción del reingreso a 30 días de pacientes con diabetes: qué falla, a quién y qué hacer.",
          size=20, color=INK)
     text(s, MX, 5.5, 6.6, 1.2, [
-        [("Jose Alfredo Zambrana Cruz", {"bold": True, "size": 18})],
+        [("José Alfredo Zambrana Cruz", {"bold": True, "size": 18})],
         "Ingeniería en Inteligencia Artificial · UCB Santa Cruz",
         "Aspectos éticos y sociales de la IA · 03-12-2026"], size=16, color=INK, space_after=2)
     # dot grid: 11 of 100 dots highlighted = the readmission base rate (11.39 %) rounded to whole dots
@@ -647,7 +647,7 @@ def s11(prs):
     for para in tb2.text_frame.paragraphs:  # displayed on two lines; both runs link to the full URL
         for r in para.runs:
             r.hyperlink.address = SUPP_URL
-    text(s, MX, 6.2, lw, 0.4, "Jose Alfredo Zambrana Cruz", size=16, color=INK)
+    text(s, MX, 6.2, lw, 0.4, "José Alfredo Zambrana Cruz", size=16, color=INK)
     x2 = MX + lw + 0.5
     rw = W - MX - x2
     text(s, x2, 1.5, rw, 0.4, "Referencias clave", size=20, bold=True, color=INK)
@@ -668,7 +668,7 @@ def s11(prs):
 
 # ---------------------------------------------------------------- notes (Spanish speaker script)
 NOTES = {
-1: "Buenas tardes. Les planteo una pregunta simple: ¿desplegaríamos GlucoReadmit? Es un sistema hipotético de inteligencia artificial que, al momento del alta, estima el riesgo de que un paciente con diabetes reingrese al hospital en 30 días. Para auditarlo usé datos públicos de {{m:n_clean:int}} encuentros hospitalarios y lo revisé en los quince contenidos de una auditoría ética, desde los sesgos hasta la responsabilidad. En los próximos minutos veremos a quién le falla más, por qué quitar la raza no alcanza y cuánto cuesta corregirlo. Y al final les doy mi veredicto. Soy Jose Alfredo Zambrana Cruz, de Ingeniería en Inteligencia Artificial, y esta es mi auditoría para el curso de Aspectos éticos y sociales de la IA.",
+1: "Buenas tardes. Les planteo una pregunta simple: ¿desplegaríamos GlucoReadmit? Es un sistema hipotético de inteligencia artificial que, al momento del alta, estima el riesgo de que un paciente con diabetes reingrese al hospital en 30 días. Para auditarlo usé datos públicos de {{m:n_clean:int}} encuentros hospitalarios y lo revisé en los quince contenidos de una auditoría ética, desde los sesgos hasta la responsabilidad. En los próximos minutos veremos a quién le falla más, por qué quitar la raza no alcanza y cuánto cuesta corregirlo. Y al final les doy mi veredicto. Soy José Alfredo Zambrana Cruz, de Ingeniería en Inteligencia Artificial, y esta es mi auditoría para el curso de Aspectos éticos y sociales de la IA.",
 2: "GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y él confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: concentrar llamadas y citas tempranas en quienes más lo necesitan, con una capacidad supuesta, no medida en un hospital. El Reglamento europeo no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones sanitarias; no rige en Bolivia y lo uso como referencia. En el marco del curso, el diagnóstico médico es un caso crítico, con supervisión humana y explicabilidad; GlucoReadmit no diagnostica, estima un riesgo, y aplico el marco por analogía.",
 3: "Intervienen nueve actores: hospitales, equipo de datos, desarrollador, proveedor del modelo, integrador, empresa, institución que despliega, profesional clínico y paciente, más el comité, las aseguradoras y los reguladores. El paciente es quien asume el falso negativo. Los datos son {{m:n_clean:int}} encuentros de {{m:n_patients:int}} pacientes, con una tasa base de reingreso de {{m:readmit_rate_clean:pct2}}. Son datos de salud, categoría especial del artículo 9 del RGPD, reutilizados sin consentimiento individual. Falta el nivel socioeconómico y la etiqueta solo ve reingresos en la misma red: quien reingresa en otro centro cuenta como negativo. Son datos estadounidenses, de 1999 a 2008, y sus categorías raciales no representan a los grupos protegidos en Bolivia.",
 4: "Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global, {{m:fair_overall_fnr:f3}}. Con el umbral auditado, el hallazgo robusto es por sexo: FNR de {{m:fair_gender_fnr_max:f3}} en hombres y {{m:fair_gender_fnr_min:f3}} en mujeres, con una diferencia de {{m:cluster_fnr_gap_gender:f3}}, intervalo de {{m:cluster_fnr_gap_gender_ci_low:f3}} a {{m:cluster_fnr_gap_gender_ci_high:f3}}, remuestreando pacientes completos. Con la capacidad supuesta los hombres siguen con mayor FNR, {{m:cap_fnr_Male:f3}} frente a {{m:cap_fnr_Female:f3}}, pero la diferencia ya no se distingue; supera la global el tramo de ochenta a noventa años, con {{m:cap_fnr_age_group_80_90:f3}}. La brecha por edad, Delta TPR de {{m:fair_age_delta_tpr:f3}}, viene de un tramo pequeño, de veinte a treinta años, con FNR de {{m:fair_age_fnr_min:f3}}. La racial, {{m:fair_race_delta_tpr:f3}}, es frágil. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases.",
@@ -711,7 +711,7 @@ def main() -> None:
         for er in sl._element.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}effectRef"):
             er.set("idx", "0")
     prs.core_properties.title = "Auditoría ética de GlucoReadmit"
-    prs.core_properties.author = "Jose Alfredo Zambrana Cruz"
+    prs.core_properties.author = "José Alfredo Zambrana Cruz"
     prs.core_properties.language = "es-BO"
     out = OUT / "presentacion.pptx"
     prs.save(out)
