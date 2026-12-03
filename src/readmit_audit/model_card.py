@@ -223,7 +223,9 @@ def render(metrics: dict) -> str:
     add("## Supuestos\n")
     add(f"- Capacidad de llamadas de seguimiento del {cap_txt} de las altas ({calls_txt}): supuesto del proyecto, no son datos de un hospital ni capacidad de revisión humana; la tabla de sensibilidad "
         f"muestra {caps_txt}.\n"
-        f"- Semilla {M.s('cfg_seed')}; réplicas bootstrap: {M.i('cfg_n_boot_fairness')} por encuentro y {M.i('cluster_n_boot')} por paciente.\n"
+        f"- Semilla {M.s('cfg_seed')}; réplicas bootstrap: {M.i('cfg_n_boot_fairness')} por encuentro en las métricas de equidad por grupo, "
+        f"{M.i('cfg_n_boot_mitigation')} por encuentro en los IC de la ΔTPR de las mitigaciones, {M.i('cluster_n_boot')} por paciente "
+        f"en la FNR por grupo y {M.i('mitigp_n_boot')} por paciente en el contraste pareado de las mitigaciones.\n"
         "- El umbral de decisión se fija en validación y no se modifica en la prueba.\n")
     return "\n".join(out).rstrip() + "\n"
 

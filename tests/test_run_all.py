@@ -43,8 +43,9 @@ def test_sample_by_patient_keeps_patients_whole():
 
 def test_extra_capacity_paired_audits_and_card_are_the_last_required_stages():
     mod = _load_script()
-    assert mod.STAGES[-4:] == ["extra_audit", "capacity_audit", "paired_audit", "model_card"]
-    assert not {"extra_audit", "capacity_audit", "paired_audit", "model_card"} & mod.OPTIONAL
+    last = ["extra_audit", "capacity_audit", "paired_audit", "group_vs_rest", "model_card"]
+    assert mod.STAGES[-5:] == last
+    assert not set(last) & mod.OPTIONAL
 
 
 def test_version_info_has_libs():

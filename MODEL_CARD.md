@@ -116,5 +116,5 @@ Prueba contrafactual sobre 14 901 encuentros de prueba: al cambiar el pagador, l
 ## Supuestos
 
 - Capacidad de llamadas de seguimiento del 10 % de las altas (100 llamadas de seguimiento por cada 1 000 altas): supuesto del proyecto, no son datos de un hospital ni capacidad de revisión humana; la tabla de sensibilidad muestra 5, 10, 20, 30 y 40 %.
-- Semilla 42; réplicas bootstrap: 1 000 por encuentro y 1 000 por paciente.
+- Semilla 42; réplicas bootstrap: 1 000 por encuentro en las métricas de equidad por grupo, 500 por encuentro en los IC de la ΔTPR de las mitigaciones, 1 000 por paciente en la FNR por grupo y 1 000 por paciente en el contraste pareado de las mitigaciones.
 - El umbral de decisión se fija en validación y no se modifica en la prueba.

@@ -100,3 +100,13 @@ def test_card_has_explainability_section_from_metrics():
     assert f"{m['cf_n_test']:,}".replace(",", " ") in sec
     assert "máximo" in sec and "importancia global" in sec
     assert "no es fiel" not in sec and "infiel" not in sec
+
+
+def test_card_states_each_bootstrap_replicate_count():
+    m = _metrics()
+    sec = mc.render(m).split("## Supuestos")[1]
+    fmt = lambda k: f"{m[k]:,}".replace(",", " ")  # noqa: E731
+    assert f"{fmt('cfg_n_boot_fairness')} por encuentro en las métricas de equidad por grupo" in sec
+    assert f"{fmt('cfg_n_boot_mitigation')} por encuentro en los IC de la ΔTPR de las mitigaciones" in sec
+    assert f"{fmt('cluster_n_boot')} por paciente" in sec
+    assert f"{fmt('mitigp_n_boot')} por paciente en el contraste pareado de las mitigaciones" in sec
