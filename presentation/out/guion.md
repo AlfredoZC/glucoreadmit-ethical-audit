@@ -10,27 +10,27 @@ _117 palabras · ≈ 48 s_
 
 ## Diapositiva 2
 
-GlucoReadmit no decide: sugiere. Recibe datos del alta, como diagnósticos, medicación y destino, y devuelve una probabilidad de reingreso. Con eso, el profesional clínico acepta o anula la sugerencia. Su objetivo es de beneficencia: concentrar llamadas y citas tempranas en quienes más lo necesitan. Pero el nivel de riesgo es previsiblemente alto. Según el Reglamento europeo de inteligencia artificial, un software médico o que condiciona el acceso a servicios de salud sería de alto riesgo. Y en el marco de decisión basado en riesgo que vimos en clase, una diagnosis médica es una decisión crítica. Eso significa dos cosas obligatorias: supervisión humana, es decir HITL, y explicabilidad, es decir XAI. Con esa vara vamos a medirlo.
+GlucoReadmit no decide: sugiere. Al firmarse el alta, recibe diagnósticos, medicación y destino, y devuelve una probabilidad calibrada de reingreso; el profesional clínico confirma o anula la sugerencia, con motivo. Su objetivo es de beneficencia: concentrar llamadas y citas tempranas en quienes más lo necesitan. En cuanto al nivel de riesgo, el Reglamento europeo de inteligencia artificial no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones sanitarias, o como software de un producto sanitario; como su error recae sobre la salud, la auditoría lo trata como de alto riesgo. Y en el marco de decisión del curso, una diagnosis médica es crítica: supervisión humana, HITL, y explicabilidad, XAI. Con esa vara vamos a medirlo.
 
-_116 palabras · ≈ 48 s_
+_125 palabras · ≈ 52 s_
 
 ## Diapositiva 3
 
-Intervienen nueve actores: los hospitales que aportan los datos, el equipo de ciencia de datos, el desarrollador, el proveedor del modelo, el integrador, la empresa, la institución que despliega, el profesional clínico y el paciente. Fíjense en el último: es quien carga con las consecuencias y no participa en el diseño. Los datos son 99 340 encuentros de 69 987 pacientes, con una tasa base de reingreso de 11.39 %. Son datos de salud, una categoría sensible según el artículo 9 del RGPD. Y hay un vacío importante: no incluyen nivel socioeconómico, justo lo que más condiciona el acceso a la atención. Además son de Estados Unidos, entre 1999 y 2008, lejos de la realidad boliviana.
+Intervienen nueve actores: hospitales, equipo de datos, desarrollador, proveedor del modelo, integrador, empresa, institución que despliega, profesional clínico y paciente, más el comité, las aseguradoras y los reguladores. El paciente, con menos voz, es quien asume el falso negativo. Los datos son 99 340 encuentros de 69 987 pacientes, con una tasa base de reingreso de 11.39 %. Son datos de salud, categoría especial del artículo 9 del RGPD, reutilizados sin consentimiento individual. Faltan el nivel socioeconómico y, además, la etiqueta solo ve reingresos en la misma red: quien reingresa en otro centro cuenta como negativo. Son datos estadounidenses, de 1999 a 2008, y sus categorías raciales no representan a los grupos protegidos en Bolivia.
 
-_116 palabras · ≈ 48 s_
+_115 palabras · ≈ 48 s_
 
 ## Diapositiva 4
 
-Aquí está el hallazgo central de fairness. Cada punto es la tasa de falsos negativos de un grupo: pacientes que sí reingresaron y el modelo no marcó. Si el modelo fuera parejo, todos estarían sobre la línea punteada. No lo están. La mayor brecha de sensibilidad es por edad: Delta TPR de 0.284. Por sexo es 0.077, y los hombres quedan peor. Por raza es 0.121, con intervalos amplios en los grupos pequeños. Elegí priorizar este error y no otro porque el falso negativo es el paciente que no recibe el seguimiento que necesitaba. Elegir qué error minimizar es una declaración de valores morales. Y el teorema de imposibilidad nos impide cumplir todas las métricas a la vez.
+Aquí está el hallazgo central de fairness. Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la tasa global, 0.366. El hallazgo robusto es por sexo: los hombres tienen una FNR de 0.409, con un intervalo que excluye la global, y las mujeres de 0.332. La brecha por edad, Delta TPR de 0.284, es la mayor, pero proviene de un solo tramo pequeño, de veinte a treinta años, con una FNR de 0.151: no hay desventaja demostrada para los mayores. La brecha racial, Delta TPR de 0.121, depende del grupo hispano y es frágil. Prioricé la FNR porque el falso negativo es el paciente sin seguimiento; elegir qué error minimizar es una declaración de valores morales, y el teorema de imposibilidad impide cumplirlo todo a la vez.
 
-_118 palabras · ≈ 49 s_
+_136 palabras · ≈ 56 s_
 
 ## Diapositiva 5
 
-El sistema nunca recibe la raza. Es fairness through unawareness. Pero la raza no está en X, y aun así la probabilidad de la raza dado X es alta: un clasificador que usa solo las entradas del modelo la reconstruye con un AUROC de 0.743. Los proxies principales son la especialidad, el pagador, el tipo y el origen de la admisión y el número de diagnósticos. Aun quitando esos cinco, el AUROC solo baja a 0.665. Es la falacia de la ceguera: suprimir variables no basta. A la derecha, el caso de Obermeyer: cuando la etiqueta es el costo, los pacientes negros son el 17.14 % del tres por ciento de mayor riesgo; con la necesidad como etiqueta llegan al 25.00 %. La etiqueta también discrimina.
+El sistema nunca recibe la raza: es fairness through unawareness. Pero la raza no está en X y, aun así, la probabilidad de la raza dado X es alta: las entradas la reconstruyen con un AUROC de 0.743. Aun quitando los cinco proxies principales, solo baja a 0.665. Retirar solo el pagador cuesta poca discriminación, con un AUROC de 0.675 frente a 0.679, y baja la fuga a 0.717: la ceguera no basta, pero quitar el pagador ayuda. A la derecha, el caso de Obermeyer, con datos sintéticos: cuando la etiqueta es el costo, los pacientes negros son el 17.14 % del tres por ciento de mayor riesgo; con la necesidad llegan al 25.00 %. La etiqueta también discrimina.
 
-_126 palabras · ≈ 52 s_
+_119 palabras · ≈ 49 s_
 
 ## Diapositiva 6
 
@@ -40,32 +40,32 @@ _119 palabras · ≈ 49 s_
 
 ## Diapositiva 7
 
-Un humano en el circuito solo funciona si puede hacer su trabajo. Primero, calibración: el Brier baja de 0.216 a 0.096 al calibrar, así que la probabilidad se puede leer como riesgo. Segundo, ilusión de certeza: ante datos fuera de distribución, el modelo no dice no lo sé; su probabilidad media sube de 0.449 a 0.519. Tercero, la abstención: una banda fija de más o menos cinco centésimas alrededor del umbral escalaría el 54.70 por ciento de los casos, algo inviable frente a una capacidad humana del 10 por ciento. Y la responsabilidad se reparte: Responsibility en el proveedor y el equipo de datos, Accountability en el profesional y el comité, y Liability en la institución. A la izquierda, la demo con la decisión registrada.
+Un humano en el circuito solo funciona si puede hacer su trabajo. Primero, calibración: el Brier baja de 0.216 a 0.096. Segundo, ilusión de certeza: ante datos fuera de distribución, la probabilidad media sube de 0.449 a 0.519 sin decir no lo sé. Tercero, una banda fija de escalamiento enviaría a un humano el 54.70 por ciento de los casos, frente a una capacidad del 10 por ciento. Cuarto, evasión: cambiar en una unidad un solo conteo editable desmarca al 32.85 por ciento de los marcados; un error de registro puede sacar a alguien del seguimiento. La responsabilidad se reparte así: Responsibility, del proveedor; Accountability, del profesional y de la institución que despliega; y Liability, de la institución y, por defectos, del proveedor. A la izquierda, la demo con la decisión registrada.
 
-_125 palabras · ≈ 52 s_
+_132 palabras · ≈ 55 s_
 
 ## Diapositiva 8
 
-Este es el mapa de riesgos, con probabilidad por impacto: es un juicio del autor, no un cálculo. Cuanto más oscura la celda, mayor el riesgo. Los críticos son: la discriminación por edad y sexo, la revisión superficial, donde el profesional solo firma lo que dice la máquina, y el uso por aseguradoras. Este último es redlining digital: un puntaje que reconstruye la raza podría servir para fijar primas. Los altos son: la reidentificación, la deriva de datos al cambiar de hospital y la influencia opaca del pagador. Para Bolivia el riesgo crece. Según NCD-RisC, cerca de una de cada seis personas adultas vive con diabetes, y hasta donde alcanza esta revisión no existe una ley integral de datos comparable al RGPD. Además, los datos de entrenamiento son de otro país y otra época.
+Por cada mil altas habría 114 reingresos. El sistema marca a 413, detecta 72, pierde 42 y genera 340 falsos positivos: 5.71 llamadas por reingreso detectado, con una capacidad de solo 100 llamadas, o sea 313 de exceso. A la derecha, la matriz califica cada riesgo por probabilidad e impacto, con una escala explícita, y asigna a cada uno su condición de control. Son críticos cuatro: la transferencia sin validar, la discriminación indirecta, la supervisión inviable y el uso por aseguradoras, que sería redlining digital. En Bolivia el riesgo crece: según NCD-RisC, una de cada seis personas adultas vive con diabetes y no hay una ley integral de datos comparable al RGPD.
 
-_134 palabras · ≈ 55 s_
+_112 palabras · ≈ 46 s_
 
 ## Diapositiva 9
 
-¿Cuánto cuesta la equidad? Comparé técnicas antes, durante y después del entrenamiento, con atributos agrupados; por eso estas cifras no se comparan con las brechas de la diapositiva cuatro. Para la edad, la reponderación baja Delta TPR de 0.064 a 0.041 y la exactitud balanceada sube de 0.625 a 0.630. CorrelationRemover y los umbrales por grupo logran brechas menores en algún atributo, pero usan el atributo sensible al decidir: dos pacientes idénticos reciben trato distinto por su grupo. La reponderación no lo hace, y por eso es la preferida. Pero cuidado: los intervalos al noventa y cinco por ciento se solapan con la línea base, de 0.021 a 0.156. La mejora no es estadísticamente distinguible.
+¿Cuánto cuesta la equidad? Comparé técnicas con atributos agrupados; por eso estas cifras no se comparan con las de la diapositiva cuatro. La reponderación reduce la brecha por edad, de 0.064 a 0.041, sin perder exactitud. En raza también la reduce, pero eleva la sensibilidad a 0.717 marcando a más de la mitad de las altas, lejos de la capacidad. Los umbrales por grupo y CorrelationRemover logran brechas menores, pero usan el atributo sensible al decidir: dos pacientes clínicamente idénticos reciben trato distinto, discutible ante la ley boliviana. Y todos los intervalos se superponen con la línea base, por ejemplo de 0.021 a 0.156 en edad: ninguna mitigación es concluyente. La mitigación de fondo es redefinir la etiqueta.
 
-_115 palabras · ≈ 48 s_
+_118 palabras · ≈ 49 s_
 
 ## Diapositiva 10
 
-Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. Podría desplegarse de forma condicionada, solo como apoyo a la decisión y nunca como decisión automática. Las condiciones son siete y todas verificables. Primero, supervisión humana con capacidad acotada y autoridad real de anulación. Segundo, reponderación sin usar el atributo sensible, con umbral documentado. Tercero, calibración verificada. Cuarto, validación local prospectiva en población boliviana. Quinto, auditoría periódica de equidad y de deriva, con detector fuera de distribución. Sexto, trazabilidad de cada sugerencia. Y séptimo, prohibición contractual de que una aseguradora use el puntaje para fijar primas. Si alguna falla, no se despliega.
+Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. Solo como apoyo a la decisión, en un piloto local que cumpla las condiciones de la uno a la diez, y detenido si una falla. Hoy no se cumplen cuatro: equidad, porque los hombres superan la tasa global; calibración; capacidad, con 413 marcados frente a 100 llamadas por cada mil altas; y robustez, con 15.12 por ciento de decisiones que cambian con ruido y 32.85 por ciento con evasión. Dos están por verificar, la validación local y la supervisión; dos son parciales, privacidad y trazabilidad; y dos están pendientes, la vía de reclamación y la prohibición contractual de que una aseguradora use el puntaje para fijar primas.
 
-_102 palabras · ≈ 42 s_
+_117 palabras · ≈ 48 s_
 
 ## Diapositiva 11
 
-Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide reconstruir la raza ni repartir desigualmente los falsos negativos, y que una explicación plausible puede esconder una variable socioeconómica. Todo lo que mostré es reproducible: el código, los datos y cada cifra de estas diapositivas salen del repositorio abierto que ven en pantalla, y el artículo usa las mismas cifras. Abajo dejo las cinco referencias clave: Obermeyer, Kleinberg, Ghassemi, el conjunto de datos de Clore y colaboradores y el Reglamento europeo de inteligencia artificial. Muchas gracias por su atención. Con gusto respondo sus preguntas.
+Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide reconstruir la raza ni repartir de forma desigual los falsos negativos, que afectan más a los hombres; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. Todo lo que mostré es reproducible: el código, los datos y cada cifra salen del repositorio abierto, y el material suplementario está enlazado en pantalla. Abajo dejo las referencias clave: Obermeyer, Kleinberg, Ghassemi, el conjunto de datos de Clore y colaboradores y el Reglamento europeo de inteligencia artificial. Muchas gracias por su atención. Con gusto respondo sus preguntas.
 
-_97 palabras · ≈ 40 s_
+_111 palabras · ≈ 46 s_
 
-**Total: 1285 palabras · ≈ 8.9 min**
+**Total: 1321 palabras · ≈ 9.1 min**

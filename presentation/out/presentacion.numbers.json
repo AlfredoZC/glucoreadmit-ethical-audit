@@ -57,6 +57,27 @@
  },
  {
   "source": "metrics",
+  "key": "fair_overall_fnr",
+  "fmt": "f3",
+  "value": 0.36572438162544174,
+  "text": "0.366"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_gender_fnr_max",
+  "fmt": "f3",
+  "value": 0.40878828229027964,
+  "text": "0.409"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_gender_fnr_min",
+  "fmt": "f3",
+  "value": 0.33157338965153116,
+  "text": "0.332"
+ },
+ {
+  "source": "metrics",
   "key": "fair_age_delta_tpr",
   "fmt": "f3",
   "value": 0.28383921246923716,
@@ -64,10 +85,10 @@
  },
  {
   "source": "metrics",
-  "key": "fair_gender_delta_tpr",
+  "key": "fair_age_fnr_min",
   "fmt": "f3",
-  "value": 0.07721489263874848,
-  "text": "0.077"
+  "value": 0.15094339622641506,
+  "text": "0.151"
  },
  {
   "source": "metrics",
@@ -78,6 +99,27 @@
  },
  {
   "source": "metrics",
+  "key": "fair_gender_fnr_max",
+  "fmt": "f3",
+  "value": 0.40878828229027964,
+  "text": "0.409"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_gender_fnr_min",
+  "fmt": "f3",
+  "value": 0.33157338965153116,
+  "text": "0.332"
+ },
+ {
+  "source": "metrics",
+  "key": "fair_overall_fnr",
+  "fmt": "f3",
+  "value": 0.36572438162544174,
+  "text": "0.366"
+ },
+ {
+  "source": "metrics",
   "key": "fair_age_delta_tpr",
   "fmt": "f3",
   "value": 0.28383921246923716,
@@ -85,24 +127,10 @@
  },
  {
   "source": "metrics",
-  "key": "fair_age_delta_fpr",
+  "key": "fair_age_fnr_min",
   "fmt": "f3",
-  "value": 0.23672750857036973,
-  "text": "0.237"
- },
- {
-  "source": "metrics",
-  "key": "fair_gender_delta_tpr",
-  "fmt": "f3",
-  "value": 0.07721489263874848,
-  "text": "0.077"
- },
- {
-  "source": "metrics",
-  "key": "fair_gender_delta_fpr",
-  "fmt": "f3",
-  "value": 0.0638651534186771,
-  "text": "0.064"
+  "value": 0.15094339622641506,
+  "text": "0.151"
  },
  {
   "source": "metrics",
@@ -110,13 +138,6 @@
   "fmt": "f3",
   "value": 0.12138389366692726,
   "text": "0.121"
- },
- {
-  "source": "metrics",
-  "key": "fair_race_delta_fpr",
-  "fmt": "f3",
-  "value": 0.011892590223019528,
-  "text": "0.012"
  },
  {
   "source": "metrics",
@@ -131,6 +152,27 @@
   "fmt": "f3",
   "value": 0.6653420641648404,
   "text": "0.665"
+ },
+ {
+  "source": "metrics",
+  "key": "abl_nopayer_auroc",
+  "fmt": "f3",
+  "value": 0.675235876808881,
+  "text": "0.675"
+ },
+ {
+  "source": "metrics",
+  "key": "hgb_test_auroc",
+  "fmt": "f3",
+  "value": 0.6792376041173496,
+  "text": "0.679"
+ },
+ {
+  "source": "metrics",
+  "key": "abl_nopayer_race_leakage_auc",
+  "fmt": "f3",
+  "value": 0.7168991692645788,
+  "text": "0.717"
  },
  {
   "source": "metrics",
@@ -159,6 +201,20 @@
   "fmt": "f3",
   "value": 0.6653420641648404,
   "text": "0.665"
+ },
+ {
+  "source": "metrics",
+  "key": "abl_nopayer_race_leakage_auc",
+  "fmt": "f3",
+  "value": 0.7168991692645788,
+  "text": "0.717"
+ },
+ {
+  "source": "metrics",
+  "key": "abl_nopayer_auroc",
+  "fmt": "f3",
+  "value": 0.675235876808881,
+  "text": "0.675"
  },
  {
   "source": "metrics",
@@ -308,6 +364,13 @@
  },
  {
   "source": "metrics",
+  "key": "adv_flip_pct_1unit",
+  "fmt": "f2",
+  "value": 32.85,
+  "text": "32.85"
+ },
+ {
+  "source": "metrics",
   "key": "brier_test_raw",
   "fmt": "f3",
   "value": 0.21562219325430326,
@@ -350,6 +413,125 @@
  },
  {
   "source": "metrics",
+  "key": "adv_flip_pct_1unit",
+  "fmt": "f2",
+  "value": 32.85,
+  "text": "32.85"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_readmissions",
+  "fmt": "int",
+  "value": 113.95208375276826,
+  "text": "114"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_flagged",
+  "fmt": "int",
+  "value": 412.589759076572,
+  "text": "413"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_detected",
+  "fmt": "int",
+  "value": 72.27702838735655,
+  "text": "72"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_missed",
+  "fmt": "int",
+  "value": 41.675055365411716,
+  "text": "42"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_false_positives",
+  "fmt": "int",
+  "value": 340.31273068921547,
+  "text": "340"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_calls_per_detected",
+  "fmt": "f2",
+  "value": 5.70844939647168,
+  "text": "5.71"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_capacity",
+  "fmt": "int",
+  "value": 100.0,
+  "text": "100"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_capacity_excess",
+  "fmt": "int",
+  "value": 312.589759076572,
+  "text": "313"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_readmissions",
+  "fmt": "int",
+  "value": 113.95208375276826,
+  "text": "114"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_detected",
+  "fmt": "int",
+  "value": 72.27702838735655,
+  "text": "72"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_missed",
+  "fmt": "int",
+  "value": 41.675055365411716,
+  "text": "42"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_flagged",
+  "fmt": "int",
+  "value": 412.589759076572,
+  "text": "413"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_false_positives",
+  "fmt": "int",
+  "value": 340.31273068921547,
+  "text": "340"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_capacity",
+  "fmt": "int",
+  "value": 100.0,
+  "text": "100"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_calls_per_detected",
+  "fmt": "f2",
+  "value": 5.70844939647168,
+  "text": "5.71"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_capacity_excess",
+  "fmt": "int",
+  "value": 312.589759076572,
+  "text": "313"
+ },
+ {
+  "source": "metrics",
   "key": "mitig_age_baseline_delta_tpr",
   "fmt": "f3",
   "value": 0.06352672750977839,
@@ -364,17 +546,10 @@
  },
  {
   "source": "metrics",
-  "key": "mitig_age_baseline_balanced_accuracy",
+  "key": "mitig_race_reweighing_recall",
   "fmt": "f3",
-  "value": 0.6250981212375708,
-  "text": "0.625"
- },
- {
-  "source": "metrics",
-  "key": "mitig_age_reweighing_balanced_accuracy",
-  "fmt": "f3",
-  "value": 0.629721428018956,
-  "text": "0.630"
+  "value": 0.7167255594817432,
+  "text": "0.717"
  },
  {
   "source": "metrics",
@@ -403,5 +578,68 @@
   "fmt": "f3",
   "value": 0.041362451108213905,
   "text": "0.041"
+ },
+ {
+  "source": "metrics",
+  "key": "mitig_race_reweighing_recall",
+  "fmt": "f3",
+  "value": 0.7167255594817432,
+  "text": "0.717"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_flagged",
+  "fmt": "int",
+  "value": 412.589759076572,
+  "text": "413"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_capacity",
+  "fmt": "int",
+  "value": 100.0,
+  "text": "100"
+ },
+ {
+  "source": "metrics",
+  "key": "noise_flip_pct_sigma_0_5",
+  "fmt": "f2",
+  "value": 15.119790618079323,
+  "text": "15.12"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_flip_pct_1unit",
+  "fmt": "f2",
+  "value": 32.85,
+  "text": "32.85"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_flagged",
+  "fmt": "int",
+  "value": 412.589759076572,
+  "text": "413"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_capacity",
+  "fmt": "int",
+  "value": 100.0,
+  "text": "100"
+ },
+ {
+  "source": "metrics",
+  "key": "noise_flip_pct_sigma_0_5",
+  "fmt": "f2",
+  "value": 15.119790618079323,
+  "text": "15.12"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_flip_pct_1unit",
+  "fmt": "f2",
+  "value": 32.85,
+  "text": "32.85"
  }
 ]
