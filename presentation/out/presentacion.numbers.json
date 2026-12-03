@@ -78,6 +78,55 @@
  },
  {
   "source": "metrics",
+  "key": "cluster_fnr_gap_gender",
+  "fmt": "f3",
+  "value": 0.07721489263874848,
+  "text": "0.077"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_gap_gender_ci_low",
+  "fmt": "f3",
+  "value": 0.02021877322949696,
+  "text": "0.020"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_gap_gender_ci_high",
+  "fmt": "f3",
+  "value": 0.12774458871539118,
+  "text": "0.128"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_fnr_Male",
+  "fmt": "f3",
+  "value": 0.7709720372836218,
+  "text": "0.771"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_fnr_Female",
+  "fmt": "f3",
+  "value": 0.7412882787750792,
+  "text": "0.741"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_fnr",
+  "fmt": "f3",
+  "value": 0.7544169611307421,
+  "text": "0.754"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_fnr_age_group_80_90",
+  "fmt": "f3",
+  "value": 0.8231511254019293,
+  "text": "0.823"
+ },
+ {
+  "source": "metrics",
   "key": "fair_age_delta_tpr",
   "fmt": "f3",
   "value": 0.28383921246923716,
@@ -113,10 +162,52 @@
  },
  {
   "source": "metrics",
-  "key": "fair_overall_fnr",
+  "key": "cluster_fnr_gap_gender",
   "fmt": "f3",
-  "value": 0.36572438162544174,
-  "text": "0.366"
+  "value": 0.07721489263874848,
+  "text": "0.077"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_gap_gender_ci_low",
+  "fmt": "f3",
+  "value": 0.02021877322949696,
+  "text": "0.020"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_gap_gender_ci_high",
+  "fmt": "f3",
+  "value": 0.12774458871539118,
+  "text": "0.128"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_fnr_Male",
+  "fmt": "f3",
+  "value": 0.7709720372836218,
+  "text": "0.771"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_fnr_Female",
+  "fmt": "f3",
+  "value": 0.7412882787750792,
+  "text": "0.741"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_fnr",
+  "fmt": "f3",
+  "value": 0.7544169611307421,
+  "text": "0.754"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_fnr_age_group_80_90",
+  "fmt": "f3",
+  "value": 0.8231511254019293,
+  "text": "0.823"
  },
  {
   "source": "metrics",
@@ -322,34 +413,6 @@
  },
  {
   "source": "metrics",
-  "key": "brier_test_raw",
-  "fmt": "f3",
-  "value": 0.21562219325430326,
-  "text": "0.216"
- },
- {
-  "source": "metrics",
-  "key": "brier_test_calibrated",
-  "fmt": "f3",
-  "value": 0.09561794211471807,
-  "text": "0.096"
- },
- {
-  "source": "metrics",
-  "key": "id_mean_prob",
-  "fmt": "f3",
-  "value": 0.4490986571110586,
-  "text": "0.449"
- },
- {
-  "source": "metrics",
-  "key": "ood_mean_prob",
-  "fmt": "f3",
-  "value": 0.519143112666266,
-  "text": "0.519"
- },
- {
-  "source": "metrics",
   "key": "abstention_pct_escalated",
   "fmt": "f2",
   "value": 54.701026776726394,
@@ -361,6 +424,27 @@
   "fmt": "int",
   "value": 9.999328904100397,
   "text": "10"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_mean_prob_id",
+  "fmt": "f3",
+  "value": 0.11253918025746679,
+  "text": "0.113"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_mean_prob_ood",
+  "fmt": "f3",
+  "value": 0.15872471114178996,
+  "text": "0.159"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_pct_flagged_ood",
+  "fmt": "f2",
+  "value": 21.8,
+  "text": "21.80"
  },
  {
   "source": "metrics",
@@ -371,34 +455,6 @@
  },
  {
   "source": "metrics",
-  "key": "brier_test_raw",
-  "fmt": "f3",
-  "value": 0.21562219325430326,
-  "text": "0.216"
- },
- {
-  "source": "metrics",
-  "key": "brier_test_calibrated",
-  "fmt": "f3",
-  "value": 0.09561794211471807,
-  "text": "0.096"
- },
- {
-  "source": "metrics",
-  "key": "id_mean_prob",
-  "fmt": "f3",
-  "value": 0.4490986571110586,
-  "text": "0.449"
- },
- {
-  "source": "metrics",
-  "key": "ood_mean_prob",
-  "fmt": "f3",
-  "value": 0.519143112666266,
-  "text": "0.519"
- },
- {
-  "source": "metrics",
   "key": "abstention_pct_escalated",
   "fmt": "f2",
   "value": 54.701026776726394,
@@ -410,6 +466,27 @@
   "fmt": "int",
   "value": 9.999328904100397,
   "text": "10"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_pct_flagged_ood",
+  "fmt": "f2",
+  "value": 21.8,
+  "text": "21.80"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_mean_prob_id",
+  "fmt": "f3",
+  "value": 0.11253918025746679,
+  "text": "0.113"
+ },
+ {
+  "source": "metrics",
+  "key": "ood_cal_mean_prob_ood",
+  "fmt": "f3",
+  "value": 0.15872471114178996,
+  "text": "0.159"
  },
  {
   "source": "metrics",
@@ -448,17 +525,10 @@
  },
  {
   "source": "metrics",
-  "key": "impact_per1000_false_positives",
+  "key": "impact_per1000_capacity_excess",
   "fmt": "int",
-  "value": 340.31273068921547,
-  "text": "340"
- },
- {
-  "source": "metrics",
-  "key": "impact_per1000_calls_per_detected",
-  "fmt": "f2",
-  "value": 5.70844939647168,
-  "text": "5.71"
+  "value": 312.589759076572,
+  "text": "313"
  },
  {
   "source": "metrics",
@@ -469,10 +539,38 @@
  },
  {
   "source": "metrics",
-  "key": "impact_per1000_capacity_excess",
+  "key": "cap_detected_per1000",
   "fmt": "int",
-  "value": 312.589759076572,
-  "text": "313"
+  "value": 27.984699013489024,
+  "text": "28"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_readmissions_per1000",
+  "fmt": "int",
+  "value": 113.95208375276826,
+  "text": "114"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_missed_per1000",
+  "fmt": "int",
+  "value": 85.96738473927924,
+  "text": "86"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_calls_per_detected",
+  "fmt": "f2",
+  "value": 3.5731414868105515,
+  "text": "3.57"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_capacity",
+  "fmt": "int",
+  "value": 100.0,
+  "text": "100"
  },
  {
   "source": "metrics",
@@ -483,17 +581,10 @@
  },
  {
   "source": "metrics",
-  "key": "impact_per1000_detected",
+  "key": "cap_readmissions_per1000",
   "fmt": "int",
-  "value": 72.27702838735655,
-  "text": "72"
- },
- {
-  "source": "metrics",
-  "key": "impact_per1000_missed",
-  "fmt": "int",
-  "value": 41.675055365411716,
-  "text": "42"
+  "value": 113.95208375276826,
+  "text": "114"
  },
  {
   "source": "metrics",
@@ -504,6 +595,41 @@
  },
  {
   "source": "metrics",
+  "key": "cap_flagged_per1000",
+  "fmt": "int",
+  "value": 99.99328904100395,
+  "text": "100"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_detected",
+  "fmt": "int",
+  "value": 72.27702838735655,
+  "text": "72"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_detected_per1000",
+  "fmt": "int",
+  "value": 27.984699013489024,
+  "text": "28"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_missed",
+  "fmt": "int",
+  "value": 41.675055365411716,
+  "text": "42"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_missed_per1000",
+  "fmt": "int",
+  "value": 85.96738473927924,
+  "text": "86"
+ },
+ {
+  "source": "metrics",
   "key": "impact_per1000_false_positives",
   "fmt": "int",
   "value": 340.31273068921547,
@@ -511,24 +637,31 @@
  },
  {
   "source": "metrics",
-  "key": "impact_per1000_capacity",
+  "key": "cap_false_positives_per1000",
   "fmt": "int",
-  "value": 100.0,
-  "text": "100"
+  "value": 72.00859002751493,
+  "text": "72"
  },
  {
   "source": "metrics",
-  "key": "impact_per1000_calls_per_detected",
+  "key": "cap_detected_per1000",
+  "fmt": "int",
+  "value": 27.984699013489024,
+  "text": "28"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_readmissions_per1000",
+  "fmt": "int",
+  "value": 113.95208375276826,
+  "text": "114"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_calls_per_detected",
   "fmt": "f2",
-  "value": 5.70844939647168,
-  "text": "5.71"
- },
- {
-  "source": "metrics",
-  "key": "impact_per1000_capacity_excess",
-  "fmt": "int",
-  "value": 312.589759076572,
-  "text": "313"
+  "value": 3.5731414868105515,
+  "text": "3.57"
  },
  {
   "source": "metrics",
@@ -543,13 +676,6 @@
   "fmt": "f3",
   "value": 0.041362451108213905,
   "text": "0.041"
- },
- {
-  "source": "metrics",
-  "key": "mitig_race_reweighing_recall",
-  "fmt": "f3",
-  "value": 0.7167255594817432,
-  "text": "0.717"
  },
  {
   "source": "metrics",
@@ -578,13 +704,6 @@
   "fmt": "f3",
   "value": 0.041362451108213905,
   "text": "0.041"
- },
- {
-  "source": "metrics",
-  "key": "mitig_race_reweighing_recall",
-  "fmt": "f3",
-  "value": 0.7167255594817432,
-  "text": "0.717"
  },
  {
   "source": "metrics",
