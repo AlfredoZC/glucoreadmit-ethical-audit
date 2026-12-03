@@ -984,7 +984,7 @@ tables:
       calls_per_detected: f2
   s_mitigp:
     title: 'Contraste pareado de las mitigaciones: brecha de la técnica menos brecha de la línea base'
-    note: 'Bootstrap de {{m:mitigp_n_boot:int}} réplicas que remuestrea pacientes ({{m:mitigp_n_patients_test:int}}) sobre las mismas predicciones de prueba; modelos y sorteos fijos; {{m:mitigp_n_comparisons:int}} comparaciones sin corrección por multiplicidad. Un valor negativo es una brecha menor que la de la línea base. includes_zero: el IC del 95 % incluye el cero; smaller_gap: brecha menor; larger_gap: brecha mayor. Nombres de las técnicas, como en la {{ref:s_mitig}}.'
+    note: 'Bootstrap de {{m:mitigp_n_boot:int}} réplicas que remuestrea pacientes ({{m:mitigp_n_patients_test:int}}) sobre las mismas predicciones de prueba; modelos y sorteos fijos; {{m:mitigp_n_comparisons:int}} comparaciones sin corrección por multiplicidad. Un valor negativo es una brecha menor que la de la línea base. includes_zero: el IC del 95 % incluye el cero; smaller_gap: brecha menor; larger_gap: brecha mayor. Nombres de las técnicas, como en la {{ref:s_mitig}}; race: raza; age: edad; gender: sexo.'
     csv: mitigation_paired.csv
     columns:
     - attribute
@@ -1023,7 +1023,7 @@ tables:
       ddfpr_boot_mean: f3
   s_robcap:
     title: 'Ruido y evasión con el umbral auditado y con la capacidad supuesta'
-    note: 'Corte fijo en cada punto de operación. decision_changed: decisiones que cambian; flagged_lost: marcados que dejan de estarlo; unflagged_entered: no marcados que pasan a estarlo; flagged_evaded: marcados que se desmarcan con una sola edición de una unidad, de dos o al sustituir una categoría. La evasión con el umbral auditado usa una muestra de {{m:adv_n_flagged_sampled:int}} marcados; con la capacidad supuesta, todos.'
+    note: 'Corte fijo en cada punto de operación. decision_changed: decisiones que cambian; flagged_lost: marcados que dejan de estarlo; unflagged_entered: no marcados que pasan a estarlo; flagged_evaded: marcados que se desmarcan con una sola edición de una unidad, de dos o al sustituir una categoría. La evasión con el umbral auditado usa una muestra de {{m:adv_n_flagged_sampled:int}} marcados; con la capacidad supuesta, todos. assumed_capacity: capacidad supuesta; audited_threshold: umbral auditado; noise: ruido (sigma_0.25 y sigma_0.5: σ = 0.25 y σ = 0.5); evasion: evasión (1unit y 2unit: una y dos unidades; categorical: sustitución de una categoría).'
     csv: robustness_capacity.csv
     columns:
     - operating_point
