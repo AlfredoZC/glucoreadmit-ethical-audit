@@ -146,6 +146,10 @@ Marcar la fracción de mayor puntaje de la prueba exige conocer todas las altas,
 
 {{table:s_impactcap}}
 
+La {{ref:s_gvr}} compara la FNR de cada grupo fiable con la del resto de las altas, con remuestreo de pacientes ({{m:gvr_cap_n_boot:int}} réplicas) y corrección de Holm sobre los {{m:gvr_cap_n_groups:int}} grupos de cada punto de operación. Con la capacidad supuesta, [80-90) difiere en {{m:gvr_cap_age_group_80_90_diff:f3}} [{{m:gvr_cap_age_group_80_90_ci_low:f3}}–{{m:gvr_cap_age_group_80_90_ci_high:f3}}], con p de {{m:gvr_cap_age_group_80_90_p:f3}} sin corregir y {{m:gvr_cap_age_group_80_90_p_holm:f3}} con Holm: es el único intervalo que excluye el cero, pero no resiste la corrección, de modo que es un indicio y no una demostración. Con el umbral de Youden, la diferencia de los hombres frente a las mujeres, {{m:gvr_youden_gender_Male_diff:f3}}, tiene p de {{m:gvr_youden_gender_Male_p:f3}} y {{m:gvr_youden_gender_Male_p_holm:f3}} con Holm, y ningún grupo resiste la corrección. El objetivo y C2, tal como están definidos (IC del grupo sobre la FNR global, tomada como fija), siguen sin cumplirse por [80-90). Las mitigaciones no se evaluaron con la capacidad supuesta: las predicciones guardadas son decisiones sin puntaje y habría que reajustar los modelos.
+
 {{table:s_mitigp}}
 
 {{table:s_robcap}}
+
+{{table:s_gvr}}

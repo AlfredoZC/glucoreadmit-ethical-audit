@@ -195,7 +195,7 @@ tables:
       - 'HGB solo si su AUROC local supera al de la RL (IC 95 % de la diferencia sobre cero); si no, RL. En ambos casos, AUROC local de al menos 0.70. Equipo de datos, semestral'
     - - 'C2. Equidad (E2; no se cumple)'
       - 'Discriminación indirecta: fairness (A / A, crítico)'
-      - 'Ningún grupo fiable, también indígena, rural o por idioma, con IC 95 % por paciente de la FNR sobre la global. Comité de equidad, trimestral'
+      - 'Ningún grupo fiable, también indígena, rural o por idioma, con IC 95 % por paciente de la FNR sobre la global; en la silenciosa, también cada grupo frente al resto con Holm. Comité de equidad, trimestral'
     - - 'C3. Calibración (E2; no se cumple)'
       - 'Descalibración: seguridad (A / M, alto)'
       - 'Brecha calibrada por grupo de hasta {{m:cfg_eo_difference_bound:f2}}, menos de la quinta parte de la tasa base. Equipo de datos, trimestral'

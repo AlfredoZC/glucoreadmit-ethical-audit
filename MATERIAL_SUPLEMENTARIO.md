@@ -382,7 +382,7 @@ La Tabla S17 amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y
 | Condición | Riesgo controlado (P / I, nivel) | Métrica y umbral | Fundamento del umbral | Responsable y frecuencia | Hoy |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | C1. Validación local prospectiva (E2) | Transferencia sin validar (A / A, crítico) | HGB solo si su AUROC local supera al de la RL (IC 95 % de la diferencia sobre cero); si no, RL. En ambos casos, AUROC local de al menos 0.70 | Interpretabilidad: la caja negra solo se justifica si gana | Equipo de datos; antes del piloto y cada semestre | Por verificar (sin datos bolivianos); en los datos auditados ninguno llega al mínimo (HGB, 0.679; RL, 0.672) |
-| C2. Equidad con atributos locales (E2) | Discriminación indirecta (A / A, crítico) | Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % por paciente de la FNR por encima de la FNR global | Igualdad de oportunidades: ningún grupo con menos detección que el promedio | Comité de equidad; trimestral | No se cumple: hombres, FNR 0.409, IC por paciente sobre la global (Tabla S24); con la capacidad supuesta, \[80-90), FNR 0.823 (Tabla S25) |
+| C2. Equidad con atributos locales (E2) | Discriminación indirecta (A / A, crítico) | Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % por paciente de la FNR por encima de la FNR global; en la fase silenciosa se propone además un contraste de cada grupo frente al resto con corrección de Holm | Igualdad de oportunidades: ningún grupo con menos detección que el promedio | Comité de equidad; trimestral | No se cumple: hombres, FNR 0.409, IC por paciente sobre la global (Tabla S24); con la capacidad supuesta, \[80-90), FNR 0.823 (Tabla S25) |
 | C3. Calibración por grupo (E2) | Descalibración (A / M, alto) | Brecha calibrada por grupo de hasta 0.02 en valor absoluto (Tabla S6) | Suficiencia: menos de la quinta parte de la tasa base (0.114) | Equipo de datos; trimestral | No se cumple en grupos pequeños |
 | C4. Capacidad y punto de operación (E2 y P) | Supervisión inviable (A / A, crítico) | E2: marcados por mes no mayores que las llamadas que el hospital mida. P: al menos el 90 % de las llamadas sugeridas hechas en plazo, y medir con un grupo de comparación si la llamada reduce reingresos (propuesta); solo con llamadas reales | Capacidad real del servicio | Jefatura clínica; mensual | No se cumple en ninguno de los dos puntos: 413 marcados con el umbral auditado y 105 con el corte fijado en validación frente a 100 llamadas supuestas por cada 1 000 altas |
 | C5. Supervisión significativa (P) | Sesgo de automatización (M / A, alto) | Toda anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % en un mes; formación previa | Una aceptación casi total indica aprobación automática | Jefatura clínica; mensual | Por verificar en el piloto |
@@ -564,6 +564,8 @@ Marcar la fracción de mayor puntaje de la prueba exige conocer todas las altas,
 
 *Nota.* Mismas columnas que la Tabla S20, con las marcas de la capacidad supuesta; sin intervalos.
 
+La Tabla S29 compara la FNR de cada grupo fiable con la del resto de las altas, con remuestreo de pacientes (1 000 réplicas) y corrección de Holm sobre los 13 grupos de cada punto de operación. Con la capacidad supuesta, [80-90) difiere en 0.084 [0.029–0.145], con p de 0.004 sin corregir y 0.052 con Holm: es el único intervalo que excluye el cero, pero no resiste la corrección, de modo que es un indicio y no una demostración. Con el umbral de Youden, la diferencia de los hombres frente a las mujeres, 0.077, tiene p de 0.010 y 0.130 con Holm, y ningún grupo resiste la corrección. El objetivo y C2, tal como están definidos (IC del grupo sobre la FNR global, tomada como fija), siguen sin cumplirse por [80-90). Las mitigaciones no se evaluaron con la capacidad supuesta: las predicciones guardadas son decisiones sin puntaje y habría que reajustar los modelos.
+
 **Tabla S27.** *Contraste pareado de las mitigaciones: brecha de la técnica menos brecha de la línea base*
 
 | Atributo | Técnica | Dif. ΔTPR | IC inf. ΔTPR | IC sup. ΔTPR | Media bootstrap ΔTPR | Resultado ΔTPR | Dif. ΔFPR | IC inf. ΔFPR | IC sup. ΔFPR | Media bootstrap ΔFPR | Resultado ΔFPR |
@@ -607,6 +609,26 @@ Marcar la fracción de mayor puntaje de la prueba exige conocer todas las altas,
 | audited\_threshold | evasion | categorical | flagged\_evaded | 673 | 2 000 | 33.65 |
 
 *Nota.* Corte fijo en cada punto de operación. decision\_changed: decisiones que cambian; flagged\_lost: marcados que dejan de estarlo; unflagged\_entered: no marcados que pasan a estarlo; flagged\_evaded: marcados que se desmarcan con una sola edición de una unidad, de dos o al sustituir una categoría. La evasión con el umbral auditado usa una muestra de 2 000 marcados; con la capacidad supuesta, todos. assumed\_capacity: capacidad supuesta; audited\_threshold: umbral auditado; noise: ruido (sigma\_0.25 y sigma\_0.5: σ = 0.25 y σ = 0.5); evasion: evasión (1unit y 2unit: una y dos unidades; categorical: sustitución de una categoría).
+
+**Tabla S29.** *Diferencia de FNR de cada grupo fiable frente al resto de las altas, con corrección de Holm*
+
+| Grupo | Capacidad: diferencia \[IC 95 %\] | Capacidad: p | Capacidad: p de Holm | Youden: diferencia \[IC 95 %\] | Youden: p | Youden: p de Holm |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Afroamericana | -0.033 \[-0.121; 0.044\] | 0.424 | 1.000 | 0.003 \[-0.063; 0.071\] | 0.904 | 1.000 |
+| Blanca | 0.045 \[-0.026; 0.120\] | 0.234 | 1.000 | 0.023 \[-0.035; 0.082\] | 0.416 | 1.000 |
+| Hispana | -0.177 \[-0.351; 0.004\] | 0.056 | 0.672 | -0.120 \[-0.236; 0.027\] | 0.088 | 0.968 |
+| Mujeres | -0.030 \[-0.090; 0.037\] | 0.390 | 1.000 | -0.077 \[-0.128; -0.020\] | 0.010 | 0.130 |
+| Hombres | 0.030 \[-0.037; 0.090\] | 0.390 | 1.000 | 0.077 \[0.020; 0.128\] | 0.010 | 0.130 |
+| \[20-30) | -0.350 \[-0.518; 0.138\] | 0.210 | 1.000 | -0.222 \[-0.317; 0.085\] | 0.136 | 1.000 |
+| \[30-40) | -0.056 \[-0.212; 0.103\] | 0.466 | 1.000 | 0.070 \[-0.056; 0.222\] | 0.352 | 1.000 |
+| \[40-50) | -0.077 \[-0.219; 0.074\] | 0.362 | 1.000 | -0.004 \[-0.095; 0.112\] | 0.936 | 1.000 |
+| \[50-60) | -0.022 \[-0.086; 0.045\] | 0.504 | 1.000 | 0.029 \[-0.039; 0.104\] | 0.426 | 1.000 |
+| \[60-70) | 0.055 \[-0.008; 0.119\] | 0.094 | 1.000 | 0.041 \[-0.021; 0.103\] | 0.208 | 1.000 |
+| \[70-80) | -0.008 \[-0.077; 0.053\] | 0.804 | 1.000 | -0.018 \[-0.076; 0.039\] | 0.520 | 1.000 |
+| \[80-90) | 0.084 \[0.029; 0.145\] | 0.004 | 0.052 | -0.038 \[-0.099; 0.025\] | 0.250 | 1.000 |
+| \[90-100) | 0.007 \[-0.147; 0.146\] | 0.924 | 1.000 | 0.071 \[-0.072; 0.227\] | 0.390 | 1.000 |
+
+*Nota.* Diferencia = FNR del grupo menos FNR del resto; IC del 95 % y p bootstrap con 1 000 réplicas que remuestrean pacientes; Holm sobre los 13 grupos de cada punto de operación. Capacidad supuesta: corte fijo de la fracción 0.10 de mayor puntaje. Ningún grupo resiste la corrección de Holm. Elaboración propia con results/tables/group\_vs\_rest.csv.
 
 ## Referencias
 

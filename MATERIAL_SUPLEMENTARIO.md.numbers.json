@@ -10327,6 +10327,76 @@
   "text": "2.28"
  },
  {
+  "source": "metrics",
+  "key": "gvr_cap_n_boot",
+  "fmt": "int",
+  "value": 1000,
+  "text": "1 000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_n_groups",
+  "fmt": "int",
+  "value": 13,
+  "text": "13"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_diff",
+  "fmt": "f3",
+  "value": 0.08414607853819456,
+  "text": "0.084"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_ci_low",
+  "fmt": "f3",
+  "value": 0.028741011451932183,
+  "text": "0.029"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_ci_high",
+  "fmt": "f3",
+  "value": 0.14486128860061206,
+  "text": "0.145"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_p",
+  "fmt": "f3",
+  "value": 0.004,
+  "text": "0.004"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_p_holm",
+  "fmt": "f3",
+  "value": 0.052000000000000005,
+  "text": "0.052"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Male_diff",
+  "fmt": "f3",
+  "value": 0.07721489263874848,
+  "text": "0.077"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Male_p",
+  "fmt": "f3",
+  "value": 0.01,
+  "text": "0.010"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Male_p_holm",
+  "fmt": "f3",
+  "value": 0.13,
+  "text": "0.130"
+ },
+ {
   "source": "csv",
   "file": "mitigation_paired.csv",
   "column": "ddtpr",
@@ -11553,5 +11623,936 @@
   "fmt": "int",
   "value": 2000,
   "text": "2 000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_AfricanAmerican_diff",
+  "fmt": "f3",
+  "value": -0.033428037453749115,
+  "text": "-0.033"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_AfricanAmerican_ci_low",
+  "fmt": "f3",
+  "value": -0.12072944492842375,
+  "text": "-0.121"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_AfricanAmerican_ci_high",
+  "fmt": "f3",
+  "value": 0.04354318417650462,
+  "text": "0.044"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_AfricanAmerican_p",
+  "fmt": "f3",
+  "value": 0.424,
+  "text": "0.424"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_AfricanAmerican_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_AfricanAmerican_diff",
+  "fmt": "f3",
+  "value": 0.0032847542097712568,
+  "text": "0.003"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_AfricanAmerican_ci_low",
+  "fmt": "f3",
+  "value": -0.06344304758583681,
+  "text": "-0.063"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_AfricanAmerican_ci_high",
+  "fmt": "f3",
+  "value": 0.07054203993054092,
+  "text": "0.071"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_AfricanAmerican_p",
+  "fmt": "f3",
+  "value": 0.904,
+  "text": "0.904"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_AfricanAmerican_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_Caucasian_diff",
+  "fmt": "f3",
+  "value": 0.04467802821789846,
+  "text": "0.045"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_Caucasian_ci_low",
+  "fmt": "f3",
+  "value": -0.025998247949416183,
+  "text": "-0.026"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_Caucasian_ci_high",
+  "fmt": "f3",
+  "value": 0.12015062810209795,
+  "text": "0.120"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_Caucasian_p",
+  "fmt": "f3",
+  "value": 0.234,
+  "text": "0.234"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_Caucasian_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_Caucasian_diff",
+  "fmt": "f3",
+  "value": 0.022935206316091916,
+  "text": "0.023"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_Caucasian_ci_low",
+  "fmt": "f3",
+  "value": -0.03521378653076813,
+  "text": "-0.035"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_Caucasian_ci_high",
+  "fmt": "f3",
+  "value": 0.08215834599973265,
+  "text": "0.082"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_Caucasian_p",
+  "fmt": "f3",
+  "value": 0.416,
+  "text": "0.416"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_Caucasian_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_Hispanic_diff",
+  "fmt": "f3",
+  "value": -0.1773504273504274,
+  "text": "-0.177"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_Hispanic_ci_low",
+  "fmt": "f3",
+  "value": -0.35110659416245377,
+  "text": "-0.351"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_Hispanic_ci_high",
+  "fmt": "f3",
+  "value": 0.0037066284597271682,
+  "text": "0.004"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_Hispanic_p",
+  "fmt": "f3",
+  "value": 0.056,
+  "text": "0.056"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_race_Hispanic_p_holm",
+  "fmt": "f3",
+  "value": 0.672,
+  "text": "0.672"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_Hispanic_diff",
+  "fmt": "f3",
+  "value": -0.11996336996336998,
+  "text": "-0.120"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_Hispanic_ci_low",
+  "fmt": "f3",
+  "value": -0.2362642663788605,
+  "text": "-0.236"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_Hispanic_ci_high",
+  "fmt": "f3",
+  "value": 0.027338773919926142,
+  "text": "0.027"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_Hispanic_p",
+  "fmt": "f3",
+  "value": 0.088,
+  "text": "0.088"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_race_Hispanic_p_holm",
+  "fmt": "f3",
+  "value": 0.968,
+  "text": "0.968"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_gender_Female_diff",
+  "fmt": "f3",
+  "value": -0.029683758508542657,
+  "text": "-0.030"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_gender_Female_ci_low",
+  "fmt": "f3",
+  "value": -0.09043566768518431,
+  "text": "-0.090"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_gender_Female_ci_high",
+  "fmt": "f3",
+  "value": 0.036796685175179804,
+  "text": "0.037"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_gender_Female_p",
+  "fmt": "f3",
+  "value": 0.39,
+  "text": "0.390"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_gender_Female_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Female_diff",
+  "fmt": "f3",
+  "value": -0.07721489263874848,
+  "text": "-0.077"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Female_ci_low",
+  "fmt": "f3",
+  "value": -0.12774458871539118,
+  "text": "-0.128"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Female_ci_high",
+  "fmt": "f3",
+  "value": -0.020218773229496972,
+  "text": "-0.020"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Female_p",
+  "fmt": "f3",
+  "value": 0.01,
+  "text": "0.010"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Female_p_holm",
+  "fmt": "f3",
+  "value": 0.13,
+  "text": "0.130"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_gender_Male_diff",
+  "fmt": "f3",
+  "value": 0.029683758508542657,
+  "text": "0.030"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_gender_Male_ci_low",
+  "fmt": "f3",
+  "value": -0.03679668517517981,
+  "text": "-0.037"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_gender_Male_ci_high",
+  "fmt": "f3",
+  "value": 0.09043566768518431,
+  "text": "0.090"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_gender_Male_p",
+  "fmt": "f3",
+  "value": 0.39,
+  "text": "0.390"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_gender_Male_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Male_diff",
+  "fmt": "f3",
+  "value": 0.07721489263874848,
+  "text": "0.077"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Male_ci_low",
+  "fmt": "f3",
+  "value": 0.02021877322949696,
+  "text": "0.020"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Male_ci_high",
+  "fmt": "f3",
+  "value": 0.12774458871539118,
+  "text": "0.128"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Male_p",
+  "fmt": "f3",
+  "value": 0.01,
+  "text": "0.010"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_gender_Male_p_holm",
+  "fmt": "f3",
+  "value": 0.13,
+  "text": "0.130"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_20_30_diff",
+  "fmt": "f3",
+  "value": -0.3502552044503068,
+  "text": "-0.350"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_20_30_ci_low",
+  "fmt": "f3",
+  "value": -0.5182860761200849,
+  "text": "-0.518"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_20_30_ci_high",
+  "fmt": "f3",
+  "value": 0.13844435018447937,
+  "text": "0.138"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_20_30_p",
+  "fmt": "f3",
+  "value": 0.21,
+  "text": "0.210"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_20_30_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_20_30_diff",
+  "fmt": "f3",
+  "value": -0.22170098067328103,
+  "text": "-0.222"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_20_30_ci_low",
+  "fmt": "f3",
+  "value": -0.31711057419636357,
+  "text": "-0.317"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_20_30_ci_high",
+  "fmt": "f3",
+  "value": 0.08500876826049554,
+  "text": "0.085"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_20_30_p",
+  "fmt": "f3",
+  "value": 0.136,
+  "text": "0.136"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_20_30_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_30_40_diff",
+  "fmt": "f3",
+  "value": -0.05641025641025643,
+  "text": "-0.056"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_30_40_ci_low",
+  "fmt": "f3",
+  "value": -0.21196986658612083,
+  "text": "-0.212"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_30_40_ci_high",
+  "fmt": "f3",
+  "value": 0.10337864289251031,
+  "text": "0.103"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_30_40_p",
+  "fmt": "f3",
+  "value": 0.466,
+  "text": "0.466"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_30_40_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_30_40_diff",
+  "fmt": "f3",
+  "value": 0.07008547008547006,
+  "text": "0.070"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_30_40_ci_low",
+  "fmt": "f3",
+  "value": -0.05618225998174639,
+  "text": "-0.056"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_30_40_ci_high",
+  "fmt": "f3",
+  "value": 0.22159831657703993,
+  "text": "0.222"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_30_40_p",
+  "fmt": "f3",
+  "value": 0.352,
+  "text": "0.352"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_30_40_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_40_50_diff",
+  "fmt": "f3",
+  "value": -0.07657245852487637,
+  "text": "-0.077"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_40_50_ci_low",
+  "fmt": "f3",
+  "value": -0.21854704865261168,
+  "text": "-0.219"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_40_50_ci_high",
+  "fmt": "f3",
+  "value": 0.07415009181927677,
+  "text": "0.074"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_40_50_p",
+  "fmt": "f3",
+  "value": 0.362,
+  "text": "0.362"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_40_50_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_40_50_diff",
+  "fmt": "f3",
+  "value": -0.0036265007517297665,
+  "text": "-0.004"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_40_50_ci_low",
+  "fmt": "f3",
+  "value": -0.09473549012634877,
+  "text": "-0.095"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_40_50_ci_high",
+  "fmt": "f3",
+  "value": 0.11194378046853218,
+  "text": "0.112"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_40_50_p",
+  "fmt": "f3",
+  "value": 0.936,
+  "text": "0.936"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_40_50_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_50_60_diff",
+  "fmt": "f3",
+  "value": -0.022240128928283642,
+  "text": "-0.022"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_50_60_ci_low",
+  "fmt": "f3",
+  "value": -0.08604963514005563,
+  "text": "-0.086"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_50_60_ci_high",
+  "fmt": "f3",
+  "value": 0.044763998685066544,
+  "text": "0.045"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_50_60_p",
+  "fmt": "f3",
+  "value": 0.504,
+  "text": "0.504"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_50_60_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_50_60_diff",
+  "fmt": "f3",
+  "value": 0.029112466904570145,
+  "text": "0.029"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_50_60_ci_low",
+  "fmt": "f3",
+  "value": -0.03886739832719333,
+  "text": "-0.039"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_50_60_ci_high",
+  "fmt": "f3",
+  "value": 0.10377003984808301,
+  "text": "0.104"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_50_60_p",
+  "fmt": "f3",
+  "value": 0.426,
+  "text": "0.426"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_50_60_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_60_70_diff",
+  "fmt": "f3",
+  "value": 0.05533503713760879,
+  "text": "0.055"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_60_70_ci_low",
+  "fmt": "f3",
+  "value": -0.008258424248937213,
+  "text": "-0.008"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_60_70_ci_high",
+  "fmt": "f3",
+  "value": 0.11879479715216655,
+  "text": "0.119"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_60_70_p",
+  "fmt": "f3",
+  "value": 0.094,
+  "text": "0.094"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_60_70_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_60_70_diff",
+  "fmt": "f3",
+  "value": 0.04076751058222183,
+  "text": "0.041"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_60_70_ci_low",
+  "fmt": "f3",
+  "value": -0.02061767391625415,
+  "text": "-0.021"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_60_70_ci_high",
+  "fmt": "f3",
+  "value": 0.10340094354997167,
+  "text": "0.103"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_60_70_p",
+  "fmt": "f3",
+  "value": 0.208,
+  "text": "0.208"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_60_70_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_70_80_diff",
+  "fmt": "f3",
+  "value": -0.007532189753105545,
+  "text": "-0.008"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_70_80_ci_low",
+  "fmt": "f3",
+  "value": -0.07659330418033224,
+  "text": "-0.077"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_70_80_ci_high",
+  "fmt": "f3",
+  "value": 0.05299149290440086,
+  "text": "0.053"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_70_80_p",
+  "fmt": "f3",
+  "value": 0.804,
+  "text": "0.804"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_70_80_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_70_80_diff",
+  "fmt": "f3",
+  "value": -0.0181558706460615,
+  "text": "-0.018"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_70_80_ci_low",
+  "fmt": "f3",
+  "value": -0.0758979529552764,
+  "text": "-0.076"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_70_80_ci_high",
+  "fmt": "f3",
+  "value": 0.038552923667997674,
+  "text": "0.039"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_70_80_p",
+  "fmt": "f3",
+  "value": 0.52,
+  "text": "0.520"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_70_80_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_diff",
+  "fmt": "f3",
+  "value": 0.08414607853819456,
+  "text": "0.084"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_ci_low",
+  "fmt": "f3",
+  "value": 0.028741011451932183,
+  "text": "0.029"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_ci_high",
+  "fmt": "f3",
+  "value": 0.14486128860061206,
+  "text": "0.145"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_p",
+  "fmt": "f3",
+  "value": 0.004,
+  "text": "0.004"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_p_holm",
+  "fmt": "f3",
+  "value": 0.052000000000000005,
+  "text": "0.052"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_80_90_diff",
+  "fmt": "f3",
+  "value": -0.0383417911381988,
+  "text": "-0.038"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_80_90_ci_low",
+  "fmt": "f3",
+  "value": -0.09931816054176895,
+  "text": "-0.099"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_80_90_ci_high",
+  "fmt": "f3",
+  "value": 0.025315224731500073,
+  "text": "0.025"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_80_90_p",
+  "fmt": "f3",
+  "value": 0.25,
+  "text": "0.250"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_80_90_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_90_100_diff",
+  "fmt": "f3",
+  "value": 0.006632277081798144,
+  "text": "0.007"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_90_100_ci_low",
+  "fmt": "f3",
+  "value": -0.14717904324739303,
+  "text": "-0.147"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_90_100_ci_high",
+  "fmt": "f3",
+  "value": 0.1458997855247557,
+  "text": "0.146"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_90_100_p",
+  "fmt": "f3",
+  "value": 0.924,
+  "text": "0.924"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_age_group_90_100_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_90_100_diff",
+  "fmt": "f3",
+  "value": 0.07098115591114862,
+  "text": "0.071"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_90_100_ci_low",
+  "fmt": "f3",
+  "value": -0.07224915385518986,
+  "text": "-0.072"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_90_100_ci_high",
+  "fmt": "f3",
+  "value": 0.22665971188553885,
+  "text": "0.227"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_90_100_p",
+  "fmt": "f3",
+  "value": 0.39,
+  "text": "0.390"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_age_group_90_100_p_holm",
+  "fmt": "f3",
+  "value": 1.0,
+  "text": "1.000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_n_boot",
+  "fmt": "int",
+  "value": 1000,
+  "text": "1 000"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_n_groups",
+  "fmt": "int",
+  "value": 13,
+  "text": "13"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_capacity_pct",
+  "fmt": "f2",
+  "value": 0.1,
+  "text": "0.10"
  }
 ]
