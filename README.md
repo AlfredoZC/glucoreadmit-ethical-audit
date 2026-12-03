@@ -33,6 +33,8 @@ Experimento de sesgo de etiqueta (Obermeyer et al., 2019): `obermeyer.py` descar
 **no se versiona ni se redistribuye**).
 
 ## Manuscript build (paper/)
+Two third-party files are not redistributed and must be supplied locally: the journal template `paper/template/guia.docx` and Microsoft's `paper/omml/MML2OMML.XSL` (installed with Office, e.g. `C:/Program Files/Microsoft Office/root/Office16/`).
+
 Dependencies (already in `.venv`; otherwise `uv pip install --python .venv/Scripts/python.exe ".[paper]"`).
 
 ```

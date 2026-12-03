@@ -5,3 +5,9 @@ __pycache__/
 .pytest_cache/
 *.zip
 *.egg-info/
+paper/out/
+paper/template/guia.docx
+paper/omml/MML2OMML.XSL
+presentation/out/slides/
+presentation/out/*.pdf
+presentation/out/demo_crop.png
