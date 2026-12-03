@@ -10,9 +10,9 @@ _78 palabras · ≈ 32 s_
 
 ## Diapositiva 2
 
-GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y él confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: con una capacidad supuesta de 100 llamadas por cada mil altas, priorizar a quienes tienen mayor riesgo estimado de reingreso, que no equivale a mayor necesidad, sin que ningún grupo fiable tenga un intervalo por paciente de la tasa de falsos negativos sobre la global. Con la capacidad supuesta, no se cumple, por el tramo de ochenta a noventa; con el contraste frente al resto y Holm queda al borde, p de 0.052. El Reglamento europeo no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones; no rige en Bolivia y lo uso como referencia. Del marco del curso, supervisión humana y explicabilidad, lo aplico por analogía.
+GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y él confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: con una capacidad supuesta de 100 llamadas por cada mil altas, priorizar a quienes tienen mayor riesgo estimado de reingreso, que no equivale a mayor necesidad, sin que ningún grupo fiable tenga un intervalo por paciente de la tasa de falsos negativos sobre la global. Con la capacidad supuesta, no se cumple, por el tramo de ochenta a noventa; queda al borde de la significación tras Holm, p de 0.048 con 12 hipótesis distintas; la precisión del bootstrap no permite separarlo de 0.05: indicio fuerte, no demostración. El Reglamento europeo no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones; no rige en Bolivia y lo uso como referencia. Del marco del curso, supervisión humana y explicabilidad, lo aplico por analogía.
 
-_150 palabras · ≈ 62 s_
+_164 palabras · ≈ 68 s_
 
 ## Diapositiva 3
 
@@ -22,9 +22,9 @@ _98 palabras · ≈ 41 s_
 
 ## Diapositiva 4
 
-Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global. Con el umbral auditado, por sexo hay un indicio: 0.409 en hombres y 0.332 en mujeres, diferencia de 0.077, intervalo de 0.020 a 0.128, que no sobrevive a Holm, 0.130. Con la capacidad supuesta la diferencia es 0.030, con intervalo de -0.037 a 0.090: incluye el cero. Por edad, el tramo de ochenta a noventa años tiene 0.823, intervalo de 0.779 a 0.868: es el único con todo el intervalo sobre la global, 0.754. Frente al resto, la diferencia es 0.084; tras Holm sobre 13 grupos, p de 0.052: indicio, no demostración. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases.
+Con el umbral auditado, por sexo hay un indicio: 0.409 en hombres y 0.332 en mujeres, diferencia de 0.077, intervalo de 0.020 a 0.128, que no sobrevive a Holm, 0.120. Con la capacidad supuesta la diferencia es 0.030, con intervalo de -0.037 a 0.090: incluye el cero. Por edad, el tramo de ochenta a noventa años tiene 0.823, intervalo de 0.779 a 0.868: es el único con todo el intervalo sobre la global, 0.754. Frente al resto, la diferencia es 0.084; queda al borde de la significación tras Holm, p de 0.048 con 12 hipótesis distintas; el bootstrap no permite separarlo de 0.05: indicio fuerte, no demostración. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases.
 
-_140 palabras · ≈ 58 s_
+_135 palabras · ≈ 56 s_
 
 ## Diapositiva 5
 
@@ -40,9 +40,9 @@ _86 palabras · ≈ 36 s_
 
 ## Diapositiva 7
 
-A la izquierda, la demo. Una banda fija enviaría a revisión del médico el 54.70 por ciento de los casos. Esa capacidad de revisión no se midió, y no se compara con la de llamadas. El paciente 12 432 tiene probabilidad 0.611, sobre el umbral de Youden, 0.475, pero queda bajo el corte de la capacidad supuesta, 0.643: no recibiría llamada. Con entradas triplicadas, la probabilidad media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: un fracaso silencioso. La evasión, cambiar en una unidad un conteo, desmarca al 32.85 por ciento de una muestra de marcados y, con la capacidad supuesta, al 45.10 por ciento. Responsibility, del proveedor; Accountability, del profesional y la institución; Liability, en Bolivia, derecho de daños: Código Civil, artículos 984 y 992, y Constitución, artículo 113.
+A la izquierda, la demo. Una banda fija enviaría a revisión del médico el 54.70 por ciento de los casos. Esa capacidad de revisión no se midió, y no se compara con la de llamadas. El paciente 12 432 tiene probabilidad 0.611, sobre el umbral de Youden, 0.475, pero queda bajo el corte de la capacidad supuesta, 0.643: no recibiría llamada. Con entradas triplicadas, el detector solo señala el 21.80 por ciento: un fracaso silencioso. La evasión, cambiar en una unidad un conteo, desmarca al 32.85 por ciento de una muestra de marcados y, con la capacidad supuesta, al 45.10 por ciento. Responsibility, del proveedor; Accountability, del profesional y la institución; Liability, en Bolivia, derecho de daños: Código Civil, artículos 984 y 992, y Constitución, artículo 113.
 
-_136 palabras · ≈ 56 s_
+_127 palabras · ≈ 53 s_
 
 ## Diapositiva 8
 
@@ -64,8 +64,8 @@ _164 palabras · ≈ 68 s_
 
 ## Diapositiva 11
 
-Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide distinguir la raza blanca de la afroamericana, sin perjuicio racial demostrado; que los falsos negativos afectan más a los hombres con el umbral auditado y al tramo de ochenta a noventa años con la capacidad supuesta; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. Código y suplemento, en pantalla. Abajo dejo las referencias clave. Muchas gracias; con gusto respondo sus preguntas.
+Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide distinguir la raza blanca de la afroamericana, sin perjuicio racial demostrado; que hay indicios, no hechos, de que los falsos negativos recaen más en hombres con el umbral auditado y en el tramo de ochenta a noventa años con la capacidad supuesta; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. Código y suplemento, en pantalla. Abajo dejo las referencias clave. Muchas gracias; con gusto respondo sus preguntas.
 
-_89 palabras · ≈ 37 s_
+_95 palabras · ≈ 39 s_
 
-**Total: 1298 palabras · ≈ 9.0 min**
+**Total: 1304 palabras · ≈ 9.0 min**

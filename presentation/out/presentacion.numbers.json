@@ -24,8 +24,15 @@
   "source": "metrics",
   "key": "gvr_cap_age_group_80_90_p_holm",
   "fmt": "f3",
-  "value": 0.052000000000000005,
-  "text": "0.052"
+  "value": 0.048,
+  "text": "0.048"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_n_hypotheses",
+  "fmt": "int",
+  "value": 12.0,
+  "text": "12"
  },
  {
   "source": "metrics",
@@ -38,8 +45,15 @@
   "source": "metrics",
   "key": "gvr_cap_age_group_80_90_p_holm",
   "fmt": "f3",
-  "value": 0.052000000000000005,
-  "text": "0.052"
+  "value": 0.048,
+  "text": "0.048"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_n_hypotheses",
+  "fmt": "int",
+  "value": 12.0,
+  "text": "12"
  },
  {
   "source": "metrics",
@@ -122,8 +136,8 @@
   "source": "metrics",
   "key": "gvr_youden_gender_Male_p_holm",
   "fmt": "f3",
-  "value": 0.13,
-  "text": "0.130"
+  "value": 0.12,
+  "text": "0.120"
  },
  {
   "source": "metrics",
@@ -183,17 +197,17 @@
  },
  {
   "source": "metrics",
-  "key": "gvr_cap_n_groups",
-  "fmt": "int",
-  "value": 13.0,
-  "text": "13"
+  "key": "gvr_cap_age_group_80_90_p_holm",
+  "fmt": "f3",
+  "value": 0.048,
+  "text": "0.048"
  },
  {
   "source": "metrics",
-  "key": "gvr_cap_age_group_80_90_p_holm",
-  "fmt": "f3",
-  "value": 0.052000000000000005,
-  "text": "0.052"
+  "key": "gvr_cap_n_hypotheses",
+  "fmt": "int",
+  "value": 12.0,
+  "text": "12"
  },
  {
   "source": "metrics",
@@ -234,8 +248,8 @@
   "source": "metrics",
   "key": "gvr_youden_gender_Male_p_holm",
   "fmt": "f3",
-  "value": 0.13,
-  "text": "0.130"
+  "value": 0.12,
+  "text": "0.120"
  },
  {
   "source": "metrics",
@@ -309,17 +323,17 @@
  },
  {
   "source": "metrics",
-  "key": "gvr_cap_n_groups",
-  "fmt": "int",
-  "value": 13.0,
-  "text": "13"
+  "key": "gvr_cap_age_group_80_90_p_holm",
+  "fmt": "f3",
+  "value": 0.048,
+  "text": "0.048"
  },
  {
   "source": "metrics",
-  "key": "gvr_cap_age_group_80_90_p_holm",
-  "fmt": "f3",
-  "value": 0.052000000000000005,
-  "text": "0.052"
+  "key": "gvr_cap_n_hypotheses",
+  "fmt": "int",
+  "value": 12.0,
+  "text": "12"
  },
  {
   "source": "metrics",
@@ -556,20 +570,6 @@
   "fmt": "f3",
   "value": 0.6433797935901479,
   "text": "0.643"
- },
- {
-  "source": "metrics",
-  "key": "ood_cal_mean_prob_id",
-  "fmt": "f3",
-  "value": 0.11253918025746679,
-  "text": "0.113"
- },
- {
-  "source": "metrics",
-  "key": "ood_cal_mean_prob_ood",
-  "fmt": "f3",
-  "value": 0.15872471114178996,
-  "text": "0.159"
  },
  {
   "source": "metrics",
