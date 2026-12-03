@@ -1,0 +1,8 @@
+capacity_pct,scope,group,n,n_pos,readmissions,detected,missed,flagged,false_positives,calls_per_detected,assumption
+0.1,overall,all,14901,1698,113.95208375276826,27.984699013489024,85.96738473927924,99.99328904100395,72.00859002751493,3.5731414868105515,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+0.1,age_band,<40,971,120,123.5839340885685,51.493305870236874,72.09062821833162,135.94232749742534,84.44902162718847,2.64,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+0.1,age_band,40-69,7285,767,105.28483184625944,25.669183253260126,79.61564859299932,98.14687714481812,72.477693891558,3.823529411764706,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+0.1,age_band,>=70,6645,811,122.04665161775772,27.088036117381492,94.95861550037623,96.76448457486833,69.67644845748684,3.5722222222222224,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+0.1,race,AfricanAmerican,2900,304,104.82758620689656,28.620689655172416,76.20689655172414,123.79310344827587,95.17241379310346,4.325301204819277,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+0.1,race,Caucasian,11016,1279,116.1038489469862,27.233115468409586,88.87073347857661,94.4081336238199,67.17501815541031,3.466666666666667,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
+0.1,race,Hispanic,360,60,166.66666666666666,69.44444444444444,97.22222222222221,158.33333333333331,88.88888888888889,2.28,"supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios"
