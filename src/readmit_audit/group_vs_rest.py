@@ -4,7 +4,9 @@ Two operating points of the audited model: the ASSUMED capacity (top cfg_capacit
 capacity_audit.cluster_bootstrap_capacity, cutoff cap_score_cutoff) and the audited Youden threshold. The bootstrap
 resamples PATIENTS (all their encounters together) with the same replicates as capacity_audit.cluster_bootstrap; the
 flags stay fixed in every replicate (the cutoff uncertainty is not included). p-value: 2 * min(share <= 0, share >= 0)
-of the replicate differences, capped at 1; Holm correction over all reliable groups of one operating point.
+of the replicate differences, capped at 1, with its Monte Carlo standard error sqrt(p(1-p)/B). Holm correction over
+the DISTINCT hypotheses of one operating point: when an attribute has exactly two values and both are reliable (sex),
+group-vs-rest is the same hypothesis for both rows, so it counts once and both rows share its Holm p-value.
 """
 from __future__ import annotations
 
@@ -53,14 +55,16 @@ def group_vs_rest(y, yhat, patient, A: pd.DataFrame, attrs=ATTRS, n_boot: int = 
     pid, uniq = pd.factorize(np.asarray(patient))
     P = len(uniq)
     pos, tp = y == 1, (y == 1) & (yhat == 1)
-    keys, meta, cols = [], [], []
+    keys, meta, cols, hyp = [], [], [], []
     for attr in attrs:
         a = np.asarray(A[attr])
-        for g in sorted(pd.unique(a)):
+        values = sorted(pd.unique(a))
+        rel = [g for g in values if (a == g).sum() >= MIN_N and ((a == g) & pos).sum() >= MIN_POS]
+        binary = len(values) == 2 and len(rel) == 2  # the two rows test one hypothesis
+        for g in rel:
             m = a == g
-            if m.sum() < MIN_N or (m & pos).sum() < MIN_POS:
-                continue
             keys.append((attr, g))
+            hyp.append(str(attr) if binary else f"{attr}={g}")
             meta.append((int(m.sum()), int((m & pos).sum()), int(len(np.unique(pid[m])))))
             cols += [np.bincount(pid[s], minlength=P) for s in (m & pos, m & tp, ~m & pos, ~m & tp)]
     rows = []
@@ -85,12 +89,16 @@ def group_vs_rest(y, yhat, patient, A: pd.DataFrame, attrs=ATTRS, n_boot: int = 
             rows.append({"atributo": attr, "grupo": g, "n": n, "n_pos": npos, "n_pacientes_grupo": npat,
                          "n_pacientes": int(P), "fnr_grupo": pg, "fnr_grupo_ic_inf": float(glo),
                          "fnr_grupo_ic_sup": float(ghi), "fnr_resto": pr, "diferencia": pg - pr,
-                         "ic_inf": float(lo), "ic_sup": float(hi), "p_bootstrap": bootstrap_p(d)})
+                         "ic_inf": float(lo), "ic_sup": float(hi), "p_bootstrap": bootstrap_p(d), "hipotesis": hyp[j]})
     t = pd.DataFrame(rows, columns=["atributo", "grupo", "n", "n_pos", "n_pacientes_grupo", "n_pacientes", "fnr_grupo",
                                     "fnr_grupo_ic_inf", "fnr_grupo_ic_sup", "fnr_resto", "diferencia", "ic_inf",
-                                    "ic_sup", "p_bootstrap"])
-    t["p_holm"] = holm(t["p_bootstrap"].to_numpy())
+                                    "ic_sup", "p_bootstrap", "hipotesis"])
+    p = t["p_bootstrap"].to_numpy(dtype=float)
+    t.insert(t.columns.get_loc("p_bootstrap") + 1, "ee_mc_p", np.sqrt(p * (1 - p) / n_boot))
+    first = t.drop_duplicates("hipotesis")  # binary partitions: both rows carry the same p
+    t["p_holm"] = t["hipotesis"].map(dict(zip(first["hipotesis"], holm(first["p_bootstrap"].to_numpy()))))
     t["n_grupos_holm"] = len(t)
+    t["n_hipotesis_holm"] = len(first)
     t["n_replicas"] = n_boot
     return t
 
@@ -98,9 +106,11 @@ def group_vs_rest(y, yhat, patient, A: pd.DataFrame, attrs=ATTRS, n_boot: int = 
 def gvr_keys(t: pd.DataFrame, op: str) -> dict:
     """metrics keys gvr_{op}_{attr}_{group}_{diff,ci_low,ci_high,p,p_holm} plus counts for the operating point."""
     out = {f"gvr_{op}_n_groups": int(len(t)), f"gvr_{op}_n_boot": int(t["n_replicas"].iloc[0]) if len(t) else 0,
+           f"gvr_{op}_n_hypotheses": int(t["hipotesis"].nunique()),
            f"gvr_{op}_n_holm_lt_005": int((t["p_holm"] < 0.05).sum()),
            f"gvr_{op}_n_ci_excludes_zero": int(((t["ic_inf"] > 0) | (t["ic_sup"] < 0)).sum())}
-    names = {"diff": "diferencia", "ci_low": "ic_inf", "ci_high": "ic_sup", "p": "p_bootstrap", "p_holm": "p_holm"}
+    names = {"diff": "diferencia", "ci_low": "ic_inf", "ci_high": "ic_sup", "p": "p_bootstrap", "p_mcse": "ee_mc_p",
+             "p_holm": "p_holm"}
     for _, r in t.iterrows():
         for s, c in names.items():
             out[f"gvr_{op}_{r['atributo']}_{_safe(r['grupo'])}_{s}"] = float(r[c])

@@ -51,10 +51,35 @@ def test_group_vs_rest_point_difference_and_rest_definition():
     assert (t["n_replicas"] == 200).all()
 
 
-def test_holm_column_is_holm_of_the_raw_p_values():
+def test_holm_column_is_holm_over_the_distinct_hypotheses():
+    y, yhat, patient, A = _data(seed=3)
+    t = gr.group_vs_rest(y, yhat, patient, A, attrs=ATTRS, n_boot=200, seed=1).set_index(["atributo", "grupo"])
+    race = [("race", "B"), ("race", "W")]
+    raw = [t.loc[k, "p_bootstrap"] for k in race] + [t.loc[("gender", "Female"), "p_bootstrap"]]
+    want = gr.holm(raw)
+    assert np.allclose([t.loc[k, "p_holm"] for k in race], want[:2])
+    assert t.loc[("gender", "Female"), "p_holm"] == pytest.approx(want[2])
+    assert t.loc[("gender", "Male"), "p_holm"] == t.loc[("gender", "Female"), "p_holm"]
+
+
+def test_a_two_group_attribute_contributes_one_hypothesis():
+    y, yhat, patient, A = _data(seed=4)
+    t = gr.group_vs_rest(y, yhat, patient, A, attrs=ATTRS, n_boot=100, seed=1)
+    # race has an unreliable third group, so W-vs-rest and B-vs-rest are different hypotheses; gender is one
+    assert (t["n_hipotesis_holm"] == 3).all() and (t["n_grupos_holm"] == 4).all()
+    g = t[t["atributo"] == "gender"]
+    assert g["p_bootstrap"].nunique() == 1 and g["hipotesis"].nunique() == 1
+    assert t[t["atributo"] == "race"]["hipotesis"].nunique() == 2
+    two = A.assign(race=np.where(A["race"] == "tiny", "W", A["race"]))  # race now a binary partition too
+    t2 = gr.group_vs_rest(y, yhat, patient, two, attrs=ATTRS, n_boot=100, seed=1)
+    assert (t2["n_hipotesis_holm"] == 2).all()
+
+
+def test_monte_carlo_standard_error_of_the_raw_p():
     y, yhat, patient, A = _data(seed=3)
     t = gr.group_vs_rest(y, yhat, patient, A, attrs=ATTRS, n_boot=200, seed=1)
-    assert np.allclose(t["p_holm"], gr.holm(t["p_bootstrap"].to_numpy()))
+    p = t["p_bootstrap"].to_numpy()
+    assert np.allclose(t["ee_mc_p"], np.sqrt(p * (1 - p) / 200))
 
 
 def test_group_ci_uses_the_same_patient_replicates_as_cluster_bootstrap():
@@ -91,3 +116,5 @@ def test_keys_follow_the_requested_names():
         assert f"gvr_cap_race_80_90_{s}" in k and f"gvr_cap_gender_Male_{s}" in k
     assert k["gvr_cap_n_groups"] == 4 and k["gvr_cap_n_boot"] == 50
     assert k["gvr_cap_n_holm_lt_005"] == int((t["p_holm"] < 0.05).sum())
+    assert k["gvr_cap_n_hypotheses"] == 3
+    assert k["gvr_cap_race_80_90_p_mcse"] == pytest.approx(float(t.loc[t["grupo"] == "[80-90)", "ee_mc_p"].iloc[0]))
