@@ -1,8 +1,8 @@
 tables:
   tab_model:
-    title: Desempeño, equidad y fuga de raza de la regresión logística, del modelo auditado y del modelo reentrenado sin pagador o sin los cinco proxies
+    title: Desempeño, equidad y fuga de raza de la RL, el HGB auditado y el HGB sin pagador o sin proxies
     note: 'RL: regresión logística; HGB: HistGradientBoosting auditado, también reentrenado sin pagador o sin cinco proxies (con su umbral de Youden). {{m:n_test:int}} altas de prueba;
-      brechas de la ecuación {{ref:eq_eo}} entre grupos fiables. Fuga: AUROC al predecir la raza; las entradas son las mismas en RL y HGB, y en la columna RL el predictor es una regresión logística. AUPRC y Brier sin calibrar: HGB {{m:hgb_test_auprc:f3}} y {{m:hgb_test_brier:f3}}; RL {{m:logreg_test_auprc:f3}} y {{m:logreg_test_brier:f3}}. PPV del HGB: {{m:hgb_test_precision:f3}}. Elaboración propia con datos de @clore2014.'
+      brechas de la ecuación {{ref:eq_eo}} entre grupos fiables. Fuga: AUROC al predecir la raza; las entradas son las mismas en RL y HGB, y en la columna RL el predictor es una regresión logística. AUPRC y Brier sin calibrar: HGB {{m:hgb_test_auprc:f3}} y {{m:hgb_test_brier:f3}}; RL {{m:logreg_test_auprc:f3}} y {{m:logreg_test_brier:f3}}. PPV del HGB: {{m:hgb_test_precision:f3}}. Diferencias de selección y de PPV del HGB: raza, {{m:fair_race_dp_diff:f3}} y {{m:fair_race_ppv_gap:f3}}; sexo, {{m:fair_gender_dp_diff:f3}} y {{m:fair_gender_ppv_gap:f3}}; edad, {{m:fair_age_dp_diff:f3}} y {{m:fair_age_ppv_gap:f3}}. Fuga de sexo: AUROC de {{m:gender_leakage_auc:f3}}. Elaboración propia con datos de @clore2014.'
     widths_cm:
     - 5.1
     - 2.7
@@ -113,39 +113,6 @@ tables:
       - Control / sin ley de datos
       - Alto
       - Innovar frente a proteger
-  tab_inter:
-    title: Celda interseccional fiable con la mayor tasa de falsos negativos, con el umbral de Youden
-    note: 'FNR global {{m:fair_overall_fnr:f3}}; IC bootstrap del 95 % por encuentro. Caucasian: blanca; Male: hombre. Elaboración propia con datos de @clore2014.'
-    csv: fairness_intersectional.csv
-    filter:
-      group: Caucasian | Male | [50-60)
-    widths_cm:
-    - 6.2
-    - 2.0
-    - 2.2
-    - 2.0
-    - 2.0
-    - 2.1
-    columns:
-    - group
-    - n
-    - n_pos
-    - fnr
-    - ci_low_fnr
-    - ci_high_fnr
-    rename:
-      group: Celda
-      n: Altas
-      n_pos: Reingresos
-      fnr: FNR
-      ci_low_fnr: IC inferior
-      ci_high_fnr: IC superior
-    formats:
-      n: int
-      n_pos: int
-      fnr: f3
-      ci_low_fnr: f3
-      ci_high_fnr: f3
   tab_mitig:
     title: Mitigaciones evaluadas con atributos agrupados en el conjunto de prueba
     note: 'Raza: blanca, afroamericana y otra (hispana, asiática, otra y desconocida); edad: menores de 40, de 40 a 69 y de 70 o más años; por eso la línea base difiere de la {{ref:tab_model}}. Uso del atributo: en el entrenamiento (pondera) o en la decisión (cambia el puntaje o el umbral de cada
@@ -212,7 +179,7 @@ tables:
     title: Matriz de riesgos y condiciones medibles para un piloto de GlucoReadmit, con su cumplimiento actual
     note: 'P (probabilidad): B, sin mecanismo conocido; M, requiere un ataque, un desvío o un hecho futuro; A, el mecanismo se observa en esta auditoría o el uso propuesto lo presupone. I (impacto): B, ineficiencia; M, daño
       reversible; A, daño a la salud o a derechos de un grupo; MA, daño grave y masivo. Nivel según el producto, con B = 1, M = 2, A = 3 y MA = 4: crítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2. E1: entrada, antes
-      de la fase silenciosa; E2: entrada, antes de la asistida; P: permanencia, durante el uso. Hoy: C2, {{ref:fig_fnr}} y Tabla S23; C3, Tabla S6; C4, {{m:impact_per1000_flagged:int}}
+      de la fase silenciosa; E2: entrada, antes de la asistida; P: permanencia, durante el uso. Hoy: C2, {{ref:fig_fnr}} y Tablas S23 (por encuentro) y S24 (por paciente); C3, Tabla S6; C4, {{m:impact_per1000_flagged:int}}
       marcados frente a {{m:impact_per1000_capacity:int}} llamadas supuestas por cada 1 000 altas; C7, {{m:noise_flip_pct_sigma_0_5:f2}} % (n = {{m:noise_flip_n_sigma_0_5:int}}) y {{m:adv_flip_pct_1unit:f2}} % (n = {{m:adv_flip_n_1unit:int}}).
       Elaboración propia.'
     widths_cm:
@@ -229,7 +196,7 @@ tables:
       - 'AUROC local con IC no menor que el de la RL; si no, se usa la RL. Equipo de datos, semestral'
     - - 'C2. Equidad (E2; no se cumple)'
       - 'Discriminación indirecta: fairness (A / A, crítico)'
-      - 'Ningún grupo fiable, también indígena, rural o por idioma, con IC 95 % de la FNR sobre la global. Comité de equidad, trimestral'
+      - 'Ningún grupo fiable, también indígena, rural o por idioma, con IC 95 % por paciente de la FNR sobre la global. Comité de equidad, trimestral'
     - - 'C3. Calibración (E2; no se cumple)'
       - 'Descalibración: seguridad (A / M, alto)'
       - 'Brecha calibrada por grupo de hasta {{m:cfg_eo_difference_bound:f2}}, menos de la quinta parte de la tasa base. Equipo de datos, trimestral'
@@ -241,10 +208,10 @@ tables:
       - 'Anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % en un mes. Jefatura clínica, mensual'
     - - 'C6. Privacidad (E1; parcial)'
       - 'Reidentificación: privacidad (M / A, alto)'
-      - 'Sin pagador; seudonimización; evaluación de impacto; registros de al menos seis meses. Delegado de datos, anual'
+      - 'Sin pagador; seudonimización; k de al menos cinco en lo que se publique; evaluación de impacto; registros de al menos seis meses. Delegado de datos, anual'
     - - 'C7. Robustez (E2; no se cumple)'
       - 'Evasión y deriva: seguridad (M / A, alto)'
-      - 'Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; desmarcados por una unidad como máximo el 5 %. Seguridad, cada versión'
+      - 'Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; desmarcados al cambiar algún conteo en una unidad como máximo el 5 %. Seguridad, cada versión'
     - - 'C8. Trazabilidad (E1; parcial)'
       - 'Explicación incompleta: explicabilidad (A / M, alto)'
       - 'Registro de solo anexado de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad. Proveedor e institución, continua'

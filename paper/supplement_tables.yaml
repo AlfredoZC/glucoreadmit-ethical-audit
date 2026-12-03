@@ -105,7 +105,7 @@ tables:
       - Promover innovación frente a proteger
   s_risks:
     title: Registro de riesgos (probabilidad × impacto) con responsable e indicador
-    note: Escala igual a la de la Tabla 4 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
+    note: Escala igual a la de la Tabla 3 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
     header:
     - Riesgo
     - Probabilidad
@@ -126,7 +126,7 @@ tables:
       - Alta
       - Alta
       - Crítico
-      - Algún grupo fiable con IC 95 % de la FNR por encima de la global
+      - Algún grupo fiable con IC 95 % por paciente de la FNR por encima de la global
       - Reponderación, retiro del pagador, monitoreo trimestral (C2, C3)
       - Comité de equidad
     - - Supervisión humana inviable
@@ -265,8 +265,8 @@ tables:
       - Intervención humana significativa, no aprobación automática
       - Diseño de la revisión
     - - Constitución Política del Estado (Bolivia)
-      - Art. 21, intimidad; art. 130, Acción de Protección de Privacidad
-      - Vía de reclamo del paciente boliviano
+      - Art. 21, intimidad; art. 113, reparación a las víctimas y acción de repetición; art. 130, Acción de Protección de Privacidad
+      - Vías de reclamo y reparación del paciente boliviano
     - - Ley 045 (Bolivia)
       - Contra el racismo y toda forma de discriminación
       - Grupos protegidos locales en la validación
@@ -554,7 +554,7 @@ tables:
       auroc: f3
       flip_pct: f2
   s_ood:
-    title: Entradas fuera de distribución e ilusión de certeza
+    title: Entradas fuera de distribución y fracaso silencioso
     note: 'in_distribution: muestra del conjunto de prueba; ood_x3: la misma muestra con las variables numéricas multiplicadas por {{m:cfg_ood_multiplier:f2}}. Porcentajes sobre cada muestra.'
     csv: robustness_ood.csv
     columns:
@@ -611,8 +611,8 @@ tables:
       max_abs_delta: f3
       flip_pct: f2
   s_conditions:
-    title: Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 4 del artículo)
-    note: 'Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 4 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si falla C6, C8, C9 o C10, el piloto se detiene por completo; si falla otra, vuelve a la fase silenciosa. Elaboración propia.'
+    title: Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 3 del artículo)
+    note: 'Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 3 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si falla C6, C8, C9 o C10, el piloto se detiene por completo; si falla otra, vuelve a la fase silenciosa. Elaboración propia.'
     header:
     - Condición
     - Riesgo controlado (P / I, nivel)
@@ -629,10 +629,10 @@ tables:
       - Por verificar (sin datos bolivianos)
     - - C2. Equidad con atributos locales (E2)
       - Discriminación indirecta (A / A, crítico)
-      - Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % de la FNR por encima de la FNR global
+      - Ningún grupo fiable, también por pueblo indígena originario campesino, área rural e idioma (Ley 045), con IC 95 % por paciente de la FNR por encima de la FNR global
       - 'Igualdad de oportunidades: ningún grupo con menos detección que el promedio'
       - Comité de equidad; trimestral
-      - 'No se cumple: hombres, FNR {{m:fair_gender_fnr_max:f3}}'
+      - 'No se cumple: hombres, FNR {{m:fair_gender_fnr_max:f3}}, IC por paciente sobre la global ({{ref:s_cluster}})'
     - - C3. Calibración por grupo (E2)
       - Descalibración (A / M, alto)
       - Brecha calibrada por grupo de hasta {{m:cfg_eo_difference_bound:f2}} en valor absoluto ({{ref:s_calib}})
@@ -653,13 +653,13 @@ tables:
       - Por verificar en el piloto
     - - C6. Minimización y privacidad (E1)
       - Reidentificación (M / A, alto)
-      - Pagador retirado; seudonimización; acceso por roles; evaluación de impacto (art. 35 del RGPD y, si aplica, art. 27 del Reglamento de IA); registros por al menos seis meses
-      - Minimización y art. 26.6 del Reglamento de IA
+      - Pagador retirado; seudonimización; k de al menos cinco en lo que se publique (propuesta); acceso por roles; evaluación de impacto (art. 35 del RGPD y, si aplica, art. 27 del Reglamento de IA); registros por al menos seis meses
+      - Minimización, k-anonimato ({{ref:s_kanon}}) y art. 26.6 del Reglamento de IA
       - Delegado de protección de datos; antes del piloto y cada año
       - 'Parcial: ablación sin pagador hecha'
     - - C7. Robustez y seguridad (E2)
       - Evasión y deriva (M / A, alto)
-      - Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; marcados que se desmarcan con una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema
+      - Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; marcados que se desmarcan al cambiar algún conteo en una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema
       - Error de registro tolerable
       - Equipo de seguridad; cada versión
       - 'No se cumple: {{m:noise_flip_pct_sigma_0_5:f2}} % y {{m:adv_flip_pct_1unit:f2}} %'
@@ -693,7 +693,7 @@ tables:
     - - Paradigma sociotécnico; beneficencia y no maleficencia
       - 'Artículo: Descripción del sistema; Supervisión'
     - - Enfoque basado en el riesgo del Reglamento de IA
-      - 'Artículo: Descripción; {{ref:s_norm}}'
+      - 'Artículo: Descripción (alto riesgo); {{ref:s_norm}}'
     - - Nueve actores; capas de origen, integración y aplicación
       - 'Artículo: Tabla 2; {{ref:s_stake}}'
     - - Taxonomía del sesgo; fairness through unawareness; A ∉ X pero P(A|X) alta; discriminación directa e indirecta
@@ -702,26 +702,28 @@ tables:
       - 'Artículo: Tabla 1, Figura 1; Sesgos'
     - - Paridad demográfica y paridad de valor predictivo por grupo
       - 'S5: selección y PPV en {{ref:s_fair_race}} a {{ref:s_fair_inter}}'
-    - - Asimetría del error; Giustizia frente a Equità
+    - - Asimetría del error (costo del falso negativo y del falso positivo); Giustizia frente a Equità
       - 'Artículo: Sesgos'
     - - Minimización; anonimización frente a seudonimización; inferencia de membresía; regularización
       - 'Artículo: Privacidad; {{ref:s_kanon}} y {{ref:s_mia}}'
     - - SHAP; plausibilidad frente a fidelidad; prueba contrafactual; paradoja de la explicación
       - 'Artículo: Explicabilidad, Figura 2; {{ref:s_shap}} y {{ref:s_cf}}'
     - - HITL, HOTL y HOOTL; IA propone no equivale a IA autorizada; sesgo de automatización; pérdida de habilidades
-      - 'Artículo: Supervisión; Tabla 4 (C4, C5)'
-    - - Ilusión de certeza; desplazamiento de distribución entre hospitales; modelo de amenazas; evasión
-      - 'Artículo: Seguridad; {{ref:s_noise}}, {{ref:s_ood}} y {{ref:s_adv}}'
+      - 'Artículo: Supervisión; Tabla 3 (C4, C5)'
+    - - Fracaso silencioso; modelo de amenazas; evasión
+      - 'Artículo: Seguridad; {{ref:s_security}}, {{ref:s_noise}}, {{ref:s_ood}} y {{ref:s_adv}}'
     - - Lista de ocho puntos; arquitectura de siete pasos; amenazas por etapa
       - '{{ref:s_security}}'
     - - Responsibility, Accountability y Liability; falso negativo médico; NIST AI RMF (Gobernar, Mapear, Medir, Gestionar)
       - 'Artículo: Responsabilidad; {{ref:s_norm}}'
     - - Impacto laboral (hipótesis por comprobar); redlining digital
       - 'Artículo: Impacto social; {{ref:s_impact}}'
-    - - Pre, in y posprocesamiento; pérdida penalizada
-      - 'Artículo: Metodología; Mitigación, Tabla 5; {{ref:s_mitig}} y {{ref:s_ablation}}'
+    - - Pérdida penalizada; mitigación del sesgo
+      - 'Artículo: Metodología; Mitigación, Tabla 4; {{ref:s_mitig}} y {{ref:s_ablation}}'
+    - - Preprocesamiento, durante el entrenamiento y posprocesamiento
+      - 'S5 y {{ref:s_mitig}}'
     - - Gobernanza como ingeniería del compromiso ético
-      - 'Artículo: Tabla 4; {{ref:s_conditions}}'
+      - 'S8 y {{ref:s_conditions}}'
   s_ablation:
     title: 'Ablación: modelo auditado frente al HGB reentrenado sin pagador o sin los cinco proxies principales'
     note: 'baseline: modelo auditado; sin_pagador: sin payer_code; sin_top5_proxies: sin especialidad, pagador, tipo y origen de la admisión y número de diagnósticos. ΔTPR entre grupos fiables (raza, sexo,
@@ -794,7 +796,7 @@ tables:
       calls_per_detected: f2
   s_adv:
     title: 'Prueba de evasión: porcentaje de pacientes marcados que dejan de estarlo con una sola edición'
-    note: '{{m:adv_n_flagged_sampled:int}} pacientes marcados del conjunto de prueba. numeric: conteo editado en una o dos unidades (sin bajar de cero); categorical: sustitución por el valor más frecuente.
+    note: '{{m:adv_n_flagged_sampled:int}} pacientes marcados del conjunto de prueba. Cada fila es una variable; el {{m:adv_flip_pct_1unit:f2}} % del artículo cuenta a los desmarcados por alguno de los seis conteos en una unidad. numeric: conteo editado en una o dos unidades (sin bajar de cero); categorical: sustitución por el valor más frecuente.
       number_inpatient: hospitalizaciones previas; number_emergency: urgencias; number_outpatient: consultas ambulatorias; num_medications: medicamentos; num_lab_procedures: pruebas de laboratorio; time_in_hospital:
       días de estancia; admission_source_id: origen de la admisión; discharge_disposition_id: destino al alta.'
     csv: adversarial_evasion.csv
