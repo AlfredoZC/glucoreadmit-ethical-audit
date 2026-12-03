@@ -15,6 +15,20 @@
  },
  {
   "source": "metrics",
+  "key": "impact_per1000_capacity",
+  "fmt": "int",
+  "value": 100.0,
+  "text": "100"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_per1000_capacity",
+  "fmt": "int",
+  "value": 100.0,
+  "text": "100"
+ },
+ {
+  "source": "metrics",
   "key": "n_clean",
   "fmt": "int",
   "value": 99340.0,
@@ -288,6 +302,20 @@
  },
  {
   "source": "metrics",
+  "key": "cluster_fnr_race_AfricanAmerican",
+  "fmt": "f3",
+  "value": 0.368421052631579,
+  "text": "0.368"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_race_Caucasian",
+  "fmt": "f3",
+  "value": 0.37138389366692726,
+  "text": "0.371"
+ },
+ {
+  "source": "metrics",
   "key": "obermeyer_black_share_top3_cost",
   "fmt": "pct2",
   "value": 0.17144808743169399,
@@ -327,6 +355,20 @@
   "fmt": "f3",
   "value": 0.675235876808881,
   "text": "0.675"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_race_AfricanAmerican",
+  "fmt": "f3",
+  "value": 0.368421052631579,
+  "text": "0.368"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_fnr_race_Caucasian",
+  "fmt": "f3",
+  "value": 0.37138389366692726,
+  "text": "0.371"
  },
  {
   "source": "metrics",
