@@ -4,7 +4,7 @@ title_en: "Artificial intelligence ethics audit: discrimination in readmissions 
 title_pt: "Auditoria ética de inteligência artificial: discriminação em readmissões de pacientes com diabetes"
 received: "03-12-2026"
 author:
-  name: "José Alfredo Zambrana Cruz"
+  name: "Jose Alfredo Zambrana Cruz"
   career: "Ingeniería en Inteligencia Artificial"
   faculty: "Facultad de Ingeniería"
   university: "Universidad Católica Boliviana \"San Pablo\""
@@ -17,11 +17,11 @@ abstract_pt: "Realizou-se uma auditoria ética do GlucoReadmit, sistema hipotét
 keywords_es: [inteligencia artificial, ética, discriminación]
 keywords_en: [artificial intelligence, ethics, discrimination]
 keywords_pt: [inteligência artificial, ética, discriminação]
-about_author: "José Alfredo Zambrana Cruz es estudiante de la licenciatura en Ingeniería en Inteligencia Artificial de la Universidad Católica Boliviana \"San Pablo\", sede Santa Cruz de la Sierra. Su investigación se centra en auditorías reproducibles de modelos clínicos y en equidad algorítmica."
+about_author: "Jose Alfredo Zambrana Cruz es estudiante de la licenciatura en Ingeniería en Inteligencia Artificial de la Universidad Católica Boliviana \"San Pablo\", sede Santa Cruz de la Sierra."
 funding: "Con recursos propios."
 interests: "Declara no tener ningún conflicto de intereses, que puedan haber influido en los resultados obtenidos o las interpretaciones propuestas."
 consent: "El estudio se realizó respetando el Código de ética y buenas prácticas editoriales de publicación; solo se usaron datos públicos desidentificados."
-rights: "Copyright © 2026 por José Alfredo Zambrana Cruz. Este texto está protegido por la Licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0). Usted es libre para compartir, copiar y redistribuir el material en cualquier medio o formato y adaptar el documento, remezclar, transformar y crear a partir del material para cualquier propósito, incluso comercialmente, siempre que cumpla la condición de atribución: usted debe reconocer el crédito de una obra de manera adecuada, proporcionar un enlace a la licencia, e indicar si se han realizado cambios. Puede hacerlo en cualquier forma razonable, pero no de forma tal que sugiera que tiene el apoyo del licenciante o lo recibe por el uso que hace."
+rights: "Copyright © 2026 por Jose Alfredo Zambrana Cruz. Este texto está protegido por la Licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0). Usted es libre para compartir, copiar y redistribuir el material en cualquier medio o formato y adaptar el documento, remezclar, transformar y crear a partir del material para cualquier propósito, incluso comercialmente, siempre que cumpla la condición de atribución: usted debe reconocer el crédito de una obra de manera adecuada, proporcionar un enlace a la licencia, e indicar si se han realizado cambios. Puede hacerlo en cualquier forma razonable, pero no de forma tal que sugiera que tiene el apoyo del licenciante o lo recibe por el uso que hace."
 ---
 
 # Introducción
@@ -34,7 +34,7 @@ Los estudios sobre el conjunto de reingresos diabéticos más usado describen su
 
 ## Diseño, sistema y datos
 
-El enfoque es mixto: auditoría algorítmica y análisis normativo europeo y boliviano. GlucoReadmit es hipotético y se sitúa en un hospital público del Sistema Único de Salud: al firmarse el alta muestra a la enfermería de altas y al médico la probabilidad calibrada, si el paciente queda marcado y las tres variables que más pesan, y sugiere una llamada, que el profesional confirma o anula con motivo. Sus entradas son admisión, alta y destino, estancia, especialidad, pagador, pruebas, procedimientos, medicamentos, diagnósticos, visitas e internaciones previas, glucosa, HbA1c y antidiabéticos. Los datos se buscaron en Google Dataset Search, data.who.int y data.gov, y la literatura con Perplexity, Consensus y Litmaps.
+El enfoque es mixto: auditoría algorítmica y análisis normativo europeo y boliviano. GlucoReadmit es hipotético y se sitúa en un hospital público del Sistema Único de Salud: al firmarse el alta muestra a la enfermería de altas y al médico la probabilidad calibrada, si el paciente queda marcado y las tres variables que más pesan, y sugiere una llamada, que el profesional confirma o anula con motivo. Sus entradas son admisión, alta y destino, estancia, especialidad, pagador, pruebas, procedimientos, medicamentos, diagnósticos, visitas e internaciones previas, glucosa, HbA1c y antidiabéticos. Los datos y la literatura se localizaron con búsquedas web y se verificaron en las fuentes originales, Crossref y OpenAlex.
 
 Se usó el conjunto UCI Diabetes 130-US hospitals (1999–2008, CC BY 4.0), con etiqueta de reingreso antes de 30 días. Tras excluir fallecimientos, cuidados paliativos y sexo inválido quedan {{m:n_clean:int}} de {{m:n_raw:int}} encuentros, de {{m:n_patients:int}} pacientes, con una tasa base de {{m:readmit_rate_clean:f3}}, separados por paciente en entrenamiento ({{m:n_train:int}}), validación ({{m:n_val:int}}) y prueba ({{m:n_test:int}}); raza, sexo y edad no son entradas. Se comparó un HistGradientBoosting (HGB, caja negra auditada) con una regresión logística (RL, caja de cristal), con umbral de Youden y calibración isotónica.
 
