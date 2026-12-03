@@ -48,7 +48,7 @@ Los grupos se consideran confiables si tienen al menos 100 encuentros y 30 posit
 
 FNR global: 0.366. Por sexo, la FNR de hombres menos la de mujeres es 0.077 con IC por remuestreo de pacientes [0.020; 0.128]. FNR de hombres: 0.409 [0.370; 0.450]; de mujeres: 0.332 [0.299; 0.369].
 
-Las variables de entrada permiten reconstruir la raza: AUROC 0.743 con gradient boosting y 0.711 con regresión logística (validación cruzada agrupada por paciente). Ablaciones sobre el modelo auditado, reentrenado con el mismo procedimiento:
+Las variables de entrada permiten distinguir la raza blanca de la afroamericana: AUROC 0.743 con gradient boosting y 0.711 con regresión logística (validación cruzada agrupada por paciente). Ablaciones sobre el modelo auditado, reentrenado con el mismo procedimiento:
 
 | Variante | AUROC | Diferencia de TPR (raza) | Diferencia de TPR (edad) | AUROC de fuga de raza |
 | --- | --- | --- | --- | --- |

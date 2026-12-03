@@ -149,7 +149,7 @@ def render(metrics: dict) -> str:
         f"{M.n('cluster_fnr_gap_gender')} con IC por remuestreo de pacientes {M.ci('cluster_fnr_gap_gender')}. "
         f"FNR de hombres: {M.n('cluster_fnr_gender_Male')} {M.ci('cluster_fnr_gender_Male')}; de mujeres: "
         f"{M.n('cluster_fnr_gender_Female')} {M.ci('cluster_fnr_gender_Female')}.\n")
-    add(f"Las variables de entrada permiten reconstruir la raza: AUROC {M.n('race_leakage_auc')} con gradient boosting y "
+    add(f"Las variables de entrada permiten distinguir la raza blanca de la afroamericana: AUROC {M.n('race_leakage_auc')} con gradient boosting y "
         f"{M.n('race_leakage_auc_logreg')} con regresión logística (validación cruzada agrupada por paciente). "
         "Ablaciones sobre el modelo auditado, reentrenado con el mismo procedimiento:\n")
     add(_table(["Variante", "AUROC", "Diferencia de TPR (raza)", "Diferencia de TPR (edad)", "AUROC de fuga de raza"], [
