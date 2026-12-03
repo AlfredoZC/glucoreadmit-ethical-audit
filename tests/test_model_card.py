@@ -84,3 +84,19 @@ def test_card_calls_the_cap_an_assumed_call_capacity_not_review_capacity():
     assert "100 llamadas de seguimiento por cada 1 000 altas" in txt
     assert "no es capacidad de revisión humana" in txt
     assert "no hay un proceso de revisión humana implementado" in txt
+
+
+def test_card_has_explainability_section_from_metrics():
+    m = _metrics()
+    txt = mc.render(m)
+    assert "## Explicabilidad" in txt
+    sec = txt.split("## Explicabilidad")[1].split("\n## ")[0]
+    for feat in m["shap_top5"]:
+        assert feat in sec
+    assert f"{m['shap_stability_spearman']:.3f}" in sec
+    assert f"{m['cf_payer_flip_pct_max']:.2f} %" in sec and f"{m['cf_admission_flip_pct']:.2f} %" in sec
+    assert f"{m['cf_payer_flip_n_max']:,}".replace(",", " ") in sec
+    assert f"{m['cf_admission_flip_n']:,}".replace(",", " ") in sec
+    assert f"{m['cf_n_test']:,}".replace(",", " ") in sec
+    assert "máximo" in sec and "importancia global" in sec
+    assert "no es fiel" not in sec and "infiel" not in sec

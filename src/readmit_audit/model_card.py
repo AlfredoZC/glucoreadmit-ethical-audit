@@ -201,6 +201,17 @@ def render(metrics: dict) -> str:
         f"casos de prueba ({M.p('abstention_pct_escalated')}) y la regla por capacidad marcaría {M.i('abstention_cap10_n_escalated')}; "
         "no hay un proceso de revisión humana implementado en este repositorio.\n")
 
+    top5 = metrics.get("shap_top5")
+    top5_txt = ", ".join(str(x) for x in top5) if isinstance(top5, list) and top5 else NA
+    add("## Explicabilidad\n")
+    add(f"Las cinco variables con mayor importancia global SHAP en una muestra de {M.i('cfg_shap_sample')} encuentros son, en "
+        f"orden: {top5_txt}. La estabilidad del ranking, medida con la correlación de Spearman, es {M.n('shap_stability_spearman')}. "
+        "La importancia global no muestra cuántas decisiones cambian.\n")
+    add(f"Prueba contrafactual sobre {M.i('cf_n_test')} encuentros de prueba: al cambiar el pagador, la decisión se invierte como "
+        f"máximo en {M.p('cf_payer_flip_pct_max')} ({M.i('cf_payer_flip_n_max')} encuentros); al cambiar la procedencia del "
+        f"ingreso, en {M.p('cf_admission_flip_pct')} ({M.i('cf_admission_flip_n')} encuentros). Los porcentajes del pagador y de "
+        "la procedencia son máximos sobre los valores probados.\n")
+
     add("## Límites\n")
     add("- Los datos son de hospitales de Estados Unidos entre 1999 y 2008; no hay validación externa ni temporal.\n"
         "- La etiqueta es un reingreso a 30 días registrado en la misma base; no mide necesidad clínica.\n"

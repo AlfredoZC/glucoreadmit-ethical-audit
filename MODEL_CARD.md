@@ -98,6 +98,12 @@ Reidentificación (un registro por paciente, 69 987 pacientes): con edad, sexo y
 
 Simulación de escalamiento: la banda de incertidumbre marcaría 8 151 de 14 901 casos de prueba (54.70 %) y la regla por capacidad marcaría 1 490; no hay un proceso de revisión humana implementado en este repositorio.
 
+## Explicabilidad
+
+Las cinco variables con mayor importancia global SHAP en una muestra de 2 000 encuentros son, en orden: number_inpatient, discharge_disposition_id, diag_1_group, number_diagnoses, medical_specialty. La estabilidad del ranking, medida con la correlación de Spearman, es 0.998. La importancia global no muestra cuántas decisiones cambian.
+
+Prueba contrafactual sobre 14 901 encuentros de prueba: al cambiar el pagador, la decisión se invierte como máximo en 6.48 % (966 encuentros); al cambiar la procedencia del ingreso, en 1.71 % (255 encuentros). Los porcentajes del pagador y de la procedencia son máximos sobre los valores probados.
+
 ## Límites
 
 - Los datos son de hospitales de Estados Unidos entre 1999 y 2008; no hay validación externa ni temporal.
