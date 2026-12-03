@@ -99,6 +99,20 @@
  },
  {
   "source": "metrics",
+  "key": "cap_fnr_Male",
+  "fmt": "f3",
+  "value": 0.7709720372836218,
+  "text": "0.771"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_fnr_Female",
+  "fmt": "f3",
+  "value": 0.7412882787750792,
+  "text": "0.741"
+ },
+ {
+  "source": "metrics",
   "key": "cap_fnr_age_group_80_90",
   "fmt": "f3",
   "value": 0.8231511254019293,
@@ -243,6 +257,34 @@
   "fmt": "f3",
   "value": 0.7168991692645788,
   "text": "0.717"
+ },
+ {
+  "source": "metrics",
+  "key": "abl_baseline_selection_rate",
+  "fmt": "pct2",
+  "value": 0.412589759076572,
+  "text": "41.26 %"
+ },
+ {
+  "source": "metrics",
+  "key": "abl_nopayer_selection_rate",
+  "fmt": "pct2",
+  "value": 0.4580900610697269,
+  "text": "45.81 %"
+ },
+ {
+  "source": "metrics",
+  "key": "abl_baseline_race_delta_fpr",
+  "fmt": "f3",
+  "value": 0.011892590223019528,
+  "text": "0.012"
+ },
+ {
+  "source": "metrics",
+  "key": "abl_nopayer_race_delta_fpr",
+  "fmt": "f3",
+  "value": 0.04901900359527478,
+  "text": "0.049"
  },
  {
   "source": "metrics",
@@ -657,46 +699,219 @@
   "text": "3.57"
  },
  {
-  "source": "metrics",
-  "key": "mitig_age_baseline_delta_tpr",
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
   "fmt": "f3",
   "value": 0.06352672750977839,
   "text": "0.064"
  },
  {
-  "source": "metrics",
-  "key": "mitig_age_reweighing_delta_tpr",
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
   "fmt": "f3",
   "value": 0.041362451108213905,
   "text": "0.041"
  },
  {
-  "source": "metrics",
-  "key": "mitig_age_baseline_delta_tpr_ci_low",
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
   "fmt": "f3",
-  "value": 0.020915945552788133,
-  "text": "0.021"
+  "value": 0.07573171975388382,
+  "text": "0.076"
  },
  {
-  "source": "metrics",
-  "key": "mitig_age_baseline_delta_tpr_ci_high",
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
   "fmt": "f3",
-  "value": 0.15618615800283533,
-  "text": "0.156"
+  "value": 0.05469107551487418,
+  "text": "0.055"
  },
  {
-  "source": "metrics",
-  "key": "mitig_age_baseline_delta_tpr",
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.09447779962099073,
+  "text": "0.094"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.10917680604997959,
+  "text": "0.109"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.07573171975388382,
+  "text": "0.076"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.09312302410170992,
+  "text": "0.093"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.09447779962099073,
+  "text": "0.094"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.18123640244168765,
+  "text": "0.181"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
   "fmt": "f3",
   "value": 0.06352672750977839,
   "text": "0.064"
  },
  {
-  "source": "metrics",
-  "key": "mitig_age_reweighing_delta_tpr",
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.06551861062927122,
+  "text": "0.066"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.06352672750977839,
+  "text": "0.064"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
   "fmt": "f3",
   "value": 0.041362451108213905,
   "text": "0.041"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.07573171975388382,
+  "text": "0.076"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.05469107551487418,
+  "text": "0.055"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.09447779962099073,
+  "text": "0.094"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.10917680604997959,
+  "text": "0.109"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.07573171975388382,
+  "text": "0.076"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.09312302410170992,
+  "text": "0.093"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.07573171975388382,
+  "text": "0.076"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.041431825135126,
+  "text": "0.041"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.09447779962099073,
+  "text": "0.094"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_fpr",
+  "fmt": "f3",
+  "value": 0.18123640244168765,
+  "text": "0.181"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.06352672750977839,
+  "text": "0.064"
+ },
+ {
+  "source": "csv",
+  "file": "mitigation.csv",
+  "column": "delta_tpr",
+  "fmt": "f3",
+  "value": 0.06551861062927122,
+  "text": "0.066"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_eo_difference_bound",
+  "fmt": "f2",
+  "value": 0.02,
+  "text": "0.02"
  },
  {
   "source": "metrics",
@@ -725,6 +940,13 @@
   "fmt": "f2",
   "value": 32.85,
   "text": "32.85"
+ },
+ {
+  "source": "metrics",
+  "key": "cfg_eo_difference_bound",
+  "fmt": "f2",
+  "value": 0.02,
+  "text": "0.02"
  },
  {
   "source": "metrics",

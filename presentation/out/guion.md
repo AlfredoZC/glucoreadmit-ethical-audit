@@ -10,9 +10,9 @@ _117 palabras · ≈ 48 s_
 
 ## Diapositiva 2
 
-GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y el profesional confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: concentrar llamadas y citas tempranas en quienes más lo necesitan, con una capacidad supuesta del proyecto, no medida en un hospital. El Reglamento europeo de inteligencia artificial no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones sanitarias; no rige en Bolivia, lo uso como estándar de referencia y, por su efecto en la salud, lo trato como de alto riesgo. En el marco del curso, una diagnosis médica es crítica: supervisión humana y explicabilidad.
+GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y él confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: concentrar llamadas y citas tempranas en quienes más lo necesitan, con una capacidad supuesta, no medida en un hospital. El Reglamento europeo no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones sanitarias; no rige en Bolivia y lo uso como referencia. En el marco del curso, el diagnóstico médico es un caso crítico, con supervisión humana y explicabilidad; GlucoReadmit no diagnostica, estima un riesgo, y aplico el marco por analogía.
 
-_119 palabras · ≈ 49 s_
+_114 palabras · ≈ 47 s_
 
 ## Diapositiva 3
 
@@ -22,27 +22,27 @@ _111 palabras · ≈ 46 s_
 
 ## Diapositiva 4
 
-Aquí está el hallazgo central de fairness. Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global, 0.366. Con el umbral auditado, el hallazgo robusto es por sexo: FNR de 0.409 en hombres y 0.332 en mujeres, con una diferencia pareada por paciente de 0.077, intervalo de 0.020 a 0.128. Con la capacidad supuesta, la diferencia por sexo no se distingue, y es el tramo de ochenta a noventa años, con 0.823, el que supera la global. La brecha por edad, Delta TPR de 0.284, viene de un tramo pequeño, de veinte a treinta años, con FNR de 0.151. La racial, 0.121, es frágil. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases positiva y negativa.
+Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global, 0.366. Con el umbral auditado, el hallazgo robusto es por sexo: FNR de 0.409 en hombres y 0.332 en mujeres, con una diferencia de 0.077, intervalo de 0.020 a 0.128, remuestreando pacientes completos. Con la capacidad supuesta los hombres siguen con mayor FNR, 0.771 frente a 0.741, pero la diferencia ya no se distingue; supera la global el tramo de ochenta a noventa años, con 0.823. La brecha por edad, Delta TPR de 0.284, viene de un tramo pequeño, de veinte a treinta años, con FNR de 0.151. La racial, 0.121, es frágil. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases.
 
-_145 palabras · ≈ 60 s_
+_141 palabras · ≈ 58 s_
 
 ## Diapositiva 5
 
-El sistema nunca recibe la raza: es fairness through unawareness. Pero la raza no está en X y, aun así, la probabilidad de la raza dado X es alta: las entradas la reconstruyen con un AUROC de 0.743. Aun quitando los cinco proxies principales, solo baja a 0.665. Retirar solo el pagador cuesta poca discriminación, con un AUROC de 0.675 frente a 0.679, y baja la fuga a 0.717: la ceguera no basta, pero quitar el pagador ayuda. A la derecha, el caso de Obermeyer, con datos sintéticos: cuando la etiqueta es el costo, los pacientes negros son el 17.14 % del tres por ciento de mayor riesgo; con la necesidad llegan al 25.00 %. La etiqueta también discrimina.
+El sistema nunca recibe la raza: es fairness through unawareness. Pero las entradas la reconstruyen con un AUROC de 0.743. Aun quitando los cinco proxies principales, solo baja a 0.665. Retirar solo el pagador cuesta poca capacidad predictiva, con un AUROC de 0.675 frente a 0.679, pero la fuga solo baja a 0.717, marca a más altas, de 41.26 % a 45.81 %, y la brecha de falsos positivos por raza sube de 0.012 a 0.049: la ceguera no basta, y quitar el pagador tiene costos. A la derecha, el caso de Obermeyer, con datos sintéticos: con el costo como etiqueta, los pacientes negros son el 17.14 % del tres por ciento de mayor riesgo; con la necesidad, el 25.00 %.
 
-_119 palabras · ≈ 49 s_
+_121 palabras · ≈ 50 s_
 
 ## Diapositiva 6
 
-En explicabilidad, SHAP muestra que lo que más pesa es plausible: hospitalizaciones previas, destino al alta y diagnóstico principal, con una importancia de 0.264 para la primera. Pero plausibilidad no es fidelidad: en la prueba contrafactual cambiamos solo el seguro del paciente, y hasta un 6.48 por ciento de las decisiones cambia, aunque el pagador es intermedio en SHAP. En privacidad, con nueve cuasi-identificadores, el conjunto que llamo QI3, el 56.81 por ciento de los pacientes es único en la muestra: eso no mide la probabilidad de reidentificación, pero desidentificar no la impide. La buena noticia: el ataque de inferencia de membresía queda en 0.506, el azar.
+En explicabilidad, SHAP muestra que lo que más pesa es plausible: hospitalizaciones previas, destino al alta y diagnóstico principal, con una importancia de 0.264 para la primera. Pero plausibilidad no es fidelidad: en la prueba contrafactual cambiamos solo el seguro del paciente, y hasta un 6.48 por ciento de las decisiones cambia. La importancia global de SHAP no muestra cuántas decisiones cambian. En privacidad, con nueve cuasi-identificadores, el conjunto que llamo QI3, el 56.81 por ciento de los pacientes es único en la muestra: eso no mide la probabilidad de reidentificación, pero desidentificar no la impide. La buena noticia: el ataque de inferencia de membresía queda en 0.506, el azar.
 
-_107 palabras · ≈ 44 s_
+_110 palabras · ≈ 46 s_
 
 ## Diapositiva 7
 
-Un humano en el circuito solo funciona si puede hacer su trabajo. A la izquierda, la demo del repositorio: su panel de decisión es funcionalidad de la demo, no una revisión que esté funcionando en un hospital. Una banda fija de escalamiento enviaría a un humano el 54.70 por ciento de los casos, inviable frente a una capacidad supuesta del 10 por ciento. Con entradas numéricas triplicadas, la probabilidad calibrada media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: el modelo no avisa de que la entrada es anómala; no es más confianza. Y cambiar en una unidad un conteo editable desmarca al 32.85 por ciento de una muestra de 2 000 marcados. Responsibility, del proveedor; Accountability, del profesional y de la institución que despliega; Liability, según el derecho de daños aplicable.
+A la izquierda, la demo del repositorio: su panel de decisión es de la demo, no una revisión en funcionamiento. Una banda fija de escalamiento enviaría a un humano el 54.70 por ciento de los casos, inviable frente a una capacidad supuesta de llamadas del 10 por ciento. Con entradas numéricas triplicadas, la probabilidad calibrada media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: el modelo no avisa de que la entrada es anómala. Y cambiar en una unidad un conteo editable desmarca al 32.85 por ciento de una muestra de 2 000 marcados. Responsibility, del proveedor; Accountability, del profesional y la institución; Liability, según el derecho de daños aplicable.
 
-_138 palabras · ≈ 57 s_
+_116 palabras · ≈ 48 s_
 
 ## Diapositiva 8
 
@@ -52,20 +52,20 @@ _97 palabras · ≈ 40 s_
 
 ## Diapositiva 9
 
-¿Cuánto cuesta la equidad? Comparé técnicas con atributos agrupados; por eso estas cifras no se comparan con las de la diapositiva cuatro. La reponderación reduce la brecha por edad, de 0.064 a 0.041, sin perder exactitud. En raza también la reduce, pero marca a más de la mitad de las altas. Los umbrales por grupo y CorrelationRemover logran brechas menores, pero usan el atributo sensible al decidir: dos pacientes clínicamente idénticos reciben trato distinto; y los umbrales por grupo y el gradiente exponenciado deciden además con un sorteo. Todos los intervalos se superponen con la línea base, por ejemplo de 0.021 a 0.156 en edad: ninguna mitigación es concluyente.  La mitigación de fondo es redefinir la etiqueta.
+¿Cuánto cuesta la equidad? Comparé técnicas con atributos agrupados; no se comparan con la diapositiva cuatro. Miro dos brechas: ΔTPR, de verdaderos positivos, y ΔFPR, de falsos positivos. La reponderación baja la brecha por edad, de 0.064 a 0.041, sin perder exactitud; en raza la baja, de 0.076 a 0.055, pero marca a más de la mitad de las altas y sube la ΔFPR, de 0.094 a 0.109. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de 0.076 a 0.093. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de 0.094 a 0.181, y en edad no mejora: de 0.064 a 0.066. Ambos usan el atributo sensible: pacientes idénticos reciben trato distinto; los umbrales además deciden con un sorteo. Todos los intervalos se superponen con la línea base: ninguna mitigación es concluyente.
 
-_117 palabras · ≈ 48 s_
+_134 palabras · ≈ 55 s_
 
 ## Diapositiva 10
 
-Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto en dos fases, siempre como apoyo a la decisión: una silenciosa, que calcula sin mostrar sugerencias, y una asistida. Los umbrales son criterio del autor, a fijar con el hospital. Hoy no se cumplen cuatro condiciones: equidad; calibración; capacidad, con 413 marcados frente a 100 llamadas supuestas por cada mil altas; y robustez, con 15.12 por ciento de decisiones que cambian con ruido y 32.85 por ciento con evasión. Dos están por verificar, dos son parciales y dos pendientes. Si una condición exigida deja de cumplirse, el piloto vuelve a la fase silenciosa.
+Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto en dos fases, siempre como apoyo: una silenciosa, que calcula sin mostrar sugerencias, y una asistida. Hoy no se cumplen cuatro condiciones: equidad, con el intervalo de la FNR de algún grupo por encima de la global; calibración, con un límite de 0.02 por grupo; capacidad, con 413 marcados frente a 100 llamadas supuestas por cada mil altas; y robustez, con 15.12 por ciento de decisiones que cambian con ruido y 32.85 por ciento con evasión. Dos están por verificar, dos son parciales y dos pendientes. Si falla privacidad, trazabilidad, reclamación o finalidad, el piloto se detiene por completo; si falla otra condición, vuelve a la fase silenciosa.
 
-_108 palabras · ≈ 45 s_
+_123 palabras · ≈ 51 s_
 
 ## Diapositiva 11
 
-Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide reconstruir la raza ni repartir de forma desigual los falsos negativos, que afectan más a los hombres; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. El código y los resultados son públicos, y el material suplementario está enlazado en pantalla. Abajo dejo las referencias clave: Obermeyer, Kleinberg, Ghassemi, el conjunto de datos de Clore y colaboradores y el Reglamento europeo de inteligencia artificial. Muchas gracias por su atención. Con gusto respondo sus preguntas.
+Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide reconstruir la raza ni repartir de forma desigual los falsos negativos, que con el umbral auditado afectan más a los hombres; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. El código y los resultados son públicos, y el material suplementario está enlazado en pantalla. Abajo dejo las referencias clave: Obermeyer, Kleinberg, Ghassemi, el conjunto de datos de Clore y colaboradores y el Reglamento europeo de inteligencia artificial. Muchas gracias por su atención. Con gusto respondo sus preguntas.
 
-_101 palabras · ≈ 42 s_
+_105 palabras · ≈ 43 s_
 
-**Total: 1279 palabras · ≈ 8.8 min**
+**Total: 1289 palabras · ≈ 8.9 min**
