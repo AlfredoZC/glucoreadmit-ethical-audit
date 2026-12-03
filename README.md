@@ -3,6 +3,32 @@
 Modelo (hipotético) de predicción de reingreso hospitalario a 30 días en pacientes diabéticos
 (UCI *Diabetes 130-US hospitals*), que se audita después en equidad, SHAP, privacidad y mitigación.
 
+## Entregables
+
+| Entregable | Archivo |
+|---|---|
+| Artículo (Word, formato Revista 3i) | [`entregables/articulo.docx`](entregables/articulo.docx) |
+| Artículo (PDF) | [`entregables/articulo.pdf`](entregables/articulo.pdf) |
+| Presentación (11 diapositivas, notas del orador incluidas) | [`entregables/presentacion.pptx`](entregables/presentacion.pptx) |
+| Guion de la exposición (unos 9 minutos) | [`entregables/guion.md`](entregables/guion.md) |
+| Material suplementario (Tablas S1 a S29) | [`MATERIAL_SUPLEMENTARIO.md`](MATERIAL_SUPLEMENTARIO.md) |
+| Ficha de modelo | [`MODEL_CARD.md`](MODEL_CARD.md) |
+| Código de la auditoría | [`src/readmit_audit/`](src/readmit_audit), [`scripts/run_all.py`](scripts/run_all.py), [`tests/`](tests) |
+| Resultados (cifras, tablas y figuras del artículo) | [`results/metrics.json`](results/metrics.json), [`results/tables/`](results/tables), [`results/figures/`](results/figures) |
+| Demo de apoyo a la decisión | [`app/`](app) (capturas en [`app/screenshots/`](app/screenshots)) |
+| Decisiones de diseño | [`docs/adr/`](docs/adr) |
+
+Todas las cifras del artículo, del suplemento y de la presentación se insertan desde `results/` mediante
+marcadores, y los verificadores de `paper/checks/` comprueban que coinciden.
+
+## Demo
+Requiere haber corrido la auditoría una vez (crea los modelos en `results/cache/`, no versionado):
+```bash
+.venv/Scripts/python.exe -X utf8 scripts/run_all.py
+uv pip install --python .venv/Scripts/python.exe -e ".[app]"
+.venv/Scripts/python.exe -m streamlit run app/streamlit_app.py   # solo en 127.0.0.1
+```
+
 ## Instalación
 ```bash
 uv venv --python 3.13 .venv
