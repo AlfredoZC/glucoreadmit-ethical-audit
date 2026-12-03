@@ -90,7 +90,7 @@ admission\\_source\\_id \| \d{1,2} \|
 \bnegativos de 0\.93 en menores de 40 años\b
 \bnegativos de 0\.32 en mujeres y 0\.30 en hombres\b
 # Capacity sensitivity range (constants in src/readmit_audit/capacity_audit.py) and the single capacities of that range
-\bsensibilidad de 5 a 40\s%
+\bcapacidad de 5 a 40\s%
 \bcon 5\s% a\b
 \bcon 40\s%
 # Noise level tested (NOISE_SIGMAS in src/readmit_audit/robustness.py)

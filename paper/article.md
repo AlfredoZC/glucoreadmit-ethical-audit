@@ -40,7 +40,7 @@ Se usó el conjunto UCI Diabetes 130-US hospitals (1999–2008, CC BY 4.0), con 
 
 ## Protocolo de auditoría
 
-Por grupo se calcularon selección, sensibilidad (TPR), tasas de falsos positivos (FPR) y negativos (FNR, complemento de la TPR) y valor predictivo positivo (PPV), y las brechas de {{ref:eq_eo}} entre grupos fiables, con al menos {{m:cfg_min_n:int}} encuentros y {{m:cfg_min_pos:int}} positivos. Los intervalos del 95 % remuestrean encuentros, salvo los de la diferencia pareada por sexo, que remuestrean pacientes. Además del umbral de Youden se evaluó un punto de operación que marca la fracción {{m:cfg_capacity_pct:f2}} de mayor puntaje, con sensibilidad de 5 a 40 %. La fuga se midió prediciendo la raza blanca frente a la afroamericana, y el HGB se reentrenó sin el pagador y sin los cinco proxies con mayor V de Cramér.
+Por grupo se calcularon selección, sensibilidad (TPR), tasas de falsos positivos (FPR) y negativos (FNR, complemento de la TPR) y valor predictivo positivo (PPV), y las brechas de {{ref:eq_eo}} entre grupos fiables, con al menos {{m:cfg_min_n:int}} encuentros y {{m:cfg_min_pos:int}} positivos. Los intervalos del 95 % remuestrean encuentros, salvo los de la diferencia pareada por sexo, que remuestrean pacientes. Además del umbral de Youden se evaluó un punto de operación que marca la fracción {{m:cfg_capacity_pct:f2}} de mayor puntaje, y se varió la capacidad de 5 a 40 %. La fuga se midió prediciendo la raza blanca frente a la afroamericana, y el HGB se reentrenó sin el pagador y sin los cinco proxies con mayor V de Cramér.
 
 {{eq:eq_eo}}
 
