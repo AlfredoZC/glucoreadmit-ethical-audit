@@ -10335,10 +10335,24 @@
  },
  {
   "source": "metrics",
+  "key": "gvr_cap_n_hypotheses",
+  "fmt": "int",
+  "value": 12,
+  "text": "12"
+ },
+ {
+  "source": "metrics",
   "key": "gvr_cap_n_groups",
   "fmt": "int",
   "value": 13,
   "text": "13"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_n_hypotheses",
+  "fmt": "int",
+  "value": 12,
+  "text": "12"
  },
  {
   "source": "metrics",
@@ -10370,10 +10384,24 @@
  },
  {
   "source": "metrics",
+  "key": "gvr_cap_age_group_80_90_p_mcse",
+  "fmt": "f3",
+  "value": 0.001995995991979944,
+  "text": "0.002"
+ },
+ {
+  "source": "metrics",
   "key": "gvr_cap_age_group_80_90_p_holm",
   "fmt": "f3",
-  "value": 0.052000000000000005,
-  "text": "0.052"
+  "value": 0.048,
+  "text": "0.048"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_cap_n_hypotheses",
+  "fmt": "int",
+  "value": 12,
+  "text": "12"
  },
  {
   "source": "metrics",
@@ -10393,8 +10421,15 @@
   "source": "metrics",
   "key": "gvr_youden_gender_Male_p_holm",
   "fmt": "f3",
-  "value": 0.13,
-  "text": "0.130"
+  "value": 0.12,
+  "text": "0.120"
+ },
+ {
+  "source": "metrics",
+  "key": "gvr_youden_n_hypotheses",
+  "fmt": "int",
+  "value": 12,
+  "text": "12"
  },
  {
   "source": "csv",
@@ -11796,8 +11831,8 @@
   "source": "metrics",
   "key": "gvr_cap_race_Hispanic_p_holm",
   "fmt": "f3",
-  "value": 0.672,
-  "text": "0.672"
+  "value": 0.616,
+  "text": "0.616"
  },
  {
   "source": "metrics",
@@ -11901,8 +11936,8 @@
   "source": "metrics",
   "key": "gvr_youden_gender_Female_p_holm",
   "fmt": "f3",
-  "value": 0.13,
-  "text": "0.130"
+  "value": 0.12,
+  "text": "0.120"
  },
  {
   "source": "metrics",
@@ -11971,8 +12006,8 @@
   "source": "metrics",
   "key": "gvr_youden_gender_Male_p_holm",
   "fmt": "f3",
-  "value": 0.13,
-  "text": "0.130"
+  "value": 0.12,
+  "text": "0.120"
  },
  {
   "source": "metrics",
@@ -12286,8 +12321,8 @@
   "source": "metrics",
   "key": "gvr_cap_age_group_60_70_p_holm",
   "fmt": "f3",
-  "value": 1.0,
-  "text": "1.000"
+  "value": 0.94,
+  "text": "0.940"
  },
  {
   "source": "metrics",
@@ -12426,8 +12461,8 @@
   "source": "metrics",
   "key": "gvr_cap_age_group_80_90_p_holm",
   "fmt": "f3",
-  "value": 0.052000000000000005,
-  "text": "0.052"
+  "value": 0.048,
+  "text": "0.048"
  },
  {
   "source": "metrics",
@@ -12543,10 +12578,10 @@
  },
  {
   "source": "metrics",
-  "key": "gvr_cap_n_groups",
+  "key": "gvr_cap_n_hypotheses",
   "fmt": "int",
-  "value": 13,
-  "text": "13"
+  "value": 12,
+  "text": "12"
  },
  {
   "source": "metrics",

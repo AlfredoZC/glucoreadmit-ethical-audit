@@ -1047,7 +1047,7 @@ tables:
       pct: f2
   s_gvr:
     title: Diferencia de FNR de cada grupo fiable frente al resto de las altas, con corrección de Holm
-    note: 'Diferencia = FNR del grupo menos FNR del resto; IC del 95 % y p bootstrap con {{m:gvr_cap_n_boot:int}} réplicas que remuestrean pacientes; Holm sobre los {{m:gvr_cap_n_groups:int}} grupos de cada punto de operación. Capacidad supuesta: corte fijo de la fracción {{m:cfg_capacity_pct:f2}} de mayor puntaje. Ningún grupo resiste la corrección de Holm. Elaboración propia con results/tables/group_vs_rest.csv.'
+    note: 'Diferencia = FNR del grupo menos FNR del resto; IC del 95 % y p bootstrap con {{m:gvr_cap_n_boot:int}} réplicas que remuestrean pacientes; Holm sobre las {{m:gvr_cap_n_hypotheses:int}} hipótesis distintas de cada punto de operación (los dos grupos de sexo son una misma prueba). Capacidad supuesta: corte fijo de la fracción {{m:cfg_capacity_pct:f2}} de mayor puntaje. Con la capacidad supuesta, [80-90) queda al borde de la significación tras Holm; la precisión del bootstrap no permite separarlo de 0.05: indicio fuerte, no demostración. Con Youden, ningún grupo resiste Holm. Elaboración propia con results/tables/group_vs_rest.csv.'
     header:
     - Grupo
     - 'Capacidad: diferencia [IC 95 %]'

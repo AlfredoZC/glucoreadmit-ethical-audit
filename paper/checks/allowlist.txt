@@ -123,3 +123,6 @@ admission\\_source\\_id \| \d{1,2} \|
 # --- writer (task 4, revision 10) ---
 # Variant codes of results/tables/robustness_capacity.csv (number of edited units and noise level)
 \b[12]unit\b
+# --- writer (task 4, revision 12) ---
+# Conventional significance level named in the mandatory Holm wording (not a result)
+\b(?:separarlo de|separate it from|separá-lo de) 0\.05\b

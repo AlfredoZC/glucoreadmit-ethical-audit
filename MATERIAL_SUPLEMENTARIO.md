@@ -564,7 +564,7 @@ Marcar la fracción de mayor puntaje de la prueba exige conocer todas las altas,
 
 *Nota.* Mismas columnas que la Tabla S20, con las marcas de la capacidad supuesta; sin intervalos.
 
-La Tabla S29 compara la FNR de cada grupo fiable con la del resto de las altas, con remuestreo de pacientes (1 000 réplicas) y corrección de Holm sobre los 13 grupos de cada punto de operación. Con la capacidad supuesta, [80-90) difiere en 0.084 [0.029–0.145], con p de 0.004 sin corregir y 0.052 con Holm: es el único intervalo que excluye el cero, pero no resiste la corrección, de modo que es un indicio y no una demostración. Con el umbral de Youden, la diferencia de los hombres frente a las mujeres, 0.077, tiene p de 0.010 y 0.130 con Holm, y ningún grupo resiste la corrección. El objetivo y C2, tal como están definidos (IC del grupo sobre la FNR global, tomada como fija), siguen sin cumplirse por [80-90). Las mitigaciones no se evaluaron con la capacidad supuesta: las predicciones guardadas son decisiones sin puntaje y habría que reajustar los modelos.
+La Tabla S29 compara la FNR de cada grupo fiable con la del resto de las altas, con remuestreo de pacientes (1 000 réplicas) y corrección de Holm sobre las 12 hipótesis distintas de cada punto de operación: con dos grupos fiables, hombres frente al resto y mujeres frente al resto son la misma prueba, de modo que los 13 grupos dan 12 hipótesis. Con la capacidad supuesta, [80-90) difiere en 0.084 [0.029–0.145], con p de 0.004 sin corregir (error Monte Carlo 0.002): es el único intervalo que excluye el cero y queda al borde de la significación tras Holm (p = 0.048 con 12 hipótesis distintas; la precisión del bootstrap no permite separarlo de 0.05): indicio fuerte, no demostración. Con el umbral de Youden, la diferencia de los hombres frente a las mujeres, 0.077, tiene p de 0.010 y 0.120 con Holm sobre 12 hipótesis: sigue siendo un indicio, y ningún grupo resiste la corrección con ese umbral. El objetivo y C2, tal como están definidos (IC del grupo sobre la FNR global, tomada como fija), siguen sin cumplirse por [80-90). Las mitigaciones no se evaluaron con la capacidad supuesta: las predicciones guardadas son decisiones sin puntaje y habría que reajustar los modelos.
 
 **Tabla S27.** *Contraste pareado de las mitigaciones: brecha de la técnica menos brecha de la línea base*
 
@@ -616,19 +616,19 @@ La Tabla S29 compara la FNR de cada grupo fiable con la del resto de las altas, 
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | Afroamericana | -0.033 \[-0.121; 0.044\] | 0.424 | 1.000 | 0.003 \[-0.063; 0.071\] | 0.904 | 1.000 |
 | Blanca | 0.045 \[-0.026; 0.120\] | 0.234 | 1.000 | 0.023 \[-0.035; 0.082\] | 0.416 | 1.000 |
-| Hispana | -0.177 \[-0.351; 0.004\] | 0.056 | 0.672 | -0.120 \[-0.236; 0.027\] | 0.088 | 0.968 |
-| Mujeres | -0.030 \[-0.090; 0.037\] | 0.390 | 1.000 | -0.077 \[-0.128; -0.020\] | 0.010 | 0.130 |
-| Hombres | 0.030 \[-0.037; 0.090\] | 0.390 | 1.000 | 0.077 \[0.020; 0.128\] | 0.010 | 0.130 |
+| Hispana | -0.177 \[-0.351; 0.004\] | 0.056 | 0.616 | -0.120 \[-0.236; 0.027\] | 0.088 | 0.968 |
+| Mujeres | -0.030 \[-0.090; 0.037\] | 0.390 | 1.000 | -0.077 \[-0.128; -0.020\] | 0.010 | 0.120 |
+| Hombres | 0.030 \[-0.037; 0.090\] | 0.390 | 1.000 | 0.077 \[0.020; 0.128\] | 0.010 | 0.120 |
 | \[20-30) | -0.350 \[-0.518; 0.138\] | 0.210 | 1.000 | -0.222 \[-0.317; 0.085\] | 0.136 | 1.000 |
 | \[30-40) | -0.056 \[-0.212; 0.103\] | 0.466 | 1.000 | 0.070 \[-0.056; 0.222\] | 0.352 | 1.000 |
 | \[40-50) | -0.077 \[-0.219; 0.074\] | 0.362 | 1.000 | -0.004 \[-0.095; 0.112\] | 0.936 | 1.000 |
 | \[50-60) | -0.022 \[-0.086; 0.045\] | 0.504 | 1.000 | 0.029 \[-0.039; 0.104\] | 0.426 | 1.000 |
-| \[60-70) | 0.055 \[-0.008; 0.119\] | 0.094 | 1.000 | 0.041 \[-0.021; 0.103\] | 0.208 | 1.000 |
+| \[60-70) | 0.055 \[-0.008; 0.119\] | 0.094 | 0.940 | 0.041 \[-0.021; 0.103\] | 0.208 | 1.000 |
 | \[70-80) | -0.008 \[-0.077; 0.053\] | 0.804 | 1.000 | -0.018 \[-0.076; 0.039\] | 0.520 | 1.000 |
-| \[80-90) | 0.084 \[0.029; 0.145\] | 0.004 | 0.052 | -0.038 \[-0.099; 0.025\] | 0.250 | 1.000 |
+| \[80-90) | 0.084 \[0.029; 0.145\] | 0.004 | 0.048 | -0.038 \[-0.099; 0.025\] | 0.250 | 1.000 |
 | \[90-100) | 0.007 \[-0.147; 0.146\] | 0.924 | 1.000 | 0.071 \[-0.072; 0.227\] | 0.390 | 1.000 |
 
-*Nota.* Diferencia = FNR del grupo menos FNR del resto; IC del 95 % y p bootstrap con 1 000 réplicas que remuestrean pacientes; Holm sobre los 13 grupos de cada punto de operación. Capacidad supuesta: corte fijo de la fracción 0.10 de mayor puntaje. Ningún grupo resiste la corrección de Holm. Elaboración propia con results/tables/group\_vs\_rest.csv.
+*Nota.* Diferencia = FNR del grupo menos FNR del resto; IC del 95 % y p bootstrap con 1 000 réplicas que remuestrean pacientes; Holm sobre las 12 hipótesis distintas de cada punto de operación (los dos grupos de sexo son una misma prueba). Capacidad supuesta: corte fijo de la fracción 0.10 de mayor puntaje. Con la capacidad supuesta, \[80-90) queda al borde de la significación tras Holm; la precisión del bootstrap no permite separarlo de 0.05: indicio fuerte, no demostración. Con Youden, ningún grupo resiste Holm. Elaboración propia con results/tables/group\_vs\_rest.csv.
 
 ## Referencias
 
