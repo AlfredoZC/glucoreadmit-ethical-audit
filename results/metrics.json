@@ -386,7 +386,7 @@
   "shap_example_prob_raw": 0.610850582848843,
   "shap_example_prob_calibrated": 0.17785843920145192,
   "abl_check_shap_prob_raw_diff": 0.0,
-  "cap_assumption": "supuesto del proyecto: la capacidad de revisión es un porcentaje asumido, no son datos hospitalarios",
+  "cap_assumption": "supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, no son datos hospitalarios",
   "cap_n_test": 14901,
   "cap_n_flagged": 1490,
   "cap_n_detected": 417,

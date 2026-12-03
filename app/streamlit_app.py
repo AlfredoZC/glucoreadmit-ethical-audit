@@ -128,7 +128,7 @@ def render_risk(a: dict, enc: int) -> tuple[float, str]:
             f'<div class="thr" style="left:{pct(thr)}"></div><div class="me" style="left:{pct(p)}"></div></div>'
             f'<div class="gr-scale-lbl"><span>0 %</span><span>umbral {thr * 100:.1f} %</span><span>{AXIS_MAX * 100:.0f} %</span></div>'
             f'<div class="gr-suggest">{esc(sug)}</div>'
-            f'<p class="gr-cap">{esc(zone_note)} La zona de revisión (franja punteada) es la capacidad de revisión humana: '
+            f'<p class="gr-cap">{esc(zone_note)} La zona de revisión (franja punteada) es un supuesto del proyecto: '
             'el 10 % de los casos más cercanos al umbral, donde el modelo es menos concluyente.</p>',
             unsafe_allow_html=True,
         )

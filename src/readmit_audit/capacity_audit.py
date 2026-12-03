@@ -22,7 +22,7 @@ from readmit_audit.extra_audit import ATTRS, impact_per_1000
 from readmit_audit.fairness import MIN_N, MIN_POS, N_BOOT_FAIRNESS, equalized_odds_deltas, group_metrics
 
 CAPACITIES = (0.05, 0.10, 0.20, 0.30, 0.40)
-ASSUMPTION = ("supuesto del proyecto: la capacidad de revisión es un porcentaje asumido, "
+ASSUMPTION = ("supuesto del proyecto: la capacidad de llamadas es un porcentaje asumido, "
               "no son datos hospitalarios")
 MISSING_COLS = ["medical_specialty", "payer_code", "race", "weight"]
 N_BOOT_CLUSTER = 1000

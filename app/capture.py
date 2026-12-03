@@ -15,6 +15,7 @@ with sync_playwright() as p:
         pg.on("pageerror", lambda e, l=errs: l.append(str(e)))
         pg.goto(f"http://localhost:{port}", wait_until="networkidle")
         pg.wait_for_selector(".gr-prob", timeout=60000)
+        pg.get_by_role("button", name="Registrar decisión").wait_for(timeout=60000)
         pg.wait_for_timeout(1200)
         h = pg.evaluate("document.querySelector('[data-testid=stMain]').scrollHeight")
         pg.set_viewport_size({"width": w, "height": h + 20})
