@@ -116,7 +116,7 @@ tables:
   tab_mitig:
     title: Mitigaciones evaluadas con atributos agrupados en el conjunto de prueba
     note: 'Raza: blanca, afroamericana y otra (hispana, asiática, otra y desconocida); edad: menores de 40, de 40 a 69 y de 70 o más años; por eso la línea base difiere de la {{ref:tab_model}}. Uso del atributo: en el entrenamiento (pondera) o en la decisión (cambia el puntaje o el umbral de cada
-      paciente). IC bootstrap del 95 % de ΔTPR, por encuentro. Todas las técnicas, con ΔFPR, en la Tabla S12. Elaboración propia.'
+      paciente). IC bootstrap del 95 % de ΔTPR, por encuentro. Todas las técnicas, con ΔFPR, en la Tabla S12; contraste pareado, en la Tabla S27. Elaboración propia.'
     widths_cm:
     - 5.6
     - 2.7
@@ -179,12 +179,12 @@ tables:
     title: Matriz de riesgos y condiciones medibles para un piloto de GlucoReadmit, con su cumplimiento actual
     note: 'P (probabilidad): B, sin mecanismo conocido; M, solo se vio en pruebas simuladas, o requiere un ataque, un desvío o un hecho futuro; A, se observa en los datos reales o el uso propuesto lo presupone. I (impacto): B, ineficiencia; M, daño
       reversible; A, daño a la salud o a derechos de un grupo; MA, daño grave y masivo. Nivel según el producto, con B = 1, M = 2, A = 3 y MA = 4: crítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2. E1: entrada, antes
-      de la fase silenciosa; E2: entrada, antes de la asistida; P: permanencia, durante el uso. Hoy: C1, ningún modelo auditado llega a 0.70 (HGB, {{m:hgb_test_auroc:f3}}; RL, {{m:logreg_test_auroc:f3}}), sin datos locales; C2, Tablas S24 y S25; C3, Tabla S6; C4, {{m:impact_per1000_flagged:int}} marcados con el umbral auditado y {{m:capval_flagged_per1000:int}} con el corte fijado en validación frente a {{m:impact_per1000_capacity:int}} llamadas supuestas por cada 1 000 altas; C7, {{m:noise_flip_pct_sigma_0_5:f2}} % (n = {{m:noise_flip_n_sigma_0_5:int}}) y {{m:adv_flip_pct_1unit:f2}} % (n = {{m:adv_flip_n_1unit:int}}).
+      de la fase silenciosa; E2: entrada, antes de la asistida; P: permanencia, durante el uso. Hoy: C1, ningún modelo auditado llega a 0.70 (HGB, {{m:hgb_test_auroc:f3}}; RL, {{m:logreg_test_auroc:f3}}), sin datos locales; C2, Tablas S24 y S25; C3, Tabla S6; C4, {{m:impact_per1000_flagged:int}} marcados con el umbral auditado y {{m:capval_flagged_per1000:int}} con el corte fijado en validación frente a {{m:impact_per1000_capacity:int}} llamadas supuestas por cada 1 000 altas; C7, ruido y evasión en ambos puntos, Tabla S28.
       Elaboración propia.'
     widths_cm:
-    - 3.8
-    - 4.3
-    - 8.4
+    - 3.4
+    - 4.4
+    - 8.7
     header:
     - Condición (fase; hoy)
     - 'Riesgo controlado: contenido (P / I, nivel)'

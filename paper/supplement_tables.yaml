@@ -662,7 +662,7 @@ tables:
       - Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; marcados que se desmarcan al cambiar algún conteo en una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema
       - Error de registro tolerable
       - Equipo de seguridad; cada versión
-      - 'No se cumple: {{m:noise_flip_pct_sigma_0_5:f2}} % y {{m:adv_flip_pct_1unit:f2}} %'
+      - 'No se cumple: ruido, {{m:noise_flip_pct_sigma_0_5:f2}} % y evasión, {{m:adv_flip_pct_1unit:f2}} % con el umbral auditado; {{m:noise_cap_flip_pct_sigma_0_5:f2}} % y {{m:adv_cap_flip_pct_1unit:f2}} % con la capacidad supuesta, donde el ruido saca al {{m:noise_cap_left_pct_sigma_0_5:f2}} % de los marcados ({{ref:s_robcap}})'
     - - C8. Trazabilidad (E1)
       - Explicación incompleta (A / M, alto)
       - Registro de solo anexado de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad
@@ -719,7 +719,7 @@ tables:
     - - Impacto laboral (hipótesis por comprobar); redlining digital
       - 'Artículo: Impacto social; {{ref:s_impact}}'
     - - Pérdida penalizada; mitigación del sesgo
-      - 'Artículo: Metodología; Mitigación, Tabla 4; {{ref:s_mitig}} y {{ref:s_ablation}}'
+      - 'Artículo: Metodología; Mitigación, Tabla 4; {{ref:s_mitig}}, {{ref:s_ablation}} y {{ref:s_mitigp}}'
     - - Preprocesamiento, durante el entrenamiento y posprocesamiento
       - 'S5 y {{ref:s_mitig}}'
     - - Gobernanza como ingeniería del compromiso ético
@@ -982,3 +982,66 @@ tables:
       flagged: f2
       false_positives: f2
       calls_per_detected: f2
+  s_mitigp:
+    title: 'Contraste pareado de las mitigaciones: brecha de la técnica menos brecha de la línea base'
+    note: 'Bootstrap de {{m:mitigp_n_boot:int}} réplicas que remuestrea pacientes ({{m:mitigp_n_patients_test:int}}) sobre las mismas predicciones de prueba; modelos y sorteos fijos; {{m:mitigp_n_comparisons:int}} comparaciones sin corrección por multiplicidad. Un valor negativo es una brecha menor que la de la línea base. includes_zero: el IC del 95 % incluye el cero; smaller_gap: brecha menor; larger_gap: brecha mayor. Nombres de las técnicas, como en la {{ref:s_mitig}}.'
+    csv: mitigation_paired.csv
+    columns:
+    - attribute
+    - method
+    - ddtpr
+    - ddtpr_ci_low
+    - ddtpr_ci_high
+    - ddtpr_boot_mean
+    - ddtpr_result
+    - ddfpr
+    - ddfpr_ci_low
+    - ddfpr_ci_high
+    - ddfpr_boot_mean
+    - ddfpr_result
+    rename:
+      attribute: Atributo
+      method: Técnica
+      ddtpr: Dif. ΔTPR
+      ddtpr_ci_low: IC inf. ΔTPR
+      ddtpr_ci_high: IC sup. ΔTPR
+      ddtpr_boot_mean: Media bootstrap ΔTPR
+      ddtpr_result: Resultado ΔTPR
+      ddfpr: Dif. ΔFPR
+      ddfpr_ci_low: IC inf. ΔFPR
+      ddfpr_ci_high: IC sup. ΔFPR
+      ddfpr_boot_mean: Media bootstrap ΔFPR
+      ddfpr_result: Resultado ΔFPR
+    formats:
+      ddtpr: f3
+      ddtpr_ci_low: f3
+      ddtpr_ci_high: f3
+      ddtpr_boot_mean: f3
+      ddfpr: f3
+      ddfpr_ci_low: f3
+      ddfpr_ci_high: f3
+      ddfpr_boot_mean: f3
+  s_robcap:
+    title: 'Ruido y evasión con el umbral auditado y con la capacidad supuesta'
+    note: 'Corte fijo en cada punto de operación. decision_changed: decisiones que cambian; flagged_lost: marcados que dejan de estarlo; unflagged_entered: no marcados que pasan a estarlo; flagged_evaded: marcados que se desmarcan con una sola edición de una unidad, de dos o al sustituir una categoría. La evasión con el umbral auditado usa una muestra de {{m:adv_n_flagged_sampled:int}} marcados; con la capacidad supuesta, todos.'
+    csv: robustness_capacity.csv
+    columns:
+    - operating_point
+    - test
+    - variant
+    - measure
+    - count
+    - denominator
+    - pct
+    rename:
+      operating_point: Punto de operación
+      test: Prueba
+      variant: Variante
+      measure: Medida
+      count: n
+      denominator: Total
+      pct: '%'
+    formats:
+      count: int
+      denominator: int
+      pct: f2

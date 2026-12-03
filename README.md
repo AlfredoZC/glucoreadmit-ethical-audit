@@ -23,8 +23,8 @@ omite con `-m "not slow"`.
 .venv/Scripts/python.exe -X utf8 scripts/run_all.py            # corrida completa -> results/
 .venv/Scripts/python.exe -X utf8 scripts/run_all.py --sample-frac 0.05 --results-dir <tmp>   # humo
 ```
-Ejecuta en orden preprocess, models, fairness, proxies, explain, privacy, robustness, mitigation y
-obermeyer; escribe `results/metrics.json` (con `generated_at` y versiones de las librerías), tablas
+Ejecuta en orden preprocess, models, fairness, proxies, explain, privacy, robustness, mitigation,
+obermeyer, extra_audit, capacity_audit, paired_audit y model_card; escribe `results/metrics.json` (con `generated_at` y versiones de las librerías), tablas
 y figuras, e imprime una tabla de tiempos. Variables opcionales: `READMIT_RESULTS_DIR` y
 `READMIT_DATA_RAW` redirigen resultados y datos crudos.
 

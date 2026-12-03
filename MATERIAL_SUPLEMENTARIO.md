@@ -79,7 +79,7 @@ La Tabla S3 aplica la lista de ocho puntos para ingenieros de IA del curso y las
 
 *Nota.* Los ocho puntos siguen la lista para ingenieros de IA del curso; las amenazas, la matriz por etapa del ciclo de vida. Elaboración propia.
 
-La prueba de evasión (Tabla S21, en S11) toma 2 000 pacientes marcados y cambia una sola entrada editable por vez: el 32.85 % se desmarca al cambiar en una unidad alguno de los seis conteos, con dos unidades el 45.95 % y al sustituir el origen de la admisión o el destino al alta el 33.65 %; la variable más sensible es `number_inpatient` (hospitalizaciones previas). Muchos marcados están cerca del umbral, por lo que un error de registro o una edición interesada basta para cambiar la decisión. La robustez se midió además con ruido gaussiano (Tabla S4) y con entradas fuera de distribución (Tabla S5). Con el ruido más intenso el AUROC del modelo auditado baja a 0.666 y cambia el 15.12 % de las decisiones. Ante entradas fuera de distribución la probabilidad calibrada media pasa de 0.113 a 0.159 y la proporción de probabilidades extremas (menores de 0.05 o mayores de 0.95) baja del 14.60 % al 4.95 %: no hay más certeza, sino un modelo que no avisa de que la entrada es anómala, el fracaso silencioso del curso. El detector señala el 21.80 % de los casos atípicos y el 4.90 % de los normales. La probabilidad sin calibrar pasa de 0.449 a 0.519, un desplazamiento hacia un medio que no debe leerse como certeza. La prueba es sintética (variables multiplicadas por 3.00) y no sustituye la validación en hospitales bolivianos; como mitigación adicional se propone la exposición a valores atípicos (Outlier Exposure) en el reentrenamiento.
+La prueba de evasión (Tabla S21, en S11) toma 2 000 pacientes marcados y cambia una sola entrada editable por vez: el 32.85 % se desmarca al cambiar en una unidad alguno de los seis conteos, con dos unidades el 45.95 % y al sustituir el origen de la admisión o el destino al alta el 33.65 %; la variable más sensible es `number_inpatient` (hospitalizaciones previas). Muchos marcados están cerca del umbral, por lo que un error de registro o una edición interesada basta para cambiar la decisión. La robustez se midió además con ruido gaussiano (Tabla S4) y con entradas fuera de distribución (Tabla S5). Con el ruido más intenso el AUROC del modelo auditado baja a 0.666 y cambia el 15.12 % de las decisiones. Con el corte fijo de la capacidad supuesta (0.643; Tabla S28) cambia el 4.59 % (n = 684), pero ese total se diluye entre los muchos no marcados: salen 285 de los 1 490 marcados (19.13 %), una proporción mayor que con el umbral auditado, y entran 399, de modo que el corte marca más altas que la capacidad. Con ese corte, cambiar en una unidad alguno de los seis conteos desmarca al 45.10 % (n = 672) de los 1 490 marcados, también más que con el umbral auditado (muestra de 2 000). La condición C7 no se cumple en ninguno de los dos puntos. Ante entradas fuera de distribución la probabilidad calibrada media pasa de 0.113 a 0.159 y la proporción de probabilidades extremas (menores de 0.05 o mayores de 0.95) baja del 14.60 % al 4.95 %: no hay más certeza, sino un modelo que no avisa de que la entrada es anómala, el fracaso silencioso del curso. El detector señala el 21.80 % de los casos atípicos y el 4.90 % de los normales. La probabilidad sin calibrar pasa de 0.449 a 0.519, un desplazamiento hacia un medio que no debe leerse como certeza. La prueba es sintética (variables multiplicadas por 3.00) y no sustituye la validación en hospitales bolivianos; como mitigación adicional se propone la exposición a valores atípicos (Outlier Exposure) en el reentrenamiento.
 
 **Tabla S4.** *Robustez frente a ruido gaussiano en las variables numéricas*
 
@@ -249,7 +249,9 @@ El sesgo por usar el gasto como etiqueta, descrito por Obermeyer et al. (2019a)
 
 **Figura S2.** V de Cramér entre cada variable de entrada y la raza (blanca o afroamericana).
 
-La Tabla S12 muestra todas las técnicas para raza, edad y sexo, con ΔFPR y tasa de selección: preprocesamiento (reponderación y CorrelationRemover), durante el entrenamiento (gradiente exponenciado) y posprocesamiento (umbrales por grupo). Todas se evaluaron con el umbral de Youden o su propia regla, no con la capacidad supuesta. Para tener muestra suficiente, la mitigación agrupa la raza en blanca, afroamericana y otra (que reúne hispana, asiática, otra y desconocida) y la edad en menores de 40, de 40 a 69 y de 70 o más años; por eso su línea base (ΔTPR racial 0.076) difiere de la brecha entre todos los grupos fiables de la Tabla 1 del artículo (0.121). La reponderación usa el atributo en el entrenamiento y eleva la selección por encima de la mitad de las altas en raza y cerca de la mitad en sexo, lejos de la capacidad de enfermería; los umbrales por grupo logran la menor brecha en edad y sexo y CorrelationRemover en raza, pero ambos usan el atributo al decidir; en raza la ΔFPR sube con la reponderación y con los umbrales y casi se duplica con CorrelationRemover, y los umbrales suben la ΔTPR de 0.076 a 0.093 y el gradiente exponenciado, a 0.113, con una sensibilidad de 0.365; el gradiente exponenciado (Agarwal et al., 2018), implementado con Fairlearn (Weerts et al., 2023), reduce la brecha por sexo pero baja la sensibilidad. Todos los intervalos se superponen con la línea base y no se hizo contraste pareado: no se demuestra una mejora.
+La Tabla S12 muestra todas las técnicas para raza, edad y sexo, con ΔFPR y tasa de selección: preprocesamiento (reponderación y CorrelationRemover), durante el entrenamiento (gradiente exponenciado) y posprocesamiento (umbrales por grupo). Todas se evaluaron con el umbral de Youden o su propia regla, no con la capacidad supuesta. Para tener muestra suficiente, la mitigación agrupa la raza en blanca, afroamericana y otra (que reúne hispana, asiática, otra y desconocida) y la edad en menores de 40, de 40 a 69 y de 70 o más años; por eso su línea base (ΔTPR racial 0.076) difiere de la brecha entre todos los grupos fiables de la Tabla 1 del artículo (0.121). La reponderación usa el atributo en el entrenamiento y eleva la selección por encima de la mitad de las altas en raza y cerca de la mitad en sexo, lejos de la capacidad de enfermería; los umbrales por grupo logran la menor brecha en edad y sexo y CorrelationRemover en raza, pero ambos usan el atributo al decidir; en raza la ΔFPR sube con la reponderación y con los umbrales y casi se duplica con CorrelationRemover, y los umbrales suben la ΔTPR de 0.076 a 0.093 y el gradiente exponenciado, a 0.113, con una sensibilidad de 0.365; el gradiente exponenciado (Agarwal et al., 2018), implementado con Fairlearn (Weerts et al., 2023), reduce la brecha por sexo pero baja la sensibilidad.
+
+La Tabla S27 (en S11) contiene el contraste pareado: se remuestrearon pacientes (10 476; 1 000 réplicas) sobre las mismas predicciones y se calculó la brecha de cada técnica menos la de la línea base. Son 24 comparaciones sin corrección por multiplicidad. En la ΔTPR, los doce intervalos incluyen el cero: no se demuestra una reducción, lo que no prueba ausencia de efecto. En la ΔFPR, 10 de doce excluyen el cero: ocho la reducen (gradiente exponenciado en los tres atributos, CorrelationRemover y umbrales en edad y sexo, y reponderación en edad) y dos la aumentan (en raza, CorrelationRemover, 0.087, y umbrales, 0.033); la reponderación en raza y en sexo no se distingue de cero. Límites: los modelos ajustados y los sorteos quedan fijos, y la brecha es un máximo menos un mínimo, cuyo bootstrap es sesgado (compárese la media bootstrap con la diferencia observada).
 
 **Tabla S12.** *Mitigación completa con atributos agrupados (raza, edad y sexo)*
 
@@ -385,7 +387,7 @@ La Tabla S17 amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y
 | C4. Capacidad y punto de operación (E2 y P) | Supervisión inviable (A / A, crítico) | E2: marcados por mes no mayores que las llamadas que el hospital mida. P: al menos el 90 % de las llamadas sugeridas hechas en plazo, y medir con un grupo de comparación si la llamada reduce reingresos (propuesta); solo con llamadas reales | Capacidad real del servicio | Jefatura clínica; mensual | No se cumple en ninguno de los dos puntos: 413 marcados con el umbral auditado y 105 con el corte fijado en validación frente a 100 llamadas supuestas por cada 1 000 altas |
 | C5. Supervisión significativa (P) | Sesgo de automatización (M / A, alto) | Toda anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % en un mes; formación previa | Una aceptación casi total indica aprobación automática | Jefatura clínica; mensual | Por verificar en el piloto |
 | C6. Minimización y privacidad (E1) | Reidentificación (M / A, alto) | Pagador retirado; seudonimización; k de al menos cinco en lo que se publique (propuesta); acceso por roles; evaluación de impacto (art. 35 del RGPD y, si aplica, art. 27 del Reglamento de IA); registros por al menos seis meses | Minimización, k-anonimato (Tabla S13) y art. 26.6 del Reglamento de IA | Delegado de protección de datos; antes del piloto y cada año | Parcial: ablación sin pagador hecha |
-| C7. Robustez y seguridad (E2) | Evasión y deriva (M / A, alto) | Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; marcados que se desmarcan al cambiar algún conteo en una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema | Error de registro tolerable | Equipo de seguridad; cada versión | No se cumple: 15.12 % y 32.85 % |
+| C7. Robustez y seguridad (E2) | Evasión y deriva (M / A, alto) | Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; marcados que se desmarcan al cambiar algún conteo en una unidad como máximo el 5 %; detector fuera de distribución y validación de esquema | Error de registro tolerable | Equipo de seguridad; cada versión | No se cumple: ruido, 15.12 % y evasión, 32.85 % con el umbral auditado; 4.59 % y 45.10 % con la capacidad supuesta, donde el ruido saca al 19.13 % de los marcados (Tabla S28) |
 | C8. Trazabilidad (E1) | Explicación incompleta (A / M, alto) | Registro de solo anexado de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad | Rendición de cuentas y fidelidad | Proveedor e institución; continua | Parcial: la demo registra cada decisión |
 | C9. Gobernanza y reclamación (E1) | Rendición difusa (M / M, medio) | Comité de ética con pacientes y veto; aviso al paciente y opción de no recibir el seguimiento (propuesta); respaldo legal de la confirmación por enfermería; canal de reclamo con respuesta registrada; conciliación (Ley 3131); registro de incidentes graves (art. 73 del Reglamento de IA, como referencia) | Participación y reparación | Institución; continua | Pendiente |
 | C10. Finalidad (E1) | Uso por aseguradoras (M / MA, crítico) | Prohibición contractual del uso del puntaje para primas o coberturas | Desvío de finalidad de alto impacto | Dirección jurídica; cada contrato | Pendiente |
@@ -413,7 +415,7 @@ La Tabla S17 amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y
 | Lista de ocho puntos; arquitectura de siete pasos; amenazas por etapa | Tabla S3 |
 | Responsibility, Accountability y Liability; falso negativo médico; NIST AI RMF (Gobernar, Mapear, Medir, Gestionar) | Artículo: Responsabilidad; Tabla S7 |
 | Impacto laboral (hipótesis por comprobar); redlining digital | Artículo: Impacto social; Tabla S20 |
-| Pérdida penalizada; mitigación del sesgo | Artículo: Metodología; Mitigación, Tabla 4; Tabla S12 y Tabla S19 |
+| Pérdida penalizada; mitigación del sesgo | Artículo: Metodología; Mitigación, Tabla 4; Tabla S12, Tabla S19 y Tabla S27 |
 | Preprocesamiento, durante el entrenamiento y posprocesamiento | S5 y Tabla S12 |
 | Gobernanza como ingeniería del compromiso ético | S8 y Tabla S17 |
 
@@ -561,6 +563,50 @@ Marcar la fracción de mayor puntaje de la prueba exige conocer todas las altas,
 | race | Hispanic | 360 | 60 | 166.67 | 69.44 | 97.22 | 158.33 | 88.89 | 2.28 |
 
 *Nota.* Mismas columnas que la Tabla S20, con las marcas de la capacidad supuesta; sin intervalos.
+
+**Tabla S27.** *Contraste pareado de las mitigaciones: brecha de la técnica menos brecha de la línea base*
+
+| Atributo | Técnica | Dif. ΔTPR | IC inf. ΔTPR | IC sup. ΔTPR | Media bootstrap ΔTPR | Resultado ΔTPR | Dif. ΔFPR | IC inf. ΔFPR | IC sup. ΔFPR | Media bootstrap ΔFPR | Resultado ΔFPR |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| race | reweighing | -0.021 | -0.072 | 0.042 | -0.019 | includes\_zero | 0.015 | -0.005 | 0.041 | 0.018 | includes\_zero |
+| race | correlation\_remover | -0.034 | -0.123 | 0.111 | -0.018 | includes\_zero | 0.087 | 0.064 | 0.114 | 0.088 | larger\_gap |
+| race | expgrad\_equalized\_odds | 0.037 | -0.057 | 0.116 | 0.029 | includes\_zero | -0.044 | -0.078 | -0.014 | -0.045 | smaller\_gap |
+| race | threshold\_optimizer\_tpr | 0.017 | -0.042 | 0.048 | 0.008 | includes\_zero | 0.033 | 0.014 | 0.050 | 0.032 | larger\_gap |
+| age | reweighing | -0.022 | -0.053 | 0.027 | -0.015 | includes\_zero | -0.037 | -0.054 | -0.018 | -0.037 | smaller\_gap |
+| age | correlation\_remover | 0.002 | -0.037 | 0.098 | 0.021 | includes\_zero | -0.045 | -0.065 | -0.018 | -0.042 | smaller\_gap |
+| age | expgrad\_equalized\_odds | 0.009 | -0.064 | 0.076 | 0.003 | includes\_zero | -0.174 | -0.196 | -0.121 | -0.166 | smaller\_gap |
+| age | threshold\_optimizer\_tpr | -0.043 | -0.097 | 0.085 | -0.012 | includes\_zero | -0.010 | -0.017 | -0.003 | -0.010 | smaller\_gap |
+| gender | reweighing | -0.005 | -0.032 | 0.024 | -0.005 | includes\_zero | -0.003 | -0.013 | 0.008 | -0.003 | includes\_zero |
+| gender | correlation\_remover | -0.016 | -0.043 | 0.012 | -0.016 | includes\_zero | -0.012 | -0.023 | -0.002 | -0.012 | smaller\_gap |
+| gender | expgrad\_equalized\_odds | -0.043 | -0.073 | 0.005 | -0.039 | includes\_zero | -0.022 | -0.034 | -0.011 | -0.022 | smaller\_gap |
+| gender | threshold\_optimizer\_tpr | -0.056 | -0.071 | 0.012 | -0.049 | includes\_zero | -0.063 | -0.070 | -0.024 | -0.056 | smaller\_gap |
+
+*Nota.* Bootstrap de 1 000 réplicas que remuestrea pacientes (10 476) sobre las mismas predicciones de prueba; modelos y sorteos fijos; 24 comparaciones sin corrección por multiplicidad. Un valor negativo es una brecha menor que la de la línea base. includes\_zero: el IC del 95 % incluye el cero; smaller\_gap: brecha menor; larger\_gap: brecha mayor. Nombres de las técnicas, como en la Tabla S12.
+
+**Tabla S28.** *Ruido y evasión con el umbral auditado y con la capacidad supuesta*
+
+| Punto de operación | Prueba | Variante | Medida | n | Total | % |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| assumed\_capacity | noise | sigma\_0.25 | decision\_changed | 313 | 14 901 | 2.10 |
+| assumed\_capacity | noise | sigma\_0.25 | flagged\_lost | 138 | 1 490 | 9.26 |
+| assumed\_capacity | noise | sigma\_0.25 | unflagged\_entered | 175 | 13 411 | 1.30 |
+| assumed\_capacity | noise | sigma\_0.5 | decision\_changed | 684 | 14 901 | 4.59 |
+| assumed\_capacity | noise | sigma\_0.5 | flagged\_lost | 285 | 1 490 | 19.13 |
+| assumed\_capacity | noise | sigma\_0.5 | unflagged\_entered | 399 | 13 411 | 2.98 |
+| assumed\_capacity | evasion | 1unit | flagged\_evaded | 672 | 1 490 | 45.10 |
+| assumed\_capacity | evasion | 2unit | flagged\_evaded | 952 | 1 490 | 63.89 |
+| assumed\_capacity | evasion | categorical | flagged\_evaded | 448 | 1 490 | 30.07 |
+| audited\_threshold | noise | sigma\_0.25 | decision\_changed | 1 089 | 14 901 | 7.31 |
+| audited\_threshold | noise | sigma\_0.25 | flagged\_lost | 329 | 6 148 | 5.35 |
+| audited\_threshold | noise | sigma\_0.25 | unflagged\_entered | 760 | 8 753 | 8.68 |
+| audited\_threshold | noise | sigma\_0.5 | decision\_changed | 2 253 | 14 901 | 15.12 |
+| audited\_threshold | noise | sigma\_0.5 | flagged\_lost | 704 | 6 148 | 11.45 |
+| audited\_threshold | noise | sigma\_0.5 | unflagged\_entered | 1 549 | 8 753 | 17.70 |
+| audited\_threshold | evasion | 1unit | flagged\_evaded | 657 | 2 000 | 32.85 |
+| audited\_threshold | evasion | 2unit | flagged\_evaded | 919 | 2 000 | 45.95 |
+| audited\_threshold | evasion | categorical | flagged\_evaded | 673 | 2 000 | 33.65 |
+
+*Nota.* Corte fijo en cada punto de operación. decision\_changed: decisiones que cambian; flagged\_lost: marcados que dejan de estarlo; unflagged\_entered: no marcados que pasan a estarlo; flagged\_evaded: marcados que se desmarcan con una sola edición de una unidad, de dos o al sustituir una categoría. La evasión con el umbral auditado usa una muestra de 2 000 marcados; con la capacidad supuesta, todos.
 
 ## Referencias
 

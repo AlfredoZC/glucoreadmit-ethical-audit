@@ -120,3 +120,6 @@ admission\\_source\\_id \| \d{1,2} \|
 # --- writer (task 4, revision 9) ---
 # Rank of payer_code and number of variables in results/tables/shap_global_importance.csv (Tabla S15)
 \bnoveno de 43 variables\b
+# --- writer (task 4, revision 10) ---
+# Variant codes of results/tables/robustness_capacity.csv (number of edited units and noise level)
+\b[12]unit\b

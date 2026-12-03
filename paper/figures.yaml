@@ -1,11 +1,11 @@
 figures:
   fig_fnr:
-    title: "Tasa de falsos negativos por grupo fiable con intervalos bootstrap del 95 %"
-    path: results/figures/article_fnr_reliable.png
+    title: "Tasa de falsos negativos por grupo fiable en los dos puntos de operación"
+    path: results/figures/article_fnr_capacity.png
     width_cm: 12
-    note: "Grupos con al menos {{m:cfg_min_n:int}} altas y {{m:cfg_min_pos:int}} positivos en prueba, con su número de altas; la línea discontinua es la FNR global. IC por encuentro; por paciente, en la Tabla S24. Elaboración propia con datos de @clore2014."
+    note: "Grupos con al menos {{m:cfg_min_n:int}} altas y {{m:cfg_min_pos:int}} positivos en prueba, con su número de altas. IC bootstrap del 95 % por paciente (Tablas S24 y S25), con las marcas fijas; línea discontinua: FNR global de cada panel, tomada como fija. Solo [80-90) queda entero por encima a la derecha; no es una prueba pareada. Elaboración propia con datos de @clore2014."
   fig_shap:
     title: "Explicación local SHAP del paciente de prueba {{m:shap_example_index:int}}"
     path: results/figures/article_shap_local.png
-    width_cm: 12
+    width_cm: 11.5
     note: "Contribuciones en log-odds a la probabilidad sin calibrar ({{m:shap_example_prob_raw:f3}}); la calibrada que ve el clínico es {{m:shap_example_prob_calibrated:f3}}. Los códigos del conjunto de datos se muestran traducidos, como debe hacerlo la interfaz; «(NULL)» es la etiqueta del conjunto original para un tipo de admisión no registrado. Elaboración propia."
