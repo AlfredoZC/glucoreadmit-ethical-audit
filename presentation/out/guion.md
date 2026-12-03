@@ -40,9 +40,9 @@ _94 palabras · ≈ 39 s_
 
 ## Diapositiva 7
 
-A la izquierda, la demo. Una banda fija enviaría a revisión del médico el 54.70 por ciento de los casos. Esa capacidad de revisión no se midió, y no se compara con la de llamadas. El paciente 12 432 se marca con el umbral auditado, 0.611, pero queda bajo el corte de la capacidad supuesta, 0.643: no recibiría llamada. Con entradas triplicadas, la probabilidad media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: un fracaso silencioso. La evasión, cambiar en una unidad un conteo, desmarca al 32.85 por ciento de una muestra de marcados y, con la capacidad supuesta, al 45.10 por ciento. Responsibility, del proveedor; Accountability, del profesional y la institución; Liability, en Bolivia, derecho de daños: Código Civil, artículos 984 y 992, y Constitución, artículo 113.
+A la izquierda, la demo. Una banda fija enviaría a revisión del médico el 54.70 por ciento de los casos. Esa capacidad de revisión no se midió, y no se compara con la de llamadas. El paciente 12 432 tiene probabilidad 0.611, sobre el umbral de Youden, 0.475, pero queda bajo el corte de la capacidad supuesta, 0.643: no recibiría llamada. Con entradas triplicadas, la probabilidad media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: un fracaso silencioso. La evasión, cambiar en una unidad un conteo, desmarca al 32.85 por ciento de una muestra de marcados y, con la capacidad supuesta, al 45.10 por ciento. Responsibility, del proveedor; Accountability, del profesional y la institución; Liability, en Bolivia, derecho de daños: Código Civil, artículos 984 y 992, y Constitución, artículo 113.
 
-_134 palabras · ≈ 55 s_
+_136 palabras · ≈ 56 s_
 
 ## Diapositiva 8
 
@@ -52,9 +52,9 @@ _109 palabras · ≈ 45 s_
 
 ## Diapositiva 9
 
-¿Cuánto cuesta la equidad? Miro ΔTPR y ΔFPR, las brechas de verdaderos y falsos positivos. La reponderación baja la brecha por edad, de 0.064 a 0.041, sin perder exactitud; en raza la baja, de 0.076 a 0.055, pero marca a más de la mitad de las altas y sube la ΔFPR, de 0.094 a 0.109. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de 0.076 a 0.093. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de 0.094 a 0.181, y en edad no mejora: de 0.064 a 0.066. Ambos usan el atributo sensible y tratan distinto a pacientes idénticos. Remuestreé pacientes sobre las mismas predicciones, con 24 comparaciones sin corrección. En ΔTPR, ninguno de doce intervalos excluye el cero: no se demuestra reducción, aunque eso no prueba que no haya efecto. En ΔFPR, 10 de doce lo excluyen: ocho la reducen y dos la aumentan, en raza CorrelationRemover y los umbrales por grupo.
+¿Cuánto cuesta la equidad? La reponderación baja la brecha por edad, de 0.064 a 0.041, sin perder exactitud; en raza la baja, de 0.076 a 0.055, pero marca a más de la mitad de las altas; su ΔFPR, de 0.094 a 0.109, no es una diferencia demostrada: el intervalo pareado incluye el cero. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de 0.076 a 0.093. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de 0.094 a 0.181, y en edad no mejora: de 0.064 a 0.066. Ambos usan el atributo sensible y tratan distinto a pacientes idénticos. Remuestreé pacientes sobre las mismas predicciones, con 24 comparaciones sin corrección. En ΔTPR, ninguno de doce intervalos excluye el cero: no se demuestra reducción, aunque eso no prueba que no haya efecto. En ΔFPR, 10 de doce lo excluyen: ocho la reducen y dos la aumentan, en raza CorrelationRemover y los umbrales por grupo.
 
-_156 palabras · ≈ 65 s_
+_154 palabras · ≈ 64 s_
 
 ## Diapositiva 10
 

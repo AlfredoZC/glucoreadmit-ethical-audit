@@ -490,10 +490,17 @@
  },
  {
   "source": "metrics",
-  "key": "shap_example_prob",
+  "key": "shap_example_prob_raw",
   "fmt": "f3",
   "value": 0.610850582848843,
   "text": "0.611"
+ },
+ {
+  "source": "metrics",
+  "key": "hgb_threshold",
+  "fmt": "f3",
+  "value": 0.47546406977541855,
+  "text": "0.475"
  },
  {
   "source": "metrics",
