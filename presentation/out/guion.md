@@ -10,9 +10,9 @@ _117 palabras · ≈ 48 s_
 
 ## Diapositiva 2
 
-GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y el profesional confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: concentrar llamadas y citas tempranas en quienes más lo necesitan, con una capacidad supuesta del proyecto, no medida en un hospital. En cuanto al nivel de riesgo, el Reglamento europeo de inteligencia artificial no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones sanitarias; no rige en Bolivia, pero lo uso como estándar de referencia y, por su efecto en la salud, lo trato como de alto riesgo. En el marco del curso, una diagnosis médica es crítica: supervisión humana, HITL, y explicabilidad, XAI.
+GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y el profesional confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: concentrar llamadas y citas tempranas en quienes más lo necesitan, con una capacidad supuesta del proyecto, no medida en un hospital. El Reglamento europeo de inteligencia artificial no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones sanitarias; no rige en Bolivia, lo uso como estándar de referencia y, por su efecto en la salud, lo trato como de alto riesgo. En el marco del curso, una diagnosis médica es crítica: supervisión humana y explicabilidad.
 
-_128 palabras · ≈ 53 s_
+_119 palabras · ≈ 49 s_
 
 ## Diapositiva 3
 
@@ -22,9 +22,9 @@ _111 palabras · ≈ 46 s_
 
 ## Diapositiva 4
 
-Aquí está el hallazgo central de fairness. Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global, 0.366. Con el umbral auditado, el hallazgo robusto es por sexo: FNR de 0.409 en hombres y 0.332 en mujeres, con una diferencia pareada por paciente de 0.077, intervalo de 0.020 a 0.128. Pero el grupo perjudicado cambia con el punto de operación: con la capacidad supuesta, la FNR es 0.771 en hombres y 0.741 en mujeres, con intervalos que incluyen la global, 0.754; ahí la diferencia por sexo no se distingue, y es el tramo de ochenta a noventa años, con 0.823, el que supera la global. La brecha por edad, Delta TPR de 0.284, viene de un tramo pequeño, de veinte a treinta años, con FNR de 0.151: con el umbral auditado no hay desventaja demostrada para los mayores. La racial, 0.121, es frágil.
+Aquí está el hallazgo central de fairness. Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global, 0.366. Con el umbral auditado, el hallazgo robusto es por sexo: FNR de 0.409 en hombres y 0.332 en mujeres, con una diferencia pareada por paciente de 0.077, intervalo de 0.020 a 0.128. Con la capacidad supuesta, la diferencia por sexo no se distingue, y es el tramo de ochenta a noventa años, con 0.823, el que supera la global. La brecha por edad, Delta TPR de 0.284, viene de un tramo pequeño, de veinte a treinta años, con FNR de 0.151. La racial, 0.121, es frágil. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases positiva y negativa.
 
-_153 palabras · ≈ 63 s_
+_145 palabras · ≈ 60 s_
 
 ## Diapositiva 5
 
@@ -40,15 +40,15 @@ _107 palabras · ≈ 44 s_
 
 ## Diapositiva 7
 
-Un humano en el circuito solo funciona si puede hacer su trabajo. A la izquierda, la demo del repositorio: su panel de decisión es funcionalidad de la demo, no una revisión que esté funcionando en un hospital. Primero, una banda fija de escalamiento enviaría a un humano el 54.70 por ciento de los casos, inviable frente a una capacidad supuesta del 10 por ciento. Segundo, la ilusión de certeza: con entradas numéricas triplicadas, la probabilidad calibrada media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: el modelo no avisa de que la entrada es anómala; no es un aumento de la confianza. Tercero, evasión: cambiar en una unidad un solo conteo editable desmarca al 32.85 por ciento de los marcados. Y la responsabilidad: Responsibility, del proveedor; Accountability, del profesional y de la institución que despliega; y Liability, según el derecho de daños aplicable.
+Un humano en el circuito solo funciona si puede hacer su trabajo. A la izquierda, la demo del repositorio: su panel de decisión es funcionalidad de la demo, no una revisión que esté funcionando en un hospital. Una banda fija de escalamiento enviaría a un humano el 54.70 por ciento de los casos, inviable frente a una capacidad supuesta del 10 por ciento. Con entradas numéricas triplicadas, la probabilidad calibrada media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: el modelo no avisa de que la entrada es anómala; no es más confianza. Y cambiar en una unidad un conteo editable desmarca al 32.85 por ciento de una muestra de 2 000 marcados. Responsibility, del proveedor; Accountability, del profesional y de la institución que despliega; Liability, según el derecho de daños aplicable.
 
-_149 palabras · ≈ 62 s_
+_138 palabras · ≈ 57 s_
 
 ## Diapositiva 8
 
-Por cada mil altas habría 114 reingresos. Con el umbral de Youden el sistema marca a 413, detecta 72 y pierde 42, pero pide 313 llamadas más que la capacidad supuesta de 100. Con esa capacidad supuesta, que es un supuesto del proyecto y no un dato de hospital, detecta solo 28 de 114 reingresos, pierde 86 y hace 3.57 llamadas por reingreso detectado: pierde la mayoría. A la derecha, la matriz califica cada riesgo por probabilidad e impacto, con una escala explícita; son críticos cuatro: la transferencia sin validar, la discriminación indirecta, la supervisión inviable y el uso por aseguradoras, que sería redlining digital. En Bolivia, según NCD-RisC, una de cada seis personas adultas vive con diabetes y no hay una ley integral de datos comparable al RGPD.
+Por cada mil altas habría 114 reingresos. Con el umbral de Youden el sistema marca a 413, detecta 72 y pierde 42, pero pide 313 llamadas más que la capacidad supuesta de 100. Con esa capacidad, un supuesto del proyecto y no un dato de hospital, detecta solo 28 de 114, pierde 86 y hace 3.57 llamadas por reingreso detectado: pierde la mayoría. A la derecha, la matriz califica cada riesgo por probabilidad e impacto; son críticos cuatro: la transferencia sin validar, la discriminación indirecta, la supervisión inviable y el uso por aseguradoras, que sería redlining digital.
 
-_129 palabras · ≈ 53 s_
+_97 palabras · ≈ 40 s_
 
 ## Diapositiva 9
 
@@ -58,14 +58,14 @@ _117 palabras · ≈ 48 s_
 
 ## Diapositiva 10
 
-Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto en dos fases, siempre como apoyo a la decisión: una fase silenciosa, que calcula sin mostrar sugerencias, y una fase asistida. Los umbrales son criterio del autor, a fijar con el hospital. Hoy no se cumplen cuatro: equidad; calibración; capacidad, con 413 marcados frente a 100 llamadas supuestas por cada mil altas; y robustez, con 15.12 por ciento de decisiones que cambian con ruido y 32.85 por ciento con evasión. Dos están por verificar, la validación local y la supervisión; dos son parciales, privacidad y trazabilidad; y dos pendientes, la vía de reclamación y la prohibición contractual del uso por aseguradoras. Si una condición exigida deja de cumplirse, el piloto vuelve a la fase silenciosa.
+Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto en dos fases, siempre como apoyo a la decisión: una silenciosa, que calcula sin mostrar sugerencias, y una asistida. Los umbrales son criterio del autor, a fijar con el hospital. Hoy no se cumplen cuatro condiciones: equidad; calibración; capacidad, con 413 marcados frente a 100 llamadas supuestas por cada mil altas; y robustez, con 15.12 por ciento de decisiones que cambian con ruido y 32.85 por ciento con evasión. Dos están por verificar, dos son parciales y dos pendientes. Si una condición exigida deja de cumplirse, el piloto vuelve a la fase silenciosa.
 
-_130 palabras · ≈ 54 s_
+_108 palabras · ≈ 45 s_
 
 ## Diapositiva 11
 
-Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide reconstruir la raza ni repartir de forma desigual los falsos negativos, que afectan más a los hombres; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. Todo lo que mostré es reproducible: el código, los datos y cada cifra salen del repositorio abierto, y el material suplementario está enlazado en pantalla. Abajo dejo las referencias clave: Obermeyer, Kleinberg, Ghassemi, el conjunto de datos de Clore y colaboradores y el Reglamento europeo de inteligencia artificial. Muchas gracias por su atención. Con gusto respondo sus preguntas.
+Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide reconstruir la raza ni repartir de forma desigual los falsos negativos, que afectan más a los hombres; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. El código y los resultados son públicos, y el material suplementario está enlazado en pantalla. Abajo dejo las referencias clave: Obermeyer, Kleinberg, Ghassemi, el conjunto de datos de Clore y colaboradores y el Reglamento europeo de inteligencia artificial. Muchas gracias por su atención. Con gusto respondo sus preguntas.
 
-_111 palabras · ≈ 46 s_
+_101 palabras · ≈ 42 s_
 
-**Total: 1371 palabras · ≈ 9.5 min**
+**Total: 1279 palabras · ≈ 8.8 min**
