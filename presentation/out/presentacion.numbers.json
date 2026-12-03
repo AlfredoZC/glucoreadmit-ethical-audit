@@ -71,13 +71,6 @@
  },
  {
   "source": "metrics",
-  "key": "fair_overall_fnr",
-  "fmt": "f3",
-  "value": 0.36572438162544174,
-  "text": "0.366"
- },
- {
-  "source": "metrics",
   "key": "fair_gender_fnr_max",
   "fmt": "f3",
   "value": 0.40878828229027964,
@@ -113,24 +106,52 @@
  },
  {
   "source": "metrics",
-  "key": "cap_fnr_Male",
+  "key": "cluster_cap_fnr_gap_gender",
   "fmt": "f3",
-  "value": 0.7709720372836218,
-  "text": "0.771"
+  "value": 0.029683758508542657,
+  "text": "0.030"
  },
  {
   "source": "metrics",
-  "key": "cap_fnr_Female",
+  "key": "cluster_cap_fnr_gap_gender_ci_low",
   "fmt": "f3",
-  "value": 0.7412882787750792,
-  "text": "0.741"
+  "value": -0.03679668517517981,
+  "text": "-0.037"
  },
  {
   "source": "metrics",
-  "key": "cap_fnr_age_group_80_90",
+  "key": "cluster_cap_fnr_gap_gender_ci_high",
+  "fmt": "f3",
+  "value": 0.09043566768518431,
+  "text": "0.090"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_age_group_80_90",
   "fmt": "f3",
   "value": 0.8231511254019293,
   "text": "0.823"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_age_group_80_90_ci_low",
+  "fmt": "f3",
+  "value": 0.7793901384083045,
+  "text": "0.779"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_age_group_80_90_ci_high",
+  "fmt": "f3",
+  "value": 0.8681843339834484,
+  "text": "0.868"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_overall",
+  "fmt": "f3",
+  "value": 0.7544169611307421,
+  "text": "0.754"
  },
  {
   "source": "metrics",
@@ -138,13 +159,6 @@
   "fmt": "f3",
   "value": 0.28383921246923716,
   "text": "0.284"
- },
- {
-  "source": "metrics",
-  "key": "fair_age_fnr_min",
-  "fmt": "f3",
-  "value": 0.15094339622641506,
-  "text": "0.151"
  },
  {
   "source": "metrics",
@@ -190,31 +204,52 @@
  },
  {
   "source": "metrics",
-  "key": "cap_fnr_Male",
+  "key": "cluster_cap_fnr_gap_gender",
   "fmt": "f3",
-  "value": 0.7709720372836218,
-  "text": "0.771"
+  "value": 0.029683758508542657,
+  "text": "0.030"
  },
  {
   "source": "metrics",
-  "key": "cap_fnr_Female",
+  "key": "cluster_cap_fnr_gap_gender_ci_low",
   "fmt": "f3",
-  "value": 0.7412882787750792,
-  "text": "0.741"
+  "value": -0.03679668517517981,
+  "text": "-0.037"
  },
  {
   "source": "metrics",
-  "key": "cap_fnr",
+  "key": "cluster_cap_fnr_gap_gender_ci_high",
   "fmt": "f3",
-  "value": 0.7544169611307421,
-  "text": "0.754"
+  "value": 0.09043566768518431,
+  "text": "0.090"
  },
  {
   "source": "metrics",
-  "key": "cap_fnr_age_group_80_90",
+  "key": "cluster_cap_fnr_age_group_80_90",
   "fmt": "f3",
   "value": 0.8231511254019293,
   "text": "0.823"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_age_group_80_90_ci_low",
+  "fmt": "f3",
+  "value": 0.7793901384083045,
+  "text": "0.779"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_age_group_80_90_ci_high",
+  "fmt": "f3",
+  "value": 0.8681843339834484,
+  "text": "0.868"
+ },
+ {
+  "source": "metrics",
+  "key": "cluster_cap_fnr_overall",
+  "fmt": "f3",
+  "value": 0.7544169611307421,
+  "text": "0.754"
  },
  {
   "source": "metrics",
@@ -222,13 +257,6 @@
   "fmt": "f3",
   "value": 0.28383921246923716,
   "text": "0.284"
- },
- {
-  "source": "metrics",
-  "key": "fair_age_fnr_min",
-  "fmt": "f3",
-  "value": 0.15094339622641506,
-  "text": "0.151"
  },
  {
   "source": "metrics",
@@ -271,20 +299,6 @@
   "fmt": "f3",
   "value": 0.7168991692645788,
   "text": "0.717"
- },
- {
-  "source": "metrics",
-  "key": "abl_baseline_selection_rate",
-  "fmt": "pct2",
-  "value": 0.412589759076572,
-  "text": "41.26 %"
- },
- {
-  "source": "metrics",
-  "key": "abl_nopayer_selection_rate",
-  "fmt": "pct2",
-  "value": 0.4580900610697269,
-  "text": "45.81 %"
  },
  {
   "source": "metrics",
@@ -483,10 +497,24 @@
  },
  {
   "source": "metrics",
-  "key": "abstention_cap10_pct_escalated",
+  "key": "shap_example_index",
   "fmt": "int",
-  "value": 9.999328904100397,
-  "text": "10"
+  "value": 12432.0,
+  "text": "12 432"
+ },
+ {
+  "source": "metrics",
+  "key": "shap_example_prob",
+  "fmt": "f3",
+  "value": 0.610850582848843,
+  "text": "0.611"
+ },
+ {
+  "source": "metrics",
+  "key": "cap_score_cutoff",
+  "fmt": "f3",
+  "value": 0.6433797935901479,
+  "text": "0.643"
  },
  {
   "source": "metrics",
@@ -529,13 +557,6 @@
   "fmt": "f2",
   "value": 54.701026776726394,
   "text": "54.70"
- },
- {
-  "source": "metrics",
-  "key": "abstention_cap10_pct_escalated",
-  "fmt": "int",
-  "value": 9.999328904100397,
-  "text": "10"
  },
  {
   "source": "metrics",
@@ -637,10 +658,66 @@
  },
  {
   "source": "metrics",
-  "key": "cap_calls_per_detected",
-  "fmt": "f2",
-  "value": 3.5731414868105515,
-  "text": "3.57"
+  "key": "impact_cap_missed_per1000_age_lt40",
+  "fmt": "int",
+  "value": 72.09062821833162,
+  "text": "72"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_missed_per1000_age_40_69",
+  "fmt": "int",
+  "value": 79.61564859299932,
+  "text": "80"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_missed_per1000_age_ge70",
+  "fmt": "int",
+  "value": 94.95861550037623,
+  "text": "95"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_false_positives_per1000_age_lt40",
+  "fmt": "int",
+  "value": 84.44902162718847,
+  "text": "84"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_false_positives_per1000_age_40_69",
+  "fmt": "int",
+  "value": 72.477693891558,
+  "text": "72"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_false_positives_per1000_age_ge70",
+  "fmt": "int",
+  "value": 69.67644845748684,
+  "text": "70"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_flagged_per1000",
+  "fmt": "int",
+  "value": 104.75806992819273,
+  "text": "105"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_detected_per1000",
+  "fmt": "int",
+  "value": 28.857123682974294,
+  "text": "29"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_missed_per1000",
+  "fmt": "int",
+  "value": 85.09496006979397,
+  "text": "85"
  },
  {
   "source": "metrics",
@@ -735,10 +812,66 @@
  },
  {
   "source": "metrics",
-  "key": "cap_calls_per_detected",
-  "fmt": "f2",
-  "value": 3.5731414868105515,
-  "text": "3.57"
+  "key": "capval_flagged_per1000",
+  "fmt": "int",
+  "value": 104.75806992819273,
+  "text": "105"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_detected_per1000",
+  "fmt": "int",
+  "value": 28.857123682974294,
+  "text": "29"
+ },
+ {
+  "source": "metrics",
+  "key": "capval_missed_per1000",
+  "fmt": "int",
+  "value": 85.09496006979397,
+  "text": "85"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_missed_per1000_age_lt40",
+  "fmt": "int",
+  "value": 72.09062821833162,
+  "text": "72"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_missed_per1000_age_40_69",
+  "fmt": "int",
+  "value": 79.61564859299932,
+  "text": "80"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_missed_per1000_age_ge70",
+  "fmt": "int",
+  "value": 94.95861550037623,
+  "text": "95"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_false_positives_per1000_age_lt40",
+  "fmt": "int",
+  "value": 84.44902162718847,
+  "text": "84"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_false_positives_per1000_age_40_69",
+  "fmt": "int",
+  "value": 72.477693891558,
+  "text": "72"
+ },
+ {
+  "source": "metrics",
+  "key": "impact_cap_false_positives_per1000_age_ge70",
+  "fmt": "int",
+  "value": 69.67644845748684,
+  "text": "70"
  },
  {
   "source": "csv",

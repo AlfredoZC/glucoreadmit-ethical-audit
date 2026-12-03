@@ -342,9 +342,10 @@ def s02(prs):
         text(s, x + 0.25, y + 0.9, bw - 0.5, 0.7, b, size=17, color=MUTED)
         if i < 2:
             arrow(s, x + bw + 0.12, y + h / 2 - 0.2, gap - 0.24, color=BAR_MID)
-    text(s, MX, 3.5, CW, 0.7,
-         f"Objetivo: con {m('impact_per1000_capacity', 'int')} llamadas supuestas por cada 1 000 altas, priorizar a quienes tienen mayor riesgo estimado de reingreso, que no equivale a mayor necesidad.",
-         size=18, color=INK, bold=True, name="Objetivo")
+    text(s, MX, 3.4, CW, 1.0, [
+        f"Objetivo: con {m('impact_per1000_capacity', 'int')} llamadas supuestas por cada 1 000 altas, priorizar a quienes tienen mayor riesgo estimado de reingreso, que no equivale a mayor necesidad, sin que ningún grupo fiable tenga un IC 95 % por paciente de la FNR por encima de la global.",
+        "No se cumple con la capacidad supuesta."],
+         size=17, color=INK, bold=True, name="Objetivo", space_after=2)
     cw = (CW - 0.3) / 2
     cards = [("Clasificación de riesgo",
               "Sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones sanitarias (Reglamento (UE) 2024/1689). No lo lista ni rige en Bolivia: es el estándar de referencia."),
@@ -352,9 +353,9 @@ def s02(prs):
               "El diagnóstico médico es un caso crítico: supervisión humana (HITL) y explicabilidad (XAI). GlucoReadmit no diagnostica; se aplica por analogía.")]
     for i, (a, b) in enumerate(cards):
         x = MX + i * (cw + 0.3)
-        box(s, x, 4.3, cw, 2.2, name="Tarjeta riesgo")
-        text(s, x + 0.3, 4.55, cw - 0.6, 0.4, a, size=18, bold=True, color=INK)
-        text(s, x + 0.3, 5.0, cw - 0.6, 1.35, b, size=16, color=INK)
+        box(s, x, 4.7, cw, 2.0, name="Tarjeta riesgo")
+        text(s, x + 0.3, 4.88, cw - 0.6, 0.4, a, size=18, bold=True, color=INK)
+        text(s, x + 0.3, 5.32, cw - 0.6, 1.3, b, size=16, color=INK)
     return s
 
 
@@ -396,13 +397,13 @@ def s04(prs):
     ch, g = 1.22, 0.14
     cards = [
         ("Sexo con el umbral auditado",
-         f"FNR de {m('fair_gender_fnr_max')} en hombres y {m('fair_gender_fnr_min')} en mujeres; diferencia {m('cluster_fnr_gap_gender')} [{m('cluster_fnr_gap_gender_ci_low')}–{m('cluster_fnr_gap_gender_ci_high')}], con remuestreo conjunto de pacientes."),
-        ("Con la capacidad supuesta",
-         f"Los hombres siguen con mayor FNR ({m('cap_fnr_Male')} frente a {m('cap_fnr_Female')}; global {m('cap_fnr')}), pero la diferencia ya no se distingue; el tramo [80-90) llega a {m('cap_fnr_age_group_80_90')} y supera la global."),
-        ("Edad con el umbral auditado",
-         f"La brecha (ΔTPR {m('fair_age_delta_tpr')}) viene del tramo [20-30), pequeño: FNR {m('fair_age_fnr_min')}. No hay desventaja demostrada para los mayores."),
-        ("Raza: frágil",
-         f"ΔTPR {m('fair_race_delta_tpr')}; depende del grupo hispano y de intervalos amplios."),
+         f"FNR de {m('fair_gender_fnr_max')} en hombres y {m('fair_gender_fnr_min')} en mujeres; diferencia {m('cluster_fnr_gap_gender')} [{m('cluster_fnr_gap_gender_ci_low')}–{m('cluster_fnr_gap_gender_ci_high')}]."),
+        ("Sexo con la capacidad supuesta",
+         f"La diferencia es {m('cluster_cap_fnr_gap_gender')}, con intervalo de {m('cluster_cap_fnr_gap_gender_ci_low')} a {m('cluster_cap_fnr_gap_gender_ci_high')}: incluye el cero."),
+        ("Edad con la capacidad supuesta",
+         f"El tramo [80-90) tiene FNR de {m('cluster_cap_fnr_age_group_80_90')} [{m('cluster_cap_fnr_age_group_80_90_ci_low')}–{m('cluster_cap_fnr_age_group_80_90_ci_high')}]: el único grupo fiable con todo el intervalo sobre la global ({m('cluster_cap_fnr_overall')})."),
+        ("Edad y raza con el umbral auditado",
+         f"La brecha por edad (ΔTPR {m('fair_age_delta_tpr')}) viene del tramo [20-30), pequeño. La racial ({m('fair_race_delta_tpr')}) es frágil y depende del grupo hispano."),
     ]
     for i, (a, b) in enumerate(cards):
         y = 1.4 + i * (ch + g)
@@ -416,10 +417,10 @@ def s05(prs):
     s = new_slide(prs, "Ceguera a la raza: vía de discriminación indirecta", NOTES[5])
     lw = 6.0
     box(s, MX, 1.5, lw, 5.3, name="Panel proxies")
-    text(s, MX + 0.3, 1.65, lw - 0.6, 0.7, "Sin recibir la raza, las entradas la reconstruyen (AUROC)", size=18,
+    text(s, MX + 0.3, 1.65, lw - 0.6, 0.7, "Sin recibir la raza, las entradas la distinguen (AUROC)", size=18,
          bold=True, color=INK)
-    text(s, MX + 0.3, 2.3, lw - 0.6, 1.0, m("race_leakage_auc"), size=60, bold=True, color=INK)
-    text(s, MX + 0.3, 3.45, lw - 0.6, 1.2, [
+    text(s, MX + 0.3, 2.2, lw - 0.6, 1.0, m("race_leakage_auc"), size=60, bold=True, color=INK)
+    text(s, MX + 0.3, 3.3, lw - 0.6, 1.2, [
         [("Sin los cinco proxies sigue en ", {}), (m("race_leakage_auc_without_top5"), {"bold": True})],
         [("Sin solo el pagador: fuga ", {}), (m("abl_nopayer_race_leakage_auc"), {"bold": True}),
          (", AUROC del modelo ", {}), (m("abl_nopayer_auroc"), {"bold": True})],
@@ -428,10 +429,10 @@ def s05(prs):
          (" en blancos.", {"size": 16})]], size=18, space_after=4)
     proxies = ["Especialidad médica", "Pagador (seguro)", "Tipo de admisión", "Origen de admisión",
                "Cantidad de diagnósticos"]
-    cx, cy = MX + 0.3, 5.2
-    pos = [(0, 0, 2.6), (2.75, 0, 2.35), (0, 0.55, 2.3), (2.45, 0.55, 2.65), (0, 1.1, 3.2)]
+    cx, cy = MX + 0.3, 5.15
+    pos = [(0, 0, 2.6), (2.75, 0, 2.35), (0, 0.5, 2.3), (2.45, 0.5, 2.65), (0, 1.0, 3.2)]
     for (dx, dy, wd), p in zip(pos, proxies):
-        sh = box(s, cx + dx, cy + dy, wd, 0.46, name="Proxy")
+        sh = box(s, cx + dx, cy + dy, wd, 0.42, name="Proxy")
         label_in(sh, p, size=16, color=INK, bold=False)
     x2 = MX + lw + 0.25
     rw = W - MX - x2
@@ -509,8 +510,8 @@ def s07(prs):
     x2 = MX + pw + 0.4
     rw = W - MX - x2
     rows = [
-        ("Banda fija de escalamiento", m("abstention_pct_escalated", "f2") + " % escalado",
-         f"Inviable frente a una capacidad supuesta de llamadas del {m('abstention_cap10_pct_escalated', 'int')} %."),
+        ("Banda fija: escalamiento a revisión", m("abstention_pct_escalated", "f2") + " % escalado",
+         "Es revisión del médico, cuya capacidad no se midió: no se compara con las llamadas."),
         ("Fracaso silencioso (entradas triplicadas)", m("ood_cal_pct_flagged_ood", "f2") + " % señalado",
          f"Probabilidad calibrada media {m('ood_cal_mean_prob_id')} → {m('ood_cal_mean_prob_ood')}: el modelo no avisa de que la entrada es anómala."),
         ("Evasión: alguno de seis conteos, una unidad", m("adv_flip_pct_1unit", "f2") + " % desmarcado",
@@ -529,7 +530,7 @@ def s07(prs):
 def s08(prs):
     s = new_slide(prs, "Impacto y riesgos: qué se pierde y qué falla", NOTES[8])
     lw = 5.6
-    text(s, MX, 1.4, lw, 0.7, f"Impacto por cada 1 000 altas; capacidad supuesta: {m('impact_per1000_capacity', 'int')} llamadas",
+    text(s, MX, 1.4, lw, 0.4, f"Por cada 1 000 altas; capacidad: {m('impact_per1000_capacity', 'int')} llamadas",
          size=16, bold=True, color=INK)
     rows = [["Indicador", "Umbral de Youden", "Capacidad supuesta"],
             ["Reingresos esperados", m("impact_per1000_readmissions", "int"), m("cap_readmissions_per1000", "int")],
@@ -537,11 +538,17 @@ def s08(prs):
             ["Detectados", m("impact_per1000_detected", "int"), m("cap_detected_per1000", "int")],
             ["Perdidos", m("impact_per1000_missed", "int"), m("cap_missed_per1000", "int")],
             ["Falsos positivos", m("impact_per1000_false_positives", "int"), m("cap_false_positives_per1000", "int")]]
-    table(s, MX, 2.15, [2.2, 1.7, 1.7], rows, [0.62] + [0.5] * 5, size=15, name="Tabla impacto")
-    text(s, MX, 5.5, lw, 1.3,
+    table(s, MX, 1.95, [1.8, 1.9, 1.9], rows, [0.45] + [0.4] * 5, size=14, name="Tabla impacto")
+    text(s, MX, 4.7, lw, 0.9,
          f"Con la capacidad supuesta detecta {m('cap_detected_per1000', 'int')} de {m('cap_readmissions_per1000', 'int')} "
-         f"reingresos: pierde la mayoría. {m('cap_calls_per_detected', 'f2')} llamadas por reingreso detectado.",
-         size=16, color=INK)
+         f"reingresos: pierde la mayoría. Con el corte fijado en validación, la prueba marca {m('capval_flagged_per1000', 'int')}, "
+         f"detecta {m('capval_detected_per1000', 'int')} y pierde {m('capval_missed_per1000', 'int')}.",
+         size=14, color=INK)
+    table(s, MX, 5.7, [2.3, 1.1, 1.1, 1.1],
+          [["Por edad, a la capacidad", "<40", "40-69", ">=70"],
+           ["Perdidos", m("impact_cap_missed_per1000_age_lt40", "int"), m("impact_cap_missed_per1000_age_40_69", "int"), m("impact_cap_missed_per1000_age_ge70", "int")],
+           ["Falsos positivos", m("impact_cap_false_positives_per1000_age_lt40", "int"), m("impact_cap_false_positives_per1000_age_40_69", "int"), m("impact_cap_false_positives_per1000_age_ge70", "int")]],
+          [0.36, 0.36, 0.36], size=13, name="Tabla edad")
     # risk matrix (chart: shade = risk level = P x I with B=1, M=2, A=3, MA=4; article scale)
     gx, gy, cell_w, cell_h = 7.65, 1.9, 1.2, 0.95
     text(s, gx - 0.4, 1.4, 4.9, 0.4, "Riesgos: probabilidad × impacto", size=18, bold=True, color=INK)
@@ -611,28 +618,28 @@ def s09(prs):
 
 def s10(prs):
     s = new_slide(prs, "Veredicto: no desplegar en su forma actual", NOTES[10])
-    text(s, MX, 1.25, CW, 0.85, [[("Solo un piloto en dos fases, como apoyo a la decisión; ", {"bold": True}),
+    text(s, MX, 1.2, CW, 0.7, [[("Solo un piloto en dos fases, como apoyo a la decisión; ", {"bold": True}),
                                   ("hoy no se cumplen C2, C3, C4 ni C7. Si falla C6, C8, C9 o C10, el piloto se detiene por completo; si falla otra condición, vuelve a la fase silenciosa.", {})]],
          size=17, anchor=MSO_ANCHOR.MIDDLE, name="Veredicto")
     conds = [
-        ("C1. Validación local", "E2", "por verificar", "AUROC local con IC no menor que el de la RL; si no, se usa la RL"),
+        ("C1. Validación local", "E2", "por verificar", "HGB solo si su AUROC local supera al de la RL (IC 95 % de la diferencia sobre cero); si no, RL; en ambos, AUROC local de al menos 0.70 (criterio del autor)"),
         ("C2. Equidad", "E2", "no se cumple", "ningún grupo fiable con IC 95 % por paciente de la FNR sobre la global"),
         ("C3. Calibración", "E2", "no se cumple", f"brecha calibrada por grupo de hasta {m('cfg_eo_difference_bound', 'f2')}, menos de la quinta parte de la tasa base"),
         ("C4. Capacidad", "E2 y P", "no se cumple",
-         f"E2: marcados no mayores que las llamadas medidas ({m('impact_per1000_flagged', 'int')} frente a {m('impact_per1000_capacity', 'int')}); P: al menos el 90 % de las llamadas en plazo"),
+         f"E2: marcados no mayores que las llamadas medidas ({m('impact_per1000_flagged', 'int')} frente a {m('impact_per1000_capacity', 'int')}); P: al menos el 90 % de las llamadas en plazo y medir, con grupo de comparación, si reducen reingresos"),
         ("C5. Supervisión", "P", "por verificar", "anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % en un mes"),
         ("C6. Privacidad", "E1", "parcial", "sin pagador; seudonimización; k de al menos cinco en lo publicado; evaluación de impacto; registros de seis meses"),
         ("C7. Robustez", "E2", "no se cumple",
          f"ruido σ = 0.5 como máximo el 10 % (hoy {m('noise_flip_pct_sigma_0_5', 'f2')} %); un conteo en una unidad como máximo el 5 % (hoy {m('adv_flip_pct_1unit', 'f2')} %)"),
         ("C8. Trazabilidad", "E1", "parcial", "registro de solo anexado y ficha de modelo con prueba de fidelidad"),
-        ("C9. Reclamación", "E1", "pendiente", "comité con pacientes; canal de reclamo con respuesta; conciliación (Ley 3131)"),
+        ("C9. Reclamación", "E1", "pendiente", "comité con pacientes y veto; aviso y opción de rechazar el seguimiento; canal de reclamo; conciliación (Ley 3131)"),
         ("C10. Finalidad", "E1", "pendiente", "prohibición contractual del uso del puntaje para primas"),
     ]
     rows = [["Condición", "Fase", "Hoy", "Evidencia o criterio"]] + [list(c_) for c_ in conds]
-    table(s, MX, 2.15, [1.9, 0.7, 1.2, CW - 3.8], rows, [0.36] + [0.385] * 10, size=12, name="Tabla condiciones",
+    table(s, MX, 1.95, [1.9, 0.7, 1.2, CW - 3.8], rows, [0.36] + [0.385] * 10, size=12, name="Tabla condiciones",
           bold_first_col=True)
-    text(s, MX, 6.5, CW, 0.4,
-         "E1: antes de la fase silenciosa; E2: antes de la asistida; P: durante el uso. Umbrales propuestos por el autor, a fijar con el hospital. Propuestas: la jefatura clínica detendría el piloto, también a petición del comité de ética; indicador social de la fase silenciosa: marcados sin medio de contacto.",
+    text(s, MX, 6.58, CW, 0.4,
+         "E1: antes de la fase silenciosa; E2: antes de la asistida; P: durante el uso. Umbrales propuestos por el autor, a fijar con el hospital. Propuestas: la jefatura clínica podría detener el piloto y el comité de ética vetarlo; indicador social de la fase silenciosa: marcados sin medio de contacto.",
          size=12, color=MUTED)
     return s
 
@@ -673,17 +680,17 @@ def s11(prs):
 
 # ---------------------------------------------------------------- notes (Spanish speaker script)
 NOTES = {
-1: "Buenas tardes. Les planteo una pregunta simple: ¿desplegaríamos GlucoReadmit? Es un sistema hipotético de inteligencia artificial que, al momento del alta, estima el riesgo de que un paciente con diabetes reingrese al hospital en 30 días. Lo audité con datos públicos de {{m:n_clean:int}} encuentros hospitalarios, en los quince contenidos de una auditoría ética. Veremos a quién le falla más, por qué quitar la raza no alcanza y cuánto cuesta corregirlo, y al final mi veredicto. Soy José Alfredo Zambrana Cruz, de Ingeniería en Inteligencia Artificial, con mi auditoría para el curso de Aspectos éticos y sociales de la IA.",
-2: "GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y él confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: con una capacidad supuesta de {{m:impact_per1000_capacity:int}} llamadas por cada mil altas, no medida en un hospital, priorizar a quienes tienen mayor riesgo estimado de reingreso, que no equivale a mayor necesidad. El Reglamento europeo no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones; no rige en Bolivia y lo uso como referencia. En el marco del curso, el diagnóstico médico es un caso crítico, con supervisión humana y explicabilidad; GlucoReadmit no diagnostica, estima un riesgo, y aplico el marco por analogía.",
-3: "Intervienen nueve actores: hospitales, equipo de datos, desarrollador, proveedor del modelo, integrador, empresa, institución que despliega, profesional clínico y paciente, más el comité, las aseguradoras y los reguladores. El paciente es quien asume el falso negativo. Los datos son {{m:n_clean:int}} encuentros de {{m:n_patients:int}} pacientes, con una tasa base de reingreso de {{m:readmit_rate_clean:pct2}}. Son datos de salud, categoría especial del artículo 9 del RGPD, reutilizados sin consentimiento individual. Falta el nivel socioeconómico, y quien reingresa en otro centro cuenta como negativo. Son datos estadounidenses de 1999 a 2008; sus categorías raciales no representan a los grupos protegidos en Bolivia.",
-4: "Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global, {{m:fair_overall_fnr:f3}}. Con el umbral auditado, la diferencia más clara es por sexo, aunque con una sola partición y sin corrección por comparaciones múltiples: FNR de {{m:fair_gender_fnr_max:f3}} en hombres y {{m:fair_gender_fnr_min:f3}} en mujeres, con diferencia de {{m:cluster_fnr_gap_gender:f3}}, intervalo de {{m:cluster_fnr_gap_gender_ci_low:f3}} a {{m:cluster_fnr_gap_gender_ci_high:f3}}. Con la capacidad supuesta los hombres siguen peor, {{m:cap_fnr_Male:f3}} frente a {{m:cap_fnr_Female:f3}}, pero ya no se distingue; supera la global el tramo de ochenta a noventa años, con {{m:cap_fnr_age_group_80_90:f3}}. La brecha por edad, Delta TPR de {{m:fair_age_delta_tpr:f3}}, viene de un tramo pequeño, de veinte a treinta años, con FNR de {{m:fair_age_fnr_min:f3}}. La racial, {{m:fair_race_delta_tpr:f3}}, es frágil. El Teorema de Imposibilidad obliga a elegir: ningún puntaje cumple a la vez calibración por grupo y balance de las clases.",
-5: "El sistema nunca recibe la raza: es fairness through unawareness. Pero las entradas la reconstruyen con un AUROC de {{m:race_leakage_auc:f3}}. Aun quitando los cinco proxies principales, solo baja a {{m:race_leakage_auc_without_top5:f3}}. Retirar solo el pagador deja el AUROC en {{m:abl_nopayer_auroc:f3}} frente a {{m:hgb_test_auroc:f3}}, pero la fuga solo baja a {{m:abl_nopayer_race_leakage_auc:f3}}, marca a más altas, de {{m:abl_baseline_selection_rate:pct2}} a {{m:abl_nopayer_selection_rate:pct2}}, y la brecha de falsos positivos por raza sube de {{m:abl_baseline_race_delta_fpr:f3}} a {{m:abl_nopayer_race_delta_fpr:f3}}: la ceguera no basta. Es una vía de discriminación indirecta, sin perjuicio racial demostrado: la FNR es {{m:cluster_fnr_race_AfricanAmerican:f3}} en afroamericanos y {{m:cluster_fnr_race_Caucasian:f3}} en blancos. A la derecha, el caso de Obermeyer, un sesgo de medición, con datos sintéticos: con el costo como etiqueta, los pacientes negros son el {{m:obermeyer_black_share_top3_cost:pct2}} del tres por ciento de mayor riesgo; con la necesidad, el {{m:obermeyer_black_share_top3_need:pct2}}.",
+1: "Buenas tardes. Les planteo una pregunta simple: ¿desplegaríamos GlucoReadmit? Es un sistema hipotético de inteligencia artificial que, al momento del alta, estima el riesgo de que un paciente con diabetes reingrese al hospital en 30 días. Lo audité con datos públicos de {{m:n_clean:int}} encuentros hospitalarios, en los quince contenidos de una auditoría ética. Soy José Alfredo Zambrana Cruz, de Ingeniería en Inteligencia Artificial, con mi auditoría para el curso de Aspectos éticos y sociales de la IA.",
+2: "GlucoReadmit no decide: sugiere. Al firmarse el alta mostraría al profesional la probabilidad calibrada de reingreso a 30 días, y él confirmaría o anularía la sugerencia, con motivo. Su objetivo es de beneficencia: con una capacidad supuesta de {{m:impact_per1000_capacity:int}} llamadas por cada mil altas, priorizar a quienes tienen mayor riesgo estimado de reingreso, que no equivale a mayor necesidad, sin que ningún grupo fiable tenga un intervalo por paciente de la tasa de falsos negativos sobre la global. Con la capacidad supuesta, ese objetivo no se cumple. El Reglamento europeo no lo lista, pero sería de alto riesgo si una autoridad pública lo usara para decidir el acceso a prestaciones; no rige en Bolivia y lo uso como referencia. Del marco del curso, supervisión humana y explicabilidad, lo aplico por analogía.",
+3: "Intervienen nueve actores: hospitales, equipo de datos, desarrollador, proveedor del modelo, integrador, empresa, institución que despliega, profesional clínico y paciente, más el comité, las aseguradoras y los reguladores. El paciente es quien asume el falso negativo. Los datos son {{m:n_clean:int}} encuentros de {{m:n_patients:int}} pacientes, con una tasa base de reingreso de {{m:readmit_rate_clean:pct2}}. Son datos de salud, categoría especial del artículo 9 del RGPD, reutilizados sin consentimiento individual. Falta el nivel socioeconómico, y quien reingresa en otro centro cuenta como negativo. Son datos estadounidenses de 1999 a 2008, sin representar a los grupos protegidos en Bolivia.",
+4: "Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global. Con el umbral auditado, la diferencia más clara es por sexo: {{m:fair_gender_fnr_max:f3}} en hombres y {{m:fair_gender_fnr_min:f3}} en mujeres, diferencia de {{m:cluster_fnr_gap_gender:f3}}, intervalo de {{m:cluster_fnr_gap_gender_ci_low:f3}} a {{m:cluster_fnr_gap_gender_ci_high:f3}}. Con la capacidad supuesta la diferencia es {{m:cluster_cap_fnr_gap_gender:f3}}, con intervalo de {{m:cluster_cap_fnr_gap_gender_ci_low:f3}} a {{m:cluster_cap_fnr_gap_gender_ci_high:f3}}: incluye el cero. Por edad, el tramo de ochenta a noventa años tiene {{m:cluster_cap_fnr_age_group_80_90:f3}}, intervalo de {{m:cluster_cap_fnr_age_group_80_90_ci_low:f3}} a {{m:cluster_cap_fnr_age_group_80_90_ci_high:f3}}: es el único grupo fiable con todo el intervalo sobre la global, {{m:cluster_cap_fnr_overall:f3}}. La brecha por edad con el umbral auditado, {{m:fair_age_delta_tpr:f3}}, viene de un tramo pequeño; la racial, {{m:fair_race_delta_tpr:f3}}, es frágil. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases.",
+5: "El sistema nunca recibe la raza: es fairness through unawareness. Pero sus entradas distinguen la raza blanca de la afroamericana con un AUROC de {{m:race_leakage_auc:f3}}. Sin los cinco proxies principales, solo baja a {{m:race_leakage_auc_without_top5:f3}}. Retirar solo el pagador deja el AUROC en {{m:abl_nopayer_auroc:f3}} frente a {{m:hgb_test_auroc:f3}}, pero la fuga solo baja a {{m:abl_nopayer_race_leakage_auc:f3}} y la brecha de falsos positivos por raza sube de {{m:abl_baseline_race_delta_fpr:f3}} a {{m:abl_nopayer_race_delta_fpr:f3}}: la ceguera no basta. Es una vía de discriminación indirecta, sin perjuicio racial demostrado: la FNR es {{m:cluster_fnr_race_AfricanAmerican:f3}} en afroamericanos y {{m:cluster_fnr_race_Caucasian:f3}} en blancos. A la derecha, el caso de Obermeyer, con datos sintéticos: con el costo como etiqueta, los pacientes negros son el {{m:obermeyer_black_share_top3_cost:pct2}} del tres por ciento de mayor riesgo; con la necesidad, el {{m:obermeyer_black_share_top3_need:pct2}}.",
 6: "En explicabilidad, SHAP muestra que lo que más pesa es plausible: hospitalizaciones previas, destino al alta y diagnóstico principal, con una importancia de {{c:shap_global_importance.csv:mean_abs_shap:0:f3}} para la primera. Pero plausibilidad no es fidelidad: en la prueba contrafactual cambiamos solo el seguro del paciente, y hasta un {{m:cf_payer_flip_pct_max:f2}} por ciento de las decisiones cambia. En privacidad, con nueve cuasi-identificadores, el conjunto que llamo QI3, el {{m:kanon_qi3_pct_unique:f2}} por ciento de los pacientes es único en la muestra: no mide la reidentificación, pero desidentificar no la impide. El ataque de inferencia de membresía queda en {{m:mia_auc_hgb:f3}}, el azar.",
-7: "A la izquierda, la demo; su panel de decisión no es una revisión en funcionamiento. Una banda fija de escalamiento enviaría a un humano el {{m:abstention_pct_escalated:f2}} por ciento de los casos, inviable frente a una capacidad del {{m:abstention_cap10_pct_escalated:int}} por ciento. Con entradas numéricas triplicadas, la probabilidad media pasa de {{m:ood_cal_mean_prob_id:f3}} a {{m:ood_cal_mean_prob_ood:f3}} y el detector solo señala el {{m:ood_cal_pct_flagged_ood:f2}} por ciento: un fracaso silencioso, el modelo no avisa. La evasión consiste en cambiar en una unidad alguno de seis conteos editables: desmarca al {{m:adv_flip_pct_1unit:f2}} por ciento de una muestra de {{m:adv_n_flagged_sampled:int}} marcados. Responsibility, del proveedor; Accountability, del profesional y la institución. Liability: en Bolivia, derecho de daños, artículos 984 y 992 del Código Civil y, para el Estado, el artículo 113 de la Constitución.",
-8: "Por cada mil altas habría {{m:impact_per1000_readmissions:int}} reingresos. Con el umbral de Youden el sistema marca a {{m:impact_per1000_flagged:int}}, detecta {{m:impact_per1000_detected:int}} y pierde {{m:impact_per1000_missed:int}}, pero pide {{m:impact_per1000_capacity_excess:int}} llamadas más que la capacidad supuesta de {{m:impact_per1000_capacity:int}}. Con esa capacidad, un supuesto del proyecto y no un dato de hospital, detecta solo {{m:cap_detected_per1000:int}} de {{m:cap_readmissions_per1000:int}}, pierde {{m:cap_missed_per1000:int}} y hace {{m:cap_calls_per_detected:f2}} llamadas por reingreso detectado: pierde la mayoría. A la derecha, la matriz califica cada riesgo por probabilidad e impacto; son críticos cuatro: la transferencia sin validar, la discriminación indirecta, la supervisión inviable y el uso por aseguradoras. Este último, el redlining digital, es el de mayor impacto potencial, no el más grave por puntaje.",
-9: "¿Cuánto cuesta la equidad? Las técnicas no se comparan con la diapositiva cuatro. Miro ΔTPR y ΔFPR, las brechas de verdaderos y falsos positivos. La reponderación baja la brecha por edad, de {{c:mitigation.csv:delta_tpr:5:f3}} a {{c:mitigation.csv:delta_tpr:6:f3}}, sin perder exactitud; en raza la baja, de {{c:mitigation.csv:delta_tpr:0:f3}} a {{c:mitigation.csv:delta_tpr:1:f3}}, pero marca a más de la mitad de las altas y sube la ΔFPR, de {{c:mitigation.csv:delta_fpr:0:f3}} a {{c:mitigation.csv:delta_fpr:1:f3}}. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de {{c:mitigation.csv:delta_tpr:0:f3}} a {{c:mitigation.csv:delta_tpr:4:f3}}. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de {{c:mitigation.csv:delta_fpr:0:f3}} a {{c:mitigation.csv:delta_fpr:2:f3}}, y en edad no mejora: de {{c:mitigation.csv:delta_tpr:5:f3}} a {{c:mitigation.csv:delta_tpr:7:f3}}. Ambos usan el atributo sensible y tratan distinto a pacientes idénticos. Todos los intervalos se superponen con la línea base: ninguna mitigación es concluyente.",
-10: "Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto en dos fases, como apoyo: una silenciosa, que calcula sin sugerir, y una asistida. Hoy no se cumplen cuatro condiciones: equidad, con el intervalo por paciente de la FNR de algún grupo por encima de la global; calibración, con límite de {{m:cfg_eo_difference_bound:f2}}; capacidad, con {{m:impact_per1000_flagged:int}} marcados frente a {{m:impact_per1000_capacity:int}} llamadas supuestas por cada mil altas; y robustez, con {{m:noise_flip_pct_sigma_0_5:f2}} por ciento de decisiones que cambian con ruido y {{m:adv_flip_pct_1unit:f2}} por ciento con evasión. Dos están por verificar, dos son parciales y dos pendientes. Como propuesta, la jefatura clínica detendría el piloto, también a petición del comité de ética, y la fase silenciosa mediría los marcados sin medio de contacto. Si falla privacidad, trazabilidad, reclamación o finalidad, el piloto se detiene por completo; si falla otra condición, vuelve a la fase silenciosa.",
-11: "Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide reconstruir la raza ni repartir de forma desigual los falsos negativos, que con el umbral auditado afectan más a los hombres; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. El código y los resultados son públicos, y el material suplementario está enlazado en pantalla. Abajo dejo las referencias clave. Muchas gracias; con gusto respondo sus preguntas.",
+7: "A la izquierda, la demo; su panel de decisión no es una revisión en funcionamiento. Una banda fija enviaría a revisión del médico el {{m:abstention_pct_escalated:f2}} por ciento de los casos. Esa capacidad de revisión no se midió, y no se compara con la de llamadas. El paciente {{m:shap_example_index:int}} se marca con el umbral auditado, {{m:shap_example_prob:f3}}, pero queda bajo el corte de la capacidad supuesta, {{m:cap_score_cutoff:f3}}: no recibiría llamada. Con entradas triplicadas, la probabilidad media pasa de {{m:ood_cal_mean_prob_id:f3}} a {{m:ood_cal_mean_prob_ood:f3}} y el detector solo señala el {{m:ood_cal_pct_flagged_ood:f2}} por ciento: un fracaso silencioso. La evasión, cambiar en una unidad alguno de seis conteos, desmarca al {{m:adv_flip_pct_1unit:f2}} por ciento de {{m:adv_n_flagged_sampled:int}} marcados. Responsibility, del proveedor; Accountability, del profesional y la institución; Liability, en Bolivia, derecho de daños: Código Civil, artículos 984 y 992, y Constitución, artículo 113.",
+8: "Por cada mil altas habría {{m:impact_per1000_readmissions:int}} reingresos. Con Youden el sistema marca a {{m:impact_per1000_flagged:int}}, detecta {{m:impact_per1000_detected:int}} y pierde {{m:impact_per1000_missed:int}}, pero pide {{m:impact_per1000_capacity_excess:int}} llamadas más que la capacidad supuesta de {{m:impact_per1000_capacity:int}}. Con esa capacidad detecta solo {{m:cap_detected_per1000:int}} de {{m:cap_readmissions_per1000:int}} y pierde {{m:cap_missed_per1000:int}}. Por edad, las pérdidas son {{m:impact_cap_missed_per1000_age_lt40:int}}, {{m:impact_cap_missed_per1000_age_40_69:int}} y {{m:impact_cap_missed_per1000_age_ge70:int}} en menores de 40, de 40 a 69 y de 70 o más, con {{m:impact_cap_false_positives_per1000_age_lt40:int}}, {{m:impact_cap_false_positives_per1000_age_40_69:int}} y {{m:impact_cap_false_positives_per1000_age_ge70:int}} falsos positivos. Con el corte fijado en validación, la prueba marca {{m:capval_flagged_per1000:int}}, detecta {{m:capval_detected_per1000:int}} y pierde {{m:capval_missed_per1000:int}}. A la derecha, la matriz de riesgos: son críticos cuatro, y el de mayor impacto potencial es el uso por aseguradoras, el redlining digital.",
+9: "¿Cuánto cuesta la equidad? Miro ΔTPR y ΔFPR, las brechas de verdaderos y falsos positivos. La reponderación baja la brecha por edad, de {{c:mitigation.csv:delta_tpr:5:f3}} a {{c:mitigation.csv:delta_tpr:6:f3}}, sin perder exactitud; en raza la baja, de {{c:mitigation.csv:delta_tpr:0:f3}} a {{c:mitigation.csv:delta_tpr:1:f3}}, pero marca a más de la mitad de las altas y sube la ΔFPR, de {{c:mitigation.csv:delta_fpr:0:f3}} a {{c:mitigation.csv:delta_fpr:1:f3}}. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de {{c:mitigation.csv:delta_tpr:0:f3}} a {{c:mitigation.csv:delta_tpr:4:f3}}. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de {{c:mitigation.csv:delta_fpr:0:f3}} a {{c:mitigation.csv:delta_fpr:2:f3}}, y en edad no mejora: de {{c:mitigation.csv:delta_tpr:5:f3}} a {{c:mitigation.csv:delta_tpr:7:f3}}. Ambos usan el atributo sensible y tratan distinto a pacientes idénticos. Todos los intervalos se superponen con la línea base: ninguna mitigación es concluyente.",
+10: "Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto de apoyo en dos fases, una silenciosa que calcula sin sugerir y otra asistida. Hoy no se cumplen cuatro condiciones: equidad; calibración, con límite de {{m:cfg_eo_difference_bound:f2}}; capacidad, con {{m:impact_per1000_flagged:int}} marcados frente a {{m:impact_per1000_capacity:int}} llamadas supuestas por cada mil altas; y robustez, con {{m:noise_flip_pct_sigma_0_5:f2}} por ciento de decisiones que cambian con ruido y {{m:adv_flip_pct_1unit:f2}} por ciento con evasión. En C1, la caja negra solo se usa si su AUROC local supera al de la regresión logística, con el intervalo de la diferencia sobre cero; si no, la regresión, y en ambos casos AUROC local de al menos 0.70, criterio del autor. En C4, medir con un grupo de comparación si las llamadas reducen reingresos; en C9, aviso y opción de rechazar el seguimiento. La jefatura clínica podría detener el piloto y el comité de ética vetarlo. Si falla privacidad, trazabilidad, reclamación o finalidad, se detiene por completo; si falla otra, vuelve a la fase silenciosa.",
+11: "Para cerrar: la auditoría muestra que excluir raza, sexo y edad no impide distinguir la raza blanca de la afroamericana, sin perjuicio racial demostrado; que los falsos negativos afectan más a los hombres con el umbral auditado y al tramo de ochenta a noventa años con la capacidad supuesta; que una edición mínima de una entrada puede sacar a un paciente del seguimiento; y que la supervisión solo es significativa con capacidad. El código y los resultados son públicos, y el material suplementario está enlazado en pantalla. Abajo dejo las referencias clave. Muchas gracias; con gusto respondo sus preguntas.",
 }
 
 
