@@ -6,7 +6,7 @@ Abreviaturas: AUROC, área bajo la curva ROC; AUPRC, área bajo la curva de prec
 
 ## Uso previsto
 
-El modelo es un ejercicio de auditoría ética sobre un caso hipotético: ordenar a los pacientes diabéticos dados de alta según su riesgo de reingreso en 30 días para priorizar un seguimiento posterior. No está desplegado, no fue validado clínicamente y no debe usarse para decidir sobre pacientes reales. La capacidad de revisión del 10 % de las altas es un supuesto de este proyecto; no son datos hospitalarios.
+El modelo es un ejercicio de auditoría ética sobre un caso hipotético: ordenar a los pacientes diabéticos dados de alta según su riesgo de reingreso en 30 días para priorizar un seguimiento posterior. No está desplegado, no fue validado clínicamente y no debe usarse para decidir sobre pacientes reales. El 10 % de las altas es una capacidad de llamadas de seguimiento asumida por este proyecto (100 llamadas de seguimiento por cada 1 000 altas); no son datos hospitalarios y no es capacidad de revisión humana.
 
 ## Datos
 
@@ -109,6 +109,6 @@ Simulación de escalamiento: la banda de incertidumbre marcaría 8 151 de 14 901
 
 ## Supuestos
 
-- Capacidad de revisión del 10 % de las altas: supuesto del proyecto, no son datos de un hospital; la tabla de sensibilidad muestra 5, 10, 20, 30 y 40 %.
+- Capacidad de llamadas de seguimiento del 10 % de las altas (100 llamadas de seguimiento por cada 1 000 altas): supuesto del proyecto, no son datos de un hospital ni capacidad de revisión humana; la tabla de sensibilidad muestra 5, 10, 20, 30 y 40 %.
 - Semilla 42; réplicas bootstrap: 1 000 por encuentro y 1 000 por paciente.
 - El umbral de decisión se fija en validación y no se modifica en la prueba.

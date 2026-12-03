@@ -74,3 +74,13 @@ def test_card_shows_capacity_fnr_with_intervals_by_group():
     m = _metrics()
     txt = mc.render(m)
     assert f"{m['cap_fnr_gender_Male_ci_low']:.3f}" in txt and f"{m['cap_fnr_gender_Male_ci_high']:.3f}" in txt
+
+
+def test_card_calls_the_cap_an_assumed_call_capacity_not_review_capacity():
+    txt = mc.render(_metrics())
+    assert "Capacidad de revisión del" not in txt
+    assert "capacidad de revisión del" not in txt
+    assert "capacidad de llamadas de seguimiento" in txt
+    assert "100 llamadas de seguimiento por cada 1 000 altas" in txt
+    assert "no es capacidad de revisión humana" in txt
+    assert "no hay un proceso de revisión humana implementado" in txt

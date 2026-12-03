@@ -84,6 +84,7 @@ def render(metrics: dict) -> str:
     aud_name = "gradient boosting por histogramas (HistGradientBoosting, HGB)" if aud == "hgb" else str(aud)
     cap_pct = metrics.get("cfg_capacity_pct")
     cap_txt = M.p("cfg_capacity_pct", 0, 100) if cap_pct is not None else NA
+    calls_txt = f"{round(cap_pct * 1000)} llamadas de seguimiento por cada 1 000 altas" if cap_pct is not None else NA
     split = "/".join(M.p(k, 0, 100).replace(" %", "") for k in ("cfg_split_train", "cfg_split_val", "cfg_split_test"))
     sigma = str(max(metrics.get("cfg_noise_sigmas") or [0.5]))
     sk = sigma.replace(".", "_")
@@ -104,7 +105,8 @@ def render(metrics: dict) -> str:
     add("El modelo es un ejercicio de auditoría ética sobre un caso hipotético: ordenar a los pacientes diabéticos "
         "dados de alta según su riesgo de reingreso en 30 días para priorizar un seguimiento posterior. "
         "No está desplegado, no fue validado clínicamente y no debe usarse para decidir sobre pacientes reales. "
-        f"La capacidad de revisión del {cap_txt} de las altas es un supuesto de este proyecto; no son datos hospitalarios.\n")
+        f"El {cap_txt} de las altas es una capacidad de llamadas de seguimiento asumida por este proyecto ({calls_txt}); "
+        "no son datos hospitalarios y no es capacidad de revisión humana.\n")
 
     add("## Datos\n")
     add(f"Conjunto público UCI Diabetes 130-US hospitals (1999 a 2008). Filas originales: {M.i('n_raw')}; tras la limpieza: "
@@ -208,7 +210,7 @@ def render(metrics: dict) -> str:
         "- Los intervalos por encuentro tratan las filas como independientes; los intervalos por paciente remuestrean pacientes completos.\n")
 
     add("## Supuestos\n")
-    add(f"- Capacidad de revisión del {cap_txt} de las altas: supuesto del proyecto, no son datos de un hospital; la tabla de sensibilidad "
+    add(f"- Capacidad de llamadas de seguimiento del {cap_txt} de las altas ({calls_txt}): supuesto del proyecto, no son datos de un hospital ni capacidad de revisión humana; la tabla de sensibilidad "
         f"muestra {caps_txt}.\n"
         f"- Semilla {M.s('cfg_seed')}; réplicas bootstrap: {M.i('cfg_n_boot_fairness')} por encuentro y {M.i('cluster_n_boot')} por paciente.\n"
         "- El umbral de decisión se fija en validación y no se modifica en la prueba.\n")
