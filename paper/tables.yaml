@@ -149,7 +149,7 @@ tables:
   tab_mitig:
     title: Mitigaciones evaluadas con atributos agrupados en el conjunto de prueba
     note: 'Raza: blanca, afroamericana y otra (hispana, asiática, otra y desconocida); edad: menores de 40, de 40 a 69 y de 70 o más años; por eso la línea base difiere de la {{ref:tab_model}}. Uso del atributo: en el entrenamiento (pondera) o en la decisión (cambia el puntaje o el umbral de cada
-      paciente). IC bootstrap del 95 % de ΔTPR, por encuentro. Todas las técnicas en la Tabla S12. Elaboración propia.'
+      paciente). IC bootstrap del 95 % de ΔTPR, por encuentro. Todas las técnicas, con ΔFPR, en la Tabla S12. Elaboración propia.'
     widths_cm:
     - 5.6
     - 2.7
@@ -233,9 +233,9 @@ tables:
     - - 'C3. Calibración (E2; no se cumple)'
       - 'Descalibración: seguridad (A / M, alto)'
       - 'Brecha calibrada por grupo de hasta {{m:cfg_eo_difference_bound:f2}}, menos de la quinta parte de la tasa base. Equipo de datos, trimestral'
-    - - 'C4. Capacidad (E2; no se cumple)'
+    - - 'C4. Capacidad (E2 y P; no se cumple)'
       - 'Supervisión inviable: objetivo (A / A, crítico)'
-      - 'Marcados por mes no mayores que las llamadas que el hospital mida, y al menos el 90 % de las llamadas sugeridas hechas en plazo. Jefatura clínica, mensual'
+      - 'E2: marcados por mes no mayores que las llamadas que el hospital mida. P: al menos el 90 % de las llamadas sugeridas hechas en plazo. Jefatura clínica, mensual'
     - - 'C5. Supervisión (P; por verificar)'
       - 'Sesgo de automatización: supervisión (M / A, alto)'
       - 'Anulación con motivo; auditoría con casos de control si la aceptación supera el 95 % en un mes. Jefatura clínica, mensual'
@@ -246,7 +246,7 @@ tables:
       - 'Evasión y deriva: seguridad (M / A, alto)'
       - 'Decisiones que cambian con ruido σ = 0.5 como máximo el 10 %; desmarcados por una unidad como máximo el 5 %. Seguridad, cada versión'
     - - 'C8. Trazabilidad (E1; parcial)'
-      - 'Explicación infiel: explicabilidad (A / M, alto)'
+      - 'Explicación incompleta: explicabilidad (A / M, alto)'
       - 'Registro de solo anexado de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad. Proveedor e institución, continua'
     - - 'C9. Reclamación (E1; pendiente)'
       - 'Rendición difusa: responsabilidad (M / M, medio)'

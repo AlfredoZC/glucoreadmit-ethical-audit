@@ -109,3 +109,6 @@ admission\\_source\\_id \| \d{1,2} \|
 \bmenores de 0\.05 o mayores de 0\.95\b
 \bcapacidad del 5 al 40\s%
 \bσ = 0\.25\b
+# --- writer (task 4, revision 6) ---
+# Cited figures of Huang et al. (2021), abstract: median AUC of the reviewed studies and studies above the cut-off
+\bfue de 0\.68 y el 65\s% de los estudios \(n = 28\) informó algún valor sobre 0\.70

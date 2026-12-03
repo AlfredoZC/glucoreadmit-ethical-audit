@@ -171,7 +171,7 @@ tables:
       - Brecha calibrada por grupo mayor que {{m:cfg_eo_difference_bound:f2}}
       - Recalibración trimestral (C3)
       - Equipo de datos
-    - - Explicación infiel (plausible pero no fiel)
+    - - Explicación incompleta (la importancia global no muestra cuántas decisiones cambian)
       - Alta
       - Media
       - Alto
@@ -612,7 +612,7 @@ tables:
       flip_pct: f2
   s_conditions:
     title: Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 4 del artículo)
-    note: 'Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 4 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si una condición exigida falla, el piloto vuelve a la fase silenciosa. Elaboración propia.'
+    note: 'Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 4 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si falla C6, C8, C9 o C10, el piloto se detiene por completo; si falla otra, vuelve a la fase silenciosa. Elaboración propia.'
     header:
     - Condición
     - Riesgo controlado (P / I, nivel)
@@ -639,9 +639,9 @@ tables:
       - 'Suficiencia: menos de la quinta parte de la tasa base ({{m:readmit_rate_clean:f3}})'
       - Equipo de datos; trimestral
       - No se cumple en grupos pequeños
-    - - C4. Capacidad y punto de operación (E2)
+    - - C4. Capacidad y punto de operación (E2 y P)
       - Supervisión inviable (A / A, crítico)
-      - Marcados por mes no mayores que las llamadas que el hospital mida, y al menos el 90 % de las llamadas sugeridas hechas en plazo
+      - 'E2: marcados por mes no mayores que las llamadas que el hospital mida. P: al menos el 90 % de las llamadas sugeridas hechas en plazo, medible solo con llamadas reales'
       - Capacidad real del servicio
       - Jefatura clínica; mensual
       - 'No se cumple: {{m:impact_per1000_flagged:int}} frente a {{m:impact_per1000_capacity:int}} por cada 1 000 altas'
@@ -664,7 +664,7 @@ tables:
       - Equipo de seguridad; cada versión
       - 'No se cumple: {{m:noise_flip_pct_sigma_0_5:f2}} % y {{m:adv_flip_pct_1unit:f2}} %'
     - - C8. Trazabilidad (E1)
-      - Explicación infiel (A / M, alto)
+      - Explicación incompleta (A / M, alto)
       - Registro de solo anexado de quién, qué, cuándo, por qué y resultado; ficha de modelo con prueba de fidelidad
       - Rendición de cuentas y fidelidad
       - Proveedor e institución; continua
@@ -698,8 +698,10 @@ tables:
       - 'Artículo: Tabla 2; {{ref:s_stake}}'
     - - Taxonomía del sesgo; fairness through unawareness; A ∉ X pero P(A|X) alta; discriminación directa e indirecta
       - 'Artículo: Sesgos; {{ref:s_fair_race}} a {{ref:s_fair_inter}}'
-    - - Paridad demográfica, equalized odds, paridad de valor predictivo; Teorema de Imposibilidad; injusticia compuesta
-      - 'Artículo: Tabla 1, Tabla 3, Figura 1; Sesgos'
+    - - Equalized odds; Teorema de Imposibilidad; injusticia compuesta
+      - 'Artículo: Tabla 1, Figura 1; Sesgos'
+    - - Paridad demográfica y paridad de valor predictivo por grupo
+      - 'S5: selección y PPV en {{ref:s_fair_race}} a {{ref:s_fair_inter}}'
     - - Asimetría del error; Giustizia frente a Equità
       - 'Artículo: Sesgos'
     - - Minimización; anonimización frente a seudonimización; inferencia de membresía; regularización
@@ -883,7 +885,7 @@ tables:
       ppv: f3
   s_cluster:
     title: FNR por grupo con el umbral de Youden y remuestreo de pacientes
-    note: 'Bootstrap que remuestrea pacientes completos ({{m:cluster_n_patients_test:int}} pacientes de prueba). Diferencia pareada hombres menos mujeres {{m:cluster_fnr_gap_gender:f3}} [{{m:cluster_fnr_gap_gender_ci_low:f3}}–{{m:cluster_fnr_gap_gender_ci_high:f3}}]. scope: raza, sexo o edad.'
+    note: 'Bootstrap que remuestrea pacientes completos ({{m:cluster_n_patients_test:int}} pacientes de prueba). Diferencia hombres menos mujeres, con remuestreo conjunto de pacientes, {{m:cluster_fnr_gap_gender:f3}} [{{m:cluster_fnr_gap_gender_ci_low:f3}}–{{m:cluster_fnr_gap_gender_ci_high:f3}}]. scope: raza, sexo o edad.'
     csv: cluster_bootstrap_fnr.csv
     filter:
       reliable: 'True'
