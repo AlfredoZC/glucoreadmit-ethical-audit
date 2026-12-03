@@ -2,7 +2,7 @@ tables:
   tab_model:
     title: Desempeño, equidad y fuga de raza de la regresión logística, del modelo auditado y del modelo reentrenado sin pagador o sin los cinco proxies
     note: 'RL: regresión logística; HGB: HistGradientBoosting auditado, también reentrenado sin pagador o sin cinco proxies (con su umbral de Youden). {{m:n_test:int}} altas de prueba;
-      brechas de la ecuación {{ref:eq_eo}} entre grupos fiables. Fuga: AUROC al predecir la raza; las entradas son las mismas en RL y HGB, y en la columna RL el predictor es una regresión logística. Elaboración propia con datos de @clore2014.'
+      brechas de la ecuación {{ref:eq_eo}} entre grupos fiables. Fuga: AUROC al predecir la raza; las entradas son las mismas en RL y HGB, y en la columna RL el predictor es una regresión logística. AUPRC y Brier sin calibrar: HGB {{m:hgb_test_auprc:f3}} y {{m:hgb_test_brier:f3}}; RL {{m:logreg_test_auprc:f3}} y {{m:logreg_test_brier:f3}}. PPV del HGB: {{m:hgb_test_precision:f3}}. Elaboración propia con datos de @clore2014.'
     widths_cm:
     - 5.1
     - 2.7
@@ -113,10 +113,43 @@ tables:
       - Control / sin ley de datos
       - Alto
       - Innovar frente a proteger
+  tab_inter:
+    title: Celda interseccional fiable con la mayor tasa de falsos negativos, con el umbral de Youden
+    note: 'FNR global {{m:fair_overall_fnr:f3}}; IC bootstrap del 95 % por encuentro. Caucasian: blanca; Male: hombre. Elaboración propia con datos de @clore2014.'
+    csv: fairness_intersectional.csv
+    filter:
+      group: Caucasian | Male | [50-60)
+    widths_cm:
+    - 6.2
+    - 2.0
+    - 2.2
+    - 2.0
+    - 2.0
+    - 2.1
+    columns:
+    - group
+    - n
+    - n_pos
+    - fnr
+    - ci_low_fnr
+    - ci_high_fnr
+    rename:
+      group: Celda
+      n: Altas
+      n_pos: Reingresos
+      fnr: FNR
+      ci_low_fnr: IC inferior
+      ci_high_fnr: IC superior
+    formats:
+      n: int
+      n_pos: int
+      fnr: f3
+      ci_low_fnr: f3
+      ci_high_fnr: f3
   tab_mitig:
     title: Mitigaciones evaluadas con atributos agrupados en el conjunto de prueba
     note: 'Raza: blanca, afroamericana y otra (hispana, asiática, otra y desconocida); edad: menores de 40, de 40 a 69 y de 70 o más años; por eso la línea base difiere de la {{ref:tab_model}}. Uso del atributo: en el entrenamiento (pondera) o en la decisión (cambia el puntaje o el umbral de cada
-      paciente). IC bootstrap del 95 % de ΔTPR, por encuentro. Los umbrales por grupo deciden con un sorteo de semilla fija. Todas las técnicas en la Tabla S12. Elaboración propia.'
+      paciente). IC bootstrap del 95 % de ΔTPR, por encuentro. Todas las técnicas en la Tabla S12. Elaboración propia.'
     widths_cm:
     - 5.6
     - 2.7
@@ -179,7 +212,7 @@ tables:
     title: Matriz de riesgos y condiciones medibles para un piloto de GlucoReadmit, con su cumplimiento actual
     note: 'P (probabilidad): B, sin mecanismo conocido; M, requiere un ataque, un desvío o un hecho futuro; A, el mecanismo se observa en esta auditoría o el uso propuesto lo presupone. I (impacto): B, ineficiencia; M, daño
       reversible; A, daño a la salud o a derechos de un grupo; MA, daño grave y masivo. Nivel según el producto, con B = 1, M = 2, A = 3 y MA = 4: crítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2. E1: entrada, antes
-      de la fase silenciosa; E2: entrada, antes de la asistida; P: permanencia, durante el uso. Umbrales propuestos por el autor, a fijar con el hospital. Hoy: C2, {{ref:fig_fnr}} y Tabla S23; C3, Tabla S6; C4, {{m:impact_per1000_flagged:int}}
+      de la fase silenciosa; E2: entrada, antes de la asistida; P: permanencia, durante el uso. Hoy: C2, {{ref:fig_fnr}} y Tabla S23; C3, Tabla S6; C4, {{m:impact_per1000_flagged:int}}
       marcados frente a {{m:impact_per1000_capacity:int}} llamadas supuestas por cada 1 000 altas; C7, {{m:noise_flip_pct_sigma_0_5:f2}} % (n = {{m:noise_flip_n_sigma_0_5:int}}) y {{m:adv_flip_pct_1unit:f2}} % (n = {{m:adv_flip_n_1unit:int}}).
       Elaboración propia.'
     widths_cm:

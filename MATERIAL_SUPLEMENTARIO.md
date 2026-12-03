@@ -36,7 +36,7 @@ Los conflictos centrales son tres:
 
 ## S2. Matriz de riesgos
 
-La Tabla S2 amplía la matriz de riesgos de la Tabla 3 del artículo con indicador, mitigación y responsable, y usa la misma escala. Probabilidad: baja si no hay mecanismo conocido, media si requiere un ataque, un desvío de uso o un hecho futuro, y alta si el mecanismo se observa en la auditoría o si el uso propuesto lo presupone, como la transferencia a Bolivia. Impacto: bajo si es ineficiencia, medio si el daño es reversible, alto si afecta la salud o los derechos de un grupo y muy alto si es grave y masivo. El nivel es el producto de ambos, con valores de B = 1, M = 2, A = 3 y MA = 4: crítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2. Los riesgos críticos son los mismos del artículo. Las probabilidades y los impactos son un juicio del autor, no una estimación estadística.
+La Tabla S2 amplía la matriz de riesgos de la Tabla 4 del artículo con indicador, mitigación y responsable, y usa la misma escala. Probabilidad: baja si no hay mecanismo conocido, media si requiere un ataque, un desvío de uso o un hecho futuro, y alta si el mecanismo se observa en la auditoría o si el uso propuesto lo presupone, como la transferencia a Bolivia. Impacto: bajo si es ineficiencia, medio si el daño es reversible, alto si afecta la salud o los derechos de un grupo y muy alto si es grave y masivo. El nivel es el producto de ambos, con valores de B = 1, M = 2, A = 3 y MA = 4: crítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2. Los riesgos críticos son los mismos del artículo. Las probabilidades y los impactos son un juicio del autor, no una estimación estadística.
 
 **Tabla S2.** *Registro de riesgos (probabilidad × impacto) con responsable e indicador*
 
@@ -53,7 +53,7 @@ La Tabla S2 amplía la matriz de riesgos de la Tabla 3 del artículo con indicad
 | Explicación infiel (plausible pero no fiel) | Alta | Media | Alto | Decisiones que cambian al fijar variables no clínicas (6.48 % con el pagador) | Pruebas de fidelidad en cada versión y ficha de modelo (C8) | Proveedor |
 | Rendición de cuentas difusa | Media | Media | Medio | Sugerencias sin registro completo o reclamos sin respuesta | Registro de solo anexado, responsable designado y canal de reclamo (C8, C9) | Institución y proveedor |
 
-*Nota.* Escala igual a la de la Tabla 3 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
+*Nota.* Escala igual a la de la Tabla 4 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
 
 ## S3. Seguridad: modelo de amenazas, lista de verificación y robustez
 
@@ -373,9 +373,9 @@ El pagador ocupa un lugar intermedio en la importancia global (Tabla S15), pero 
 
 ## S8. Condiciones de despliegue medibles
 
-La Tabla S17 amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales numéricos son criterio del autor, sin fuente empírica, y deben fijarse con el hospital; su lógica es la igualdad de oportunidades (C2), la suficiencia de la calibración (C3), la capacidad medida (C4), la detección del sesgo de automatización (C5) y el error de registro tolerable (C7). El piloto tiene dos fases: la silenciosa (E1) exige C6, C8, C9 y C10 y mide C1, C2 y C3 sin mostrar sugerencias; la asistida (E2) exige además C1, C2, C3, C4 y C7, y mide C5 en el uso (P). Si una condición exigida falla, el piloto vuelve a la fase silenciosa.
+La Tabla S17 amplía la Tabla 4 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales numéricos son criterio del autor, sin fuente empírica, y deben fijarse con el hospital; su lógica es la igualdad de oportunidades (C2), la suficiencia de la calibración (C3), la capacidad medida (C4), la detección del sesgo de automatización (C5) y el error de registro tolerable (C7). El piloto tiene dos fases: la silenciosa (E1) exige C6, C8, C9 y C10 y mide C1, C2 y C3 sin mostrar sugerencias; la asistida (E2) exige además C1, C2, C3, C4 y C7, y mide C5 en el uso (P). Si una condición exigida falla, el piloto vuelve a la fase silenciosa.
 
-**Tabla S17.** *Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 3 del artículo)*
+**Tabla S17.** *Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 4 del artículo)*
 
 | Condición | Riesgo controlado (P / I, nivel) | Métrica y umbral | Fundamento del umbral | Responsable y frecuencia | Hoy |
 | --- | :---: | :---: | :---: | :---: | :---: |
@@ -390,7 +390,7 @@ La Tabla S17 amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y
 | C9. Gobernanza y reclamación (E1) | Rendición difusa (M / M, medio) | Comité de ética con pacientes; canal de reclamo con respuesta registrada; conciliación (Ley 3131); registro de incidentes graves (art. 73 del Reglamento de IA, como referencia) | Participación y reparación | Institución; continua | Pendiente |
 | C10. Finalidad (E1) | Uso por aseguradoras (M / MA, crítico) | Prohibición contractual del uso del puntaje para primas o coberturas | Desvío de finalidad de alto impacto | Dirección jurídica; cada contrato | Pendiente |
 
-*Nota.* Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 3 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si una condición exigida falla, el piloto vuelve a la fase silenciosa. Elaboración propia.
+*Nota.* Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 4 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si una condición exigida falla, el piloto vuelve a la fase silenciosa. Elaboración propia.
 
 ## S9. Trazabilidad de conceptos del curso
 
@@ -399,21 +399,21 @@ La Tabla S17 amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y
 | Concepto del curso | Dónde se aplica |
 | --- | :---: |
 | Provocación central; técnicamente correcto no equivale a éticamente aceptable | Artículo: Introducción |
-| Paradigma sociotécnico; beneficencia y no maleficencia | Artículo: Descripción del sistema; Sesgos |
+| Paradigma sociotécnico; beneficencia y no maleficencia | Artículo: Descripción del sistema; Supervisión |
 | Enfoque basado en el riesgo del Reglamento de IA | Artículo: Descripción; Tabla S7 |
 | Nueve actores; capas de origen, integración y aplicación | Artículo: Tabla 2; Tabla S1 |
 | Taxonomía del sesgo; fairness through unawareness; A ∉ X pero P(A\|X) alta; discriminación directa e indirecta | Artículo: Sesgos; Tabla S8 a Tabla S11 |
-| Paridad demográfica, equalized odds, paridad de valor predictivo; Teorema de Imposibilidad; injusticia compuesta | Artículo: Tabla 1, Figura 1; Sesgos |
+| Paridad demográfica, equalized odds, paridad de valor predictivo; Teorema de Imposibilidad; injusticia compuesta | Artículo: Tabla 1, Tabla 3, Figura 1; Sesgos |
 | Asimetría del error; Giustizia frente a Equità | Artículo: Sesgos |
 | Minimización; anonimización frente a seudonimización; inferencia de membresía; regularización | Artículo: Privacidad; Tabla S13 y Tabla S14 |
 | SHAP; plausibilidad frente a fidelidad; prueba contrafactual; paradoja de la explicación | Artículo: Explicabilidad, Figura 2; Tabla S15 y Tabla S16 |
-| HITL, HOTL y HOOTL; IA propone no equivale a IA autorizada; sesgo de automatización; pérdida de habilidades | Artículo: Supervisión; Tabla 3 (C4, C5) |
+| HITL, HOTL y HOOTL; IA propone no equivale a IA autorizada; sesgo de automatización; pérdida de habilidades | Artículo: Supervisión; Tabla 4 (C4, C5) |
 | Ilusión de certeza; desplazamiento de distribución entre hospitales; modelo de amenazas; evasión | Artículo: Seguridad; Tabla S4, Tabla S5 y Tabla S21 |
 | Lista de ocho puntos; arquitectura de siete pasos; amenazas por etapa | Tabla S3 |
 | Responsibility, Accountability y Liability; falso negativo médico; NIST AI RMF (Gobernar, Mapear, Medir, Gestionar) | Artículo: Responsabilidad; Tabla S7 |
 | Impacto laboral (hipótesis por comprobar); redlining digital | Artículo: Impacto social; Tabla S20 |
-| Pre, in y posprocesamiento; pérdida penalizada | Artículo: Mitigación, Tabla 4; Tabla S12 y Tabla S19 |
-| Gobernanza como ingeniería del compromiso ético | Artículo: Tabla 3; Tabla S17 |
+| Pre, in y posprocesamiento; pérdida penalizada | Artículo: Metodología; Mitigación, Tabla 5; Tabla S12 y Tabla S19 |
+| Gobernanza como ingeniería del compromiso ético | Artículo: Tabla 4; Tabla S17 |
 
 *Nota.* Elaboración propia.
 

@@ -105,7 +105,7 @@ tables:
       - Promover innovación frente a proteger
   s_risks:
     title: Registro de riesgos (probabilidad × impacto) con responsable e indicador
-    note: Escala igual a la de la Tabla 3 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
+    note: Escala igual a la de la Tabla 4 del artículo (definida en S2). Las cifras de los indicadores provienen de results/metrics.json. Elaboración propia.
     header:
     - Riesgo
     - Probabilidad
@@ -611,8 +611,8 @@ tables:
       max_abs_delta: f3
       flip_pct: f2
   s_conditions:
-    title: Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 3 del artículo)
-    note: 'Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 3 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si una condición exigida falla, el piloto vuelve a la fase silenciosa. Elaboración propia.'
+    title: Condiciones medibles para un piloto de GlucoReadmit (ampliación de la Tabla 4 del artículo)
+    note: 'Los códigos C1 a C10, la escala de riesgo y el estado actual coinciden con la Tabla 4 del artículo. E1: entrada a la fase silenciosa; E2: entrada a la asistida; P: permanencia. Los umbrales son criterio del autor, a fijar con el hospital. Si una condición exigida falla, el piloto vuelve a la fase silenciosa. Elaboración propia.'
     header:
     - Condición
     - Riesgo controlado (P / I, nivel)
@@ -691,7 +691,7 @@ tables:
     - - Provocación central; técnicamente correcto no equivale a éticamente aceptable
       - 'Artículo: Introducción'
     - - Paradigma sociotécnico; beneficencia y no maleficencia
-      - 'Artículo: Descripción del sistema; Sesgos'
+      - 'Artículo: Descripción del sistema; Supervisión'
     - - Enfoque basado en el riesgo del Reglamento de IA
       - 'Artículo: Descripción; {{ref:s_norm}}'
     - - Nueve actores; capas de origen, integración y aplicación
@@ -699,7 +699,7 @@ tables:
     - - Taxonomía del sesgo; fairness through unawareness; A ∉ X pero P(A|X) alta; discriminación directa e indirecta
       - 'Artículo: Sesgos; {{ref:s_fair_race}} a {{ref:s_fair_inter}}'
     - - Paridad demográfica, equalized odds, paridad de valor predictivo; Teorema de Imposibilidad; injusticia compuesta
-      - 'Artículo: Tabla 1, Figura 1; Sesgos'
+      - 'Artículo: Tabla 1, Tabla 3, Figura 1; Sesgos'
     - - Asimetría del error; Giustizia frente a Equità
       - 'Artículo: Sesgos'
     - - Minimización; anonimización frente a seudonimización; inferencia de membresía; regularización
@@ -707,7 +707,7 @@ tables:
     - - SHAP; plausibilidad frente a fidelidad; prueba contrafactual; paradoja de la explicación
       - 'Artículo: Explicabilidad, Figura 2; {{ref:s_shap}} y {{ref:s_cf}}'
     - - HITL, HOTL y HOOTL; IA propone no equivale a IA autorizada; sesgo de automatización; pérdida de habilidades
-      - 'Artículo: Supervisión; Tabla 3 (C4, C5)'
+      - 'Artículo: Supervisión; Tabla 4 (C4, C5)'
     - - Ilusión de certeza; desplazamiento de distribución entre hospitales; modelo de amenazas; evasión
       - 'Artículo: Seguridad; {{ref:s_noise}}, {{ref:s_ood}} y {{ref:s_adv}}'
     - - Lista de ocho puntos; arquitectura de siete pasos; amenazas por etapa
@@ -717,9 +717,9 @@ tables:
     - - Impacto laboral (hipótesis por comprobar); redlining digital
       - 'Artículo: Impacto social; {{ref:s_impact}}'
     - - Pre, in y posprocesamiento; pérdida penalizada
-      - 'Artículo: Mitigación, Tabla 4; {{ref:s_mitig}} y {{ref:s_ablation}}'
+      - 'Artículo: Metodología; Mitigación, Tabla 5; {{ref:s_mitig}} y {{ref:s_ablation}}'
     - - Gobernanza como ingeniería del compromiso ético
-      - 'Artículo: Tabla 3; {{ref:s_conditions}}'
+      - 'Artículo: Tabla 4; {{ref:s_conditions}}'
   s_ablation:
     title: 'Ablación: modelo auditado frente al HGB reentrenado sin pagador o sin los cinco proxies principales'
     note: 'baseline: modelo auditado; sin_pagador: sin payer_code; sin_top5_proxies: sin especialidad, pagador, tipo y origen de la admisión y número de diagnósticos. ΔTPR entre grupos fiables (raza, sexo,

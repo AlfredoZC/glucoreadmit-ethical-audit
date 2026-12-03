@@ -18,7 +18,7 @@ Los conflictos centrales son tres:
 
 ## S2. Matriz de riesgos
 
-La {{ref:s_risks}} amplía la matriz de riesgos de la Tabla 3 del artículo con indicador, mitigación y responsable, y usa la misma escala. Probabilidad: baja si no hay mecanismo conocido, media si requiere un ataque, un desvío de uso o un hecho futuro, y alta si el mecanismo se observa en la auditoría o si el uso propuesto lo presupone, como la transferencia a Bolivia. Impacto: bajo si es ineficiencia, medio si el daño es reversible, alto si afecta la salud o los derechos de un grupo y muy alto si es grave y masivo. El nivel es el producto de ambos, con valores de B = 1, M = 2, A = 3 y MA = 4: crítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2. Los riesgos críticos son los mismos del artículo. Las probabilidades y los impactos son un juicio del autor, no una estimación estadística.
+La {{ref:s_risks}} amplía la matriz de riesgos de la Tabla 4 del artículo con indicador, mitigación y responsable, y usa la misma escala. Probabilidad: baja si no hay mecanismo conocido, media si requiere un ataque, un desvío de uso o un hecho futuro, y alta si el mecanismo se observa en la auditoría o si el uso propuesto lo presupone, como la transferencia a Bolivia. Impacto: bajo si es ineficiencia, medio si el daño es reversible, alto si afecta la salud o los derechos de un grupo y muy alto si es grave y masivo. El nivel es el producto de ambos, con valores de B = 1, M = 2, A = 3 y MA = 4: crítico desde 8, alto de 5 a 7, medio de 3 a 4, bajo hasta 2. Los riesgos críticos son los mismos del artículo. Las probabilidades y los impactos son un juicio del autor, no una estimación estadística.
 
 {{table:s_risks}}
 
@@ -104,7 +104,7 @@ El pagador ocupa un lugar intermedio en la importancia global ({{ref:s_shap}}), 
 
 ## S8. Condiciones de despliegue medibles
 
-La {{ref:s_conditions}} amplía la Tabla 3 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales numéricos son criterio del autor, sin fuente empírica, y deben fijarse con el hospital; su lógica es la igualdad de oportunidades (C2), la suficiencia de la calibración (C3), la capacidad medida (C4), la detección del sesgo de automatización (C5) y el error de registro tolerable (C7). El piloto tiene dos fases: la silenciosa (E1) exige C6, C8, C9 y C10 y mide C1, C2 y C3 sin mostrar sugerencias; la asistida (E2) exige además C1, C2, C3, C4 y C7, y mide C5 en el uso (P). Si una condición exigida falla, el piloto vuelve a la fase silenciosa.
+La {{ref:s_conditions}} amplía la Tabla 4 del artículo, que reúne la matriz de riesgos y las condiciones C1 a C10, con el detalle de cada umbral, su fundamento y su cumplimiento actual. Los umbrales numéricos son criterio del autor, sin fuente empírica, y deben fijarse con el hospital; su lógica es la igualdad de oportunidades (C2), la suficiencia de la calibración (C3), la capacidad medida (C4), la detección del sesgo de automatización (C5) y el error de registro tolerable (C7). El piloto tiene dos fases: la silenciosa (E1) exige C6, C8, C9 y C10 y mide C1, C2 y C3 sin mostrar sugerencias; la asistida (E2) exige además C1, C2, C3, C4 y C7, y mide C5 en el uso (P). Si una condición exigida falla, el piloto vuelve a la fase silenciosa.
 
 {{table:s_conditions}}
 

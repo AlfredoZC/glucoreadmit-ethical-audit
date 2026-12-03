@@ -108,3 +108,4 @@ admission\\_source\\_id \| \d{1,2} \|
 \bAceptación por encima del 95\s% en un mes
 \bmenores de 0\.05 o mayores de 0\.95\b
 \bcapacidad del 5 al 40\s%
+\bσ = 0\.25\b
