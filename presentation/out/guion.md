@@ -22,9 +22,9 @@ _98 palabras · ≈ 41 s_
 
 ## Diapositiva 4
 
-Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global. Con el umbral auditado, la diferencia más clara es por sexo: 0.409 en hombres y 0.332 en mujeres, diferencia de 0.077, intervalo de 0.020 a 0.128. Con la capacidad supuesta la diferencia es 0.030, con intervalo de -0.037 a 0.090: incluye el cero. Por edad, el tramo de ochenta a noventa años tiene 0.823, intervalo de 0.779 a 0.868: es el único grupo fiable con todo el intervalo sobre la global, 0.754. La brecha por edad con el umbral auditado, 0.284, viene de un tramo pequeño; la racial, 0.121, es frágil. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases.
+Cada punto es la tasa de falsos negativos de un grupo con muestra suficiente; la línea punteada es la global. Con el umbral auditado, la diferencia más clara es por sexo: 0.409 en hombres y 0.332 en mujeres, diferencia de 0.077, intervalo de 0.020 a 0.128. Con la capacidad supuesta la diferencia es 0.030, con intervalo de -0.037 a 0.090: incluye el cero. Por edad, el tramo de ochenta a noventa años tiene 0.823, intervalo de 0.779 a 0.868: es el único grupo fiable con todo el intervalo sobre la global, 0.754. El Teorema de Imposibilidad obliga a elegir: salvo predicción perfecta o tasas base iguales, ningún puntaje cumple a la vez calibración por grupo y balance de las clases.
 
-_139 palabras · ≈ 58 s_
+_120 palabras · ≈ 50 s_
 
 ## Diapositiva 5
 
@@ -40,9 +40,9 @@ _94 palabras · ≈ 39 s_
 
 ## Diapositiva 7
 
-A la izquierda, la demo. Una banda fija enviaría a revisión del médico el 54.70 por ciento de los casos. Esa capacidad de revisión no se midió, y no se compara con la de llamadas. El paciente 12 432 se marca con el umbral auditado, 0.611, pero queda bajo el corte de la capacidad supuesta, 0.643: no recibiría llamada. Con entradas triplicadas, la probabilidad media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: un fracaso silencioso. La evasión, cambiar en una unidad alguno de seis conteos, desmarca al 32.85 por ciento de 2 000 marcados. Responsibility, del proveedor; Accountability, del profesional y la institución; Liability, en Bolivia, derecho de daños: Código Civil, artículos 984 y 992, y Constitución, artículo 113.
+A la izquierda, la demo. Una banda fija enviaría a revisión del médico el 54.70 por ciento de los casos. Esa capacidad de revisión no se midió, y no se compara con la de llamadas. El paciente 12 432 se marca con el umbral auditado, 0.611, pero queda bajo el corte de la capacidad supuesta, 0.643: no recibiría llamada. Con entradas triplicadas, la probabilidad media pasa de 0.113 a 0.159 y el detector solo señala el 21.80 por ciento: un fracaso silencioso. La evasión, cambiar en una unidad un conteo, desmarca al 32.85 por ciento de una muestra de marcados y, con la capacidad supuesta, al 45.10 por ciento. Responsibility, del proveedor; Accountability, del profesional y la institución; Liability, en Bolivia, derecho de daños: Código Civil, artículos 984 y 992, y Constitución, artículo 113.
 
-_126 palabras · ≈ 52 s_
+_134 palabras · ≈ 55 s_
 
 ## Diapositiva 8
 
@@ -52,15 +52,15 @@ _109 palabras · ≈ 45 s_
 
 ## Diapositiva 9
 
-¿Cuánto cuesta la equidad? Miro ΔTPR y ΔFPR, las brechas de verdaderos y falsos positivos. La reponderación baja la brecha por edad, de 0.064 a 0.041, sin perder exactitud; en raza la baja, de 0.076 a 0.055, pero marca a más de la mitad de las altas y sube la ΔFPR, de 0.094 a 0.109. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de 0.076 a 0.093. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de 0.094 a 0.181, y en edad no mejora: de 0.064 a 0.066. Ambos usan el atributo sensible y tratan distinto a pacientes idénticos. Los intervalos se superponen con la línea base y no se hizo contraste pareado: no se demuestra una mejora.
+¿Cuánto cuesta la equidad? Miro ΔTPR y ΔFPR, las brechas de verdaderos y falsos positivos. La reponderación baja la brecha por edad, de 0.064 a 0.041, sin perder exactitud; en raza la baja, de 0.076 a 0.055, pero marca a más de la mitad de las altas y sube la ΔFPR, de 0.094 a 0.109. Los umbrales por grupo mejoran sexo y edad, pero empeoran raza, de 0.076 a 0.093. CorrelationRemover mejora raza, pero casi duplica su ΔFPR, de 0.094 a 0.181, y en edad no mejora: de 0.064 a 0.066. Ambos usan el atributo sensible y tratan distinto a pacientes idénticos. Remuestreé pacientes sobre las mismas predicciones, con 24 comparaciones sin corrección. En ΔTPR, ninguno de doce intervalos excluye el cero: no se demuestra reducción, aunque eso no prueba que no haya efecto. En ΔFPR, 10 de doce lo excluyen: ocho la reducen y dos la aumentan, en raza CorrelationRemover y los umbrales por grupo.
 
-_121 palabras · ≈ 50 s_
+_156 palabras · ≈ 65 s_
 
 ## Diapositiva 10
 
-Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto de apoyo en dos fases, una silenciosa que calcula sin sugerir y otra asistida. Hoy no se cumplen cuatro condiciones: equidad; calibración, con límite de 0.02; capacidad, con 413 marcados con el umbral auditado y 105 con el corte fijado en validación, frente a 100 llamadas supuestas; y robustez, con 15.12 por ciento de decisiones que cambian con ruido y 32.85 por ciento con evasión. En C1, la caja negra solo se usa si su AUROC local supera al de la regresión logística, con el intervalo de la diferencia sobre cero; si no, la regresión, y en ambos casos AUROC local de al menos 0.70, criterio del autor. En C4, medir con un grupo de comparación si las llamadas reducen reingresos; en C9, aviso y opción de rechazar el seguimiento. La jefatura clínica podría detener el piloto y el comité de ética vetarlo. Si falla privacidad, trazabilidad, reclamación o finalidad, se detiene por completo; si falla otra, vuelve a la fase silenciosa.
+Mi veredicto: GlucoReadmit no debería desplegarse en su forma actual. La alternativa es un piloto de apoyo en dos fases, una silenciosa que calcula sin sugerir y otra asistida. Hoy fallan equidad, calibración, capacidad, con 413 marcados con el umbral auditado y 105 con el corte fijado en validación, frente a 100 llamadas supuestas, y robustez. En C1, la caja negra solo se usa si su AUROC local supera al de la regresión logística, con el intervalo de la diferencia sobre cero; si no, la regresión, y en ambos casos AUROC local de al menos 0.70, criterio del autor. En C4, medir con un grupo de comparación si las llamadas reducen reingresos; en C9, aviso y opción de rechazar el seguimiento. La jefatura clínica podría detener el piloto y el comité de ética vetarlo. Si falla privacidad, trazabilidad, reclamación o finalidad, se detiene por completo; si falla otra, vuelve a la fase silenciosa.
 
-_177 palabras · ≈ 73 s_
+_153 palabras · ≈ 63 s_
 
 ## Diapositiva 11
 

@@ -155,20 +155,6 @@
  },
  {
   "source": "metrics",
-  "key": "fair_age_delta_tpr",
-  "fmt": "f3",
-  "value": 0.28383921246923716,
-  "text": "0.284"
- },
- {
-  "source": "metrics",
-  "key": "fair_race_delta_tpr",
-  "fmt": "f3",
-  "value": 0.12138389366692726,
-  "text": "0.121"
- },
- {
-  "source": "metrics",
   "key": "fair_gender_fnr_max",
   "fmt": "f3",
   "value": 0.40878828229027964,
@@ -546,10 +532,10 @@
  },
  {
   "source": "metrics",
-  "key": "adv_n_flagged_sampled",
-  "fmt": "int",
-  "value": 2000.0,
-  "text": "2 000"
+  "key": "adv_cap_flip_pct_1unit",
+  "fmt": "f2",
+  "value": 45.100671140939596,
+  "text": "45.10"
  },
  {
   "source": "metrics",
@@ -599,6 +585,27 @@
   "fmt": "int",
   "value": 2000.0,
   "text": "2 000"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_cap_flip_pct_1unit",
+  "fmt": "f2",
+  "value": 45.100671140939596,
+  "text": "45.10"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_cap_flip_n_1unit",
+  "fmt": "int",
+  "value": 672.0,
+  "text": "672"
+ },
+ {
+  "source": "metrics",
+  "key": "adv_cap_n_flagged_sampled",
+  "fmt": "int",
+  "value": 1490.0,
+  "text": "1 490"
  },
  {
   "source": "metrics",
@@ -977,6 +984,20 @@
   "text": "0.066"
  },
  {
+  "source": "metrics",
+  "key": "mitigp_n_comparisons",
+  "fmt": "int",
+  "value": 24.0,
+  "text": "24"
+ },
+ {
+  "source": "metrics",
+  "key": "mitigp_n_ci_excludes_zero",
+  "fmt": "int",
+  "value": 10.0,
+  "text": "10"
+ },
+ {
   "source": "csv",
   "file": "mitigation.csv",
   "column": "delta_tpr",
@@ -1090,10 +1111,17 @@
  },
  {
   "source": "metrics",
-  "key": "cfg_eo_difference_bound",
-  "fmt": "f2",
-  "value": 0.02,
-  "text": "0.02"
+  "key": "mitigp_n_comparisons",
+  "fmt": "int",
+  "value": 24.0,
+  "text": "24"
+ },
+ {
+  "source": "metrics",
+  "key": "mitigp_n_ci_excludes_zero",
+  "fmt": "int",
+  "value": 10.0,
+  "text": "10"
  },
  {
   "source": "metrics",
@@ -1115,20 +1143,6 @@
   "fmt": "int",
   "value": 100.0,
   "text": "100"
- },
- {
-  "source": "metrics",
-  "key": "noise_flip_pct_sigma_0_5",
-  "fmt": "f2",
-  "value": 15.119790618079323,
-  "text": "15.12"
- },
- {
-  "source": "metrics",
-  "key": "adv_flip_pct_1unit",
-  "fmt": "f2",
-  "value": 32.85,
-  "text": "32.85"
  },
  {
   "source": "metrics",
