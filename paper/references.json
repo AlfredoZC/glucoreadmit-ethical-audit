@@ -39,7 +39,7 @@
   },
   {
     "id": "alzanbouri2024",
-    "type": "paper-conference",
+    "type": "report",
     "title": "Equity in healthcare: Analyzing disparities in machine learning predictions of diabetic patient readmissions",
     "author": [
       {
@@ -58,15 +58,17 @@
     "issued": {
       "date-parts": [
         [
-          2024
+          2024,
+          3,
+          27
         ]
       ]
     },
-    "container-title": "2024 IEEE 12th International Conference on Healthcare Informatics (ICHI)",
-    "page": "660–669",
-    "publisher": "IEEE",
-    "DOI": "10.1109/ICHI61247.2024.00105",
-    "URL": "https://doi.org/10.1109/ICHI61247.2024.00105"
+    "number": "2403.19057",
+    "genre": "Preprint",
+    "publisher": "arXiv",
+    "DOI": "10.48550/arXiv.2403.19057",
+    "URL": "https://doi.org/10.48550/arXiv.2403.19057"
   },
   {
     "id": "barcenas2025",

@@ -126,3 +126,6 @@ admission\\_source\\_id \| \d{1,2} \|
 # --- writer (task 4, revision 12) ---
 # Conventional significance level named in the mandatory Holm wording (not a result)
 \b(?:separarlo de|separate it from|separá-lo de) 0\.05\b
+# --- writer (task 4, revision 13) ---
+# Date of Regulation (EU) 2024/1689 as printed in the reference list (also used in the deck)
+\bde 13 de junio de 2024\b
